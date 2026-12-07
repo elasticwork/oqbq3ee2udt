@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>codex rust-v0.166.0 — STAGS NextStack</title><meta name="description" content="Added keyboard-driven transcript selection with word, line, and page motions, integrated search, and configurable shortcuts. (#57221, #57222, #57223, #57224)"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/codex/rust-v0.166.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="codex rust-v0.166.0 — STAGS NextStack"><meta property="og:description" content="Added keyboard-driven transcript selection with word, line, and page motions, integrated search, and configurable shortcuts. (#57221, #57222, #57223, #57224)"><meta property="og:url" content="https://www.stags.cn/tr/releases/codex/rust-v0.166.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/codex/rust-v0.166.0/#article","headline":"codex rust-v0.166.0 release notes","datePublished":"2026-10-29","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/openai/codex"},"opinion":"重度 TUI 用户可升；贡献者须迁工具链版本，其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/codex/rust-v0.166.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/codex/codex_rust-v0.166.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/codex/rust-v0.166.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/codex/rust-v0.166.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/codex/rust-v0.166.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/codex/rust-v0.166.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/codex/rust-v0.166.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/codex/rust-v0.166.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/codex/rust-v0.166.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/codex/rust-v0.166.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/codex/rust-v0.166.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/codex/rust-v0.166.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/codex/rust-v0.166.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/codex/rust-v0.166.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/codex/rust-v0.166.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/codex/rust-v0.166.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/codex/rust-v0.166.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/codex/rust-v0.166.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/codex/rust-v0.166.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/codex/rust-v0.166.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/codex/rust-v0.166.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/codex/rust-v0.166.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/codex/rust-v0.166.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/codex/rust-v0.166.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/codex/rust-v0.166.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/codex/rust-v0.166.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/codex/rust-v0.166.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/codex/rust-v0.166.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/codex/rust-v0.166.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/codex/rust-v0.166.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/codex/rust-v0.166.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/codex/rust-v0.166.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/codex/rust-v0.166.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/codex/rust-v0.166.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/codex/rust-v0.166.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/codex">codex</a> </nav> <h1 class="detail-title"> <span class="p">codex</span> rust-v0.166.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>3114 kelimeler · 15 dk okuma</span>  <span class="by-mode mode-analysis">STAG analizi</span> </div> <div class="detail-meta"> <span class="chip chip--release">serbest bırakmak</span> <span><span class="k">Yayınlandı</span>29 Eki 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/openai/codex" target="_blank" rel="noopener"> <span class="k">Kaynak</span>openai/codex </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/codex/rust-v0.166.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/codex/rust-v0.166.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAG ANALİZİ</p> <div class="verdict-hd"> <h2 id="verdict-h">Upgrade verdict</h2> <span class="verdict-level level-upgrade">Önerilen yükseltme</span> </div> <p class="verdict-text">重度 TUI 用户可升；贡献者须迁工具链版本，其余可等</p> <div class="verdict-row"> <span class="verdict-k">Kim umursamalı</span> <span class="verdict-tags"> <span class="tag">重度TUI</span><span class="tag">恢复fork</span><span class="tag">贡献者</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk notu</span> <span>贡献者须采用 Node 24.22.1/Rust 1.95.0 与 Bazel V8</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>kodeks rust-v0.166.0</h1>
+<h2>Öne Çıkanlar</h2>
+<ul>
+<li><strong>TUI verimliliği</strong> — Klavyeyle yönlendirilen transkript seçimi artık yapılandırılabilir kısayollar ve entegre aramayla kelime, satır ve sayfa hareketlerini destekliyor. Eşzamansız istemler/yanıtlar arasında işaretleme oluşturma, daha net güvenlik bloğu başvurusu, <code>codex queue --resume</code> ve <code>codex doctor --network-only</code>, sıradaki iş kurtarmayı ve ağ sorunlarını gidermeyi daha az zahmetli hale getirir (#57221, #57222, #57223, #57224, #57259, #57292, #57363, #57365, #57232, #57606).</li>
+<li><strong>Devam/çatal doğruluğu</strong> — Onaylanan onaylar ve izinler artık devam/çatalda geçerliliğini korurken, erken sıkışmayı önlemek için akıl yürütme belirteci muhasebesi korunur. Alt ileti dizileri, üst öğeleri arşivden çıkarıldığında geri yüklenir ve yerel resim ekleri, sonlandırılan besteci restorasyonundan sağ çıkar; uzun ömürlü oturumlar için önemli düzeltmeler (#57227, #57839, #57635, #57502).</li>
+<li><strong>Uygulama sunucusu ve bağımsız güvenilirlik</strong> — İş parçacığı başlatma/kapatma yarışları sabittir ve tamamlanan çalışma süreleri hemen yayınlanır; TUI'nin yeniden bağlanması ve çevrimdışı <code>/quit</code>/<code>/exit</code> kullanımı da iyileşiyor (#57787, #57788, #57820). Bağımsız yürütücü artık standart CLI ve uygulama sunucusu paketlerinde gönderilirken macOS temizleme, kullanımdaki kurulumları ve ASCII olmayan yolları yönetiyor (#57837, #57503).</li>
+<li><strong>Derleme/araç zinciri geçişi</strong> — Derlemelerin geliştirilmesi ve yayınlanması Node.js 24.22.1 ve Rust 1.95.0'de standartlaştırılır. Bazel, hedef uyumlu Rust bağlamaları ve yerel Windows MSVC arşiv desteğiyle kaynak yapımı V8'e geçiyor (#57168, #57373, #57164, #57269, #57644, #57832). Son kullanıcı geçişi belirtilmemiştir, ancak katkıda bulunanlar ve özel derleme işlem hatları bu araç zincirlerini benimsemeli ve beklentiler oluşturmalıdır.</li>
+<li><strong>Yükseltme önerisi</strong> — TUI ağırlıklı kullanıcılar, uzun süredir devam eden özgeçmiş/ayrılma veya uygulama sunucusu iş akışları ve paket halinde, Vertex AI veya Amazon Bedrock kataloglarında (#57293) GPT-6.1 Terra'ya ihtiyaç duyan herkes için yükseltmeye değer. Bu iş akışlarından etkilenmeyen kullanıcılar atlayabilir; bu önemli bir sürümdür, yeniden etiketleme veya yalnızca meta veri güncellemesi değildir ve son kullanıcıya yönelik açık bir değişiklik listelenmemiştir.</li>
+</ul>
+<h2>Yeni Özellikler</h2>
+<ul>
+<li>Kelime, satır ve sayfa hareketleriyle, entegre aramayla ve yapılandırılabilir kısayollarla klavyeyle yönlendirilen transkript seçimi eklendi. (#57221, #57222, #57223, #57224)</li>
+<li>Eşzamansız sorularda, seçimlerde, yanıtlarda ve transkript yanıtlarında tutarlı bir şekilde Markdown oluşturuldu. (#57259, #57292)</li>
+<li>Birlikte verilen Vertex AI ve Amazon Bedrock model kataloglarına GPT-6.1 Terra eklendi. (#57293)</li>
+<li>Bir mesajı sıraya koyduktan sonra boşaltılan konuları devam ettirmek için <code>codex queue --resume</code> eklendi. (#57232)</li>
+<li>TUI'ye daha net güvenlik bloğu açıklamaları ve seçilebilir daha güvenli takip istemleri eklendi. (#57363, #57365)</li>
+<li>Odaklanmış yapılandırma, bağlantı ve WebSocket tanılaması için <code>codex doctor --network-only</code> eklendi. (#57606)</li>
+</ul>
+<h2>Hata Düzeltmeleri</h2>
+<ul>
+<li>Konuları devam ettirirken veya iş parçacığını ayırırken onaylanmış onay ve izin ayarları korundu. (#57227)</li>
+<li>Öldürülen besteci metni geri yüklenirken korunan yerel resim ekleri. (#57502)</li>
+<li>Kurulumlar kullanımdayken veya yollar ASCII olmayan karakterler içerdiğinde macOS'ta bağımsız sürüm temizleme işlemi düzeltildi. (#57503)</li>
+<li>Üst öğeleri arşivden çıkarılırken ortaya çıkan alt başlıklar geri yüklendi. (#57635)</li>
+<li>Uygulama sunucusu iş parçacığı başlatma ve kapatma yarışları düzeltildi ve tamamlanan çalışma süreleri derhal yayınlandı. (#57787, #57788)</li>
+<li>Çevrimdışı <code>/quit</code> ve <code>/exit</code> işleme dahil olmak üzere iyileştirilmiş TUI yeniden bağlantı kurtarma. (#57820)</li>
+<li>Erken sıkışmayı önlemek için özgeçmiş ve çatal boyunca akıl yürütme belirteci muhasebesi korundu. (#57839)</li>
+</ul>
+<h2>Ev işleri</h2>
+<ul>
+<li>Bazel, hedef uyumlu Rust bağlamaları ve yerel Windows MSVC arşiv desteği ile kaynakla oluşturulmuş V8'e geçirildi. (#57164, #57269, #57644, #57832)</li>
+<li>Bağımsız yürütücüyü standart CLI ve uygulama sunucusu sürüm paketlerinde gönderdi. (#57837)</li>
+<li>Node.js 24.22.1 ve Rust 1.95.0 üzerine standartlaştırılmış geliştirme ve sürüm yapıları. (#57168, #57373)</li>
+</ul>
+<h2>Changelog</h2>
+<p>Tam Changelog: https://github.com/openai/codex/compare/rust-v0.165.0...rust-v0.166.0</p>
+<ul>
+<li>#56468 Windows dosya sistemi sanal alan yardımcıları için <code>SystemRoot</code>'yi koruyun @jif-oai</li>
+<li>#56477 Guardian onay nedeni büyük harflerini içerik kompozisyonuna taşı @ioanbudea-OAI</li>
+<li>#56483 Yüklü eklenti meta verilerinin ekran zenginleştirmesini atlamasına izin ver @bkotsopoulos</li>
+<li>#56493 Guardian aracı açıklama hazırlığını bağlam kompozisyonuna taşıyın @ioanbudea-OAI</li>
+<li>#56494 Mesaj panolarına kanal yükseltmeleri ekleyin @felixxia-oai</li>
+<li>#56495 Yerel mesaj panosuna @felixxia-oai sayfalandırılmış kanal aboneliği sorguları ekleyin</li>
+<li>#56505 Senkronize Guardian araç çağrısı kesme işlemini hazırlık aşamasına erteleyin @ioanbudea-OAI</li>
+<li>#56514 Araç gönderimi boyunca izleme bağlamını koruyun @bkotsopoulos</li>
+<li>#56515 Dönüş başlatma ve yanıt akışı için izleme enstrümantasyonu ekleyin @bkotsopoulos</li>
+<li>#56516 TUI başlatılırken sunucu onay politikası varsayılanlarına saygı gösterin @etraut-openai</li>
+<li>#56524 İzlere dönüş, alet ve beceri özelliği ekleyin @bkotsopoulos</li>
+<li>#56525 Açık model katalogları için 1 MiB yanıt sınırını kaldırın @eternal-openai</li>
+<li>#56530 Kayıt becerisi ve eklenti kataloğu boyutları @TAFOYA-OAI yayınında</li>
+<li>#56533 Transkript hazırlığı için Guardian araç çıkışının kesilmesini ertele @ioanbudea-OAI</li>
+<li>#56535 Kafa-kuyruk tamponunu bir yardımcı kasaya çıkarın @seanh-oai</li>
+<li>#56543 Özgeçmiş seçici sayfalandırmasını ve arka uç @bc-openai başına seçim meta verilerini izleyin</li>
+<li>#56552 NFS @dkovalenko-oai üzerinde DELETE günlük kaydı ile SQLite veritabanlarını başlatın</li>
+<li>#56553 Çevre kancalarını iplik kancası listelerine dahil edin @andrewgu-oai</li>
+<li>#56554 Yerel proxy imzalama için maskelenmiş AWS kimlik bilgilerini etkinleştirin @viyatb-oai</li>
+<li>#56555 Transkript hazırlığı sırasında senkronizasyon Guardian mesaj sınırlarını uygulayın @ioanbudea-OAI</li>
+<li>#56556 Tüm Guardian v2 eşzamansız sınıflandırması için konuşmaları kullan @felixxia-oai</li>
+<li>#56557 Guardian taşıma testlerinde egzersizde tutulan örnekleme @felixxia-oai</li>
+<li>#56559 Guardian anlık görüntüsüne özel içerik yardımcılarını kaldır @felixxia-oai</li>
+<li>#56560 Sağlayıcı ayarlarında GCP projesini ve konumunu yapılandırmaya izin ver @alexsong-oai</li>
+<li>#57164 V8 Bazel yapı grafiğini Codex @seanh-oai'ye taşıyın</li>
+<li>#57165 Bazel hedef sınırlarında V8 yapı profillerini zorunlu kılın @seanh-oai</li>
+<li>#57166 Başlangıç uyarıları olarak yüzey otomatik pazar yeri güncelleme hataları @dkovalenko-oai</li>
+<li>#57167 CUA araç çağrısı başlangıçlarını izleyin ve yaşam döngüsü olaylarını tekilleştirin @trpcic-openai</li>
+<li>#57168 Node.js sürüm seçimini 24.22.1 @anp-oai'de merkezileştirin</li>
+<li>#57169 API yapılandırma yükleyicisini netleştirin ve etkileşimli oturum açma kurulumunu paylaşın @smurching-oai</li>
+<li>#57170 Önceden oluşturulmuş argüman-yorum-lint'i <code>rust-v0.164.0</code> @tamird olarak güncelleyin</li>
+<li>#57171 Çalışma zamanı kimlik doğrulamasını model isteklerine entegre edin @cooper-oai</li>
+<li>#57172 Uygulama sunucusu iş parçacığı öğelerinde yaşam döngüsü zaman damgalarını açığa çıkarın @charliemarsh-oai</li>
+<li>#57174 Kapsamlı istek gövdesi gizli değişimini MITM kancalarına ekleyin @viyatb-oai</li>
+<li>#57175 Yapılandırma sunucusu politikalarını başlatma ve kimlik doğrulamayla entegre edin @smurching-oai</li>
+<li>#57176 Koruyucu Düğüm REPL çıkışının kesilmesini derhal hazırlanıncaya kadar erteleyin @ioanbudea-OAI</li>
+<li>#57178 FedRAMP API anahtarlarını varsayılan olarak devlet uç noktalarına yönlendir @lsingh-oai</li>
+<li>#57179 <code>apply_auth_headers</code> @cooper-oai'de eşzamansız başlık kimlik doğrulamasını birleştirin</li>
+<li>#57180 Kısıtlamaya duyarlı bağımsız ağ proxy yapılandırması ekleyin @viyatb-oai</li>
+<li>#57181 untrusted ek bağlamına isteğe bağlı adlar ekleyin @akira-oai</li>
+<li>#57185 Birleştirilmiş yürütme çıktısı oluşturmayı merkezileştir @anp-oai</li>
+<li>#57186 Okunamayan glob arama kök meta veri hataları nedeniyle başarısızlıkla kapatıldı @viyatb-oai</li>
+<li>#57187 İsteğe bağlı limit uygulamasıyla tavsiye niteliğindeki dağıtım bütçelerine izin ver @nvogt-oai</li>
+<li>#57188 GCP sağlayıcı kimlik doğrulaması için kimlik bilgisi dosyasını geçersiz kılma ekleyin @alexsong-oai</li>
+<li>#57191 Birleşik exec çıktısını doğrudan stdout ve stderr @anp-oai'den okuyun</li>
+<li>@TAFOYA-OAI yürütücü sürümünde #57192 Geçit yeteneği keşfi V2</li>
+<li>#57193 Başarısız <code>write_stdin</code> çağrılarını kullanıma sunma izleme yeniden oynatmasında koru @cassirer-openai</li>
+<li>#57194 Kullanıma alma aracı çağrılarını çalışma zamanı işleyicisi @cassirer-openai'ye göre sınıflandırın</li>
+<li>#57196 Bağlantıyı paylaşan arayanlar için MCP girişlerini ve zaman aşımlarını izole edin @charliemarsh-oai</li>
+<li>#57197 TUI @fcoury-oai'deki beceri geçiş özetlerini netleştirin</li>
+<li>#57198 PreToolUse hooks @eternal-openai'deki yerel komut çalışma dizinini bildirin</li>
+<li>#57199 JSON özetlerini UTF-8 karakter sınırlarında kısaltın @cassirer-openai</li>
+<li>#57201 Bir özellik işaretinin arkasındaki doğrudan araçla kritik yolları yakalayın @taohong339</li>
+<li>#57202 Çalışma zamanı vadeli işlemleri genelinde araç dağıtım aralığını koruyun @trpcic-openai</li>
+<li>#57203 Cwd komutunu izin ve araç sonrası kancalarında sakla @eternal-openai</li>
+<li>#57204 <code>untrusted_as_tool_output</code> özellik işaretini kaydedin @akira-oai</li>
+<li>#57206 Bağımlılık kontrollerinde kripto-büyük zamanlama tavsiyesini dikkate almayın @etraut-openai</li>
+<li>#57207 Öznitelik onayı, kritik yol zamanlamasını ayarlamak için bekler @taohong339</li>
+<li>#57208 Bağımsız Unix güncellemelerinde yükleyici indirme hatalarını yayma @etraut-openai</li>
+<li>#57209 Analytics'te kritik yol zamanlamasını raporla @taohong339</li>
+<li>#57210 Yerel stdio MCP sunucuları için isteğe bağlı protokol keşfi ekleyin @charliemarsh-oai</li>
+<li>#57211 Sohbetlerde uygun yerel stdio MCP bağlantılarını paylaşın @charliemarsh-oai</li>
+<li>#57212 Kod modu gRPC yanıtları için zstd sıkıştırmasını etkinleştirin @cayoub-oai</li>
+<li>#57215 Özgeçmiş seçici kaynaklarını bağımsız olarak koordine edin @bc-openai</li>
+<li>#57218 Uzak uygulama sunucusu client @thorvald-oai'de anlaşmalı WebSocket sıkıştırmasını destekler</li>
+<li>#57220 Uygulama sunucusu WebSocket sıkıştırma istatistiklerini günlüğe kaydet @thorvald-oai</li>
+<li>#57221 Transkript @fcoury-oai'de klavye gezinmesini ve seçimini genişletin</li>
+<li>#57222 Bulmayı transkript seçim moduyla entegre edin @fcoury-oai</li>
+<li>#57223 Klavye seçimini transkript kaplamalarına bağlayın @fcoury-oai</li>
+<li>#57224 Transkript seçimi giriş yönlendirmesini düzeltin ve besteci taslaklarını koruyun @fcoury-oai</li>
+<li>#57225 NFS @dkovalenko-oai'de DELETE günlük kaydının yönetilen uygulamasını ekleyin</li>
+<li>#57226 Paylaşılan dosya izinleriyle NFS veritabanı geçişine izin ver @dkovalenko-oai</li>
+<li>#57227 Konuları devam ettirirken ve çatallarken onaylanan izinleri koru @charliemarsh-oai</li>
+<li>#57228 Uzaktan kumanda eşleştirmesine 35 saniyelik bir süre tanıyın @etraut-openai</li>
+<li>#57229 Kod modu hücre tamamlama dağıtımını basitleştirin @cconger</li>
+<li>#57232 <code>codex queue</code> @etraut-openai'ye isteğe bağlı iş parçacığı devamını ekleyin</li>
+<li>#57233 Kalıcı G/Ç hatalarında dotenv yüklemesini durdurun @etraut-openai</li>
+<li>#57234 Kayıt defteri kimlik doğrulama test fikstürlerinde kimlik bilgisi çakışmalarını önleyin @jif-oai</li>
+<li>#57235 Yapılandırılmış kabuk anlık görüntü modu @jif-oai ile exec_command telemetrisini etiketleyin</li>
+<li>#57238 Alt etmen bağlamı kalıtım testlerinde egzersiz V2'nin ortaya çıkışı @tamird</li>
+<li>#57239 MCP HTTP araştırma zaman aşımı testini deterministik hale getirin @jif-oai</li>
+<li>#57240 Bağlı bellek temel dosyalarını bağlayın ve tamamlanmamış anlık görüntüleri kurtarın @dhruvgupta-oai</li>
+<li>#57241 Şifrelenmiş veli transkriptleri için yapılandırılmış mesaj sınırlarını dikkate alın @ioanbudea-OAI</li>
+<li>#57242 Varsayılan iş parçacığı boşaltma gecikmesini bir dakikaya düşürün @jif-oai</li>
+<li>#57243 Başlangıçta taslak geçiş testlerinde Tokio süresini duraklatın @goodman-oai</li>
+<li>#57244 Birleşik yürütme yeniden kullanım testinde işlemin tamamlanmasını bekleyin @goodman-oai</li>
+<li>#57245 Reddedilen kuyruk mesajı testini stabilize edin @goodman-oai</li>
+<li>#57247 Koruması düştüğünde devreye alma bakım kilidini serbest bırakın @goodman-oai</li>
+<li>#57248 Oturum açma belirteci yenileme testlerinin kimlik doğrulama yayınını beklemesini sağlayın @goodman-oai</li>
+<li>#57249 Uygulama sunucusu başlangıcında eklenti keşfinin önceden getirilmesinin devre dışı bırakılmasına izin ver @zamoshchin-openai</li>
+<li>#57251 ENT26 planları için yerel dolar iş parçacığı kullanımını göster @jif-oai</li>
+<li>#57253 Erken işlem çıkışlarını tespit ederken yavaş arka plan programının başlatılmasına izin ver @etraut-openai</li>
+<li>#57255 zstd güvenlik tavsiyeleri için kayıt tarafından incelenen istisnalar @charliemarsh-oai</li>
+<li>#57256 Ana geçmişi ekli ileti dizisi görünümlerinden uzak tut @btraut-openai</li>
+<li>#57257 Araç önerileri için gereksiz bağlayıcı dizin çalışmalarından kaçının @charliemarsh-oai</li>
+<li>#57258 Uzaktan eklenti kataloğu önbelleği araştırma yükünü azaltın @charliemarsh-oai</li>
+<li>#57259 TUI eşzamansız soru seçimlerinde İşleme İşaretlemesi @imac-oai</li>
+<li>#57260 İzin talebi hazırlama ve onay işlemlerini merkezileştirin @swastik-oai</li>
+<li>#57261 <code>apply_patch</code> istek hazırlığını yürütmeden ayırın @swastik-oai</li>
+<li>#57262 <code>skill_catalog_deltas</code> @adaley-openai'nin arkasına artımlı beceri katalogları ekleyin</li>
+<li>#57263 İzin yolu uyarıları için model kataloğu ifadesini destekleyin @goodman-oai</li>
+<li>#57265 TUI durum yüzeylerinde etkili işleme katmanlarını göster @etraut-openai</li>
+<li>#57267 Bulut konuşma ayarlarını TUI @bc-openai'de sunucuya ait tutun</li>
+<li>#57268 Gömülü TUI başlatmalarının kayıt nedenleri @etraut-openai</li>
+<li>#57269 Yerel Windows MSVC V8 kaynak arşiv derlemelerini ekleyin @seanh-oai</li>
+<li>#57270 Sandbox ve uzak exec-server komutları için bulut yapılandırmasını yükleyin @abhinav-oai</li>
+<li>#57271 @imac-oai uyarı görüntüleyicisinde metin seçimini ve fare kaydırmayı etkinleştirin</li>
+<li>#57272 Kod modu çıktı kesme protokolü sözleşmelerini ekleyin @seanh-oai</li>
+<li>#57273 <code>codex queue</code> @etraut-openai için desteklenmeyen seçenekleri reddet</li>
+<li>#57274 Eşzamanlı bağlam hazırlığına REPL kanıtı oluşturma işlemini erteleyin @ioanbudea-OAI</li>
+<li>#57275 Premium kullanım sınırları için görüntü oluşturma hatası meta verilerini koruyun @jimxie-oai</li>
+<li>#57276 Uzantı dünya durumu bölümleri için destek penceresi önekleri @fc-oai</li>
+<li>#57277 <code>i18n-config</code> @goodman-oai'nin Crates.io sürümünü kullanın</li>
+<li>#57278 Refactor aracısının ortaya çıkması, başlatılması ve iletişim yardımcıları @rhan-oai</li>
+<li>#57279 untrusted ek bağlamını adlandırılmış araç çıktıları olarak işleyin @akira-oai</li>
+<li>#57280 Kullanıma sunma izlerinde tam MCP sonuçlarını koruyun @cassirer-openai</li>
+<li>#57281 Uzak Uygulama Sunucusu oturumları için aracıların gezinmesini etkinleştirin @etraut-openai</li>
+<li>#57282 Yuvarlatılmış jeton sayımlarını bir sonraki kompakt birime tanıtın @etraut-openai</li>
+<li>#57284 TUI fare yakalamayı açık bir politika olarak ifade edin @imac-oai</li>
+<li>#57285 Genişletilmiş sorulardaki bağlantıları terminalin yönetmesine izin verin @imac-oai</li>
+<li>#57286 Yönetilen gereksinimlerde <code>network_proxy</code> desteği @viyatb-oai</li>
+<li>#57287 Ana araç bildirimlerini tahmin çatallarında koru @keyz</li>
+<li>#57290 Sınırlı IPC ve yaşam döngüsü yönetimine sahip bir eklenti işlem ana bilgisayarı ekleyin @joesavona</li>
+<li>#57291 Kullanıcı mesajı sunumunu @imac-oai numaralandırmasıyla temsil edin</li>
+<li>#57292 TUI @imac-oai'de Markdown ile zaman uyumsuz soruları ve yanıtları işleyin</li>
+<li>#57293 GPT-6.1 Terra'yı model kataloglarına ekleyin @BOZHANG-OAI</li>
+<li>#57294 Eklenti yöneticisi hatalarını çıkarın ve gerçek zamanlı aktarım yönlendirmesini kutulayın @TAFOYA-OAI</li>
+<li>#57295 Eşzamanlı Guardian kanıt sınırlarını hazırlık için erteleyin @ioanbudea-OAI</li>
+<li>#57304 Çalışma alanı yönlendirmesi sırasında yüzey yenileme belirteci reddetme hataları @smurching-oai</li>
+<li>#57307 Blob boyutu politikasında <code>openai/fence</code>'yi <code>v0.12.2</code>'ye yükseltin @joesavona</li>
+<li>#57311 Kullanıma alma izlerinde araç çıkış sürümlerini ve geçmiş sırasını koruyun @cassirer-openai</li>
+<li>#57312 Guardian kök içeriği hazırlığını merkezileştirin @ioanbudea-OAI</li>
+<li>#57313 Yetkilendirme taşıyıcı belirteçlerine varsayılan ağ geçidi OAuth teslimi @smurching-oai</li>
+<li>#57314 Tüm Rust kaynaklarını biçimlendirin ve depo kontrollerini temizleyin @joesavona</li>
+<li>#57315 Başarısız olan alt temsilcilerin, dikkat edilmesi gereken görevleri işaretlemesini önleyin @bc-openai</li>
+<li>#57317 Açıkça seçilen eklentiler için katılıma ilişkin kısa ipuçları ekleyin @adaley-openai</li>
+<li>#57325 Parçalı onay şablonları için model katalog alanları ekleyin @goodman-oai</li>
+<li>#57342 @bc-openai aktivasyonundan ayrı TUI oturumu özgeçmiş hazırlığı</li>
+<li>#57352 Alt sinyal hatalarını npm sarmalayıcısında koru @dkovalenko-oai</li>
+<li>#57353 MXC yolu izinleri için nesne kimliği ön kontrolünden kaçının @iceweasel-oai</li>
+<li>#57357 NFS veritabanı geçişi hiçbir veritabanı bulamadığında rapor @dkovalenko-oai</li>
+<li>#57358 Süreçler arasında oturum dizini mutasyonlarını serileştirin @dkovalenko-oai</li>
+<li>#57360 Bağlı, konu yazarı koordinasyon kilidini @dkovalenko-oai için bekler</li>
+<li>#57363 TUI @etraut-openai'de sıra kapsamlı başvuruyla güvenlik politikası bloklarını açıklayın</li>
+<li>#57365 TUI @etraut-openai'deki güvenlik bloklarından sonra daha güvenli yeniden yazma olanağı sunun</li>
+<li>#57366 Seçilen ChatGPT çalışma alanını <code>/status</code> @etraut-openai'de göster</li>
+<li>#57373 Rust takım zincirini 1.95.0 @TAFOYA-OAI'ye sabitleyin</li>
+<li>#57391 Kabuğa dönmeden önce bekleyen terminal raporlarını boşaltın @etraut-openai</li>
+<li>#57393 TUI matematik @etraut-openai'de integral limitlerini ve parantez içindeki matrisleri işleme</li>
+<li>#57394 @alexsong-oai uygulama sunucusuna deneysel GCP hesabı kurulumunu ekleyin</li>
+<li>#57420 TypeScript dışa aktarımlarında ileti dizisi öğesi zaman damgalarını isteğe bağlı yapın @keyz</li>
+<li>#57425 Guardian kök içeriği hazırlığını merkezileştirin @ioanbudea-OAI</li>
+<li>#57430 Mevcut işçi Guardian incelemelerinde hedefin kaynağını test edin @jif-oai</li>
+<li>#57433 Yerel araç çağrıları için isteğe bağlı senkronize Guardian incelemesi ekleyin @jif-oai</li>
+<li>#57435 Birleşik yürütme komutu hazırlığını yeniden kullanılabilir bir modül @swastik-oai'ye çıkarın</li>
+<li>#57438 Hazırlanan komutları birleşik yürütme yoluyla taşıyın @swastik-oai</li>
+<li>#57439 Özel OpenAI temel URL'leriyle Guardian isteği meta verilerini koruyun @jif-oai</li>
+<li>#57441 Guardian yerel çoklu temsilci geçmişi özelliği bayrağını ekle @jif-oai</li>
+<li>#57448 Guardian inceleme geçmişinde yerel çoklu temsilci çağrılarını koruyun @jif-oai</li>
+<li>#57451 Durum değiştiren çoklu temsilci çağrılarını Guardian incelemesi @jif-oai aracılığıyla yönlendirin</li>
+<li>#57452 Politikayla sınırlandırılmış kapasite arızalarını sunucunun aşırı yüklenmesinden ayırt edin @toml-openai</li>
+<li>#57455 Çok aracılı araç çağrılarının Guardian sınıflandırmasını merkezileştirin @jif-oai</li>
+<li>#57458 Guardian token kullanım hesaplamasını inceleme sandığına taşıyın @jif-oai</li>
+<li>#57462 Kod Modu aracı açıklamalarını her zaman ad alanı açıklamalarından önce koyun @swastik-oai</li>
+<li>#57468 Yerel tarih testleri için koruyucu aktarım taklitlerini düzeltin @jif-oai</li>
+<li>#57474 Guardian incelemeleri @jif-oai üzerinden şifrelenmiş yerel çağrı geçmişini test edin</li>
+<li>#57476 Gözetmen oturumu yardımcılarını inceleme sandığına taşıyın @jif-oai</li>
+<li>#57478 Guardian onay isteği türlerini inceleme sandığına taşıyın @jif-oai</li>
+<li>#57483 Seçilen iş parçacığı geçişi sırasında ilgisiz dizine eklenmiş sunumları atla @charliemarsh-oai</li>
+<li>#57488 Veli istemi kompozisyonunu incelemeci sandığına taşıyın @jif-oai</li>
+<li>#57493 Guardian eylemi JSON biçimlendirmesini incelemeci sandığına taşıyın @jif-oai</li>
+<li>#57494 Senkronize Guardian bağlam hazırlığını merkezileştirin @ioanbudea-OAI</li>
+<li>#57500 Beceri kataloglarından açıklamaları çıkarmak için bir seçenek ekleyin @adaley-openai</li>
+<li>#57501 Render, TUI matematik @etraut-openai'de yüzde işaretlerinden kaçtı</li>
+<li>#57502 Kesilen metni geri yüklerken yerel resim eklerini koruyun @etraut-openai</li>
+<li>#57503 macOS bağımsız sürüm budamasını düzeltin @etraut-openai</li>
+<li>#57504 X11 yönlendirme @etraut-openai ile WSL SSH oturumları için yerel clipboard'u kullanın</li>
+<li>#57506 Guardian istek eşlemelerini incelemeci sandığına taşıyın @jif-oai</li>
+<li>#57507 <code>ReviewAction</code> @swastik-oai içindeki Guardian komut yolu kurallarını çözün</li>
+<li>#57508 Kullanıcı arayüzü eklenti işlemleri için sınırlı bir V8 çalışma zamanı ekleyin @joesavona</li>
+<li>#57509 Guardian'ın planlı eylem düzeneğini inceleme sandığına çıkarın @jif-oai</li>
+<li>#57512 Unix @jif-oai'de daemon PID rezervasyon araştırmalarının kilidini açıkça açın</li>
+<li>#57513 <code>execve</code> @bolinfest kullanarak npm sarıcısını yerel ikili dosyayla değiştirin</li>
+<li>#57514 @dhruvgupta-oai uygulama sunucusuna deneysel ChatGPT çalışma alanı geçişi ekleyin</li>
+<li>#57515 MXC birim genişletme araştırmalarını sembolik bağlantılarla sınırlandırın @iceweasel-oai</li>
+<li>#57516 Profil ve sağlayıcı durumu satır öğelerini ekleyin @etraut-openai</li>
+<li>#57519 Eş zamanlı Guardian kalp atışı sıkıştırmasını hazırlığa erteleyin @ioanbudea-OAI</li>
+<li>#57522 Guardian inceleme havuzuna izole edilmiş incelemeler ekleyin @swastik-oai</li>
+<li>#57533 Unix @jif-oai'de boş PID prob kilitlerini açıkça serbest bırakın</li>
+<li>#57538 @zbrunson-openai Yanıt mesajlarında ana bilgisayar tarafından atanan kullanıcı giriş kimliklerini koru</li>
+<li>#57542 Bağımsız web aramasına model kapılı literatür araması ekleyin @rhan-oai</li>
+<li>#57552 Görüntü oluşturma kimliklerini açığa çıkarın ve devam ettirin @jimxie-oai</li>
+<li>#57553 Model adımları arasında dinamik araçların değiştirilmesine izin ver @sdcoffey</li>
+<li>#57554 Terminal renkleri mevcut olmadığında gönderilen istemleri gölgeli tut @bc-openai</li>
+<li>#57563 Gereksiz çıktı öğelerini HTTP yanıt akışlarında tutmaktan kaçının @btraut-openai</li>
+<li>#57564 Vim kayıtlarında zengin besteci içeriğini koruyun @bc-openai</li>
+<li>#57567 Yerleşik OpenAI sağlayıcısı @jamy-OAI için katalog URL'sinin geçersiz kılınmasına izin ver</li>
+<li>#57568 Bellek birleştirme hizmeti katmanlarını bağımsız olarak yapılandırın @mandal-OAI</li>
+<li>#57569 İşlem çıktısını ve kontrol yanıtlarını karşı basınç altında koruyun @ztanner-oai</li>
+<li>#57572 Paylaşılan anlık görüntüler olmadan Uygulama araç kataloglarını destekleyin @bkotsopoulos</li>
+<li>#57573 Ele geçirilen yama komutlarının dosya sisteminden bağımsız sınıflandırmasını ekleyin @swastik-oai</li>
+<li>#57575 HTTP client yapısını yeniden düzenleyin ve istek yürütme @bz-openai</li>
+<li>#57581 Model kataloglarının onay talimatı başlıklarını özelleştirmesine izin ver @goodman-oai</li>
+<li>#57584 Belirtecin kesilmesi yoluyla çıktı sınırlarını koruyun @seanh-oai</li>
+<li>#57585 Model isteklerinde kullanılamayan resim referanslarını değiştirin @kchainani-oai</li>
+<li>#57586 Ana bilgisayar tarafından ayrılmış V2 alt öğesi oluşturmayı ekle APIs @rhan-oai</li>
+<li>#57589 Bağımsız bir <code>codex-exec-server</code> yürütülebilir dosyası ekleyin @dkovalenko-oai</li>
+<li>#57590 <code>codex-exec-server</code>'yi CLI ve uygulama sunucusu paketlerinde gönderin @dkovalenko-oai</li>
+<li>#57593 Boş yerel hazırlama yönlendirme dosyalarını kaldırın @fcoury-oai</li>
+<li>#57597 WebSocket prob kanıtlarını koruyun ve teşhis ayrıntılarını düzeltin @dob-oai</li>
+<li>#57598 Dosya sistemi izlemeleri ile önbellek boş uzaktan beceri keşfi @adams-oai</li>
+<li>#57599 Kaydedilen komut öneki bildirimleri için destek katalog başlıkları @goodman-oai</li>
+<li>#57606 Odaklanmış ağ teşhisi için <code>codex doctor --network-only</code> ekleyin @dob-oai</li>
+<li>#57607 Çalışma zamanı kimlik doğrulamasını model sağlayıcılar ve kataloglarla paylaşın @cooper-oai</li>
+<li>#57612 Eski VTE arka uçlarında terminal durum dizilerini devre dışı bırakın @fcoury-oai</li>
+<li>#57615 Alt aracı yeniden yüklemelerinde kullanıma sunma izlemeyi koruyun @cassirer-openai</li>
+<li>#57618 Akış kurulumundan sonra örnekleme istemlerini yayınlayın @btraut-openai</li>
+<li>#57626 Açıkça yapılandırılmış OpenAI sağlayıcıları için Bedrock kurulumunu göster @alexsong-oai</li>
+<li>#57628 Yayın yapıtlarında <code>codex-exec-server</code> gönderimini durdurun @fcoury-oai</li>
+<li>#57635 Bir ileti dizisini arşivden çıkarırken ortaya çıkan alt öğeleri geri yükleyin @etraut-openai</li>
+<li>#57638 @arnavpatidar-OAI uygulama sunucusu protokolüne OpenTelemetry gereksinim türlerini ekleyin</li>
+<li>#57644 Bazel tarafından oluşturulmuş V8 arşivleriyle eşleşen Rust bağlamaları oluşturun @seanh-oai</li>
+<li>#57649 Yönetilen OpenTelemetry yapılandırma gereksinimlerini destekler @abhinav-oai</li>
+<li>#57654 Uygulama sunucusu yapılandırma yanıtlarındaki OTEL dışa aktarıcı başlıklarını çıkarın @arnavpatidar-OAI</li>
+<li>#57657 @arnavpatidar-OAI hesap geçişlerinden sonra iz aktarıcı aktivasyonunu düzeltin</li>
+<li>#57658 Yönetilen OpenTelemetry meta verilerini ve PEM client kimliklerini destekler @abhinav-oai</li>
+<li>#57667 <code>review/start</code> @yansenzhou-oai'den ayrı teslimatı kaldırın</li>
+<li>#57692 @ioanbudea-OAI izleme testlerinde örnekleme sayımlarını onaylamadan önce dönüş profillerini bekleyin</li>
+<li>#57697 Guardian inceleme durumunu inceleme uzantısı @jif-oai'ye taşıyın</li>
+<li>#57698 Guardian içerik politikasını ve istemlerini inceleme uzantısı @jif-oai'ye taşıyın</li>
+<li>#57702 Guardian inceleme kanıtlarını inceleme uzantısı @jif-oai'ye taşıyın</li>
+<li>#57710 Guardian incelemeleri için ebeveyn yönlendirme benzeşimini koruyun @jif-oai</li>
+<li>#57720 <code>ReviewAction</code>'yi Guardian inceleme sandığı @jif-oai'ye taşıyın</li>
+<li>#57723 İsteğe bağlı Bazel şema oluşturucusu @jif-oai için optimizasyonu devre dışı bırakın</li>
+<li>#57729 <code>free_guardian</code> konfigürasyonunu @ioanbudea-OAI Guardian testlerinden kaldırın</li>
+<li>#57741 Bazel kütüphanesinden ve @jif-oai ikili girişlerinden yalnızca test amaçlı ayrı Rust kaynakları</li>
+<li>#57742 Çalışma zamanı fikstür değişiklikleri için Bazel entegrasyon testlerini yeniden derlemekten kaçının @jif-oai</li>
+<li>#57743 Guardian MCP ortaya çıkarma yardımcılarını inceleme sandığına taşıyın @jif-oai</li>
+<li>#57757 Guardian değerlendirmelerini yanıt akışlarında gösterin @jif-oai</li>
+<li>#57758 Guardian stdin incelemelerine terminal başlatma komutlarını dahil edin @jif-oai</li>
+<li>#57770 Guardian incelemecilerini seçerken model kataloğunun kökenlerine saygı gösterin @ioanbudea-OAI</li>
+<li>#57774 Yapıştırılan görüntü yollarını tespit ederken normal olmayan dosyaları atla @etraut-openai</li>
+<li>#57782 Kod modu ana bilgisayar değişimini oturum kabulüyle sınırla @aakash-oai</li>
+<li>#57783 İlgisiz ağ paylaşımlarını MXC varsayılan okumalarından hariç tut @iceweasel-oai</li>
+<li>#57787 Uygulama sunucusu iş parçacığı dinleyicisi başlatma ve kapatma yarışlarını düzeltin @charliemarsh-oai</li>
+<li>#57788 Kapandıktan sonra uygulama sunucusu iş parçacığı çalışma sürelerini serbest bırakın @charliemarsh-oai</li>
+<li>#57789 Guardian'ın varsayılan incelemecisi eksik olduğunda model kataloğunu bir kez yenileyin @jif-oai</li>
+<li>#57790 Senkronize Guardian istemi hazırlığını merkezileştirin @ioanbudea-OAI</li>
+<li>#57796 GitHub yayın okuma denemelerini uzatın ve titreşim ekleyin @imac-oai</li>
+<li>#57800 Sayfalandırılmış geçmiş @btraut-openai aracılığıyla dolgu yürütme tamamlama öğeleri</li>
+<li>#57817 Oturumu sonlandırmadan gerçek zamanlı yan bant gözlemcilerini ayırın @jiahao-oai</li>
+<li>#57818 Yapılandırma işleminde gereksiz çalışmaları azaltın @bc-openai</li>
+<li>#57819 Aynı anda sekiz adede kadar eklenti yükleyin @bc-openai</li>
+<li>#57820 TUI yeniden bağlanma kurtarma ve çevrimdışı çıkış işlemlerini iyileştirin @etraut-openai</li>
+<li>#57824 Teşhis yüklemelerine doğrudan eklenen konuları dahil et @btraut-openai</li>
+<li>#57825 CI kurulumunu <code>meta/install-dotslash</code> @seanh-oai kullanacak şekilde güncelleyin</li>
+<li>#57832 Bazel @seanh-oai'de varsayılan olarak kaynaktan V8 oluşturun</li>
+<li>#57834 Hazırlanan eylemler için izole edilmiş Guardian değerlendirmeleri ekleyin @swastik-oai</li>
+<li>#57835 Eş zamanlı görüntü kullanılabilirliği denetimlerini sekiz adetle sınırlayın @kchainani-oai</li>
+<li>#57836 @alicec-oai kod modunda görüntü oluşturma sonuç türünü bildirin</li>
+<li>#57837 Bağımsız uygulayıcıyı yayın paketlerinde gönderin @dkovalenko-oai</li>
+<li>#57839 Özgeçmiş ve çatal @andrewgu-oai genelinde muhakeme belirteci muhasebesini koruyun</li>
+<li>#57840 Devam etmeden önce iş parçacığı sağlayıcılarını doğrulayın ve @abhinav-oai girin</li>
+<li>#57841 Kod modu ana bilgisayarları için isteğe bağlı süreç ölçümleri örneklemesi ekleyin @aakash-oai</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/openai/codex">openai/codex</a> · <code>rust-v0.166.0</code> · 2026-10-29 · <a href="https://github.com/openai/codex/releases/tag/rust-v0.166.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/codex/rust-v0.167.0"> <span class="k">← Sonraki</span> <span class="t">rust-v0.167.0</span> </a> <a href="/releases/codex/rust-v0.165.0"> <span class="k">Öncesi →</span> <span class="t">rust-v0.165.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/openai/codex/releases/tag/rust-v0.166.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/openai/codex" target="_blank" rel="noopener"> <span>openai/codex</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Öne Çıkanlar</a><a href="#" class>Yeni Özellikler</a><a href="#" class>Hata Düzeltmeleri</a><a href="#" class>Ev işleri</a><a href="#" class>Changelog</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/codex/rust-v0.171.0"> <span class="v">rust-v0.171.0</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/codex/rust-v0.170.0"> <span class="v">rust-v0.170.0</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/codex/rust-v0.169.1"> <span class="v">rust-v0.169.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/codex/rust-v0.169.0"> <span class="v">rust-v0.169.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/codex/rust-v0.168.0"> <span class="v">rust-v0.168.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.2"> <span class="v">rust-v0.167.2</span> <span class="d">26-11-11</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.1"> <span class="v">rust-v0.167.1</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.0"> <span class="v">rust-v0.167.0</span> <span class="d">26-11-06</span> </a> </li> </ul> <a href="/tr/releases/codex" class="mono rail-all"> View all 14 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,800 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>netdata v2.11.0 — STAGS NextStack</title><meta name="description" content="Summary · Highlights · Network Monitor Dashboard (Technical Preview) · Network Flows: NetFlow, IPFIX and sFlow (Technical Preview)"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/netdata/2.11.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="netdata v2.11.0 — STAGS NextStack"><meta property="og:description" content="Summary · Highlights · Network Monitor Dashboard (Technical Preview) · Network Flows: NetFlow, IPFIX and sFlow (Technical Preview)"><meta property="og:url" content="https://www.stags.cn/tr/releases/netdata/2.11.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/netdata/2.11.0/#article","headline":"netdata v2.11.0 release notes","datePublished":"2026-08-12","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/netdata/netdata"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/netdata/2.11.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/netdata/netdata_2.11.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/netdata/2.11.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/netdata/2.11.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/netdata/2.11.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/netdata/2.11.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/netdata/2.11.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/netdata/2.11.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/netdata/2.11.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/netdata/2.11.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/netdata/2.11.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/netdata/2.11.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/netdata/2.11.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/netdata/2.11.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/netdata/2.11.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/netdata/2.11.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/netdata/2.11.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/netdata/2.11.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/netdata/2.11.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/netdata/2.11.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/netdata/2.11.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/netdata/2.11.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/netdata/2.11.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/netdata/2.11.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/netdata/2.11.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/netdata/2.11.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/netdata/2.11.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/netdata/2.11.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/netdata/2.11.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/netdata/2.11.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/netdata/2.11.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/netdata/2.11.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/netdata/2.11.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/netdata/2.11.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/netdata/2.11.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/netdata">netdata</a> </nav> <h1 class="detail-title"> <span class="p">netdata</span> v2.11.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>11343 kelimeler · 52 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>12 Ağu 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span class="k">Kaynak</span>netdata/netdata </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/netdata/2.11.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/netdata/2.11.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>net veri v2.11.0</h1>
+<h2>Öne Çıkanlar</h2>
+<ul>
+<li><strong>Netdata &quot;makinenin içinden&quot; ağa doğru genişler</strong> — v2.11.0, <em>teknik önizlemeler</em> olarak Ağ Monitörü, Ağ Akışları (NetFlow v5/v9, IPFIX, sFlow), Ağ Topolojisi ve Uygulama Bağımlılığı Haritalaması'nın yanı sıra 800'den fazla satıcı profilinin kodunu çözen bir SNMP Tuzak Dinleyicisi ve 229'dan 273 profile çıkan SNMP cihaz kapsamını sunar. Bu önemlidir, çünkü ağ görünürlüğü artık ana makine ölçümleriyle aynı saniye başına, kendi kendine barındırılan, sıfır yapılandırma modeline ulaşıyor; ancak önizlemeler kapsam, paketleme ve destek açısından hala açık bir şekilde hareket ediyor; bu nedenle bunları üretim sözleşmesi yerine değerlendirilebilir olarak değerlendirin.</li>
+<li><strong>Günlükler tek bir motorda birinci sınıf bir temel haline gelir</strong> — OTLP günlük alımı, depolaması ve sorgulaması, <code>journald</code>, <code>filelog</code> ve <code>syslog</code> alıcılarının yanı sıra mevcut <strong>Günlükler</strong> sekmesine yapılandırılabilir saklama ve günlükten metriğe dönüştürme özellikleriyle eklenir. Temel değişiklik mimaridir: tek yönlü, yüksek kardinaliteli motor artık systemd günlüğünü, Windows olaylarını, OpenTelemetry günlüklerini, SNMP tuzaklarını ve ağ akışlarını desteklemektedir; hepsi kendi altyapınızda depolanan tek bir sorgu yüzeyinde beş sinyal türü.</li>
+<li><strong>Collector ve API, geçiş sonuçlarıyla birlikte değişir</strong> — yeni bir AWS CloudWatch toplayıcı (47 hizmet profili, 800'den fazla ölçüm, etiket filtreli keşif, API maliyetini sınırlamak için sorgu politikaları) ana bulut setini tamamlar; Prometheus toplayıcı, tam bir yeniden etiketleme motoru, iş düzeyinde metrik yeniden etiketleme ve V2 toplayıcı çerçevesine taşınan tek geçişli ayrıştırıcı ile yeniden oluşturuldu; bu nedenle, özel Prometheus profillerine sahip olan herkesin bunları yeni <code>prometheus-profile-format</code> ile yeniden kontrol etmesi gerekir. API sorgusu, en üst N boyut sorguları için <code>limit</code> ve toplayıcı-önbellek hızlı yoluna sahip bir <code>latest</code> zaman gruplandırmasının yanı sıra kardinalite/grup bazında doğruluk düzeltmeleri kazanır.</li>
+<li><strong>Bulut ve aracıda ölçek, yapay zeka ve güvenliği güçlendirme</strong> — kendi MCP sunucularınızı (GitHub, PagerDuty, Atlassian Cloud, özel) yeni Filo Yönetimi görünümleri ve 50.000 düğümlü odalar için yeniden oluşturulan Düğümler/Uyarılar, DST güvenli zaman dilimi bağlantılı susturma kuralları ve mobil uygulama ücretsiz planlara açıldı. Altında, MCP uç noktaları özel bir ACL ve taşıyıcı belirteçleri alır ve 87 parçalı bir kararlılık/bellek güvenliği çalışması, veritabanı motorunu, akışı, ACLK'yi, sağlığı, ML'yi ve libnet verilerini kapsar; büyük veya güvenliğe duyarlı dağıtımlar çalıştırıyorsanız geçerlidir.</li>
+<li><strong>Yükseltme kılavuzu: çoğu için güçlü, açık platform uyarılarıyla</strong> — ağ/SNMP veya günlük kullanıcıları ve büyük filo ya da çoklu bulut yolundaki herkes için yükseltmeye değer. Destek değişikliğini duyurun: v2.11.0, <strong>RHEL 7.x, CentOS 7.x ve Amazon Linux 2</strong> için tam desteğin sonunu işaret eder (artı bir kullanımdan kaldırma bildirimi), dolayısıyla bu kullanıcıların, geçişi benimsemeden önce bir geçiş planlamaları gerekir. Yerel macOS'un yeniden oluşturulması ve yeniden işlenmesi Windows perflib katmanı aynı zamanda bu işletim sistemlerindeki uç nokta kullanıcılarının toplayıcılarını doğrulaması gerektiği anlamına da geliyor. Buradaki hiçbir şey operasyon dışı veya yalnızca meta veri sürümüne işaret etmiyor.</li>
+</ul>
+<h2>İçindekiler</h2>
+<ul>
+<li><a href="#v2110-yay%C4%B1n-%C3%B6zeti">Özet</a></li>
+<li><a href="#v2110-release-highlights">Öne Çıkanlar</a>
+<ul>
+<li><a href="#v2110-highlight-network-monitor">Ağ Monitörü Kontrol Paneli (Teknik Önizleme)</a></li>
+<li><a href="#v2110-highlight-network-flows">Ağ Akışları: NetFlow, IPFIX ve sFlow (Teknik Önizleme)</a></li>
+<li><a href="#v2110-highlight-topology">Ağ Topolojisi ve Uygulama Bağımlılıkları (Teknik Önizleme)</a></li>
+<li><a href="#v2110-highlight-snmp-traps">SNMP Tuzak Dinleyicisi</a></li>
+</ul>
+</li>
+<li><a href="#v2110-highlight-snmp-coverage">Genişletilmiş SNMP Cihaz Kapsamı</a>
+<ul>
+<li><a href="#v2110-highlight-otel-logs">Günlükler: OpenTelemetry Beslemesi ve Birleşik Günlük Motoru</a></li>
+<li><a href="#v2110-highlight-cloudwatch">AWS CloudWatch Toplayıcı</a></li>
+<li><a href="#v2110-highlight-new-collectors">Yeni Koleksiyoncular</a></li>
+<li><a href="#v2110-highlight-endpoints">Uç Nokta İzleme: macOS, Windows, FreeBSD ve Linux</a></li>
+<li><a href="#v2110-highlight-prometheus">Prometheus Kollektörün Yenilenmesi</a></li>
+<li><a href="#v2110-highlight-queries">Sorgu Motoru ve API</a></li>
+<li><a href="#v2110-highlight-cloud-ai">Netdata Cloud: Yapay Zeka Sorun Giderme ve MCP</a></li>
+<li><a href="#v2110-highlight-cloud-alerts">Netdata Cloud: Uyarılar ve Bildirimler</a></li>
+<li><a href="#v2110-highlight-cloud-nav">Netdata Cloud: Filo Yönetimi ve Ölçeklendirme</a></li>
+<li><a href="#v2110-highlight-cloud-dashboards">Netdata Cloud: Kontrol Panelleri ve Grafikler</a></li>
+<li><a href="#v2110-highlight-security">Güvenlik Sağlamlaştırma</a></li>
+<li><a href="#v2110-highlight-rhel7-eol">RHEL 7.x, CentOS 7.x ve Amazon Linux 2 için Tam Desteğin Sonu</a></li>
+</ul>
+</li>
+<li><a href="#v2110-te%C5%9Fekk%C3%BCrler">Teşekkürler</a></li>
+<li><a href="#v2110-katk%C4%B1lar">Katkılar</a>
+<ul>
+<li><a href="#v2110-katk%C4%B1lar-koleksiyoncular">Koleksiyonerler</a></li>
+<li><a href="#v2110-contributions-packaging">Paketleme/Kurulum</a></li>
+<li><a href="#v2110-katk%C4%B1lar-belgeler">Belgeler</a></li>
+<li><a href="#v2110-contributions-other">Diğer Önemli Değişiklikler</a></li>
+</ul>
+</li>
+<li><a href="#v2110-deprecation-notice">Kullanımdan kaldırma bildirimi</a></li>
+<li><a href="#v2110-support-options">Destek seçenekleri</a></li>
+</ul>
+<h2>Sürüm Özeti &lt;a id=&quot;v2110-release-summary&quot;&gt;&lt;/a&gt;</h2>
+<p>Netdata belirli bir konuda her zaman son derece iyi olmuştur: size saniye başına ve hiçbir yapılandırma olmaksızın,
+bir makinenin <strong>içinde</strong> neler oluyor? v2.11.0 bunun sınır olmayı bıraktığı sürümdür.
+Burada iki şey oluyor ve bunlar birlikte Netdata'nın <em>olduğunu</em> değiştiriyor.
+<strong>Önce Netdata ağı öğrenir.</strong> Yeni bir <strong>Ağ Monitörü</strong> kontrol paneli, cihaz envanterini, ölçümleri, topolojiyi,
+akışları, tuzakları ve uyarıları tek bir yerde toplayın. Arkasında <strong>Network Flows</strong> yönlendiricilerinizden NetFlow, IPFIX ve sFlow'u alır.
+anahtarlar ve güvenlik duvarları oluşturur ve ham kayıtları kimin kiminle konuştuğunu gösteren yönlü bir görünüme dönüştürür. <strong>Ağ Topolojisi</strong> yürüyüşleri
+Cihazlarınızı SNMP üzerinden çizer ve Katman 2 ve Katman 3 haritasını çizer — LLDP komşuları, iletim veritabanları, OSPF ve BGP
+bitişiklikler — <strong>Uygulama Bağımlılığı Eşlemesi</strong> yazılımınız için aynısını yaparken, Linux ana bilgisayarlarınızın verilerini okur
+hiçbir işlem yapmadan, her sürecin, konteynerin ve Kubernetes iş yükünün neyle konuştuğunu haritalamak için çekirdekler. <strong>SNMP Tuzağı
+Dinleyici</strong>, Netdata'yı 800'den fazla satıcı profilindeki tuzakların kodunu çözen bir tuzak alıcısı haline getirir.
+ham OID'ler yerine grafikler ve okunabilir mesajlar. Hepsini besleyen SNMP cihaz kapsamı <strong>229'dan 273'e çıktı
+profiller</strong>. Her zamanki Netdata kuralları hala geçerlidir: profiller zaten yazılmıştır, toplama ve depolama size aittir
+ve Netdata'ya cihazların nerede olduğunu söylemenin ötesinde yapılandırılacak çok az şey var. Ağ Monitörü, Ağ
+Akışlar ve Ağ Topolojisi <strong>teknik önizlemeler</strong> olarak gönderilir; bugün çalıştırılabilecek kadar eksiksizdir ve her Netdata kullanıcısına açıktır
+önizlemedeyken hâlâ hızlı hareket ediyor.
+<strong>İkinci ve bir o kadar da önemli olan, günlüklerin platformun birinci sınıf temel direği haline gelmesidir.</strong> Bu sürüm şunu ekler <strong>OpenTelemetry
+günlükler</strong> — OTLP günlük kayıtları, halihazırda systemd günlüğüne hizmet veren aynı <strong>Günlükler</strong> sekmesinden alınır, saklanır ve sorgulanır
+ve Windows olayları, <code>journald</code>, <code>filelog</code> ve <code>syslog</code> alıcıları, yapılandırılabilir saklama, log-metrik dönüşüm
+ve yapılandırılmamış çizgiler için ayrıştırma. Daha derin bir değişiklik mimaride: artık aynı yönlü, yüksek kardinaliteli günlük motoru
+<strong>systemd günlüğünü, Windows olaylarını, OpenTelemetry günlüklerini, SNMP tuzaklarını ve ağ akışlarını</strong> benzer şekilde destekler. Beşi çok farklı
+sinyal türleri, tek bir sorgu yüzeyi, tümü kendi altyapınızda depolanır.
+Bu sürüm, bu ikisinin etrafında, büyük bulut setini yeni bir <strong>AWS CloudWatch toplayıcı</strong> ile tamamlıyor.
+v2.10.0'ye eklenen Azure Monitor toplayıcı — ve <strong>Prometheus toplayıcıyı</strong> gerçek bir yeniden etiketleme motoru etrafında yeniden oluşturur
+uygulama profilleri ile. Tüm bunların altında şimdiye kadar sunduğumuz en büyük kararlılık ve bellek güvenliği çabası yatıyor
+tek bir sürümde: veritabanı motoru, akış, ACLK, sistem durumu, makine öğrenimi ve libnet verileri genelinde 87 artımlı parça.
+Netdata'nın güçlü uç nokta izleme yetenekleri geliştirildi. <strong>macOS izleme yerel olarak yeniden oluşturuldu</strong>: birleştirilmiş
+Apple'ın OSLog çerçevesi, GPU, SMC ve IOHID sensörleri, fanlar, güç ve pil, termal basınç ve NVMe aracılığıyla günlükler
+sağlık, bunların hiçbirine daha önce elle <code>log show</code> ve <code>powermetrics</code>'ye düşmeden ulaşılamıyordu. Windows eklendi
+Yeniden işlenmiş bir perflib katmanında <strong>Active Directory</strong> ve <strong>SMB</strong> izleme, FreeBSD <strong>sistem çağrısı izleme</strong> eklendi ve
+Linux <strong>denetim alt sistemi izleme</strong> ekledi. Bir aracı, dört uç nokta işletim sistemi, her birinde saniye başına çözünürlük.
+<strong>Netdata Cloud</strong>'da yapay zeka sorunlarını giderme artık daha doğru ve daha alakalı hale geldi: artık kendi MCP sunucularınızı bağlayabilirsiniz
+Netdata Space'inize - GitHub, PagerDuty ve Atlassian'a ve kendi özel sunucularınıza - ve Netdata AI bunları
+araştırıyor. Bunun yanı sıra, yeni <strong>Filo Yönetimi</strong> görünümleri, düğümleri durum altıgenleri olarak oluşturur; Düğümler ve Uyarılar görünümleri,
+<strong>50.000 düğümlü odalarda</strong> akıcı kalacak şekilde yeniden oluşturuldu, susturma kuralları saat dilimine bağlı planlama kazandı ve mobil uygulama
+ücretsiz planlarla herkese açıldı.
+| Özellik | Öne Çıkanlar | Ayrıntılar |
+|://
+| Ağ Monitörü Kontrol Paneli | Tüm ağ için tek bir yer&lt;br/&gt;<em>Teknik Önizleme</em> | • Bir bakışta cihaz envanteri, satıcılar, sağlık ve en çok konuşanlar&lt;br/&gt;• Genel Bakış, Cihazlar, Metrikler, Topoloji, NetFlow, Tuzaklar ve Uyarılar alt sekmeleri&lt;br/&gt;• Cihaz başına ve arayüz başına trafik, hız ve hata oranları |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows">Ağ Akışları</a> | NetFlow v5/v9, IPFIX, sFlow&lt;br/&gt;<em>Teknik Önizleme</em> | • Kendi dört katmanlı günlüğüne sahip yeni yüksek verimli akış analizi eklentisi&lt;br/&gt;• Cisco ASA NSEL muhasebesi&lt;br/&gt;• Bulut sağlayıcı IP aralıkları, BGP/RIPE RIS verileri ve özel IP etiketlemesiyle zenginleştirme |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies">Ağ Topolojisi</a> | L2 ve L3 topoloji keşfi&lt;br/&gt;<em>Teknik Önizleme</em> | • LLDP, FDB and STP based Layer 2 topology&lt;br/&gt;• L3 subnet segments plus OSPF and BGP adjacencies&lt;br/&gt;• MAC OUI vendor lookup and reverse DNS enrichment                                                         |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies/application-dependency-mapping">Uygulama Bağımlılığı Eşlemesi</a> | Ana bilgisayar başına hizmet haritaları, enstrümantasyon yok&lt;br/&gt;<em>Teknik Önizleme</em> | • What each process talks to, read from the kernel socket table&lt;br/&gt;• Attributed per container, image, systemd unit and Kubernetes pod/workload (Linux)&lt;br/&gt;• Regroup the map by process name, container or PID    |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">SNMP Tuzak Dinleyicisi</a> | 800'den fazla satıcı tuzağı profili | • Profil tabanlı tuzak kodunun grafiklere ve günlük girişlerine dönüştürülmesi&lt;br/&gt;• Tuzak zenginleştirme ve SIEM'e iletme&lt;br/&gt;• Dinamik Yapılandırma Kullanıcı Arayüzü aracılığıyla yapılandırılabilir |
+| Genişletilmiş SNMP Cihaz Kapsamı | 229'dan 273 cihaz profili | • Cisco Catalyst, Cisco Nexus, FortiGate and Check Point improvements&lt;br/&gt;• BGP session monitoring and network-device licence monitoring&lt;br/&gt;• SNMPv3 context names, bitmask value mappings, <code>ping_only</code> mode      |
+| Günlükler | Bir motor, beş sinyal türü | • OpenTelemetry (OTLP) günlük alımı, sorgulama ve saklama&lt;br/&gt;• günlüğe kaydedilen, dosya günlüğü ve sistem günlüğü alıcıları; log'dan metriğe dönüşüm&lt;br/&gt;• Aynı yönlü motor artık günlüğü, Windows olaylarını, tuzakları ve akışları destekliyor |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">AWS CloudWatch Toplayıcı</a> | 47 hizmet profili, 800'den fazla ölçüm | • Etiket filtreleme ve çoklu hesap desteğiyle otomatik kaynak keşfi&lt;br/&gt;• Stok durumu uyarıları, dahil. yük dengeleyici hedef durumu ve MSK&lt;br/&gt;• Seyrek ölçümlerde API maliyetini kontrol etmek için sorgu politikaları |
+| Yeni Koleksiyoncular | Cato Ağları, PAN-OS ve daha fazlası | • Cato Networks ve Palo Alto PAN-OS için SASE ve güvenlik duvarı izleme&lt;br/&gt;• MacOS, Windows, Linux ve FreeBSD için yeni uç nokta toplayıcıları&lt;br/&gt;• HTTP hizmet keşfi, aralık ısı haritaları ve grafik serisi toplama |
+| Uç Nokta İzleme | macOS, Windows, FreeBSD, Linux | • Native macOS logs, GPU, sensors, fans, power, thermal and NVMe health&lt;br/&gt;• Windows Active Directory and SMB on a reworked perflib layer&lt;br/&gt;• FreeBSD system calls; Linux denetim alt sistemi ve <code>nfds</code> izleme |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/prometheus-profile-format">Prometheus Kollektörün Yenilenmesi</a> | Yeniden etiketleme ve uygulama profilleri | • Full relabeling engine with job-level metric relabeling&lt;br/&gt;• Profile-driven application detection for chart contexts&lt;br/&gt;• Single-pass stream parser, migrated to the V2 collector framework                   |
+| Sorgu Motoru ve API | İlk N sorgular ve doğruluk | • İlk N boyut sorguları için yeni <code>limit</code> parametresi&lt;br/&gt;• Toplayıcı önbellek hızlı yolu ile yeni <code>latest</code> zaman gruplaması&lt;br/&gt;• Deterministik önem sınırlaması ve grup bazında toplama düzeltmeleri |
+| Netdata Cloud: Yapay Zeka Sorun Giderme ve MCP | Kendi MCP sunucularınızı getirin | • GitHub, PagerDuty ve Atlassian Cloud'u OAuth Üzerinden Bir Alana Bağlayın&lt;br/&gt;• Netdata AI, konuşmalarda ve raporlarda bağlı araçları kullanır&lt;br/&gt;• Yalnızca salt okunur araçlar, Netdata tarafından uygulanır&lt;br/&gt;• Otomatik seçimle çoklu algoritmalı kapasite tahmini |
+| Netdata Bulutu: Uyarılar ve Bildirimler | Susturma, etiketleme, yanlış yapılandırma | • Saat dilimine bağlı, DST uyumlu, otomatik sona erme özellikli susturma kuralları&lt;br/&gt;• Her bildirim kanalına ana makine etiketleri dahil edilir&lt;br/&gt;• Alan yöneticileri yanlış yapılandırılmış uyarılar hakkında bilgilendirilir&lt;br/&gt;• Paylaşılan posta listeleri için yeni Grup E-postası entegrasyonu&lt;br/&gt;• Mobil uygulama artık herkes için ücretsiz |
+| Netdata Bulutu: Filo Yönetimi ve Ölçeklendirme | 50.000 düğümlü odalar | • Düğüm grubu altıgenleriyle yeni Düğüm Filo Yönetimi görünümleri&lt;br/&gt;• Coğrafi filo haritasıyla yeniden oluşturulmuş ana sayfa&lt;br/&gt;• Düğümler ve Uyarılar çok yüksek kardinalitede akıcı kalır |
+| Netdata Cloud: Kontrol Panelleri ve Grafikler | Yeni kartlar ve toplamalar | • Durum Zaman Çizelgesi, ısı haritası, uyarı sayımı, düğüm dökümü ve envanter kartları&lt;br/&gt;• Kontrol paneli oynatma listeleri, ayrıca içe ve dışa aktarma&lt;br/&gt;• Grup yüzdesi ve <code>latest</code> zaman toplama |
+| Kararlılık, Güvenlik ve Performans | Üretim güvenilirliği | • Optimize edilmiş ana bilgisayar bağlamı yüklemesi sayesinde daha hızlı aracı başlatma&lt;br/&gt;• Özel bir ACL ve taşıyıcı belirteçlerle korunan MCP uç noktaları&lt;br/&gt;• Veritabanı motoru, akış ve ACLK genelinde büyük bellek güvenliği çabası |</p>
+<h2>Sürümün Öne Çıkanları &lt;a id=&quot;v2110-release-highlights&quot;&gt;&lt;/a&gt;</h2>
+<h3>Ağ Monitörü Kontrol Paneli — Teknik Önizleme &lt;a id=&quot;v2110-highlight-network-monitor&quot;&gt;&lt;/a&gt;</h3>
+<blockquote>
+<p>[!NOT]
+<strong>Teknik Önizleme.</strong> Aşağıdaki yetenekler — <strong>Ağ Monitörü</strong>, <strong>Ağ Akışları</strong>, <strong>Ağ Topolojisi</strong> ve
+<strong>Uygulama Bağımlılığı Eşlemesi</strong> — teknik önizlemeler olarak gönderilir. Burada açıklanan her şey bugün çalışıyor ve kullanıma açık
+önizleme sırasında her Netdata kullanıcısı. Hala hareket eden şey onların etrafındaki şekildir: kapsama alanını genişletiyoruz,
+arayüzleri geliştirmek ve bu yeteneklerin nihai olarak nasıl paketleneceği ve destekleneceği üzerinde çalışmak;
+önümüzdeki birkaç sürümde gelişmeye devam edecek kapsam ve kullanılabilirlik. Önizleme geribildiriminin gerçek ağırlığı vardır, lütfen bildirin
+aşağıdaki <a href="#v2110-support-options">destek kanallarından</a> herhangi biri aracılığıyla ihtiyacınız olanı bize bildirin.
+Aşağıdaki her şey arayüzdeki yeni bir yerde ortaya çıkıyor: özel bir <strong>Ağ Monitörü</strong> sekmesi
+cihaz envanteri, metrikler, topoloji, akışlar ve tuzakları ayrı araçlar olarak bırakmak yerine bir arada kullanın.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/network-monitor-dashboard.png" alt="Türe göre cihaz sayılarını, ağ durumunu, hataları ve kesintileri, satıcıya göre cihazları, trafiğe göre en popüler cihazları ve cihaz envanterini gösteren Ağ Monitörü kontrol paneli" />
+| Alt Sekme | Ne Gösteriyor |
+|:--------------|:-------------------------------------------------------------------------------------------------------------------|
+| <strong>Genel Bakış</strong> | Türe, ağ durumuna, hatalara ve kesintilere göre cihaz sayıları, satıcıya göre cihazlar, trafiğe göre en iyi cihazlar ve tam cihaz envanteri |
+| <strong>Cihazlar</strong> | Satıcısı, türü ve adresiyle birlikte keşfedilen her ağ cihazı |
+| <strong>Metrikler</strong> | Cihaz başına ve arayüz başına ölçümler: giriş/çıkış trafiği, arayüz hızı, hata ve iptal oranları |
+| <strong>Topoloji</strong> | Keşfedilen Katman 2 ve Katman 3 haritası |
+| <strong>NetAkış</strong> | Aşağıda açıklanan tam kapsamlı aramayla akış analizi |
+| <strong>Tuzaklar</strong> | Grafikler ve aranabilir günlük girişleri olarak kodu çözülmüş SNMP tuzakları |
+| <strong>Uyarılar</strong> | Ağ cihazlarında ortaya çıkan uyarılar |
+Sonuç olarak, bir ağ sorununu araştıran bir mühendis &quot;hangi cihazlara sahibim ve onlar mı?&quot; sorusuyla başlar.
+sağlıklı&quot;* ve sayfadan ayrılmadan akışları, topolojiyi veya tuzakları detaylandırır.</p>
+</blockquote>
+<h3>Ağ Akışları: NetFlow, IPFIX ve sFlow — Teknik Önizleme &lt;a id=&quot;v2110-highlight-network-flows&quot;&gt;&lt;/a&gt;</h3>
+<p>Netdata artık ağ akış kayıtlarını alıp analiz edebiliyor. Yeni
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows">Network Flows</a> eklentisi <strong>NetFlow v5/v9, IPFIX ve sFlow</strong>'u kabul eder
+yönlendiricileri, anahtarları ve güvenlik duvarlarını kullanarak bunları, ağınızda kimin kiminle konuştuğuna dair aranabilir, çok yönlü bir görünüme dönüştürür.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/netflow-sankey.png" alt="Ağ Akışları Sankey, yönlü filtre kenar çubuğuyla akışları kaynak AS'ye, protokole ve hedef AS'ye göre gruplandırmayı görüntüler" />
+Akışlar herhangi bir alanda gruplandırılıp sıralanabilir ve tablo, Sankey diyagramı, zaman serisi veya ülke, eyalet ve
+şehir haritaları.</p>
+<h4>Ne Alırsınız</h4>
+<p>| Özellik | Ayrıntılar |
+|:------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------|
+| <strong>Çoklu Protokol Alma</strong> | Yapılandırılabilir dinleyicilerde NetFlow v5 ve v9, IPFIX ve sFlow |
+| <strong>Cisco ASA NSEL</strong> | Bağlantı ve NAT olayları da dahil olmak üzere güvenlik duvarı muhasebe kayıtları |
+| <strong>Dört Kademeli Yerel Dergi</strong> | Temsilcide saklanan ham kayıtların yanı sıra 1 dakikalık, 5 dakikalık ve 1 saatlik özetler |
+| <strong>Zenginleştirme</strong> | Bulut sağlayıcı IP aralıkları, BGP/RIPE RIS yönlendirme verileri, özel IP etiketleme ve ters DNS |
+| <strong>Çok Yönlü Arama</strong> | <strong>Canlı</strong> sekmesinden akışları etkileşimli olarak filtreleyin ve gruplandırın |
+| <strong>Muhasebe Grafikleri</strong> | Alınan, işlenen ve bırakılan kayıtlara ilişkin dinleyici başına ve kaynak başına ölçümler |</p>
+<h4>Verilerin Yaşadığı Yer</h4>
+<p>Akış verileri aracıda kalır. Koleksiyon ve dört katmanlı günlük, yapılandırılmış <code>journal_dir</code> altında yerel kalır —
+varsayılan olarak <code>${NETDATA_CACHE_DIR}/flows</code>, yerel paketler için genellikle <code>/var/cache/netdata/flows/</code>.</p>
+<blockquote>
+<p>[!ÖNEMLİ]
+<strong>Teknik Önizleme</strong> sırasında, <strong>Ağ Akışları</strong> ücretsiz Topluluk katmanında da mevcuttur ve Netdata Cloud'a bağlı bir aracı ve &gt; Alan rolü hassas işlevlere izin veren oturum açmış bir kullanıcı gerektirir. <strong>Bu işlevi kullanmak için bu aracıyı Netdata'ya bağlayın</strong> ifadesini görürseniz, eklenti &gt; çalışıyor demektir; blok bir arıza değil, erişim kontrolüdür.  Aracının bağlanması, akış deposunu taşımaz veya boşaltmaz. Bkz.
+Ayrıntılar için <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows/installation">erişim gereksinimi</a>.
+Eklenti statik ve Docker yapılarında gönderilir.</p>
+</blockquote>
+<h3>Ağ Topolojisi ve Uygulama Bağımlılıkları — Teknik Önizleme &lt;a id=&quot;v2110-highlight-topology&quot;&gt;&lt;/a&gt;</h3>
+<p>Netdata artık altyapınızı iki kez çiziyor. Yeni bir SNMP topoloji motoru, sisteminizin <strong>Katman 2 ve Katman 3 haritalarını</strong> oluşturur
+cihazların kendisinden ağ. Ağ Görüntüleyici, Linux ana bilgisayarlarınızda ikinci bir harita oluşturur: <strong>her işlemin ne olduğu,
+konteyner ve Kubernetes iş yüküyle konuşuyor</strong>, doğrudan çekirdekten okunuyor.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/snmp-topology-overview.png" alt="Harita modları ve çıkarım stratejileriyle birlikte keşfedilen Cisco, Juniper ve Aruba cihazlarını ve bunların bitişiklerini gösteren SNMP ağ topolojisi haritası" /></p>
+<h4>Topoloji Keşfi</h4>
+<p>| Katman | Şuradan Keşfedildi | Üretir |
+|:---------------||:----------------------------------------------------------||:--------------------------------------------------------------------------|
+| <strong>Katman 2</strong> | LLDP komşuları, iletim veritabanları (FDB), STP | Anahtardan anahtara ve ana bilgisayardan anahtara bitişiklikler |
+| <strong>Katman 3</strong> | Arayüz adresleme ve alt ağ verileri | L3 alt ağ segmentleri ve alt ağ bitişiklikleri |
+| <strong>Yönlendirme</strong> | OSPF komşu tabloları, BGP eş tabloları | Yönlendiriciler arasında OSPF ve BGP bitişiklik bağlantıları |
+Keşfedilen cihazlar MAC OUI satıcı araması ve ters DNS ile zenginleştirilmiştir, böylece harita gerçek satıcı ve
+ham adresler yerine ana bilgisayar adları.</p>
+<h4>Uygulama Bağımlılığı Eşlemesi</h4>
+<p>Anahtarlarınızı çizen topoloji görünümü aynı zamanda yazılımınızı da çizer. İzlenen bir ana bilgisayarda Netdata şunları okur:
+çekirdeğin canlı soket tablosunu kullanır ve bunu bir bağımlılık haritasına dönüştürür: her süreç neyle konuşuyor, hangi port üzerinden —
+Linux'ta, kendisine ait olan <strong>konteyner, görüntü, sistem birimi veya Kubernetes bölmesi, ad alanı ve iş yüküne</strong> atfedilir.
+Alet olacak hiçbir şey yok. <strong>Dil aracısı yok, sepet yok, kod değişikliği yok, hizmet ağı yok.</strong> Bunlar
+çekirdeğinizin zaten sahip olduğu yuvalar, haritayı her açtığınızda yeniden numaralandırılır ve bir grafik olarak çizilir - bulunduğunuz ana bilgisayarlarda
+kurulum olmadan zaten izliyor.</p>
+<ul>
+<li><strong>İş yüküne ilişkin ilişkilendirme</strong> — Haritadaki her işlem kendi komut satırını ve çalıştırdığı kullanıcıyı taşır,
+artı kapsayıcı, görüntü, sistem birimi veya Kubernetes bölmesi, ad alanı ve arkasındaki iş yükü.</li>
+<li><strong>Haritayı düşündüğünüz gibi gruplandırın</strong> - işlem adına, kapsayıcıya veya PID'ye göre daraltın. Sekiz işçi çalıştıran bir servis
+mimariyi istediğinizde süreçler bir kutudur ve yaramazlık yapan bir çalışana ihtiyaç duyduğunuzda sekizdir.</li>
+<li><strong>Toplu veya ayrıntılı</strong> — varsayılan olarak bağımlılık grafiği veya aynı grafik artı bireysel soket kanıtları
+her bağlantının arkasında.</li>
+<li><strong>Linux, FreeBSD ve macOS</strong> — kapsayıcı ve Kubernetes ilişkilendirmesi yalnızca Linux'a yöneliktir; FreeBSD ve macOS'ta harita
+süreçlerden ve uç noktalardan elde edilir. Windows'ta Ağ Bağlantıları ve Ağ Protokolleri tabloları kalır
+mevcut, ikincisi SMB taşıyor.
+Bugün her ana bilgisayar kendi haritasını çiziyor: aynı ana bilgisayardaki işlemler doğrudan birbirine bağlı ve başka yerlerdeki eşler
+oldukları adresler olarak görünürler.</li>
+</ul>
+<blockquote>
+<p>[!İPUCU]
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies">Ağ Topolojisi</a> belgelerine bakın
+kurulum ve desteklenen cihazlar için ve
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies/application-dependency-mapping">Uygulama Bağımlılığı Eşlemesi</a>
+bağlantı haritasının neyi kapsadığını ve hangi platformlarda olduğunu öğrenin.</p>
+</blockquote>
+<h3>SNMP Tuzak Dinleyicisi &lt;a id=&quot;v2110-highlight-snmp-traps&quot;&gt;&lt;/a&gt;</h3>
+<p>Netdata artık <strong>SNMP tuzak alıcısı</strong> gibi davranabiliyor. Yeni
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">SNMP Tuzak Dinleyicisi</a> ağ cihazlarından gelen tuzakları kabul eder, kodlarını çözer
+profilleri kullanır ve bunları grafiklere ve aranabilir günlük girişlerine dönüştürür.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/snmp-trap-logs.png" alt="SNMP tuzaklarının kodu, tuzak adı, önem derecesi, satıcı ve kaynak IP'si ile birlikte olay dağıtım şemasına ve okunabilir günlük mesajlarına dönüştürüldü" />
+Opak bir OID yerine, <code>IF-MIB::linkDown</code> olarak <em>&quot;30 numaralı arayüzde bağlantı kesildi&quot; mesajını içeren bir tuzak gelir.
+MikroTik-router&quot;</em> — tuzak adına göre grafiklendirilmiş, filtrelenebilir ve diğer günlüklerinizle birlikte aranabilir.
+| Özellik | Ayrıntılar |
+|:--------------------------||:------------------------------------------------------------------------------------------|
+| <strong>800+ Satıcı Profili</strong> | Çok çeşitli ağ ekipmanı satıcılarını kapsayan tuzak tanımları |
+| <strong>Profil Tabanlı Kod Çözme</strong> | Tuzaklar profillerle eşleştirilir ve ham OID'ler olarak değil, anlamlı grafikler ve alanlar olarak oluşturulur |
+| <strong>Zenginleştirme</strong> | Tuzak kaynakları zenginleştirildi ve tekilleştirildi |
+| <strong>SIEM Yönlendirme</strong> | Kodu çözülmüş tuzakları SIEM'e iletin |
+| <strong>Kullanıcı Arayüzü Yapılandırması</strong> | Dinleyicileri Dinamik Yapılandırma Kullanıcı Arayüzü aracılığıyla yapılandırma |</p>
+<blockquote>
+<p>[!İPUCU]
+Dinleyici yapılandırması için <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">SNMP Traps belgelerine</a> bakın, alan
+referans, zenginleştirme ve SIEM iletme.</p>
+</blockquote>
+<h3>Genişletilmiş SNMP Cihaz Kapsamı &lt;a id=&quot;v2110-highlight-snmp-coverage&quot;&gt;&lt;/a&gt;</h3>
+<p>Bu sürümde SNMP cihaz profilleri <strong>229'dan 273</strong>'e çıktı ve profil motoru çeşitli yetenekler kazandı.</p>
+<ul>
+<li><strong>Satıcı iyileştirmeleri</strong>: Cisco Catalyst, Cisco Nexus, Fortinet FortiGate, Check Point ve Netgear (topoloji keşfi).</li>
+<li>Ağ cihazları için <strong>BGP oturumu izleme</strong>.</li>
+<li><strong>Ağ cihazı lisans izleme</strong>, böylece lisansın süresi dolmadan önce uyarı verebilirsiniz.</li>
+<li><strong>SNMPv3 içerik adı</strong> desteği.</li>
+<li><strong>Yapısal eşleme yapılandırması</strong> ve <strong>bit maskesi değer eşlemeleri</strong> sayesinde satıcı durumu bit alanları okunabilir durumlar haline gelir.</li>
+<li>Tam SNMP yürüyüşü olmadan erişilebilirlik istediğiniz cihazlar için <strong><code>ping_only</code> modu</strong>.</li>
+<li>Daha güvenilir toplama: Birincil çalışma süresi kaynağı olarak <code>snmpEngineTime</code>, daha düşük varsayılan <code>MaxOIDs</code> değeri 20 olarak düzeltildi
+serileştirmeyi ve geçersiz isteğe bağlı yazılan satır değerlerine toleransı yeniden deneyin.</li>
+</ul>
+<h3>Günlükler: OpenTelemetry Beslemesi ve Birleşik Günlük Motoru &lt;a id=&quot;v2110-highlight-otel-logs&quot;&gt;&lt;/a&gt;</h3>
+<p>Netdata zaten OpenTelemetry <strong>metriklerini</strong> OTLP üzerinden kullanmıştı. v2.11.0 <strong>günlükleri</strong> ekler: OTLP günlük kayıtları alınır,
+özel bir depolama yolu aracılığıyla depolanır ve systemd günlüğü ve Windows olayının yanı sıra <strong>Günlükler</strong> sekmesinden sorgulanır
+günlükler. Saklama ve depolama varsayılanları yapılandırılabilir ve <code>otel-plugin</code> artık <strong>macOS</strong> üzerinde oluşturulmuş ve etkinleştirilmiştir.
+Uygulamada, bir OpenTelemetry Toplayıcı, günlükleri <code>journald</code>, <code>filelog</code> ve <code>syslog</code>'den Netdata'ya iletebilir.
+günlükleri metriklere dönüştürerek veya yapılandırılmamış satırları alanlara ayrıştırarak onları giriş sırasında şekillendirebilirsiniz.
+daha sonra filtreleyebilirsiniz.</p>
+<h4>Bir Motor, Beş Sinyal Türü</h4>
+<p>Daha önemli olan değişiklik şu anda altta yatan şeydir. Netdata'nın çok yönlü, yüksek kardinaliteli günlük motoru — günlük
+dosyalar, yüzey çıkarma ve etkileşimli filtreleme, kütük şeklindeki her şey için ortak alt tabaka haline geldi:
+| Kaynak | v2.11.0'deki Durum |
+|:--------------------------||:----------------------------------------------------------------------------------------------------------|
+| <strong>sistemd günlüğü</strong> | Kurulmuş; bu sürüm, sorgular ve günlük erişim doğrulaması sonrasında bellek tutulmasını düzeltir |
+| <strong>Windows etkinlikleri</strong> | Kurulmuş; bu sürümdeki satır oluşturma düzeltmeleri |
+| <strong>OpenTelemetry günlükleri</strong> | <strong>Yeni</strong> — Kendi depolama ve sorgu yoluna sahip OTLP alımı |
+| <strong>SNMP tuzakları</strong> | <strong>Yeni</strong> — kodu çözülmüş tuzaklar yalnızca grafikler değil, aranabilir günlük girişleri haline geliyor |
+| <strong>Ağ akışları</strong> | <strong>Yeni</strong> — akış kayıtları aynı yönlü aramaya sahip dört katmanlı bir günlüğe ulaşır |
+NetFlow kaydının, kodu çözülmüş bir <code>IF-MIB::linkDown</code> tuzağının ve bir uygulama günlük satırının filtrelenmesi, gruplanması ve aranmasının nedeni budur.
+aynı şekilde. Bu aynı zamanda motorda yapılan iyileştirmelerin (indeksleme, saklama muhasebesi, bellek davranışı) herkese fayda sağlayacağı anlamına gelir.
+aynı anda beş tane. Bu sürümde sanal günlük işlevlerine yönelik temeller de atıldı.</p>
+&lt;!-- Beş yeni doküman/opentelemetry/ sayfası (otlp-besleme, metrik-toplama, günlük-toplama, günlüklerden-metriklere,
+     dönüşümler) 2026-08-10 tarihinde #23321'de birleşti ve bu yazının yazıldığı sırada Learn.netdata.cloud'da hala 404'tü.
+     Learn bunları aldıktan sonra bağlantıları buraya ekleyin. --&gt;
+<h3>AWS CloudWatch Toplayıcı &lt;a id=&quot;v2110-highlight-cloudwatch&quot;&gt;&lt;/a&gt;</h3>
+<p>Yeni ile AWS varlıklarınızı Netdata'dan izleyin
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">CloudWatch toplayıcı</a>. Okur
+<strong>otomatik kaynak keşfi</strong> ile CloudWatch API'den platform ölçümleri: hesaplarınıza doğrultun ve bulur
+kaynaklarınızı yerleşik profillerle eşleştirir ve toplamaya başlar.
+Bu, ana bulut setini tamamlıyor; Netdata v2.10.0, Azure Monitor'ü ekledi ve bu sürüm, AWS karşılığını ekledi.</p>
+<h4>Ne Alırsınız</h4>
+<p>| Özellik | Ayrıntılar |
+|:--------------------------|:----------------------------------------------------------------------------------------------------------|
+| <strong>47 Yerleşik Hizmet Profili</strong> | Bilgi işlem, kapsayıcılar, veritabanları, ağ iletişimi, depolama, mesajlaşma, AI/ML ve faturalandırmada 800'den fazla ölçüm |
+| <strong>Otomatik Keşif</strong> | Kaynakları keşfeder ve kaynak başına yapılandırma olmadan profillerin eşleştirilmesine olanak tanır |
+| <strong>Çoklu Hesap</strong> | Tek bir toplama işinde birden fazla AWS hesabından veri toplama |
+| <strong>Kaynak Etiketi Filtreleme</strong> | Kaynak etiketlerine göre kapsam keşfi yapın ve isteğe bağlı olarak etiketleri grafik etiketleri olarak ekleyin |
+| <strong>Açık Hedefler</strong> | Keşfedilmesini istemediğinizde kesin hedefleri, toplama kurallarını ve kesin metrik seçimlerini bildirin |
+| <strong>Sorgu Politikaları</strong> | Kural başına ve seçim başına politikalar, seyrek ölçümlerin nasıl sorgulanacağını kontrol ederek CloudWatch API'nin maliyetini düşük tutuyor |
+| <strong>Yerleşik Uyarılar</strong> | Yük dengeleyici hedef durumu ve MSK kümesi koşulları dahil stok durumu uyarıları |
+| <strong>Toplayıcı Faaliyet Metrikleri</strong> | Koleksiyoncunun kendi API kullanımına ilişkin profile duyarlı ölçümler sayesinde bunun size ne kadara mal olduğunu görebilirsiniz |
+| <strong>Kullanıcı Arayüzü Yapılandırması</strong> | Dosyaları düzenlemeden Netdata Dinamik Yapılandırma Kullanıcı Arayüzü aracılığıyla yapılandırın |</p>
+<h4>Desteklenen Hizmetler</h4>
+<p>| Kategori | Profiller Aracılığıyla Hizmetler |
+|:--------------------------|:----------------------------------------------------------------------------------------------------------|
+| <strong>Hesaplama</strong> | EC2, Otomatik Ölçeklendirme, Lambda, Adım Fonksiyonları |
+| <strong>Konteynerler</strong> | ECS, EKS (kontrol düzlemi dahil) |
+| <strong>Veritabanları</strong> | RDS, DocumentDB, DynamoDB (işlem başına dahil), ElastiCache, Redshift, OpenSearch |
+| <strong>Ağ oluşturma</strong> | ALB (hedef ve hedef sağlığı dahil), NLB, ELB, NAT Ağ Geçidi, Siteden Siteye VPN, CloudFront, API Ağ Geçidi |
+| <strong>Özel Bağlantı</strong> | Uç noktalar ve uç nokta alt ağları; AZ başına, yük dengeleyici başına ve VPC başına uç nokta dökümlerine sahip hizmetler |
+| <strong>Depolama</strong> | S3 (istek ölçümleri dahil), EBS (durmuş G/Ç dahil), EFS |
+| <strong>Mesajlaşma</strong> | SQS, SNS, EventBridge, Kinesis, Firehose, MSK (küme başına dahil) |
+| <strong>Yapay zeka ve makine öğrenimi</strong> | Ana kaya |
+| <strong>Faturalandırma</strong> | Toplam, hizmet başına, bağlantılı hesap başına ve bağlantılı hesap başına hizmet başına maliyet ölçümleri |</p>
+<blockquote>
+<p>[!İPUCU]
+Kurulum ve kimlik doğrulama seçenekleri için bkz.
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">CloudWatch toplayıcı belgeleri</a>.
+Kendi profillerinizi yazmak için bkz.
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/aws-cloudwatch-profile-format">AWS CloudWatch Profil Formatı</a>.</p>
+</blockquote>
+<h3>Yeni Koleksiyoncular &lt;a id=&quot;v2110-highlight-new-collectors&quot;&gt;&lt;/a&gt;</h3>
+<p>| Koleksiyoncu | Monitörler |
+|:--------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------|
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/device-metrics/integrations/cato-networks">Cato Ağları</a> | Cato SASE sahaları, tüneller ve trafik |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/device-metrics/integrations/palo-alto-networks-pan-os">Palo Alto PAN-OS</a> | PAN-OS güvenlik duvarı sağlığı, oturumlar ve verim |
+| Linux denetim alt sistemi | Linux çekirdeği denetim alt sisteminden denetim olayları |
+| Aktif Dizin (windows.plugin) | Etki alanı denetleyicisi durumu ve çoğaltma |
+| SMB protokolü (windows.plugin) | SMB sunucusu ve client etkinliği |
+| FreeBSD sistem çağrıları | FreeBSD'de sistem çağrısı etkinliği |
+| macOS donanımı ve günlükleri | GPU, SMC ve IOHID sensörleri ve fanları, güç kaynakları, termal basınç, NVMe sağlığı ve macOS birleşik günlükleri — aşağıdaki <a href="#v2110-highlight-endpoints">Uç Nokta İzleme</a> bölümüne bakın |
+Ayrıca toplayıcı çerçevesindeki yenilikler: <strong>HTTP hizmet keşfi</strong>, <strong>tek örnekli toplayıcı desteği</strong>, histogram paketleri
+<strong>aralık ısı haritaları</strong>, <strong>grafik serisi toplama</strong> ve değiştirilebilir grafik etiketleri olarak oluşturulur.</p>
+<h3>Uç Nokta İzleme: macOS, Windows, FreeBSD ve Linux &lt;a id=&quot;v2110-highlight-endpoints&quot;&gt;&lt;/a&gt;</h3>
+<p>Yukarıdaki toplayıcıların birçoğu, tüm bu döngü boyunca devam eden daha büyük bir harekete aittir: her uç noktayı bir araya getirmek.
+Netdata'nın Linux'ta her zaman sahip olduğu derinliğe kadar işletim sistemi. Aynı temsilci, aynı saniye başına çözünürlük, aynı
+sıfır yapılandırma davranışı - uç noktanın bir Linux sunucusu, bir yapı grubundaki bir Mac, bir Windows etki alanı olup olmadığı
+denetleyici veya bir FreeBSD ana bilgisayarı.
+| Platformu | Bu Döngüde Neler İndi |
+|:---------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <strong>macOS</strong> | Yerel bir revizyon: birleştirilmiş günlükler, GPU, sensörler ve fanlar, güç ve pil, termal basınç, NVMe sağlığı ve uygulama başına ölçümler — aşağıda ayrıntıları verilmiştir |
+| <strong>Pencereler</strong> | Active Directory ve SMB protokolü izleme, eksik bellek ölçümleri ve yol çevirisi ile yeniden işlenmiş bir perflib katmanı ve Ağ Görüntüleyicisi'nde Windows bağlantısı ve protokol tabloları |
+| <strong>ÜcretsizBSD</strong> | Ağ Görüntüleyicide sistem çağrısı izleme, bağlantı haritası desteği ve derleme ve karşı doğruluk düzeltmeleri |
+| <strong>Linux</strong> | Linux denetim alt sistemi izleme, uygulama başına <code>nfds</code> (açık dosya tanımlayıcı) izleme ve yeni bir eBPF Go eklentisinin temeli |</p>
+<h4>macOS: Yerel Günlükler, Sensörler, GPU ve Donanım Sağlığı</h4>
+<p>macOS en büyük tek parçadır. Apple silikon, Mac'leri çiftlikler, CI filoları ve işleme hatları oluşturma işine soktu, ancak macOS
+izleme sığ kaldı - günlükler ve donanım telemetrisi için <code>log show</code> ve <code>powermetrics</code>'ye elle düşürdünüz ve
+çıktıyı kendiniz okuyun. Netdata artık bunu her şeyle aynı grafikler, uyarılar ve saklamayla yerel olarak topluyor
+başka.
+| Alan | Netdata Artık Neleri Topluyor |
+|:------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <strong>Birleşik Günlükler</strong> | <code>log show</code> çıktısını ayrıştırarak değil, Apple'ın <strong>OSLog çerçevesini</strong> okuyun. Önem derecesi histogramları, düzey, süreç, PID, gönderen, alt sistem, kategori, ileti dizisi, etkinlik ve yönlendirme alanları üzerinde yönlü filtreleme, tam metin arama ve canlı kuyruk — günlüğe kaydedilenler ve Windows etkinlikleriyle aynı <strong>Günlükler</strong> sekmesinde |
+| <strong>GPU (Apple Silikon)</strong> | Aktif ikamet kullanımı, zaman ağırlıklı saat frekansı, performans durumu ikameti, güç tüketimi ve kalıp sıcaklığı |
+| <strong>Sensörler ve Fanlar</strong> | <strong>SMC</strong> ve <strong>IOHID</strong>'den sıcaklık, voltaj, akım, güç ve fan hızı, isteğe bağlı sensör başına ayrıntılarla alt sistem başına özetlenir |
+| <strong>Termal Basınç</strong> | Nominal, orta, ağır, uyku ve yakalama durumları; CPU, GPU ve G/Ç için alt sistem başına termal düzeyler ve işlemcinin sıcak olduğu iddiaları |
+| <strong>Güç ve Pil</strong> | Akü veya UPS başına şarj, voltaj, akım, döngü sayısı ve sıcaklık — yaşlanan dizüstü bilgisayar filosunda aşınma göstergesi olarak döngü sayısı iki katına çıkıyor |
+| <strong>Depolama Durumu</strong> | NVMe sağlığı <strong>IOKit</strong> aracılığıyla yerel olarak okunur - tahmini dayanıklılık, kullanılabilir yedek, bileşik sıcaklık, açılış ve güç döngüsü sayıları, güvenli olmayan kapatmalar, okunan ve yazılan veriler ve ortam hataları - artı <code>smartctl</code> - <code>ndsudo</code> |
+| <strong>Uygulama Başına Metrikler</strong> | CPU, bellek ve disk G/Ç, macOS'un nesneleri gruplandırma biçimine göre gruplandırılmıştır: uygulama paketleri, çerçeve yardımcıları, arka plan programları, sürücü uzantıları ve üçüncü taraf ikili dosyalar |
+| <strong>Ağ</strong> | Darwin <code>libproc</code> arka ucunda sahip olunan süreçlere, TCP ve UDP istatistiklerine ve süreçten uç noktaya topoloji görünümüne sahip canlı bağlantılar |
+Bu sürümde ayrıca macOS'ta: <strong>otel eklentisi artık oluşturuldu ve etkinleştirildi</strong>, böylece Mac OpenTelemetry ölçümlerini alabilir
+ve diğer ana bilgisayarlar gibi günlükler; <code>apps.plugin</code>, ağır makineler için <strong>sınırlı kardinalite süreç gruplaması</strong> kazandı
+süreç karmaşası; <code>disk.util</code> yüzde ölçeklendirmesi düzeltildi; ve bir <code>nd-run</code> <code>setenv</code> SIGSEGV ve bir <code>mach_smi</code> yığın arabelleği
+taşmaların her ikisi de düzeltildi.
+Bu çalışma <strong>2.10.4</strong>'ye desteklendiğinden birçok macOS kullanıcısı bu çalışmaya zaten sahiptir.</p>
+<blockquote>
+<p>[!İPUCU]
+<a href="https://www.netdata.cloud/blog/macos-monitoring/">Yerel macOS İzleme: Günlükler, Sensörler, GPU ve Donanım Sağlığı</a>
+her ölçümün ardındaki mantıkla birlikte tüm macOS revizyonunu grafik grafik olarak ele alıyor.</p>
+</blockquote>
+<h4>Windows</h4>
+<ul>
+<li><code>windows.plugin</code>'de <strong>Active Directory izleme</strong> — etki alanı denetleyicisi durumu ve çoğaltma.</li>
+<li><strong>SMB protokolü izleme</strong> — SMB sunucusu ve client etkinliği.</li>
+<li><strong>Perflib yeniden düzenlendi</strong>, eksik bellek ölçümleri ve yol çevirisi eklendi.</li>
+<li><strong>Windows'ta Ağ Görüntüleyici</strong> — Ağ Bağlantıları ve Ağ Protokolleri tabloları; ikincisi SMB verilerini taşır.</li>
+<li>2.10.x yama satırından alınmıştır: MSI yükleyici düzeltmeleri, Windows donanım algılaması ve Windows olay satırı
+render.</li>
+</ul>
+<h4>FreeBSD</h4>
+<ul>
+<li><strong>Sistem çağrısı izleme</strong>, katkıda bulunan <a href="https://github.com/DavidMarec">@DavidMarec</a>.</li>
+<li><strong>Ağ Görüntüleyici desteği</strong>, böylece FreeBSD ana bilgisayarları, macOS'un yaptığı gibi, süreçlerinden ve uç noktalarından bir bağlantı haritası çizer.</li>
+<li>FreeBSD'deki aracı derlemesi düzeltildi, artı sayaç boyutu uyumsuzlukları ve tek tek <code>freebsd_ipfw</code>.</li>
+</ul>
+<h4>Linux</h4>
+<ul>
+<li><strong>Linux denetim alt sistemi izleme</strong> <code>debugfs.plugin</code> aracılığıyla — çekirdek denetim alt sisteminden olayları denetler.</li>
+<li><code>apps.plugin</code>'de <strong><code>nfds</code> izleme</strong>, uygulama başına açık dosya tanımlayıcıları için, katkıda bulunanlar
+<a href="https://github.com/arch-yunus">@arch-yunus</a>.</li>
+<li><strong>Yeni bir eBPF Go eklentisi</strong> (<code>ebpfgo.plugin</code>) için temel çalışması yapıldı ve gruplar-eBPF aktarımı, paylaşılan bellekten diğerine taşındı.
+netipc IPC.</li>
+<li>Go <code>sensors</code> toplayıcı kaldırıldı; Linux donanım sensörleri C libsensors modülü tarafından toplanmıştır.
+<code>debugfs.plugin</code>, v2.2.0'den bu yana, kullanıcılar için hiçbir şey değişmiyor.
+Platformlar arasında geçiş: paylaşılan bir işletim sistemi arası <code>sensors</code> işlevi ve ortak bir sıcaklık histogramı bağlamı, yani donanım
+Sensör okumaları, hangi platformun rapor ettiğine bakılmaksızın aynı şekilde görünür ve sorgulanır.</li>
+</ul>
+<h3>Prometheus Toplayıcının Yenilenmesi &lt;a id=&quot;v2110-highlight-prometheus&quot;&gt;&lt;/a&gt;</h3>
+<p>Prometheus toplayıcı, V2 toplayıcı çerçevesi üzerinde yeniden oluşturuldu ve kullanıcıların sürekli olarak istediği parçaları kazandı:</p>
+<ul>
+<li><strong>Hem iş hem de profil düzeyinde yeniden etiketleme motoru</strong>. Eski <code>label_prefix</code> seçeneği onun lehine kaldırıldı.</li>
+<li><strong>Uygulama profilleri</strong> (<code>promprofiles</code>), dışa aktarıcıyı tespit eder ve metriklerine uygun grafik bağlamları verir.
+farklılaşmamış bir grafik yığını.</li>
+<li><strong>Profile ait yeniden etiketleme ve geri dönüş türleri</strong>, yani profil kendi yeniden etiketleme kurallarını taşır ve metriklerin nasıl ölçüleceğine karar verir
+çizelgeyi kapsamaz; seçilmiş bir sonuç elde etmek için iş başına yapılandırmaya gerek yoktur.</li>
+<li>Bir profilden grafik bağlamları oluşturmak için <strong>Profil otomatik oluşturma seçici</strong>.</li>
+<li><strong>Tek geçişli akış ayrıştırıcı</strong>, önceki çok geçişli kazıma ayrıştırmasının yerini alıyor.</li>
+</ul>
+<blockquote>
+<p>[!İPUCU]
+Aşağıdakiler için <a href="https://learn.netdata.cloud/docs/collecting-metrics/prometheus-profile-format">Prometheus Profil Formatına</a> bakın.
+kendi profillerinizi yazma ve <a href="https://learn.netdata.cloud/docs/collecting-metrics/prometheus-metric-relabeling">Prometheus Metrik Yeniden Etiketleme</a>
+yeniden etiketleme kuralları için.</p>
+</blockquote>
+<h3>Sorgu Motoru ve API &lt;a id=&quot;v2110-highlight-queries&quot;&gt;&lt;/a&gt;</h3>
+<ul>
+<li>Verimli üst N boyut sorguları için veri sorgularında <strong><code>limit</code> parametresi</strong>.</li>
+<li><strong>Yeni <code>latest</code> zaman gruplaması</strong>, toplayıcı önbellek hızlı yolu ile &quot;şu anda ne var&quot; sorgularının
+veritabanı motoru.</li>
+<li><strong>Deterministik önem sınırlaması</strong>: <code>cardinality_limit</code> artık kilitlenmiyor, varsayılan olarak yalnızca sonuç veri kümesini sınırlıyor,
+bağları deterministik olarak koparır ve karışık katlamalarda kısmi sonuçlar bildirir. Katlama kesimi <code>jsonwrap</code> v2'de ortaya çıkıyor.</li>
+<li><strong>Grup bazında doğruluk</strong>: boyut filtresiyle ikinci gruplandırma düzeyindeki yüzde gruplamasına düzeltmeler yapılır.
+<code>sum</code>/<code>min</code>/<code>max</code>/<code>extremes</code>/<code>percentage</code> toplamaları genelinde <code>view.dimensions.sts.avg</code> ve satır başına anormallik oranı
+sıfır payda koruması.</li>
+<li><strong>Doğru KISMİ ek açıklamalar</strong>: Tam verilerdeki hatalı KISMİ ek açıklamalar sabittir, ham kısmi kırpma meta verileri sabittir
+açığa çıkar ve pencere öncesi depolama noktası, katman sorgularının ilk kümesinden hariç tutulur.</li>
+<li>Alt çözünürlüklü pencereler için <strong>Doğru katman seçimi</strong>.</li>
+<li><strong><code>csvjsonarray</code></strong> artık <code>label-quotes</code> iletildiğinde her zaman sayısal zaman damgaları ve geçerli JSON yayınlıyor.</li>
+</ul>
+<h3>Netdata Cloud: Yapay Zeka Sorun Giderme ve MCP &lt;a id=&quot;v2110-highlight-cloud-ai&quot;&gt;&lt;/a&gt;</h3>
+<blockquote>
+<p>[!NOT]
+Netdata Cloud, Aracının yayınlanma temposuna göre değil, sürekli olarak gönderilir. Aşağıdaki Bulut bölümleri her şeyi kapsar
+v2.10.0 (8 Nisan 2026) ile bu sürüm arasında gönderilenler. Netdata Cloud kullanıyorsanız zaten hepsine sahipsiniz demektir.
+buradaki hiçbir şey yükseltme gerektirmez. <strong>Beta</strong> olarak işaretlenen öğeler herkesin kullanımına açıktır; etiket ne kadar yeni olduklarını yansıtıyor,
+ve arayüzlerinin ve kapsamının önümüzdeki birkaç sürümde değişmeye devam edeceği anlamına gelir.
+<strong>MCP client yetenekleri — Beta.</strong> Bir uyarı size <em>nelerin</em> değiştiğini bildirir. Nadiren <em>nedenini</em> söyler; bu cevap genellikle
+dakikalar önce gönderilen çekme isteğinde veya PagerDuty'de zaten açık olan olayda yaşıyor. ile
+<a href="https://learn.netdata.cloud/docs/netdata-ai/mcp/mcp-connections">MCP Bağlantıları</a>, Netdata Cloud <strong>MCP görevi görür
+client</strong> ve araştırırken bu sistemleri doğrudan okur.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/mcp-connections.png" alt="MCP Bağlantı ayarları, GitHub, PagerDuty, Atlassian Cloud ve özel MCP sunucu entegrasyonları sunar" />
+Bunun halihazırda kullanmakta olduğunuz entegrasyonun tam tersi olduğunu unutmayın. Claude veya Cursor'u Netdata'nın kendi MCP'sine **bağlama
+sunucu bir süredir mümkün; burada <strong>Netdata sunucularınıza ulaşır</strong>.
+| Yetenek | Ayrıntılar |
+|:-------------------------------||:--------------------------------------------------------------------------------------------------------------------------|
+| <strong>Önceden Tanımlanmış Entegrasyonlar</strong> | Jira, Confluence ve Bitbucket için GitHub, PagerDuty ve Atlassian Cloud — OAuth üzerinden bağlı, yapıştırılacak simge yok |
+| <strong>Özel MCP Sunucuları</strong> | Şifrelenmiş kimlik bilgileri, bağlantı testi, sağlık kontrolleri ve araç seçimiyle herhangi bir HTTPS MCP uç noktasına gelin |
+| <strong>Salt Okunur, Zorunlu</strong> | Netdata yalnızca salt okunur araçları etkinleştirir. Oluşturan, değiştiren veya silen araçlar keşfedilir ancak kullanıcı arayüzünden <strong>etkinleştirilemez</strong> |
+| <strong>Raporlar ve Sohbetler tarafından kullanılır</strong> | Bağlantılı araçlar Netdata AI için hem AI konuşmalarında hem de oluşturulan raporlarda kullanılabilir |
+| <strong>Yönetici Kontrollü</strong> | <strong>Ayarlar → Yapay Zeka → MCP Bağlantıları</strong> altında, yalnızca yönetici izninin arkasında Alan başına yapılandırılmıştır |
+| <strong>Şirket İçi</strong> | AI ve Insights özellikleri artık yapılandırılmış olan şirket içi kurulumlarda etkinleştirildi |
+Bu neden önemli: Daha önce <em>&quot;CPU doygunluğu 14:02'de başladı&quot;</em> ile sona eren bir araştırma artık <em>&quot; ile devam edebilir...
+bu GitHub PR'deki dağıtımla çakışıyor ve bunun için zaten açık bir PagerDuty olayı var.&quot;</em>
+[!ÖNEMLİ]
+MCP Bağlantılarının yapılandırılması için Netdata Cloud <strong>ücretli plan</strong> ve <strong>Space admin</strong> erişimi gerekir.
+MCP'nin yanı sıra, <strong>kapasite tahmini de yeniden yazılarak</strong> çeşitli tahmin algoritmaları çalıştırıldı ve otomatik olarak
+Her yere tek bir model uygulamak yerine metrik başına en iyi performansı gösteren model. Soruşturma talepleri 10.000'e çıktı
+karakterler ve raporlar özel tahmin araçlarına kavuştu.</p>
+</blockquote>
+<h3>Netdata Cloud: Uyarılar ve Bildirimler &lt;a id=&quot;v2110-highlight-cloud-alerts&quot;&gt;&lt;/a&gt;</h3>
+<p><strong>Susturma kuralları</strong> en büyük değişiklik grubunu aldı:</p>
+<ul>
+<li><strong>Saat dilimine bağlı planlama.</strong> Artık bir kural bir saat dilimine bağlıdır, dolayısıyla yinelenen bakım aralıkları doğru şekilde çalışır
+DST geçişleri ve çok günlü pencereler arasında artık kayma olmuyor.</li>
+<li><strong>Önem derecesi yerine bildirim seçenekleri</strong>, bir kuralın tam olarak neyi bastırdığı konusunda daha hassas kontrol sağlar.</li>
+<li><strong>Süre dolduğunda otomatik silme</strong>, böylece etkinlikte &quot;kuralın süresi dolmuş&quot; girişiyle geçici sessizlikler birikmez
+beslemek.</li>
+<li><strong>Kural yazarlığı kaydedilir</strong> ve gösterilir, böylece kimin neyi susturduğunu anlayabilirsiniz.</li>
+<li><strong>Düğümleri teker teker seçmek yerine odaya göre düğüm seçimi</strong> ve çoklu seçim.
+<strong>Bildirimler</strong> artık e-posta, Slack, Mattermost, Rocket.Chat ve mobil push (100'e kadar) üzerinden <strong>ana bilgisayar etiketleri</strong> taşıyor
+e-posta başına etiketler). Düğümün ait olduğu ortamı, bölgeyi, kümeyi veya ekibi taşıyan bir uyarı zaten gelir,
+Böylece yönlendirme ve triyaj artık arama gerektirmiyor. Slack ve Mattermost anlık bildirimleri aynı zamanda mesaj önizlemelerini de oluşturur.
+<strong>Yanlış yapılandırılmış uyarılar</strong> artık sessiz değil. Uyarılar yanlış yapılandırıldığında alan yöneticileri bilgilendirilir.
+örnek uyarılar yükseltilmiş durumda kaldı; bunları listeleyen özel bir sekmeye doğrudan bağlantıyla birlikte.</li>
+</ul>
+&lt;!-- Grup E-postası dokümanları 2026-08-11 tarihinde 12:08'de #23439 olarak birleştirildi ve Learn, bu yazının yazıldığı sırada henüz bunları almamıştı.
+     Yayına girdikten sonra aşağıdaki adı şu adrese bağlayın:
+     https://learn.netdata.cloud/docs/alerts-&amp;-notifications/notifications/centralized-cloud-notifications/group-email
+     (yol modeli yayınlanan kardeş sayfalara göre doğrulandı; yalnızca bu sayfa hala 404'tü). --&gt;
+<p>Yeni bir <strong>Grup E-postası</strong> bildirim entegrasyonu, paylaşılan bir gruba veya posta listesi adresine Alan çapında uyarılar gönderir,
+<strong>her üyenin kişisel e-posta bildirim ayarlarından bağımsız olarak</strong> — yani çağrı sırasında takma ad veya ekip dağıtım listesi
+olmadan uyarı alır
+her üyenin kendi yapılandırmasını yapması gerekiyor. <strong>Alan ayarları → altında Odaya ve bildirim türüne göre yapılandırın.
+Uyarılar ve Bildirimler</strong>. Adres, test e-postasındaki bir belirteçle doğrulanır; bu, o adrese erişmeniz gerektiği anlamına gelir
+posta kutusu; entegrasyon ücretli bir plan ve Alan yöneticisi erişimi gerektirir.
+<strong>Uyarı değerlendirmesi</strong> — v2.10.0'de tanıtılan, bir uyarı tanımını dağıtmadan önce geçmiş verilere göre test etmek —
+artık <strong>tek bir istekte birden fazla tanımı</strong> değerlendiriyor, dolayısıyla bir dizi ilgili uyarıyı ayarlamak artık tek bir tanım anlamına gelmiyor
+her biri gidiş-dönüş. Netdata'nın <code>AND</code>/<code>OR</code>/<code>NOT</code> ifadeleri doğru şekilde çevrilir ve zaman aralığı hataları daha net olur.
+Uyarı görünümü ayrıca durum filtreleri ve yapılandırılabilir uyarı kartları da kazandı.
+Son olarak, <strong>Netdata mobil uygulaması artık ücretsiz planlarla herkesin kullanımına açıktır</strong>. Daha önce ücretli olarak sınırlıydı
+planlar.</p>
+<h3>Netdata Bulutu: Filo Yönetimi ve Ölçeklendirme &lt;a id=&quot;v2110-highlight-cloud-nav&quot;&gt;&lt;/a&gt;</h3>
+<p>Cloud'un düğüm görünümleri, çok büyük altyapılarda doğru düğüme hızla ulaşma etrafında yeniden oluşturuldu.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/fleet-management.png" alt="Filo durumuna göre konum başına kartlarla gruplandırılmış 23.495 sunucuyu durum altıgenleri olarak gösteren Filo Yönetimi görünümü" /></p>
+<ul>
+<li><strong>Düğüm Filo Yönetimi görünümleri</strong>, durumu yansıtan ve düz bağlantı sağlayan <strong>grup altıgenleri</strong> olarak görüntülenen düğümlerle
+ilgili uyarılara veya Düğümler sekmesine gidin.</li>
+<li><strong>dağıtılmış filolar için coğrafi harita kartı da dahil olmak üzere yeniden oluşturulmuş ana sayfa</strong>.</li>
+<li><strong>Mevcut gruplandırma boyutlarına ek olarak düğümleri uyarı durumuna göre gruplandırın</strong>.</li>
+<li><strong>SNMP genel bakış sekmesi</strong>, SNMP cihazlarını ortaya çıkarıyor — tek bir düğümde arayüz başına dökümler dahil.</li>
+<li><strong>Metrik sınıflandırması Aracıya uygun tutuldu</strong>, böylece bu sürümün yeni toplayıcılarına ilk günden itibaren Bulutta göz atılabilir —
+AWS CloudWatch, MSSQL işlem günlükleri ve vSphere kümeleri, veri depoları ve kaynak havuzlarının tamamı sınıflandırma girişlerine sahiptir.
+Ölçekli olarak: **Düğümler ve Uyarılar görünümleri, 50.000 düğümden oluşan odalarda akıcı kalacak şekilde yeniden oluşturuldu ve büyük bir veri tabanı tarafından desteklendi.
+Grafik hizmetinde sorgu yolu revizyonu — düğüm başına ve bağlam başına toplu yönlendirme, dizinleri kapsayan, bellek açısından optimize edilmiş
+toplama ve aracılar arasında dağıtılmış üst k ile üst N aşağı itme. Büyük alanlar fark edilir derecede daha hızlı yüklenir ve etkileşime girer.
+Yönetim sırasında: Alan ayarlarına özel bir <strong>Kullanıcı davetiyeleri</strong> sekmesi eklendi, <strong>SCIM temel hazırlığı</strong> şu şekilde düzeltildi:
+RFC ile eşleştirin (filtreler ve sıralama için büyük/küçük harfe duyarlı olmayan eşleştirme, filtrelenmiş <code>emails[...].value</code> PATCH yolları ve etkin olmayan
+kullanıcı aramalarına dahil edilen hesaplar) ve toplayıcıları yapılandırırken <strong>Dinamik Yapılandırma Kullanıcı Arayüzü artık şifreleri maskeliyor</strong>
+Cloud'dan.</li>
+</ul>
+<h3>Netdata Cloud: Kontrol Panelleri ve Grafikler &lt;a id=&quot;v2110-highlight-cloud-dashboards&quot;&gt;&lt;/a&gt;</h3>
+<p><strong>Yeni Kontrol Panelleri — Beta.</strong> Özel kontrol panelleri deneyimi yeniden oluşturuldu: çok daha büyük bir kart kitaplığı, hazır
+Başlangıç için düzenler ve kontrol panellerini geniş ölçekte yönetmeye yönelik araçlar.
+| İlave | Ne İşe Yarar |
+|:-------------------------|:----------------------------------------------------------------------------------------------------|
+| <strong>Durum Zaman Çizelgesi kartı</strong> | Herhangi bir bağlamı durum zaman çizelgesi olarak işler; zaman içinde iniş/çıkış, sağlık ve durum açısından faydalıdır |
+| <strong>Isı haritası grafikleri</strong> | Önbelleğe alma ile ısı haritası oluşturma, Agent'ın yeni histogram aralığı ısı haritalarıyla eşleştirme |
+| <strong>Uyarı sayısı kartı</strong> | Canlı uyarı sayımlarından elde edilen bir istatistik kartı |
+| <strong>Düğüm dökümü ve envanter kartları</strong> | Birinci sınıf gösterge paneli bileşenleri olarak filo kompozisyonu ve envanteri |
+| <strong>Filo harita kartı</strong> | Yapılandırılabilir kontroller ve kalıcı gösterge eşikleri ile coğrafi dağıtım |
+| <strong>Oynatma listeleri</strong> | Duvar ekranları ve NOC ekranları için bir dizi gösterge tablosunu otomatik olarak döndürün |
+| <strong>İthalat ve ihracat</strong> | Kontrol panellerini alanlar arasında taşıyın veya sürüm kontrolünde tutun |
+| <strong>Şablonlar ve düzenler</strong> | Boş bir tuval yerine hazır bir düzenden (Altyapı, Konteynerler, Ağ, Uygulamalar, Operasyonlar veya Düğümler) başlayın |
+Sorgu tarafına iki yeni toplama eklendi: <strong>grup yüzdesi toplama</strong>, her boyutu kendi boyutu olarak gösterir
+mutlak bir değer yerine grup payı ve <strong><code>latest</code> zaman toplama</strong>, Bulut'un karşılığı
+Ajanın yeni <code>latest</code> zaman gruplaması. Canlı kuyruk doğruluğu düzeltildi, böylece canlı grafikler artık boş kalacak veya kısmi göstermeyecek
+arka pencereler ve boyutların <code>OTHERS</code>'ye dönüştüğü eşik on kat artırıldı, böylece yüksek kardinaliteli grafikler
+gerçek boyut adlarını çok daha uzun süre göstermeye devam edin.</p>
+<h3>Güvenliği Güçlendirme &lt;a id=&quot;v2110-highlight-security&quot;&gt;&lt;/a&gt;</h3>
+<p>| Değiştir | Etki |
+|:--------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------|
+| <strong>Taşıyıcı jeton uygulamasına sahip özel MCP ACL</strong> | MCP uç noktalarına artık jeton olmadan ulaşılamıyor |
+| <strong>Anonim MCP meta verileri sınırlıdır</strong> | Oturumu kapatmış arayanlar azaltılmış bir meta veri yüzeyi görüyor |
+| <strong>WebSocket basınç düşürme bombası koruması (CWE-409)</strong> | Kötü amaçlı sıkıştırılmış bir çerçeve artık belleği tüketemez |
+| <strong><code>ndsudo</code> ayrıcalık yükseltme kontrolü</strong> | <code>ndsudo</code> aracılığıyla üst kademeye iletme girişimleri reddedildi |
+| <strong><code>NETDATA_HOST_PREFIX</code> doğrulaması</strong> | <code>local_listeners</code>'de doğrulanmıştır ve <code>%</code>'nin printf dizelerine eklenmesini önlemek için format kontrolü yapılmıştır |
+| <strong><code>/api/v3/settings</code>, <code>HTTP_ACL_DASHBOARD</code>'nin arkasında</strong> | Bağlantı izin verilenler listeleri uygulanır; anonim durum değiştiren istekler engellendi |
+| <strong>gRPC, CVE-2026-33186 için yükseltildi</strong> | Bilinen bir güvenlik açığını Go bağımlılık ağacından kaldırır |
+| <strong><code>kickstart.sh</code> bağımsız değişken temizliği</strong> | Ayrıcalıklı bir bağlama ulaşabilecek yükleyici argümanları doğrulanır veya arındırılır; yapılandırmanın artık kullanıcı girişinden root olarak yazılmadığını ve güvenli bir geçici dosya kullandığını iddia ediyor |
+| <strong>CodeQL güvenliği genişletilmiş paketi</strong> | CI'da daha geniş statik analiz kapsamı |</p>
+<h3>RHEL 7.x, CentOS 7.x ve Amazon Linux 2 için Tam Desteğin Sona Ermesi &lt;a id=&quot;v2110-highlight-rhel7-eol&quot;&gt;&lt;/a&gt;</h3>
+<p>2.11.x sürüm serisi, Netdata Agent'ın önceden oluşturulmuş RPM paketleri sağlayan son kararlı sürümleri olacak.
+Red Hat Enterprise Linux 7.x, CentOS 7.x, Amazon Linux 2 ve diğer uyumlu platformlar. Resmi olarak, her zamanki platformumuza göre
+Destek politikasına göre, RHEL 7.x ve CentOS 7.x'e olan desteğimiz, Red Hat'in iki yılı aşkın bir süre önce sona ermesiyle sona ermeliydi.
+Platform için Bakım Desteği 2 destek aşaması. O dönemde desteğimizi sınırlı ölçüde sürdürmeyi tercih etmiştik.
+Hala platformu kullanan çok sayıda müşterisi vardı ve farklı bir platforma geçmeleri için iyi bir yol yoktu.
+kurulum türü. Ancak bugün, kurulum türlerini değiştirmek için yeterli desteğe sahibiz; çok daha düşük bir yüzdeye sahibiz.
+kullanıcılar platformu kullanıyor ve bir platforma verilen desteğin devam etmesi nedeniyle teknik sorunlarla karşılaşmaya başlıyoruz.
+şimdi on yıldan daha eski. Bu faktörler ve Amazon Linux 2'nin kullanım ömrünün sonu (bu da benzer sonuçlara neden oluyor) göz önüne alındığında
+teknik sorunlar) bu yılın başlarında nihayet bu platformlara yönelik tam desteği sonlandırmaya karar verdik.
+Bu platformlar için yerel RPM paketleri, Netdata'nın 2.12.0 sürümünden itibaren kararlı sürümler için yayınlanmayacaktır.
+Agent'ın piyasaya sürülmesinden sonraki birkaç hafta içinde gecelik sürümlerde yayınlanmayı bırakması bekleniyor.
+2.11.0 sürümü. Mevcut paketler öngörülebilir gelecekte mevcut olmaya devam edecek ancak eninde sonunda kaldırılacaktır.
+peki. Yerel RPM yayınlamayı durdurduğumuzda, yeni yüklemeler otomatik olarak statik derlemeleri kullanmaya geçecek
+gecelik kurulumlar için paketler. Mevcut kurulumlara sahip kullanıcıların bu sistemleri statik yapılara geçirmeleri de teşvik edilir.
+bunun nasıl yapılacağına ilişkin talimatlar bulunabilir
+<a href="https://learn.netdata.cloud/docs/netdata-agent/installation/linux/switch-install-types-and-release-channels">burada</a>.
+Bu platformlar için yerel yapılar en azından 2.12.0 sürümü çıkana kadar çalışmaya devam etmelidir, ancak bu noktadan sonra
+RHEL 7.x, CentOS 7.x ve Amazon Linux 2 üzerindeki derlemeler için platforma özel destek kodunu kaldırmaya başlayacak.
+Bu, Red Hat Enterprise Linux, CentOS, Amazon Linux veya eşdeğer platformların daha yeni sürümlerini kullanan kullanıcıları etkilemez.
+Bu durum, bu platformlarda statik yapılarımızı veya Docker görüntülerimizi kullanan kullanıcıları etkilemez. Bunlar çalışmaya devam edecek
+herhangi bir kullanıcı müdahalesine ihtiyaç duymadan olduğu gibi çalışır ve statik yapılarımız, Netdata'nın bu platformlarda kullanılması için önerilen yaklaşımdır.
+platformlar ileriye gidiyor.</p>
+<h2>Teşekkür &lt;a id=&quot;v2110-acknowledgments&quot;&gt;&lt;/a&gt;</h2>
+<p>Bu muhteşem topluluğu oluşturan özverili, yetenekli katılımcılarımıza teşekkür etmek istiyoruz. Zaman ve uzmanlık
+Gönüllü olmanız başarımız için çok önemlidir.</p>
+<ul>
+<li><a href="https://github.com/jmestwa-coder">@jmestwa-coder</a>, CRC okumadan önce v2 günlük başlığı uzaklıklarını sınırlamak ve bir
+<code>url_percent_escape_decode</code>'de okunan sınır dışı.</li>
+<li>FreeBSD sistem çağrısı izleme eklemek ve FreeBSD eklenti sayacını düzeltmek için <a href="https://github.com/DavidMarec">@DavidMarec</a>
+boyut uyumsuzluğu.</li>
+<li><code>sum</code> sağlık aramasını artımlı boyutlara sabitlemek için <a href="https://github.com/Kelpy2004">@Kelpy2004</a> ve
+<code>/proc/interrupts</code> ad ayrıştırma.</li>
+<li><a href="https://github.com/artem">@artem</a>, macOS <code>mach_smi</code> toplayıcıdaki yığın arabellek taşmasını düzeltmek için.</li>
+<li><code>nfds</code> izlemeyi eklediğiniz ve bir dosya tanımlayıcı hatasını düzelttiğiniz için <a href="https://github.com/arch-yunus">@arch-yunus</a>
+<code>apps.plugin</code>.</li>
+<li><code>netdata-updater.sh</code>'deki <code>curl</code> çıkışını susturmak için <a href="https://github.com/AJCxZ0">@AJCxZ0</a>.</li>
+<li>PostgreSQL'deki çoğaltma yuvası dosyaları için <code>pg_ls_dir</code>'nin yürütme ayrıcalığına izin vermek için <a href="https://github.com/lavr">@lavr</a>
+koleksiyoncu.</li>
+<li><code>x509check</code>'deki PEM kod çözme hatasıyla ilgili yanıltıcı hata mesajını düzelttiği için <a href="https://github.com/wangtsingx">@wangtsingx</a>.</li>
+<li><code>python.d</code> DEB bağımlılığı yazım hatasını ve yinelenen <code>ndsudo</code>'yi düzeltmek için <a href="https://github.com/Hashim1999164">@Hashim1999164</a>
+giriş.</li>
+<li>Oluşturucu aşamasında izin bitlerini ayarlayarak Docker görüntü boyutunu azaltmak için <a href="https://github.com/Func86">@Func86</a>.</li>
+<li><code>NetdataYAML.cmake</code> derleme hatasını düzeltmek için <a href="https://github.com/kkzhsh">@kkzhsh</a>.</li>
+<li>Dokümantasyon yazım hatalarını düzeltmek için <a href="https://github.com/Zhao73">@Zhao73</a>.</li>
+<li>gRPC'yi CVE-2026-33186 adresine raporlamak ve yükseltmek için OrbisAI Security.
+&lt;!-- Yazarın oturum açma adı orbisai0security idi; bu hesap ve PR #22587'nin ikisi de GitHub'den (404) gitti, yani bu     Kredi kasıtlı olarak bağlantısız hale getirilir. --&gt;</li>
+</ul>
+&lt;!-- Topluluğa katkıda bulunanlar tahmin edilmeyerek değil, otoritelerce belirlendi: aralıktaki her birleştirilmiş PR,
+     GitHub, API'yi arar, yazar girişi çözümlenir ve her giriş `orgs/netdata/members/&lt;login&gt;`'ye karşı test edilir. Net veri
+     org üyeleri bu nedenle bu listenin dışında tutulmuştur (stelfrag, ilyam8, ktsaou, thiagoftsm, vkalintiris, Ferroin,
+     Ancairon, shyamvalsan, kanelatechnical, juacker, car12o, netdatabot). @Copilot 6 PR yazdı ancak bir AI kodlamasıdır
+     aracısı olduğundan, v2.10.0'nin bunu nasıl ele aldığıyla eşleşecek şekilde yalnızca Katkılarda satır içi olarak kredilendirilir. --&gt;
+<h2>Katkılar &lt;a id=&quot;v2110-contributions&quot;&gt;&lt;/a&gt;</h2>
+<h3>Koleksiyonerler &lt;a id=&quot;v2110-contributions-collectors&quot;&gt;&lt;/a&gt;</h3>
+<p>&lt;ayrıntılar açık&gt;</p>
+&lt;summary&gt;&lt;b&gt;Yeni Koleksiyoncular ve Eklentiler&lt;/b&gt;&lt;/summary&gt;
+- Dört katmanlı yerel günlük, Cisco ASA NSEL muhasebesi, bulut sağlayıcı IP aralıklarından ve BGP/RIPE RIS verilerinden zenginleştirme, yönlü arama ve muhasebe grafikleri (netflow.plugin) içeren NetFlow/IPFIX/sFlow akış analizi eklentisi eklendi. ([#22111](https://github.com/netdata/netdata/pull/22111), [#23201](https://github.com/netdata/netdata/pull/23201), [#22665](https://github.com/netdata/netdata/pull/22665), [#22703](https://github.com/netdata/netdata/pull/22703), [#22719](https://github.com/netdata/netdata/pull/22719), [#22925](https://github.com/netdata/netdata/pull/22925), [#23241](https://github.com/netdata/netdata/pull/23241), [#23246](https://github.com/netdata/netdata/pull/23246), [#23313](https://github.com/netdata/netdata/pull/23313), [@ktsaou](https://github.com/ktsaou))
+- 47 hizmet profili, otomatik kaynak keşfi, çoklu hesap desteği, kaynak etiketi filtreleme ve etiketleri, açık hedefler ve toplama kuralları, tam ölçüm seçimi, kural başına ve seçim başına sorgu politikaları, bildirime dayalı katılım ölçümleri, stok durumu uyarıları ve toplayıcı etkinlik ölçümleri (go.d/cloudwatch) ile AWS CloudWatch toplayıcı eklendi. ([#22874](https://github.com/netdata/netdata/pull/22874), [#22944](https://github.com/netdata/netdata/pull/22944), [#22948](https://github.com/netdata/netdata/pull/22948), [#22949](https://github.com/netdata/netdata/pull/22949), [#23004](https://github.com/netdata/netdata/pull/23004), [#23011](https://github.com/netdata/netdata/pull/23011), [#23024](https://github.com/netdata/netdata/pull/23024), [#23028](https://github.com/netdata/netdata/pull/23028), [#23031](https://github.com/netdata/netdata/pull/23031), [#23086](https://github.com/netdata/netdata/pull/23086), [#23090](https://github.com/netdata/netdata/pull/23090), [#23092](https://github.com/netdata/netdata/pull/23092), [#23094](https://github.com/netdata/netdata/pull/23094), [#23110](https://github.com/netdata/netdata/pull/23110), [#23113](https://github.com/netdata/netdata/pull/23113), [#23119](https://github.com/netdata/netdata/pull/23119), [#23122](https://github.com/netdata/netdata/pull/23122), [#23123](https://github.com/netdata/netdata/pull/23123), [#23125](https://github.com/netdata/netdata/pull/23125), [#23338](https://github.com/netdata/netdata/pull/23338), [#23340](https://github.com/netdata/netdata/pull/23340), [@ilyam8](https://github.com/ilyam8))
+- SNMP L2/L3 topoloji motoru ve toplayıcı eklendi; LLDP/FDB/STP'den Katman 2 bitişiklikleri, L3 alt ağ bölümleri ve bitişikliği ve OSPF ve BGP bitişiklik bağlantıları keşfedildi, MAC OUI satıcı araması ve ters DNS zenginleştirmesi (go.d/snmp_topology) kullanıldı. ([#22109](https://github.com/netdata/netdata/pull/22109), [#22215](https://github.com/netdata/netdata/pull/22215), [#22780](https://github.com/netdata/netdata/pull/22780), [#22783](https://github.com/netdata/netdata/pull/22783), [#22790](https://github.com/netdata/netdata/pull/22790), [#22822](https://github.com/netdata/netdata/pull/22822), [#22988](https://github.com/netdata/netdata/pull/22988), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Profil tabanlı tuzak alımı, 800'den fazla satıcı tuzak profili, zenginleştirme, SIEM yönlendirme ve dinamik yapılandırma desteği (go.d/snmp_traps) ile SNMP tuzak dinleyicisi eklendi. ([#22652](https://github.com/netdata/netdata/pull/22652), [#22693](https://github.com/netdata/netdata/pull/22693), [#22702](https://github.com/netdata/netdata/pull/22702), [#22849](https://github.com/netdata/netdata/pull/22849), [@ktsaou](https://github.com/ktsaou))
+- Belgelenmiş bir topoloji v1 veri yükü sözleşmesi, bağlantı topolojisinde konteyner gruplaması ve sunum aktörü türlerine (topoloji) ilişkin bir rol alanı ile ağ görüntüleyici ve akış topolojisi işlevleri eklendi. ([#22110](https://github.com/netdata/netdata/pull/22110), [#22217](https://github.com/netdata/netdata/pull/22217), [#22496](https://github.com/netdata/netdata/pull/22496), [#22601](https://github.com/netdata/netdata/pull/22601), [@ktsaou](https://github.com/ktsaou))
+- SASE sitesi, tünel ve trafik izleme için Cato Ağları toplayıcı eklendi (go.d/cato_networks). ([#22373](https://github.com/netdata/netdata/pull/22373), [@ktsaou](https://github.com/ktsaou))
+- Palo Alto PAN-OS toplayıcı eklendi (go.d/panos). ([#22389](https://github.com/netdata/netdata/pull/22389), [@ktsaou](https://github.com/ktsaou))
+- Linux denetim alt sistemi izleme eklendi (debugfs.plugin). ([#22077](https://github.com/netdata/netdata/pull/22077), [@ktsaou](https://github.com/ktsaou))
+- Windows eklentisine (windows.plugin) Active Directory izleme eklendi. ([#22093](https://github.com/netdata/netdata/pull/22093), [@thiagoftsm](https://github.com/thiagoftsm))
+- Windows eklentisine (windows.plugin) SMB protokolü izleme eklendi. ([#22236](https://github.com/netdata/netdata/pull/22236), [@thiagoftsm](https://github.com/thiagoftsm))
+- FreeBSD'ye (freebsd.plugin) sistem çağrısı izleme eklendi. ([#23082](https://github.com/netdata/netdata/pull/23082), [@DavidMarec](https://github.com/DavidMarec))
+- MacOS donanım sensörü ve günlük toplayıcılar eklendi: GPU gücü, saat ve sıcaklıklar, SMC ve IOHID sensörleri ve fanları, güç kaynakları ve termal basınç, NVMe SMART ve macOS günlükleri, `ndsudo` aracılığıyla `powermetrics` geri dönüşü, işletim sistemleri arası `sensors` işlevi, paylaşılan bir sıcaklık histogram bağlamı ve yüksek işlem karmaşasına sahip ana bilgisayarlarda `apps.plugin` için sınırlı kardinalite süreç gruplaması (macos.plugin, macos-logs.plugin). 2.10.4'ye desteklendi. ([#22475](https://github.com/netdata/netdata/pull/22475), [#23085](https://github.com/netdata/netdata/pull/23085), [@ktsaou](https://github.com/ktsaou))
+- Yeni bir eBPF Go eklentisinin (ebpfgo.plugin) temeli eklendi. ([#22469](https://github.com/netdata/netdata/pull/22469), [@thiagoftsm](https://github.com/thiagoftsm))
+&lt;/detaylar&gt;
+&lt;ayrıntılar açık&gt;
+&lt;summary&gt;&lt;b&gt;İyileştirmeler&lt;/b&gt;&lt;/summary&gt;
+- Prometheus toplayıcı elden geçirildi: V2 çerçevesine geçirildi, iş düzeyinde ve profile ait metrik yeniden etiketlemeye sahip bir yeniden etiketleme motoru, bir promprofiles kataloğu, grafik bağlamları için profil odaklı uygulama algılama, profile ait geri dönüş türleri, bir profil otomatik oluşturma seçici ve birleşik tek geçişli akış ayrıştırıcı eklendi; ayrıca yüzdelik dilimleri olmayan özetler ve adları `info` (go.d/prometheus) ile biten korunmuş yazılı sayaçlar da düzeltildi. ([#22640](https://github.com/netdata/netdata/pull/22640), [#22651](https://github.com/netdata/netdata/pull/22651), [#22660](https://github.com/netdata/netdata/pull/22660), [#22664](https://github.com/netdata/netdata/pull/22664), [#22668](https://github.com/netdata/netdata/pull/22668), [#22682](https://github.com/netdata/netdata/pull/22682), [#22694](https://github.com/netdata/netdata/pull/22694), [#23016](https://github.com/netdata/netdata/pull/23016), [#23255](https://github.com/netdata/netdata/pull/23255), [#23405](https://github.com/netdata/netdata/pull/23405), [#23410](https://github.com/netdata/netdata/pull/23410), [#23419](https://github.com/netdata/netdata/pull/23419), [#23441](https://github.com/netdata/netdata/pull/23441), [@ilyam8](https://github.com/ilyam8))
+- Cisco Catalyst, Cisco Nexus, Fortinet FortiGate ve Check Point'e yönelik iyileştirmelerin yanı sıra BGP oturumu izleme ve ağ cihazı lisans izleme (go.d/snmp) ile SNMP cihaz kapsamı 229'dan 273 profile çıkarıldı. ([#22122](https://github.com/netdata/netdata/pull/22122), [#22170](https://github.com/netdata/netdata/pull/22170), [#22190](https://github.com/netdata/netdata/pull/22190), [#22191](https://github.com/netdata/netdata/pull/22191), [#22192](https://github.com/netdata/netdata/pull/22192), [#22193](https://github.com/netdata/netdata/pull/22193), [@ktsaou](https://github.com/ktsaou))
+- SNMPv3 bağlam adı desteği, bit maskesi değer eşlemeleriyle yapılandırılmış eşleme yapılandırması, bir `ping_only` seçeneği ve yeniden kullanılabilir profil motoru yardımcıları (go.d/snmp) eklendi. ([#22175](https://github.com/netdata/netdata/pull/22175), [#22177](https://github.com/netdata/netdata/pull/22177), [#22180](https://github.com/netdata/netdata/pull/22180), [#22181](https://github.com/netdata/netdata/pull/22181), [#22200](https://github.com/netdata/netdata/pull/22200), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- OpenTelemetry günlük alımı ve sorgulama alt sistemi eklendi, macOS'ta otel eklentisi etkinleştirildi ve kabul edilen acente etkinliklerinin (otel.plugin) isteğe bağlı OTLP günlük aktarımı eklendi. ([#22720](https://github.com/netdata/netdata/pull/22720), [#23172](https://github.com/netdata/netdata/pull/23172), [#23184](https://github.com/netdata/netdata/pull/23184), [#23185](https://github.com/netdata/netdata/pull/23185), [#23250](https://github.com/netdata/netdata/pull/23250), [@vkalintiris](https://github.com/vkalintiris))
+- Ağ Görüntüleyiciyi SMB verileriyle Windows bağlantılarına ve FreeBSD'ye genişletti, kendi kendini dinleyenler etrafında topolojiyi stabilize etti ve eBPF eklentisini ağ görüntüleyiciyle (ağ görüntüleyici, ebpf.plugin) entegre etti. ([#22253](https://github.com/netdata/netdata/pull/22253), [#22470](https://github.com/netdata/netdata/pull/22470), [#22585](https://github.com/netdata/netdata/pull/22585), [#22608](https://github.com/netdata/netdata/pull/22608), [#22632](https://github.com/netdata/netdata/pull/22632), [#22715](https://github.com/netdata/netdata/pull/22715), [@thiagoftsm](https://github.com/thiagoftsm), [@ktsaou](https://github.com/ktsaou))
+- HTTP, DynCfg ve gizli depo yapılandırmaları (go.d) için operasyonel testlerle birlikte HTTP hizmeti keşfi ve tek örnekli toplayıcı çerçeve desteği eklendi. ([#22256](https://github.com/netdata/netdata/pull/22256), [#22752](https://github.com/netdata/netdata/pull/22752), [#23317](https://github.com/netdata/netdata/pull/23317), [#23324](https://github.com/netdata/netdata/pull/23324), [#23327](https://github.com/netdata/netdata/pull/23327), [#23333](https://github.com/netdata/netdata/pull/23333), [#23349](https://github.com/netdata/netdata/pull/23349), [@ilyam8](https://github.com/ilyam8))
+- Aralık ısı haritaları, grafik serisi toplama, değiştirilebilir grafik etiketleri, isteğe bağlı örnek etiketleri ve otomatik oluşturulan grafik bağlamları için `context_namespace` desteği olarak grafiklenen histogram paketleri eklendi; çalışma zamanı metrik türlerinden (go.d/chartengine) etiketlenmemiş katkıda bulunanların kesişimi ve algoritma çözünürlüğü düzeltildi. ([#22642](https://github.com/netdata/netdata/pull/22642), [#23013](https://github.com/netdata/netdata/pull/23013), [#23087](https://github.com/netdata/netdata/pull/23087), [#23341](https://github.com/netdata/netdata/pull/23341), [#23414](https://github.com/netdata/netdata/pull/23414), [#23424](https://github.com/netdata/netdata/pull/23424), [#23425](https://github.com/netdata/netdata/pull/23425), [@ilyam8](https://github.com/ilyam8), [@ktsaou](https://github.com/ktsaou))
+- vSphere toplayıcı, çerçeve v2'ye taşındı ve topoloji yer paylaşımı yardımcılarıyla (go.d/vsphere) kapsamı genişletildi. ([#22458](https://github.com/netdata/netdata/pull/22458), [#22625](https://github.com/netdata/netdata/pull/22625), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- MSSQL toplayıcıya (go.d/mssql) SQL Agent iş yürütme ölçümleri ve işlem günlüğü izleme eklendi. ([#22319](https://github.com/netdata/netdata/pull/22319), [#22730](https://github.com/netdata/netdata/pull/22730), [@ilyam8](https://github.com/ilyam8))
+- URI ile ayrılmış karakterleri (go.d) içeren kimlik bilgileri için gizli referansları yüzde olarak kodlamak üzere isteğe bağlı bir `urienc` değiştiricisi eklendi. ([#22750](https://github.com/netdata/netdata/pull/22750), [@ilyam8](https://github.com/ilyam8))
+- Azure Monitor iş yükleri için vnode kapsamlı ölçümler eklendi (go.d/azure_monitor). ([#22402](https://github.com/netdata/netdata/pull/22402), [@ilyam8](https://github.com/ilyam8))
+- Windows'ta perflib yeniden çalışıldı ve iyileştirildi ve eksik bellek ölçümleri ve yol çevirisi (windows.plugin) eklendi. ([#22164](https://github.com/netdata/netdata/pull/22164), [#22194](https://github.com/netdata/netdata/pull/22194), [#23189](https://github.com/netdata/netdata/pull/23189), [#23205](https://github.com/netdata/netdata/pull/23205), [@thiagoftsm](https://github.com/thiagoftsm))
+- cgroups-eBPF paylaşılan bellek aktarımını netipc IPC ile değiştirdi ve cgroup-name Go yardımcısını (cgroups.plugin, ebpf.plugin) ekledi. ([#22221](https://github.com/netdata/netdata/pull/22221), [#22685](https://github.com/netdata/netdata/pull/22685), [@ktsaou](https://github.com/ktsaou))
+- Stok uyarısı geçersiz kılmaları yeniden başlatmaya gerek kalmadan kaldırılabilir hale getirildi (dyncfg/sağlık). ([#22511](https://github.com/netdata/netdata/pull/22511), [@stelfrag](https://github.com/stelfrag))
+- Plugins.d'ye (plugins.d) bir `FUNCTION_DEL` protokol komutu eklendi. ([#21685](https://github.com/netdata/netdata/pull/21685), [@ktsaou](https://github.com/ktsaou))
+- NetFlow ve systemd günlüğü (netflow.plugin, systemd-journal.plugin) için çevrimdışı İşlev test modları eklendi. ([#22638](https://github.com/netdata/netdata/pull/22638), [@ktsaou](https://github.com/ktsaou))
+- Örnek işlev kullanılabilirliği uzlaştırıldı ve kullanılamayan paylaşılan işlevler geri çekildi, böylece kontrol paneli artık çalıştırılamayan işlevler sunmuyor (go.d). ([#22870](https://github.com/netdata/netdata/pull/22870), [#22871](https://github.com/netdata/netdata/pull/22871), [#22853](https://github.com/netdata/netdata/pull/22853), [@ilyam8](https://github.com/ilyam8))
+- Toplayıcı dyncfg komutlarını anahtar başına şeritlerde eşzamanlı olarak çalıştırdı ve jobmgr dyncfg etki alanlarını talep edilen bir yürütücüye taşıyarak yapılandırma gecikmesini azalttı (go.d). ([#22964](https://github.com/netdata/netdata/pull/22964), [#22966](https://github.com/netdata/netdata/pull/22966), [#23299](https://github.com/netdata/netdata/pull/23299), [@ilyam8](https://github.com/ilyam8))
+- Entegrasyonlar (entegrasyonlar) için bir toplayıcı sınıflandırma çerçevesi POC eklendi. ([#22489](https://github.com/netdata/netdata/pull/22489), [@ilyam8](https://github.com/ilyam8))
+&lt;/detaylar&gt;
+&lt;ayrıntılar açık&gt;
+&lt;summary&gt;&lt;b&gt;Hata Düzeltmeleri&lt;/b&gt;&lt;/summary&gt;
+- SNMP topolojisi ters DNS ısınması, indeksten türetilmiş uç noktalar, cihaz etiketlerinde anlık görüntü veri yarışı, yetenek aktörü tipinin korunması ve LLDP/FDB/STP (go.d/snmp_topology) aracılığıyla Netgear anahtar topolojisi keşfi düzeltildi. ([#22366](https://github.com/netdata/netdata/pull/22366), [#22371](https://github.com/netdata/netdata/pull/22371), [#22714](https://github.com/netdata/netdata/pull/22714), [#22826](https://github.com/netdata/netdata/pull/22826), [#22839](https://github.com/netdata/netdata/pull/22839), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Topoloji (topoloji) için akış topolojisi grafik çıktısı ve ad alanına bağlı grup araması düzeltildi. ([#22432](https://github.com/netdata/netdata/pull/22432), [#22727](https://github.com/netdata/netdata/pull/22727), [@ktsaou](https://github.com/ktsaou))
+- Jobmgr yaşam döngüsü ve konfigürasyon mutabakatı, etkinleştirme öncesi emeklilik yarışları ve durdurma-reddetme sınıflandırması düzeltildi (go.d/jobmgr). ([#23238](https://github.com/netdata/netdata/pull/23238), [#23279](https://github.com/netdata/netdata/pull/23279), [#23362](https://github.com/netdata/netdata/pull/23362), [@ilyam8](https://github.com/ilyam8))
+- CloudWatch toplayıcının dyncfg kullanıcı arayüzünden (go.d/cloudwatch) yapılandırılamaması düzeltildi. ([#23314](https://github.com/netdata/netdata/pull/23314), [@ilyam8](https://github.com/ilyam8))
+- `arubaWiredTempSensorTemperature` için bir ölçek faktörü ve geçersiz isteğe bağlı yazılan satır değerlerine (go.d/snmp) yönelik tolerans düzeltildi. ([#22846](https://github.com/netdata/netdata/pull/22846), [#23376](https://github.com/netdata/netdata/pull/23376), [@ilyam8](https://github.com/ilyam8))
+- macOS `disk.util` yüzde ölçeklendirmesi düzeltildi ve macOS zombileri (macos.plugin, apps.plugin) için her döngüde bir hatanın günlüğe kaydedilmesi durduruldu. ([#23292](https://github.com/netdata/netdata/pull/23292), [#23297](https://github.com/netdata/netdata/pull/23297), [@ktsaou](https://github.com/ktsaou), [@vkalintiris](https://github.com/vkalintiris))
+- MacOS NVMe SMART koleksiyonu düzeltildi: IOKit nesne yaşam döngüsü düzeltildi, böylece arayüzler ve kayıt defteri girişleri her yolda serbest bırakıldı, cihaz okumadan önce keşif sınırlandı, budama sonrasında yedek cihazlara izin verildi, bir sökme hatasından önce toplanan örnekler tutuldu ve amaca yönelik oluşturulmuş bir doğrulayıcı aracılığıyla `smartctl`'nin `ndsudo` aracılığıyla ihtiyaç duyduğu `IOService:/` cihaz yollarına izin verildi. `ndsudo` artık yerel macOS yapılarıyla da yükleniyor; dolayısıyla SMART koleksiyonu, Go ve komut dosyası eklentileri (macos.plugin, daemon) devre dışı bırakıldığında çalışır. ([#23445](https://github.com/netdata/netdata/pull/23445), [#23447](https://github.com/netdata/netdata/pull/23447), [@ktsaou](https://github.com/ktsaou))
+- Cato toplayıcı, Cato SDK v0.3.2 anlık görüntülerini (go.d/cato_networks) destekleyecek şekilde düzeltildi. ([#23280](https://github.com/netdata/netdata/pull/23280), [@ilyam8](https://github.com/ilyam8))
+- 400 (go.d/functions) döndürmek yerine sıkıştırılan limitin üzerindeki fonksiyon zaman aşımları düzeltildi. ([#23258](https://github.com/netdata/netdata/pull/23258), [@ilyam8](https://github.com/ilyam8))
+- Eklentilerin ayrılmış dyncfg işlevlerinin (plugins.d) üzerine yazması engellendi. ([#23224](https://github.com/netdata/netdata/pull/23224), [@stelfrag](https://github.com/stelfrag))
+- Birleştirilmiş histogram kova boyutu adları (go.d). ([#23021](https://github.com/netdata/netdata/pull/23021), [@ilyam8](https://github.com/ilyam8))
+- DBEngine saklama muhasebesi yetersizliği düzeltildi (netflow.plugin). ([#22914](https://github.com/netdata/netdata/pull/22914), [@ktsaou](https://github.com/ktsaou))
+- Debugfs denetim yeteneği hizmet sınırı düzeltildi (debugfs.plugin). ([#22831](https://github.com/netdata/netdata/pull/22831), [@ktsaou](https://github.com/ktsaou))
+- Statik günlük özelliği filtreleri ve günlük dosyası erişim hatasının işlenmesi ve doğrulanması düzeltildi (systemd-journal.plugin). ([#22310](https://github.com/netdata/netdata/pull/22310), [#22456](https://github.com/netdata/netdata/pull/22456), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou))
+- Günlük indeksinden `ND_REMAPPING` defter tutma girişleri hariç tutuldu, otel günlükleri indekslenirken `ValueGuardInUse`'den kaçınıldı ve zorunlu günlük dizini yolları (dergi-indeks, günlük-günlük-yazar). ([#22513](https://github.com/netdata/netdata/pull/22513), [#22621](https://github.com/netdata/netdata/pull/22621), [#22771](https://github.com/netdata/netdata/pull/22771), [@vkalintiris](https://github.com/vkalintiris))
+- eBPF ve cgroup kapatma işlemleri, çıkış yolları ve günlük mesajları (ebpf.plugin, cgroups.plugin) düzeltildi. ([#22242](https://github.com/netdata/netdata/pull/22242), [#22414](https://github.com/netdata/netdata/pull/22414), [#22574](https://github.com/netdata/netdata/pull/22574), [@stelfrag](https://github.com/stelfrag), [@Copilot](https://github.com/Copilot), [@thiagoftsm](https://github.com/thiagoftsm))
+- Grup adı zaman aşımı ortamı yarışı (cgroups.plugin) düzeltildi. ([#23156](https://github.com/netdata/netdata/pull/23156), [@ktsaou](https://github.com/ktsaou))
+- Diskspace eklentisindeki (diskspace.plugin) ZFS hataları düzeltildi. ([#22188](https://github.com/netdata/netdata/pull/22188), [@thiagoftsm](https://github.com/thiagoftsm))
+- Sabit sürücü olmayan girişlerin fiziksel diskler olarak ayrıştırılması düzeltildi (go.d/adaptecraid). ([#22355](https://github.com/netdata/netdata/pull/22355), [@ilyam8](https://github.com/ilyam8))
+- Boşluk içeren SSID'lerin (go.d/ap) işlenmesi düzeltildi. ([#22472](https://github.com/netdata/netdata/pull/22472), [@Copilot](https://github.com/Copilot))
+- `/proc/interrupts` ad ayrıştırma (proc.plugin) düzeltildi. ([#22556](https://github.com/netdata/netdata/pull/22556), [@Kelpy2004](https://github.com/Kelpy2004))
+- Çoğaltma yuvası dosyaları (go.d/postgres) için `pg_ls_dir` yürütme ayrıcalığına izin verildi. ([#22488](https://github.com/netdata/netdata/pull/22488), [@lavr](https://github.com/lavr))
+- PEM kod çözme hatasıyla ilgili yanıltıcı hata mesajı düzeltildi (go.d/x509check). ([#23134](https://github.com/netdata/netdata/pull/23134), [@wangtsingx](https://github.com/wangtsingx))
+- FreeBSD'deki (freebsd.plugin) ajan derlemesi düzeltildi. ([#23221](https://github.com/netdata/netdata/pull/23221), [@stelfrag](https://github.com/stelfrag))
+- Systemd günlük eklentisi OTEL günlük dizini keşfi düzeltildi, ardından otel eklentisi bu yola (systemd-journal.plugin) sahip olduğundan OTEL günlük keşfini tamamen kaldırdı. ([#22569](https://github.com/netdata/netdata/pull/22569), [#22572](https://github.com/netdata/netdata/pull/22572), [@stelfrag](https://github.com/stelfrag))
+- Ayrıca 2.10.x yama satırında düzeltildi ve buraya dahil edildi: Sürücü 580 XML değişkeniyle `nvidia_smi` sıcaklık ve güç toplama, macOS `mach_smi` yığın arabellek taşması, yeni `nfds` izlemeyle `apps.plugin` dosya tanımlayıcı hesaplaması, FreeBSD sayaç boyutu uyumsuzlukları ve `freebsd_ipfw`/tek tek talep etme, `freeipmi.plugin` gözlemcisi düşük çalışma süresinde yetersiz akış, sorgulardan sonra `systemd-journal.plugin` bellek tutma, eBPF PID muhasebesi paylaşılan bellek havuzu sızıntısı ve %100 CPU dönüşü, eBPF FD PID harita yinelemesi, eklenti temizleme yarışı ve yuva sınırları kontrolü, disk alanı bağlama noktası başlatma, SNMP `snmpEngineTime` çalışma süresi kaynağı ve `MaxOIDs` varsayılanı, dyncfg geçici 503'ler ve aktarma davranışı, `powerstore` `extra_details`, v2 günlük başlığı CRC okumadan önce sınırları dengeler ve `fail2ban` yuva yolu `ndsudo`'ye taşınır. ([#22179](https://github.com/netdata/netdata/pull/22179), [#22183](https://github.com/netdata/netdata/pull/22183), [#22201](https://github.com/netdata/netdata/pull/22201), [#22203](https://github.com/netdata/netdata/pull/22203), [#22207](https://github.com/netdata/netdata/pull/22207), [#22231](https://github.com/netdata/netdata/pull/22231), [#22232](https://github.com/netdata/netdata/pull/22232), [#22291](https://github.com/netdata/netdata/pull/22291), [#22298](https://github.com/netdata/netdata/pull/22298), [#22436](https://github.com/netdata/netdata/pull/22436), [#22447](https://github.com/netdata/netdata/pull/22447), [#22490](https://github.com/netdata/netdata/pull/22490), [#22553](https://github.com/netdata/netdata/pull/22553), [#22598](https://github.com/netdata/netdata/pull/22598), [#22710](https://github.com/netdata/netdata/pull/22710), [#22666](https://github.com/netdata/netdata/pull/22666), [#22745](https://github.com/netdata/netdata/pull/22745), [#23044](https://github.com/netdata/netdata/pull/23044), [#23047](https://github.com/netdata/netdata/pull/23047), [#23089](https://github.com/netdata/netdata/pull/23089))
+&lt;/detaylar&gt;
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;Diğer&lt;/b&gt;&lt;/summary&gt;
+- go.d iş yöneticisini tek sahipli bir komut çekirdeği etrafında yeniden oluşturdu, planlamayı ve komutları bir yürütücü dikişi aracılığıyla yönlendirdi, toplayıcı blokaj çalışmasını denetlenen efektler olarak çalıştırdı, efekt yaşam döngüsü yönlendirmesini bir geçiş çekirdeğine taşıdı ve çalışma zamanı sınırlarında vnode anlık görüntülerini çekti (go.d/jobmgr). ([#22951](https://github.com/netdata/netdata/pull/22951), [#22952](https://github.com/netdata/netdata/pull/22952), [#22979](https://github.com/netdata/netdata/pull/22979), [#22986](https://github.com/netdata/netdata/pull/22986), [#22990](https://github.com/netdata/netdata/pull/22990), [#23203](https://github.com/netdata/netdata/pull/23203), [@ilyam8](https://github.com/ilyam8))
+- SNMP topolojisi toplayıcı yeniden yapılandırıldı: grafik modeli, şekil paketi, v1 oluşturucu, zenginleştirme ve İşlev paketleri çıkarıldı, dahili ayrıntılar yazıldı, V2 tek örneğine taşındı ve ölü kod yolları kaldırıldı (go.d/snmp_topology). ([#22611](https://github.com/netdata/netdata/pull/22611), [#22614](https://github.com/netdata/netdata/pull/22614), [#22753](https://github.com/netdata/netdata/pull/22753), [#22762](https://github.com/netdata/netdata/pull/22762), [#22773](https://github.com/netdata/netdata/pull/22773), [#22774](https://github.com/netdata/netdata/pull/22774), [#22775](https://github.com/netdata/netdata/pull/22775), [#22776](https://github.com/netdata/netdata/pull/22776), [#22791](https://github.com/netdata/netdata/pull/22791), [#22792](https://github.com/netdata/netdata/pull/22792), [#22795](https://github.com/netdata/netdata/pull/22795), [#22796](https://github.com/netdata/netdata/pull/22796), [#22797](https://github.com/netdata/netdata/pull/22797), [#22798](https://github.com/netdata/netdata/pull/22798), [#22801](https://github.com/netdata/netdata/pull/22801), [#22802](https://github.com/netdata/netdata/pull/22802), [#22803](https://github.com/netdata/netdata/pull/22803), [#22804](https://github.com/netdata/netdata/pull/22804), [#22806](https://github.com/netdata/netdata/pull/22806), [#22807](https://github.com/netdata/netdata/pull/22807), [#22827](https://github.com/netdata/netdata/pull/22827), [#22829](https://github.com/netdata/netdata/pull/22829), [#22832](https://github.com/netdata/netdata/pull/22832), [#22833](https://github.com/netdata/netdata/pull/22833), [#22834](https://github.com/netdata/netdata/pull/22834), [@ilyam8](https://github.com/ilyam8))
+- Sahiplik sınırlarını belirlemek için SNMP tuzak toplayıcı yeniden yapılandırıldı: alıcı, profil kataloğu, profil ölçüm çalışma zamanı ve çıktı arka uçları içselleştirildi, iş çalışma zamanı ve tuzak tekilleştirme/telemetrisi izole edildi ve profil yüzeyi azaltıldı (go.d/snmp_traps). ([#23358](https://github.com/netdata/netdata/pull/23358), [#23359](https://github.com/netdata/netdata/pull/23359), [#23360](https://github.com/netdata/netdata/pull/23360), [#23361](https://github.com/netdata/netdata/pull/23361), [#23363](https://github.com/netdata/netdata/pull/23363), [#23375](https://github.com/netdata/netdata/pull/23375), [#23377](https://github.com/netdata/netdata/pull/23377), [#23387](https://github.com/netdata/netdata/pull/23387), [#23389](https://github.com/netdata/netdata/pull/23389), [@ilyam8](https://github.com/ilyam8))
+- Metrik metrik katmanını işlemsel, sınırlı tanımlayıcı yaşam döngüsüyle yeniden işledi, kaynak düzenini sahipliğe göre böldü ve tekrarlanan çoklu kapsam düzleştirmeyi ortadan kaldırdı ve yapılandırılmış düzleştirme tahsislerini (go.d/metrix) yaptı. ([#23053](https://github.com/netdata/netdata/pull/23053), [#23075](https://github.com/netdata/netdata/pull/23075), [#23242](https://github.com/netdata/netdata/pull/23242), [#23278](https://github.com/netdata/netdata/pull/23278), [@ilyam8](https://github.com/ilyam8), [@ktsaou](https://github.com/ktsaou))
+- Go.d işlev bildirimi ve yayını yeniden düzenlendi: API bildirimi bölündü, `AgentWide`, `MethodScope` ile değiştirildi, iş yöneticisi aracılığıyla mutabakat sağlandı ve tek örnekli işlevler çalışma zamanı işine (go.d) bağlandı. ([#22767](https://github.com/netdata/netdata/pull/22767), [#22856](https://github.com/netdata/netdata/pull/22856), [#22857](https://github.com/netdata/netdata/pull/22857), [#22868](https://github.com/netdata/netdata/pull/22868), [#22869](https://github.com/netdata/netdata/pull/22869), [@ilyam8](https://github.com/ilyam8))
+- SNMP toplayıcıları arasında paylaşılan ters DNS ve SNMP durumu ve ping ve snmp toplayıcıları (go.d/snmp) arasında paylaşılan ping araştırması. ([#22189](https://github.com/netdata/netdata/pull/22189), [#22770](https://github.com/netdata/netdata/pull/22770), [#23385](https://github.com/netdata/netdata/pull/23385), [@ilyam8](https://github.com/ilyam8))
+- Grafik motorunda devre dışı bırakılan yaşam döngüsü üst sınırı çalışması atlandı (go.d/chartengine). ([#23282](https://github.com/netdata/netdata/pull/23282), [@ktsaou](https://github.com/ktsaou))
+- MongoDB Go sürücüsü v2'ye ve Docker API kullanımı Moby modüllerine (go.d/mongodb, go.d) taşındı. ([#22738](https://github.com/netdata/netdata/pull/22738), [#22742](https://github.com/netdata/netdata/pull/22742), [@ilyam8](https://github.com/ilyam8))
+- Satıcı tarafından sağlanan systemd günlüğü SDK, 0.7.8 aracılığıyla ve satıcı tarafından sağlanan NetIPC kitaplığı (netflow.plugin, libnetdata) güncellendi. ([#22649](https://github.com/netdata/netdata/pull/22649), [#22680](https://github.com/netdata/netdata/pull/22680), [#22713](https://github.com/netdata/netdata/pull/22713), [#22729](https://github.com/netdata/netdata/pull/22729), [#22731](https://github.com/netdata/netdata/pull/22731), [#22785](https://github.com/netdata/netdata/pull/22785), [#22859](https://github.com/netdata/netdata/pull/22859), [#22936](https://github.com/netdata/netdata/pull/22936), [#22993](https://github.com/netdata/netdata/pull/22993), [#23033](https://github.com/netdata/netdata/pull/23033), [#23093](https://github.com/netdata/netdata/pull/23093), [@ktsaou](https://github.com/ktsaou))
+- İş yöneticisi, dyncfg, SNMP topoloji senaryoları, Prometheus V1 uyumluluk bildirimleri, Azure Monitor şema davranışı ve grafik serileri (go.d) için test kapsamı eklendi. ([#22641](https://github.com/netdata/netdata/pull/22641), [#22794](https://github.com/netdata/netdata/pull/22794), [#22843](https://github.com/netdata/netdata/pull/22843), [#22851](https://github.com/netdata/netdata/pull/22851), [#22950](https://github.com/netdata/netdata/pull/22950), [#22991](https://github.com/netdata/netdata/pull/22991), [#23316](https://github.com/netdata/netdata/pull/23316), [#23319](https://github.com/netdata/netdata/pull/23319), [#23320](https://github.com/netdata/netdata/pull/23320), [#23328](https://github.com/netdata/netdata/pull/23328), [#23346](https://github.com/netdata/netdata/pull/23346), [@ilyam8](https://github.com/ilyam8))
+- Go `sensors` toplayıcı kaldırıldı, v2.2.0'den sonra yerini `debugfs.plugin`'deki (go.d/sensors) C libsensör modülü aldı. ([#23237](https://github.com/netdata/netdata/pull/23237), [@ilyam8](https://github.com/ilyam8))
+- Sonlu olmayan özet nicelik değerleri bir boşluk olarak işlendi ve şablon boyutlarının, seri metrik metasından (go.d/framework) değişkenlik göstermesine izin verildi. ([#22643](https://github.com/netdata/netdata/pull/22643), [#22681](https://github.com/netdata/netdata/pull/22681), [@ilyam8](https://github.com/ilyam8))
+- Vnode'ların dyncfg kullanılabilirliği ve etki alanı başına bölünmüş dyncfg iş adı doğrulaması (go.d) ayarlandı. ([#22247](https://github.com/netdata/netdata/pull/22247), [#22415](https://github.com/netdata/netdata/pull/22415), [@ilyam8](https://github.com/ilyam8), [@stelfrag](https://github.com/stelfrag))
+- Hizmet keşfinde (go.d/sd) hizmet kuralları açıklama konumu iyileştirildi. ([#22413](https://github.com/netdata/netdata/pull/22413), [@ilyam8](https://github.com/ilyam8))
+- `charttpl` `Group.Clone()` ve `Spec.MarshalTemplate()` (go.d) eklendi. ([#22882](https://github.com/netdata/netdata/pull/22882), [@ilyam8](https://github.com/ilyam8))
+- DBENGINE'de (dbengine) geliştirilmiş günlük dosyası işleme ve günlüğe kaydetme. ([#22152](https://github.com/netdata/netdata/pull/22152), [@stelfrag](https://github.com/stelfrag))
+- Sanal log fonksiyonlarının (systemd-journal.plugin) alt yapısı hazırlandı. ([#22584](https://github.com/netdata/netdata/pull/22584), [@ktsaou](https://github.com/ktsaou))
+&lt;/detaylar&gt;
+### Paketleme/Kurulum &lt;a id=&quot;v2110-contributions-packaging&quot;&gt;&lt;/a&gt;
+&lt;ayrıntılar açık&gt;
+&lt;summary&gt;&lt;b&gt;Tüm değişiklikler&lt;/b&gt;&lt;/summary&gt;
+- RPM paketi derlemeleri `netdata.spec.in`'den CPack'e geçirildi ve RPM paketleri CI'da (paketleme) CPack aracılığıyla oluşturuldu. ([#23194](https://github.com/netdata/netdata/pull/23194), [#23290](https://github.com/netdata/netdata/pull/23290), [@vkalintiris](https://github.com/vkalintiris))
+- Statik ve Docker yapılarında (derleme) netflow eklentisi ve scripts.d eklentisi etkinleştirildi. ([#22852](https://github.com/netdata/netdata/pull/22852), [#22892](https://github.com/netdata/netdata/pull/22892), [@ilyam8](https://github.com/ilyam8))
+- Satıcı tarafından sunulan SQLite birleşimini derleme zamanı oluşturmayla değiştirdi ve SQLite'ı 3.53.3'ye (derleme) yükseltti. ([#21779](https://github.com/netdata/netdata/pull/21779), [#23218](https://github.com/netdata/netdata/pull/23218), [@vkalintiris](https://github.com/vkalintiris), [@stelfrag](https://github.com/stelfrag))
+- Minimum Go sürümü 1.26.2'ye yükseltildi ve Go araç zinciri (derleme) güncellendi. ([#23204](https://github.com/netdata/netdata/pull/23204), [#23210](https://github.com/netdata/netdata/pull/23210), [#23215](https://github.com/netdata/netdata/pull/23215), [@ilyam8](https://github.com/ilyam8), [@thiagoftsm](https://github.com/thiagoftsm))
+- Rust çalışma alanı, MSRV 1.91, merkezi çalışma alanı bağımlılıkları ve tam hata ayıklama bilgisi (derleme) yerine satır tablolarını içeren 2024 sürümüne taşındı. ([#22907](https://github.com/netdata/netdata/pull/22907), [#23148](https://github.com/netdata/netdata/pull/23148), [@ilyam8](https://github.com/ilyam8), [@vkalintiris](https://github.com/vkalintiris))
+- go.d.plugin'den (build) bağımsız olarak nd-mcp oluşturmak için bir `ENABLE_ND_MCP` cmake bayrağı eklendi. ([#22313](https://github.com/netdata/netdata/pull/22313), [@Yardımcı Pilot](https://github.com/Copilot))
+- Oluşturucu çalışma zamanı durumunu gönderen statik paketler durduruldu, otel dizini sahipliği onarıldı ve statik yükseltmede (paketleme) eski otel-sinyal-görüntüleyici yapıları kaldırıldı. ([#23251](https://github.com/netdata/netdata/pull/23251), [#23440](https://github.com/netdata/netdata/pull/23440), [@vkalintiris](https://github.com/vkalintiris))
+- Fedora 42 ve openSUSE Leap 15.6, CI'dan ve paket yapılarından kaldırıldı ve CI, resmi olarak desteklenen Alpine sürümleriyle (CI) senkronize edildi. ([#22211](https://github.com/netdata/netdata/pull/22211), [#22239](https://github.com/netdata/netdata/pull/22239), [#22240](https://github.com/netdata/netdata/pull/22240), [@Ferroin](https://github.com/Ferroin))
+- RHEL 7'de EPEL doğru şekilde işlendi ve geçici dizinin `kickstart.sh`'de (paketleme) ayarlandığından emin olurken `PWD` korundu. ([#23222](https://github.com/netdata/netdata/pull/23222), [#23235](https://github.com/netdata/netdata/pull/23235), [@Ferroin](https://github.com/Ferroin))
+- Bazı RPM tabanlı sistemlerde onu sıraya koyacak (paketleme) bir dosya izleyici bulunmadığından, gerektiğinde `systemctl daemon-reload` RPM paketlerinden açıkça tetiklendi. ([#23300](https://github.com/netdata/netdata/pull/23300), [@Ferroin](https://github.com/Ferroin))
+- Sağlamlaştırılmış `kickstart.sh`: ayrıcalıklı bir bağlamda değerlendirilebilecek argümanlar artık mümkün olan yerlerde sıkı bir şekilde doğrulanıyor ve aksi takdirde temizleniyor; iddia edilen yapılandırma artık root olarak çalışırken kullanıcı girişinden yazılmıyor ve güvenli bir geçici dosya (paketleme) aracılığıyla yazılıyor. ([#23223](https://github.com/netdata/netdata/pull/23223), [@Ferroin](https://github.com/Ferroin))
+- Dosyaları getirirken kickstart betiğindeki hata işleme iyileştirildi ve kullandığı depo yapılandırma paketi sürümü (paketleme) geliştirildi. ([#22420](https://github.com/netdata/netdata/pull/22420), [#22424](https://github.com/netdata/netdata/pull/22424), [@Ferroin](https://github.com/Ferroin))
+- Kurulum (paketleme) sırasında uyarılar ve ölümcül hatalar daha görünür hale getirildi. ([#23252](https://github.com/netdata/netdata/pull/23252), [@Ferroin](https://github.com/Ferroin))
+- Windows paketi EULA'sının (ambalaj) Markdown kopyası eklendi. ([#22421](https://github.com/netdata/netdata/pull/22421), [@Ferroin](https://github.com/Ferroin))
+- Birlikte verilen statik kıvrılma 8.20.0 (derleme) olarak güncellendi. ([#22473](https://github.com/netdata/netdata/pull/22473), [@Yardımcı Pilot](https://github.com/Copilot))
+- Libnetdata bağımsız olarak bağlanabilir hale getirildi (libnetdata). ([#22528](https://github.com/netdata/netdata/pull/22528), [@vkalintiris](https://github.com/vkalintiris))
+- Artımlı yeniden oluşturma işlemlerini bozan IBM MQ FetchContent denetimi düzeltildi ve IBM MQ kitaplığının işlenmesi (derleme, CI) için çeşitli CI düzeltmeleri yapıldı. ([#22223](https://github.com/netdata/netdata/pull/22223), [#22491](https://github.com/netdata/netdata/pull/22491), [@ktsaou](https://github.com/ktsaou), [@Ferroin](https://github.com/Ferroin))
+- `python.d` DEB bağımlılığı yazım hatası ve yinelenen `ndsudo` girişi (paketleme) düzeltildi. ([#23289](https://github.com/netdata/netdata/pull/23289), [@Hashim1999164](https://github.com/Hashim1999164))
+- `NetdataYAML.cmake` derleme hatası (derleme) düzeltildi. ([#21295](https://github.com/netdata/netdata/pull/21295), [@kkzhsh](https://github.com/kkzhsh))
+- Oluşturucu aşamasında (paketleme) izin bitlerini ayarlayarak Docker görüntü boyutu azaltıldı. ([#21902](https://github.com/netdata/netdata/pull/21902), [@Func86](https://github.com/Func86))
+- `_have_rust` geçidindeki (paketleme) Rust makro adı düzeltildi. ([#22515](https://github.com/netdata/netdata/pull/22515), [@vkalintiris](https://github.com/vkalintiris))
+- `go.mod` ve `go.sum` paketleme iş akışından hariç tutuldu, zaten sıkıştırılmış dosyaların GHA yapıt yüklemeleri için sıkıştırma devre dışı bırakıldı, güncelleyiciyi CI kontrollerinde gerçekten güncelleme yapmaya zorladı ve bir `go fix` kontrolü artı topoloji motoru testlerini ve çeşitli CI güncellemelerini ve düzeltmelerini (CI) kapsayan yeniden işlenmiş bir SNMP fikstür iş akışı eklendi. ([#22172](https://github.com/netdata/netdata/pull/22172), [#22426](https://github.com/netdata/netdata/pull/22426), [#22427](https://github.com/netdata/netdata/pull/22427), [#22441](https://github.com/netdata/netdata/pull/22441), [#22661](https://github.com/netdata/netdata/pull/22661), [#22816](https://github.com/netdata/netdata/pull/22816), [#23272](https://github.com/netdata/netdata/pull/23272), [#23422](https://github.com/netdata/netdata/pull/23422), [@ilyam8](https://github.com/ilyam8), [@Ferroin](https://github.com/Ferroin), [@stelfrag](https://github.com/stelfrag))
+- CodeQL güvenliği genişletilmiş paketi etkinleştirildi, yoksayma yolları hizalandı ve derleme sonuçları CodeQL analizinden (CI) filtrelendi. ([#22245](https://github.com/netdata/netdata/pull/22245), [#23336](https://github.com/netdata/netdata/pull/23336), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+- Ayrıntıları ve başlangıç günlük mesajını (arka plan programı) oluşturmak için SQLite sürümü eklendi. ([#22208](https://github.com/netdata/netdata/pull/22208), [@stelfrag](https://github.com/stelfrag))
+- Ayrıca 2.10.x yama satırında düzeltildi ve buraya dahil edildi: Yalnızca hem belirteç hem de odalar sağlandığında talep edilen Windows MSI yükleyici sorunları, birden fazla sürümde Visual Studio araçlarının aranması, `netdata-updater` hata getirme işlemi ve `curl` çıkışının susturulması. ([#22422](https://github.com/netdata/netdata/pull/22422), [#22639](https://github.com/netdata/netdata/pull/22639), [#22723](https://github.com/netdata/netdata/pull/22723), [#22751](https://github.com/netdata/netdata/pull/22751), [#22754](https://github.com/netdata/netdata/pull/22754))
+&lt;/detaylar&gt;
+### Belgeler &lt;a id=&quot;v2110-contributions-documentation&quot;&gt;&lt;/a&gt;
+&lt;ayrıntılar açık&gt;
+&lt;summary&gt;&lt;b&gt;Tüm değişiklikler&lt;/b&gt;&lt;/summary&gt;
+- SNMP entegrasyon kataloğu, yetenek genel bakışları, Entegrasyonlar alt menüsü, ekran görüntüleri ve düzeltilmiş katalog marka simgeleri ve SNMP tuzağı kutucukları (belgeler/npm) içeren bir Ağ Performansı İzleme belgeleme bölümü eklendi. ([#22840](https://github.com/netdata/netdata/pull/22840), [#22854](https://github.com/netdata/netdata/pull/22854), [#22860](https://github.com/netdata/netdata/pull/22860), [#22863](https://github.com/netdata/netdata/pull/22863), [@ktsaou](https://github.com/ktsaou), [@shyamvalsan](https://github.com/shyamvalsan))
+- Ağ Akışları belgelerini entegrasyonlar, karşılaştırmalar ve içerik bölümleriyle yeniden yazdı, MDX dağıtım önizlemesini düzeltti ve bağımsız aracılar, Docker kurulumu ve paket bulunamayan sorun giderme işlemleri için Bulut kimlik doğrulama kapısını belgeledi. ([#22439](https://github.com/netdata/netdata/pull/22439), [#22445](https://github.com/netdata/netdata/pull/22445), [#22449](https://github.com/netdata/netdata/pull/22449), [#22454](https://github.com/netdata/netdata/pull/22454), [#22925](https://github.com/netdata/netdata/pull/22925), [#22960](https://github.com/netdata/netdata/pull/22960), [#22982](https://github.com/netdata/netdata/pull/22982), [#23208](https://github.com/netdata/netdata/pull/23208), [@ktsaou](https://github.com/ktsaou), [@nedi-app](https://github.com/apps/nedi-app))
+- Yapılandırma, kurulum, saha referansı, zenginleştirme, SIEM iletme, doğrulama ve veri kalitesini kapsayan SNMP tuzakları belgeleri ve ayrıca bir geliştirici mimarisi kılavuzu eklendi. ([#22702](https://github.com/netdata/netdata/pull/22702), [#23391](https://github.com/netdata/netdata/pull/23391), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Belgelenmiş MCP Bağlantıları, MCP client olarak Netdata Cloud, hesap URL alanı ve Claude Code tek satırlık kurulum. ([#22220](https://github.com/netdata/netdata/pull/22220), [#23049](https://github.com/netdata/netdata/pull/23049), [#23393](https://github.com/netdata/netdata/pull/23393), [@shyamvalsan](https://github.com/shyamvalsan), [@juacker](https://github.com/juacker))
+- CloudWatch entegrasyon sayfası ve profil formatı ile Prometheus profil formatı belgelendi. ([#23126](https://github.com/netdata/netdata/pull/23126), [#23248](https://github.com/netdata/netdata/pull/23248), [@ilyam8](https://github.com/ilyam8))
+- OTel günlük tutma ve depolama yapılandırma varsayılanlarını belgeledi ve OTLP alımını, metrik toplamayı, günlük toplamayı, günlükten metriğe dönüştürmeyi ve boru hattı dönüşümlerini ve ayrıca bir otel eklentisi referansını kapsayan yeni bir OpenTelemetry belge seti ekledi. ([#23165](https://github.com/netdata/netdata/pull/23165), [#23321](https://github.com/netdata/netdata/pull/23321), [@vkalintiris](https://github.com/vkalintiris), [@nedi-app](https://github.com/apps/nedi-app))
+- `cgroup.name` geçersiz kılma da dahil olmak üzere `cgroups.plugin` README'yi doğruluk açısından elden geçirdi ve Learn'de yayınladı. ([@nedi-app](https://github.com/apps/nedi-app))
+- Yapay zeka asistanı becerileri ve nasıl yapılırlar eklendi: `query-netdata`, `integrations`, `learn`, `agent-events` ve `mirror`, ayrıca kapsama/sonarqube/graphql denetim becerileri, statik ikili oluşturma becerisi, toplayıcı yazma becerisi ve beş yeni nasıl yapılır. ([#22296](https://github.com/netdata/netdata/pull/22296), [#22386](https://github.com/netdata/netdata/pull/22386), [#22423](https://github.com/netdata/netdata/pull/22423), [#22880](https://github.com/netdata/netdata/pull/22880), [#23245](https://github.com/netdata/netdata/pull/23245), [@ktsaou](https://github.com/ktsaou))
+- Bir go.d V1'den V2'ye eşlik bildirimi tarifi ve V2 toplayıcı modelleri, hizmet keşfi için meta veri odaklı bir dokümanlar ardışık düzeni eklendi ve elle yazılan go.d dokümanları 120 sütun halinde sarıldı. ([#22345](https://github.com/netdata/netdata/pull/22345), [#22600](https://github.com/netdata/netdata/pull/22600), [#22656](https://github.com/netdata/netdata/pull/22656), [#23249](https://github.com/netdata/netdata/pull/23249), [@ilyam8](https://github.com/ilyam8))
+- Netdata ve siber güvenlik belgesi eklendi ve Windows yükleyici ve eklenti belgeleri güncellendi. ([#22210](https://github.com/netdata/netdata/pull/22210), [@thiagoftsm](https://github.com/thiagoftsm))
+- Meta veri Learn bağlantıları, bozuk bağlantılar, Service Discovery Learn yönlendirmesi ve yinelenen Learn rotası ve entegrasyon adı çakışması düzeltildi. ([#22455](https://github.com/netdata/netdata/pull/22455), [#22889](https://github.com/netdata/netdata/pull/22889), [#22895](https://github.com/netdata/netdata/pull/22895), [#22898](https://github.com/netdata/netdata/pull/22898), [#23243](https://github.com/netdata/netdata/pull/23243), [@ilyam8](https://github.com/ilyam8), [@Ancairon](https://github.com/Ancairon))
+- Belgelerdeki yazım hataları düzeltildi. ([#22599](https://github.com/netdata/netdata/pull/22599), [@Zhao73](https://github.com/Zhao73))
+- Netdata Cloud'da (roller, alanlar ve odalar, faturalama, kimlik doğrulama ve MFA), sağlık ve uyarı (bildirim alanı referansı, anormallik bit uyarısı, CLEAR bildirimleri, stok uyarısı sorun giderme), akış ve merkezileştirme (Docker ana dağıtımları dahil), Windows, kurulum ve güncellemeler (macOS Homebrew dahil), StatsD, dışa aktarıcılar, grafikler ve grup bazında davranış, veritabanı saklama ve boyutlandırma ve sistem gereksinimleri genelinde yaklaşık 170 hedefli belge iyileştirmesi. ([@nedi-app](https://github.com/apps/nedi-app) ve diğerleri)
+&lt;/detaylar&gt;
+### Diğer Önemli Değişiklikler &lt;a id=&quot;v2110-contributions-other&quot;&gt;&lt;/a&gt;
+&lt;ayrıntılar açık&gt;
+&lt;summary&gt;&lt;b&gt;İyileştirmeler&lt;/b&gt;&lt;/summary&gt;
+- En üst N boyutlar için veri sorgularına bir `limit` parametresi ve toplayıcı-önbellek hızlı yoluna (api) sahip yeni bir `latest` zaman gruplaması eklendi. ([#23128](https://github.com/netdata/netdata/pull/23128), [#23257](https://github.com/netdata/netdata/pull/23257), [@ktsaou](https://github.com/ktsaou))
+- Özel bir MCP ACL eklendi ve MCP uç noktalarında taşıyıcı belirteç koruması uygulandı, anonim arayanlara sunulan meta veriler sınırlı ve işlev erişimi doğrulaması (MCP) için regresyon testleri eklendi. ([#21880](https://github.com/netdata/netdata/pull/21880), [#22891](https://github.com/netdata/netdata/pull/22891), [#23225](https://github.com/netdata/netdata/pull/23225), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+- WebSocket mesaj yönetimine (CWE-409) (web) bir dekompresyon bombası koruması eklendi. ([#22828](https://github.com/netdata/netdata/pull/22828), [@stelfrag](https://github.com/stelfrag))
+- `ndsudo`'ye bir ayrıcalık yükseltme kontrolü ve `proto_2_json`'ye bir JSON dönüşüm durumu kontrolü eklendi ve `local_listeners`'de `NETDATA_HOST_PREFIX` ve printf dizelerinde (arka plan programı) `%`'yi önlemek için formatı doğrulandı. ([#22667](https://github.com/netdata/netdata/pull/22667), [#22923](https://github.com/netdata/netdata/pull/22923), [#23342](https://github.com/netdata/netdata/pull/23342), [@stelfrag](https://github.com/stelfrag))
+- Temizlenmiş bir destek paketi (aletleme) üretmenin tek komutlu bir yolu olan `netdata-support-bundle` eklendi. ([#23157](https://github.com/netdata/netdata/pull/23157), [@shyamvalsan](https://github.com/shyamvalsan))
+- Aracı başlatma sırasında optimize edilmiş ana bilgisayar içeriği yüklemesi ve iyileştirilmiş ana bilgisayar yüklemesi, başlatma süresini kısaltır (dbengine, daemon). ([#22446](https://github.com/netdata/netdata/pull/22446), [#23116](https://github.com/netdata/netdata/pull/23116), [@stelfrag](https://github.com/stelfrag))
+- Optimize edilmiş sağlık DB aramaları (sağlık). ([#22246](https://github.com/netdata/netdata/pull/22246), [@stelfrag](https://github.com/stelfrag))
+- ML algılama döngüsündeki (ML) ana bilgisayarlar arasında onewayalloc alanı yeniden kullanıldı. ([#22250](https://github.com/netdata/netdata/pull/22250), [@stelfrag](https://github.com/stelfrag))
+- Ebeveynlere ilişkin çocuk başına akış grafikleri, ayrıca kilitsiz ana bilgisayar durumu ve her çocuk için katılma anahtarlarıyla (nabız, akış) alıcı bağlantı kesme teşhisi eklendi. ([#22769](https://github.com/netdata/netdata/pull/22769), [#22784](https://github.com/netdata/netdata/pull/22784), [@ktsaou](https://github.com/ktsaou))
+- Uçuş sırasındaki ACLK mesajlarını izlemek için bir grafik eklendi, isteğe bağlı olarak gelen MQTT arabelleği genişletildi ve bulut isteklerini (ACLK) işlerken bellek kopyaları azaltıldı. ([#22493](https://github.com/netdata/netdata/pull/22493), [#22757](https://github.com/netdata/netdata/pull/22757), [#22878](https://github.com/netdata/netdata/pull/22878), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou))
+- ACLK düğüm bildirimi işleme özelliğiyle işlev bildirimi oluşturma eklendi ve düğüm bildirimi teslim güvenilirliği ve ilerleme hızı iyileştirildi, böylece Netdata Cloud, tekrarlanan inceleme (arka plan programı, ACLK) olmadan bir düğümün hangi işlevleri açığa çıkardığını öğrenir. ([#23303](https://github.com/netdata/netdata/pull/23303), [#23438](https://github.com/netdata/netdata/pull/23438), [@stelfrag](https://github.com/stelfrag))
+- Netdata Cloud'a (arka plan programı) yayılan geçici düğüm işaretlemesi. ([#23259](https://github.com/netdata/netdata/pull/23259), [@ktsaou](https://github.com/ktsaou))
+- Çocuklardan ebeveyne ML eğitimli veriler, ML ana bilgisayarı ve grafik erişimi ve ML modeli silme sorgusu (ML) iyileştirildi. ([#22156](https://github.com/netdata/netdata/pull/22156), [#22530](https://github.com/netdata/netdata/pull/22530), [#22559](https://github.com/netdata/netdata/pull/22559), [#22763](https://github.com/netdata/netdata/pull/22763), [@stelfrag](https://github.com/stelfrag))
+- Ana bilgisayar veya grafik etiketleri değiştiğinde uyarı prototipleri yeniden uygulandı ve ana bilgisayar etiketi yeniden yüklendikten sonra eski etiketler kaldırıldı (sağlık). ([#22570](https://github.com/netdata/netdata/pull/22570), [#22571](https://github.com/netdata/netdata/pull/22571), [@stelfrag](https://github.com/stelfrag))
+- `UUIDMAP_PARTITIONS`'yi 32'ye (libnetdata) yükseltti. ([#22675](https://github.com/netdata/netdata/pull/22675), [@stelfrag](https://github.com/stelfrag))
+- Sorunsuz kapatma (arka plan programı) sırasında bekleyen ana bilgisayar meta verileri temizlendi. ([#23120](https://github.com/netdata/netdata/pull/23120), [@ktsaou](https://github.com/ktsaou))
+- Kaydedilen metrik tutma, ilk sayfası veri (dbengine) aldığında başlar. ([#23096](https://github.com/netdata/netdata/pull/23096), [@ktsaou](https://github.com/ktsaou))
+- Geliştirilmiş Windows uyumluluğu (windows.plugin). ([#21972](https://github.com/netdata/netdata/pull/21972), [@thiagoftsm](https://github.com/thiagoftsm))
+- ACLK bağlantısında (ACLK) gereken bağlam anlık görüntüleri iyileştirildi. ([#21904](https://github.com/netdata/netdata/pull/21904), [@stelfrag](https://github.com/stelfrag))
+&lt;/detaylar&gt;
+&lt;ayrıntılar açık&gt;
+&lt;summary&gt;&lt;b&gt;Hata Düzeltmeleri&lt;/b&gt;&lt;/summary&gt;
+- Önemlilik sınırlaması düzeltildi: çökmeler, varsayılan olarak yalnızca sonuç veri kümesini sınırlama, deterministik bağ bozma, karışık katlamalarda kısmi raporlama ve `jsonwrap` v2'de (api) katlama kesimini açığa çıkarma. ([#23108](https://github.com/netdata/netdata/pull/23108), [#23129](https://github.com/netdata/netdata/pull/23129), [#23131](https://github.com/netdata/netdata/pull/23131), [@ktsaou](https://github.com/ktsaou))
+- Grup bazında toplama doğruluğu düzeltildi: boyut filtresiyle ikinci gruplandırma düzeyinde yüzde, `sum`/`min`/`max`/`extremes` genelinde `view.dimensions.sts.avg` ve yüzde ve sıfır payda korumasıyla (api) satır başına anormallik oranı. ([#23035](https://github.com/netdata/netdata/pull/23035), [#23037](https://github.com/netdata/netdata/pull/23037), [#23097](https://github.com/netdata/netdata/pull/23097), [#23104](https://github.com/netdata/netdata/pull/23104), [@ktsaou](https://github.com/ktsaou))
+- Tam veriler üzerindeki yanlış KISMİ ek açıklamalar düzeltildi, ham kısmi kırpma meta verileri açığa çıktı ve pencere öncesi depolama noktası, katman sorgularının ilk kümesinden (api) hariç tutuldu. ([#22953](https://github.com/netdata/netdata/pull/22953), [#23114](https://github.com/netdata/netdata/pull/23114), [#23127](https://github.com/netdata/netdata/pull/23127), [@ktsaou](https://github.com/ktsaou))
+- Alt çözünürlüklü pencereler (dbengine) için sorgu katmanı seçimi düzeltildi. ([#22495](https://github.com/netdata/netdata/pull/22495), [@ktsaou](https://github.com/ktsaou))
+- `csvjsonarray` zaman damgaları her zaman sayısal hale getirildi ve v1 JSON formatlayıcılarında (api) boyut adları kaçışlı hale getirildi. ([#23117](https://github.com/netdata/netdata/pull/23117), [#23216](https://github.com/netdata/netdata/pull/23216), [@ktsaou](https://github.com/ktsaou))
+- `method=anomaly-rate`'nin her yolda (ağırlıklarda) anormallik biti seçeneğini göstermesi düzeltildi. ([#23212](https://github.com/netdata/netdata/pull/23212), [@ktsaou](https://github.com/ktsaou))
+- `time_t`'nin `long`'den daha geniş olduğu 32 bit platformlardaki günlüklerde yanlış zaman damgaları ve süreler üreten, akış alt sisteminde `%ld` ile `time_t` değerlerinin günlüğe kaydedilmesi düzeltildi; artık `PRId64`'yi açık `int64_t` yayınlarıyla (akış) kullanıyorlar. ([#23397](https://github.com/netdata/netdata/pull/23397), [@stelfrag](https://github.com/stelfrag))
+- Akış (vnode) sırasında yerel vnode'ların özel sahipliği sağlandı. ([#23388](https://github.com/netdata/netdata/pull/23388), [@stelfrag](https://github.com/stelfrag))
+- Dinleme biriktirme listesi düzeltildi ve ortaya çıkma sunucusu (arka plan programı) için bir biriktirme listesi dinleyici testi eklendi. ([#23380](https://github.com/netdata/netdata/pull/23380), [@stelfrag](https://github.com/stelfrag))
+- `nd-run`'nin kendi ortamını temizlemesi durduruldu ve `setenv`'deki (arka plan programı) macOS SIGSEGV düzeltildi. ([#23423](https://github.com/netdata/netdata/pull/23423), [@stelfrag](https://github.com/stelfrag))
+- RAM modunda ve tüm motorlarda grafik/boyut kaybındaki iki bellek sızıntısı ve RAM modunda (dbengine) meta veri temizleme düzeltildi. ([#23254](https://github.com/netdata/netdata/pull/23254), [#23256](https://github.com/netdata/netdata/pull/23256), [@stelfrag](https://github.com/stelfrag))
+- Alıcı patlamalarındaki (akış) `_is_parent` etiket güncellemesi düzeltildi. ([#22902](https://github.com/netdata/netdata/pull/22902), [@ktsaou](https://github.com/ktsaou))
+- Akış almanın çalışması (akış) için Windows'ta kanal yoklama yolundan soketlerin hariç tutulması düzeltildi. ([#22789](https://github.com/netdata/netdata/pull/22789), [@stelfrag](https://github.com/stelfrag))
+- `inet_diag` işleyicileri eksik olduğunda (ağ görüntüleyici) UDP soketinin geri dönüşü düzeltildi. ([#23091](https://github.com/netdata/netdata/pull/23091), [@ktsaou](https://github.com/ktsaou))
+- `url_percent_escape_decode`'de (libnetdata) sınır dışı okuma düzeltildi. ([#22965](https://github.com/netdata/netdata/pull/22965), [@jmestwa-coder](https://github.com/jmestwa-coder))
+- Arşivlenen boyutlar (sağlık) için artımlı boyutlarda `sum` ve artımlı boyutlarda `sum` sağlık araması düzeltildi. ([#22554](https://github.com/netdata/netdata/pull/22554), [#22580](https://github.com/netdata/netdata/pull/22580), [@Kelpy2004](https://github.com/Kelpy2004), [@stelfrag](https://github.com/stelfrag))
+- Anahtar/değer değişikliklerini ve kopya kaldırmayı (dbengine) işlemek için etiket taşıma mantığı düzeltildi. ([#22586](https://github.com/netdata/netdata/pull/22586), [@stelfrag](https://github.com/stelfrag))
+- `aclk_host_config` yayını (ACLK) için hafıza sıralaması düzeltildi. ([#22429](https://github.com/netdata/netdata/pull/22429), [@stelfrag](https://github.com/stelfrag))
+- Eski grafik temizliği sırasında ana bilgisayar durumunun durması önlendi ve ana bilgisayar başına yedek bir çoğaltma kapısı (dbengine) kaldırıldı. ([#22467](https://github.com/netdata/netdata/pull/22467), [#22539](https://github.com/netdata/netdata/pull/22539), [@stelfrag](https://github.com/stelfrag))
+- Bir akış bağlantısını (akış) kabul ederken eksik bir program adı olup olmadığı kontrol edildi. ([#22520](https://github.com/netdata/netdata/pull/22520), [@stelfrag](https://github.com/stelfrag))
+- MCP kapatma sırası ayarlandı ve yalnızca bildirim amaçlı MCP Akışı Yapılabilir HTTP POST'ları için gövde olmadan 202 döndürüldü ve başlıklarının CORS ön kontrolünde (MCP) kullanılmasına izin verildi. ([#22258](https://github.com/netdata/netdata/pull/22258), [#22452](https://github.com/netdata/netdata/pull/22452), [#22597](https://github.com/netdata/netdata/pull/22597), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou), [@Copilot](https://github.com/Copilot))
+- Metasync çalışanları tamamlandıktan (ML) sonra ML veritabanı kapatıldı. ([#22562](https://github.com/netdata/netdata/pull/22562), [@stelfrag](https://github.com/stelfrag))
+- SonarCloud güvenlik erişim noktaları ve grup ağı ad alanı yönetimi (arka plan programı) düzeltildi. ([#22460](https://github.com/netdata/netdata/pull/22460), [@ktsaou](https://github.com/ktsaou))
+- CVE-2026-33186 (derleme) için `google.golang.org/grpc`, 1.79.3'ye yükseltildi. ([d6fb820b](https://github.com/netdata/netdata/commit/d6fb820b52bb91790ef6c234baf1aea382a1ef86), OrbisAI Güvenliği)
+- Düzleştirme sırasında girişleri ikiye katlamaya zorlamadık ve bir yanıt yardım mesajı (otel.plugin) düzeltildi. ([#22418](https://github.com/netdata/netdata/pull/22418), [#22820](https://github.com/netdata/netdata/pull/22820), [@vkalintiris](https://github.com/vkalintiris))
+- Ayrıca 2.10.x yama satırında düzeltildi ve buraya dahil edildi: ACLK SIGABRT ve sınırsız CPU dönüşleri, yayınlama hatasında başlatılmamış `packet_id`, DBENGINE PGC yarışları ve bozuk dosya sağlamlaştırma, SQLite veri doğrulama, boyut oluşturma kilitlenmesi, vnode devralma çökmesi, akış alıcısının teslim edilen verileri atması, büyük boyutlu ZSTD çerçeveleri, çoğaltma sayacı sızıntısı, uyarı bildirimi bekleme sınırı, ML veritabanı bozulması korumalar, `/api/v3/settings` ACL, `csvjsonarray` geçersiz JSON, ARAL ve sözlük yarışları, ölümcül işleyici maskeleme düzeltmesi, `simple_pattern` boş arabellek koruması, Windows olay satırı oluşturma, Windows donanım algılama, SQLite UUID işleme ve hata raporlama ve kurtarılamayan yazma hatalarında veri dosyası döndürme. ([#22108](https://github.com/netdata/netdata/pull/22108), [#22212](https://github.com/netdata/netdata/pull/22212), [#22233](https://github.com/netdata/netdata/pull/22233), [#22294](https://github.com/netdata/netdata/pull/22294), [#22309](https://github.com/netdata/netdata/pull/22309), [#22324](https://github.com/netdata/netdata/pull/22324), [#22326](https://github.com/netdata/netdata/pull/22326), [#22367](https://github.com/netdata/netdata/pull/22367), [#22400](https://github.com/netdata/netdata/pull/22400), [#22417](https://github.com/netdata/netdata/pull/22417), [#22419](https://github.com/netdata/netdata/pull/22419), [#22428](https://github.com/netdata/netdata/pull/22428), [#22438](https://github.com/netdata/netdata/pull/22438), [#22448](https://github.com/netdata/netdata/pull/22448), [#22466](https://github.com/netdata/netdata/pull/22466), [#22478](https://github.com/netdata/netdata/pull/22478), [#22492](https://github.com/netdata/netdata/pull/22492), [#22504](https://github.com/netdata/netdata/pull/22504), [#22509](https://github.com/netdata/netdata/pull/22509), [#22514](https://github.com/netdata/netdata/pull/22514), [#22626](https://github.com/netdata/netdata/pull/22626), [#22671](https://github.com/netdata/netdata/pull/22671), [#22679](https://github.com/netdata/netdata/pull/22679), [#22688](https://github.com/netdata/netdata/pull/22688), [#22725](https://github.com/netdata/netdata/pull/22725), [#22756](https://github.com/netdata/netdata/pull/22756), [#22830](https://github.com/netdata/netdata/pull/22830), [#22835](https://github.com/netdata/netdata/pull/22835), [#22872](https://github.com/netdata/netdata/pull/22872), [#22879](https://github.com/netdata/netdata/pull/22879), [#22896](https://github.com/netdata/netdata/pull/22896), [#22942](https://github.com/netdata/netdata/pull/22942), [#23048](https://github.com/netdata/netdata/pull/23048), [#23056](https://github.com/netdata/netdata/pull/23056), [#23074](https://github.com/netdata/netdata/pull/23074), [#23115](https://github.com/netdata/netdata/pull/23115), [#23118](https://github.com/netdata/netdata/pull/23118))
+&lt;/detaylar&gt;
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;Diğer&lt;/b&gt;&lt;/summary&gt;
+- Veritabanı motoru, akış, ACLK, sistem durumu, makine öğrenimi ve libnet verileri genelinde 87 artımlı parçayı kapsayan, devam eden büyük bir kararlılık ve bellek güvenliği çalışması sağlandı. ([#22900](https://github.com/netdata/netdata/pull/22900)–[#23226](https://github.com/netdata/netdata/pull/23226), [@stelfrag](https://github.com/stelfrag))
+- 20 parça boyunca Coverity ve Sonar denetimlerinin yanı sıra ek Coverity ve Sonar temizlemeleri sırasında ortaya çıkan bellek güvenliği ve doğruluk hataları düzeltildi. ([#22266](https://github.com/netdata/netdata/pull/22266), [#22267](https://github.com/netdata/netdata/pull/22267), [#22268](https://github.com/netdata/netdata/pull/22268), [#22270](https://github.com/netdata/netdata/pull/22270), [#22279](https://github.com/netdata/netdata/pull/22279), [#22280](https://github.com/netdata/netdata/pull/22280), [#22281](https://github.com/netdata/netdata/pull/22281), [#22293](https://github.com/netdata/netdata/pull/22293), [#22329](https://github.com/netdata/netdata/pull/22329)–[#22340](https://github.com/netdata/netdata/pull/22340), [#22760](https://github.com/netdata/netdata/pull/22760), [#22835](https://github.com/netdata/netdata/pull/22835), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou))
+- C11+ uyumluluğu (derleme) için talep, arka plan programı, dbengine, sağlık, libnetdata, akış ve web genelinde değişken uzunluklu diziler kaldırıldı. ([#22114](https://github.com/netdata/netdata/pull/22114), [#22209](https://github.com/netdata/netdata/pull/22209), [#22218](https://github.com/netdata/netdata/pull/22218), [#22276](https://github.com/netdata/netdata/pull/22276), [@thiagoftsm](https://github.com/thiagoftsm))
+- `SPINLOCK_TRACKED`, edinme sitesi işlev adlarını satır içi olarak depolayacak şekilde yeniden düzenlendi ve rw-spinlock API (libnetdata) için deterministik birim testleri eklendi. ([#22659](https://github.com/netdata/netdata/pull/22659), [#22890](https://github.com/netdata/netdata/pull/22890), [@stelfrag](https://github.com/stelfrag))
+- Kullanımdan kaldırılan `bzero` ve `usleep`, taşınabilir sarmalayıcılarla (libnetdata) değiştirildi. ([#22566](https://github.com/netdata/netdata/pull/22566), [@stelfrag](https://github.com/stelfrag))
+- Sorgu motorunu daha küçük dosyalara (api) bölün. ([#22187](https://github.com/netdata/netdata/pull/22187), [@ktsaou](https://github.com/ktsaou))
+- Grafik/boyut/etiket temizleme işlevleri yeniden düzenlendi ve `NETDATA_ARAL_INTERNAL_CHECKS` etkinleştirildiğinde ARAL kodu temizlendi (dbengine, libnetdata). ([#22431](https://github.com/netdata/netdata/pull/22431), [#22435](https://github.com/netdata/netdata/pull/22435), [#22581](https://github.com/netdata/netdata/pull/22581), [@stelfrag](https://github.com/stelfrag))
+- Onay şemaları düzeltildi ve Buf v2 protokol düzenine (ACLK) uyarlandı. ([#22662](https://github.com/netdata/netdata/pull/22662), [@stelfrag](https://github.com/stelfrag))
+- ACLK bağlantı durumu için yedek durum mesajı kaldırıldı ve aktif içerik kontrol noktası günlükleri `NOTICE`'den `DEBUG`'ye (ACLK, dbengine) değiştirildi. ([#22758](https://github.com/netdata/netdata/pull/22758), [#23247](https://github.com/netdata/netdata/pull/23247), [@stelfrag](https://github.com/stelfrag))
+- `mcp-web-client` ve `mcp-test-client` ağaçtan (MCP) kaldırıldı. ([#22257](https://github.com/netdata/netdata/pull/22257), [@ktsaou](https://github.com/ktsaou))
+- Katkıda bulunanlar için bir Çalışma Bildirimi (SOW) sistemi eklendi, SOW'lar ve spesifikasyonlar her çalışma ağacı için kaynak bağlantısıyla yalnızca yerel hale getirildi, araçlar arası yapay zeka aracısı uyumluluğu için depo önyüklendi ve bir mühendislik görevi sorun şablonu eklendi. ([#22295](https://github.com/netdata/netdata/pull/22295), [#22363](https://github.com/netdata/netdata/pull/22363), [#22388](https://github.com/netdata/netdata/pull/22388), [#22606](https://github.com/netdata/netdata/pull/22606), [#22615](https://github.com/netdata/netdata/pull/22615), [#22630](https://github.com/netdata/netdata/pull/22630), [#22873](https://github.com/netdata/netdata/pull/22873), [#22899](https://github.com/netdata/netdata/pull/22899), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Çalışma zamanı ölçümleri kapatma testi stabilize edildi ve dinamik yapılandırma birim testi (testler) düzeltildi. ([#22169](https://github.com/netdata/netdata/pull/22169), [#22506](https://github.com/netdata/netdata/pull/22506), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+&lt;/detaylar&gt;
+## Kullanımdan kaldırma bildirimi &lt;a id=&quot;v2110-deprecation-notice&quot;&gt;&lt;/a&gt;
+### Bu sürümde değiştirildi
+- Prometheus toplayıcının `label_prefix` seçeneği kaldırıldı. Yeniyi kullan
+  [yeniden etiketleme motoru](https://learn.netdata.cloud/docs/collecting-metrics/prometheus-metric-relabeling)
+  bunun yerine. ([#22668](https://github.com/netdata/netdata/pull/22668))
+- Go `sensors` toplayıcı kaldırıldı. Linux donanım sensörleri C libsensors modülü tarafından toplanmıştır.
+  `debugfs.plugin`, v2.2.0'den bu yana olduğundan herhangi bir işlem yapılmasına gerek yoktur. ([#23237](https://github.com/netdata/netdata/pull/23237))
+- Fedora 42 ve openSUSE Leap 15.6, kullanım ömrü sona erdikten sonra artık üretilmiyor veya test edilmiyor.
+  ([#22239](https://github.com/netdata/netdata/pull/22239), [#22240](https://github.com/netdata/netdata/pull/22240))
+- `systemd-journal.plugin` artık OpenTelemetry günlüklerini bulmuyor; `otel-plugin` artık bu yolun sahibidir. OTEL günlükleri
+  daha önce olduğu gibi toplanmaya ve sorgulanmaya devam edeceğinden herhangi bir işlem yapılmasına gerek yoktur.
+  ([#22572](https://github.com/netdata/netdata/pull/22572))
+- Bu sürümden itibaren Netdata, RPM paketleri oluşturmak için CPack kullanmaya geçerek RPM'mizi getirdi.
+  Bir süredir DEB paketlerini nasıl ele aldığımıza uygun paket oluşturma. Bu yalnızca alakalı olmalıdır
+  Mevcut RPM paketleme kodumuzu kullanarak kendi Netdata RPM paketlerini oluşturan kişiler için. Eski RPM
+  paketleme kodu bu sürüm için tutuluyor, ancak bizim işletim sistemimiz için kullanılmıyor.
+---
+&gt; **Kaynak** [netveri/netveri](https://github.com/netdata/netdata) · `v2.11.0` · 2026-08-12 · [yukarı akış sürümü](https://github.com/netdata/netdata/releases/tag/v2.11.0)
+*İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/netdata/2.11.1"> <span class="k">← Sonraki</span> <span class="t">v2.11.1</span> </a> <a href="/releases/netdata/2.10.4"> <span class="k">Öncesi →</span> <span class="t">v2.10.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/netdata/netdata/releases/tag/v2.11.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span>netdata/netdata</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Öne Çıkanlar</a><a href="#" class>İçindekiler</a><a href="#" class>Sürüm Özeti &lt;a id=&quot;v2110-release-summary&quot;&gt;&lt;/a&gt;</a><a href="#" class>Sürümün Öne Çıkanları &lt;a id=&quot;v2110-release-highlights&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Ağ Monitörü Kontrol Paneli — Teknik Önizleme &lt;a id=&quot;v2110-highlight-network-monitor&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Ağ Akışları: NetFlow, IPFIX ve sFlow — Teknik Önizleme &lt;a id=&quot;v2110-highlight-network-flows&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Ağ Topolojisi ve Uygulama Bağımlılıkları — Teknik Önizleme &lt;a id=&quot;v2110-highlight-topology&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">SNMP Tuzak Dinleyicisi &lt;a id=&quot;v2110-highlight-snmp-traps&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Genişletilmiş SNMP Cihaz Kapsamı &lt;a id=&quot;v2110-highlight-snmp-coverage&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Günlükler: OpenTelemetry Beslemesi ve Birleşik Günlük Motoru &lt;a id=&quot;v2110-highlight-otel-logs&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">AWS CloudWatch Toplayıcı &lt;a id=&quot;v2110-highlight-cloudwatch&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Yeni Koleksiyoncular &lt;a id=&quot;v2110-highlight-new-collectors&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Uç Nokta İzleme: macOS, Windows, FreeBSD ve Linux &lt;a id=&quot;v2110-highlight-endpoints&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Prometheus Toplayıcının Yenilenmesi &lt;a id=&quot;v2110-highlight-prometheus&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Sorgu Motoru ve API &lt;a id=&quot;v2110-highlight-queries&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Cloud: Yapay Zeka Sorun Giderme ve MCP &lt;a id=&quot;v2110-highlight-cloud-ai&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Cloud: Uyarılar ve Bildirimler &lt;a id=&quot;v2110-highlight-cloud-alerts&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Bulutu: Filo Yönetimi ve Ölçeklendirme &lt;a id=&quot;v2110-highlight-cloud-nav&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Cloud: Kontrol Panelleri ve Grafikler &lt;a id=&quot;v2110-highlight-cloud-dashboards&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Güvenliği Güçlendirme &lt;a id=&quot;v2110-highlight-security&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">RHEL 7.x, CentOS 7.x ve Amazon Linux 2 için Tam Desteğin Sona Ermesi &lt;a id=&quot;v2110-highlight-rhel7-eol&quot;&gt;&lt;/a&gt;</a><a href="#" class>Teşekkür &lt;a id=&quot;v2110-acknowledgments&quot;&gt;&lt;/a&gt;</a><a href="#" class>Katkılar &lt;a id=&quot;v2110-contributions&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Koleksiyonerler &lt;a id=&quot;v2110-contributions-collectors&quot;&gt;&lt;/a&gt;</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/netdata/2.12.3"> <span class="v">v2.12.3</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/netdata/2.12.2"> <span class="v">v2.12.2</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/netdata/2.12.1"> <span class="v">v2.12.1</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/netdata/2.12.0"> <span class="v">v2.12.0</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/netdata/2.11.1"> <span class="v">v2.11.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/netdata/2.11.0" aria-current="true"> <span class="v">v2.11.0</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/releases/netdata/2.10.4"> <span class="v">v2.10.4</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/netdata/2.10.3"> <span class="v">v2.10.3</span> <span class="d">26-04-27</span> </a> </li> </ul> <a href="/tr/releases/netdata" class="mono rail-all"> View all 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

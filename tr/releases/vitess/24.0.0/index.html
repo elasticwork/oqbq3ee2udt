@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vitess v24.0.0 — STAGS NextStack</title><meta name="description" content="Major Changes · New Support · Window function pushdown for sharded keyspaces · View Routing Rules"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/vitess/24.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="vitess v24.0.0 — STAGS NextStack"><meta property="og:description" content="Major Changes · New Support · Window function pushdown for sharded keyspaces · View Routing Rules"><meta property="og:url" content="https://www.stags.cn/tr/releases/vitess/24.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/vitess/24.0.0/#article","headline":"vitess v24.0.0 release notes","datePublished":"2026-04-30","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/vitessio/vitess"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/vitess/24.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/vitess/vitess_v24.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/vitess/24.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/vitess/24.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/vitess/24.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/vitess/24.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/vitess/24.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/vitess/24.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/vitess/24.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/vitess/24.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/vitess/24.0.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/vitess/24.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/vitess/24.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/vitess/24.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/vitess/24.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/vitess/24.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/vitess/24.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/vitess/24.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/vitess/24.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/vitess/24.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/vitess/24.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/vitess/24.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/vitess/24.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/vitess/24.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/vitess/24.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/vitess/24.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/vitess/24.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/vitess/24.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/vitess/24.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/vitess/24.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/vitess/24.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/vitess/24.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/vitess/24.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/vitess/24.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/vitess/24.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/vitess">vitess</a> </nav> <h1 class="detail-title"> <span class="p">vitess</span> v24.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>3039 kelimeler · 14 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--major">ae</span> <span><span class="k">Yayınlandı</span>30 Nis 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/vitessio/vitess" target="_blank" rel="noopener"> <span class="k">Kaynak</span>vitessio/vitess </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/vitess/24.0.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/vitess/24.0.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>vites v24.0.0</h1>
+<h1>Vitess v24.0.0'nin piyasaya sürülmesi</h1>
+<h2>Özet</h2>
+<h3>İçindekiler</h3>
+<ul>
+<li><strong>[Büyük Değişiklikler](#büyük değişiklikler)</strong>
+<ul>
+<li><strong><a href="#yeni-destek">Yeni Destek</a></strong>
+<ul>
+<li><a href="#window-function-pushdown">Parçalanmış tuş alanları için pencere işlevi aşağı itilmesi</a></li>
+<li><a href="#view-routing-rules">Yönlendirme Kurallarını Görüntüle</a></li>
+<li><a href="#tablet-targeting">USE ifadesi aracılığıyla tablet hedefleme</a></li>
+<li><a href="#vtgate-binlog-dump">VTGate Binlog Akış Desteği</a></li>
+<li>[Yapılandırılmış günlük kaydı](#yapılandırılmış günlük kaydı)</li>
+</ul>
+</li>
+<li><strong>[Son Değişiklikler](#son değişiklikler)</strong>
+<ul>
+<li><a href="#vttablet-external-decompressor-manifest">Harici Sıkıştırıcı Artık Varsayılan Olarak Yedek MANIFEST'ten Okunmuyor</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>[Küçük Değişiklikler](#küçük değişiklikler)</strong>
+<ul>
+<li><strong><a href="#minor-changes-vreplication">VReplication</a></strong>
+<ul>
+<li><a href="#vreplication-shards-flag-start-stop">MoveTables/Reshard'ın başlatılması ve durdurulması için <code>--shards</code> bayrağı</a></li>
+<li><a href="#vreplication-tablet-error-retry">Tablete özgü hatalar için otomatik tablet yeniden denemesi</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-vtgate">VTGate</a></strong>
+<ul>
+<li><a href="#vtgate-removed-grpc-send-session-in-streaming"><code>--grpc-send-session-in-streaming</code> bayrağı kaldırıldı</a></li>
+<li><a href="#vtgate-new-default-legacy-replication-lag-algorithm"><code>--legacy-replication-lag-algorithm</code> bayrağı için yeni varsayılan</a></li>
+<li><a href="#vtgate-session-balancer-mode"><code>--vtgate-balancer-mode</code> bayrağı için yeni &quot;oturum&quot; modu</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-query-serving">Sorgu Sunumu</a></strong>
+<ul>
+<li><a href="#query-serving-json-extract-dynamic-args">JSON_EXTRACT artık dinamik yol bağımsız değişkenlerini destekliyor</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-vttablet">VTTablet</a></strong>
+<ul>
+<li><a href="#vttablet-init-tablet-type-lookup">Yeni Deneysel işaret <code>--init-tablet-type-lookup</code></a></li>
+<li><a href="#vttablet-querythrottler-metrics">QueryThrottler Gözlemlenebilirlik Metrikleri</a></li>
+<li><a href="#vttablet-querythrottler-config-watch">QueryThrottler Olay Odaklı Yapılandırma Güncellemeleri</a></li>
+<li><a href="#vttablet-conn-pool-waiter-cap">Bağlantı Havuzu Garson Şapkası</a></li>
+</ul>
+</li>
+<li><strong><a href="#k%C3%BC%C3%A7%C3%BCk-de%C4%9Fi%C5%9Fiklik-izleme">İzleme</a></strong>
+<ul>
+<li><a href="#tracing-opentelemetry">OpenTelemetry izleme desteği</a></li>
+<li><a href="#tracing-opentracing-deprecation">OpenTracing tabanlı izleme arka uçlarının kullanımdan kaldırılması</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-vtorc">VTOrc</a></strong>
+<ul>
+<li><a href="#vtorc-cell-flag">Yeni <code>--cell</code> Bayrağı</a></li>
+<li><a href="#vtorc-ordered-recovery-semi-sync">Sıralı Kurtarma Yürütme ve Yarı Senkronizasyon Kullanıma Alma</a></li>
+<li><a href="#vtorc-deprecated-metric-removed">Kullanımdan Kaldırılan VTOrc Metriği Kaldırıldı</a></li>
+<li><a href="#vtorc-snapshot-topology-deprecation">Anlık Görüntü Topolojisi özelliğinin kullanımdan kaldırılması</a></li>
+<li><a href="#vtorc-replication-analiz-api-removed">Kullanımdan Kaldırılan <code>/api/replication-analysis</code> Uç Nokta Kaldırıldı</a></li>
+</ul>
+</li>
+<li><strong><a href="#k%C3%BC%C3%A7%C3%BCk-de%C4%9Fi%C5%9Fiklikler-metrikler">Metrikler</a></strong>
+<ul>
+<li><a href="#metrics-extulated-go-runtime">Prometheus aracılığıyla Genişletilmiş Go Çalışma Zamanı Metrikleri</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-backup-restore">Yedekle ve Geri Yükle</a></strong>
+<ul>
+<li><a href="#mysql-clone-support">Çoğaltma Hazırlığı için MySQL CLONE Desteği</a></li>
+<li><a href="#restore-hook-backup-engine-env">Kancayı Geri Yükleme İyileştirmeleri</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2>&lt;a id=&quot;major-changes&quot;/&gt;Önemli Değişiklikler&lt;/a&gt;</h2>
+<h3>&lt;a id=&quot;new-support&quot;/&gt;Yeni Destek&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;window-function-pushdown&quot;/&gt;Parçalanmış anahtar alanları için pencere işlevi aşağı itilmesi&lt;/a&gt;</h4>
+<p>Bu sürüm, benzersiz bir vindex ile eşleşen bir sütun tarafından bölümlendiklerinde pencere işlevlerinin tek tek parçalara aktarılmasına olanak tanıyan bir optimizasyon sunar.
+Daha önce, tüm pencere işlevi sorguları tek parçalı yönlendirme gerektiriyordu ve bu da bunların parçalı tablolardaki uygulanabilirliğini sınırlıyordu. Bu değişiklikle birlikte, <code>PARTITION BY</code> yan tümcesinin benzersiz bir vindex ile hizalandığı sorgular artık her bir parçada aşağı itilebilir ve yürütülebilir.
+Örnekler ve daha fazla ayrıntı için <a href="https://vitess.io/docs/24.0/reference/compatibility/mysql-compatibility/#window-functions">belgelere</a> bakın.</p>
+<h4>&lt;a id=&quot;view-routing-rules&quot;/&gt;Yönlendirme Kurallarını Görüntüle&lt;/a&gt;</h4>
+<p>Vitess artık görünümler için yönlendirme kurallarını destekliyor ve <code>vtctldclient ApplyRoutingRules</code>'li tablolarla aynı şekilde uygulanabiliyor. Bir görünüm yönlendirme kuralı etkin olduğunda VTGate, bunun yerine hedef görünümün tanımını kullanmak için kaynak görünüme başvuran sorguları yeniden yazar. Örneğin, bu yönlendirme kuralı göz önüne alındığında:</p>
+<pre><code class="language-json">{
+  &quot;rules&quot;: [
+    {
+      &quot;from_table&quot;: &quot;source_ks.my_view&quot;,
+      &quot;to_tables&quot;: [&quot;target_ks.my_view&quot;]
+    }
+  ]
+}
+</code></pre>
+<p>Ve bu görünüm tanımı:</p>
+<pre><code class="language-sql">CREATE VIEW target_ks.my_view AS SELECT id, name FROM user;
+</code></pre>
+<p><code>SELECT * FROM source_ks.my_view</code> gibi bir sorgu dahili olarak şu şekilde yeniden yazılır:</p>
+<pre><code class="language-sql">SELECT * FROM (SELECT id, name FROM target_ks.user) AS my_view;
+</code></pre>
+<p>Görünüm yönlendirme kuralları, şema izleyicinin görünümleri izlemesini gerektirir; bu, VTGate'in <code>--enable-views</code> bayrağıyla ve VTTablet'in <code>--queryserver-enable-views</code> bayrağıyla başlatılması gerektiği anlamına gelir. Yönlendirme kuralının doğru çalışması için hedef görünümün belirtilen anahtar alanda mevcut olması gerekir. Daha fazla ayrıntı için <a href="https://vitess.io/docs/24.0/reference/features/schema-routing-rules/">Şema Yönlendirme Kuralları belgelerine</a> bakın.</p>
+<h4>&lt;a id=&quot;tablet-targeting&quot;/&gt;USE ifadesi aracılığıyla tablet hedefleme&lt;/a&gt;</h4>
+<p>VTGate artık genişletilmiş <code>USE</code> deyimi sözdizimini kullanarak sorguların takma adla belirli bir tablete yönlendirilmesini destekliyor:</p>
+<pre><code class="language-sql">USE keyspace:shard@tablet_type|tablet_alias;
+</code></pre>
+<p>Örneğin, belirli bir kopya tableti hedeflemek için:</p>
+<pre><code class="language-sql">USE commerce:-80@replica|zone1-0000000100;
+</code></pre>
+<p>Ayarlandıktan sonra oturumdaki sonraki tüm sorgular, standart bir <code>USE keyspace</code> veya <code>USE keyspace@tablet_type</code> ifadesiyle temizlenene kadar belirtilen tablete yönlendirilir. Bu, hata ayıklama, tablet başına izleme, önbellek ısıtma ve belirli bir tableti hedeflemenin gerekli olduğu diğer operasyonel görevler için kullanışlıdır.
+Not: Tablet hedeflemeyi kullanırken bir parça belirtilmelidir. Parça hedefleme gibi bu da vindex tabanlı yönlendirmeyi atlar; bu nedenle dikkatli kullanın.</p>
+<h4>&lt;a id=&quot;vtgate-binlog-dump&quot;/&gt;Binlog Akış Desteği&lt;/a&gt;</h4>
+<p>VTGate artık iki protokol aracılığıyla GTID tabanlı binlog akışını destekliyor:</p>
+<ul>
+<li><strong>MySQL protokolü</strong>: Client'ler standart MySQL <code>COM_BINLOG_DUMP_GTID</code> çoğaltma protokolü komutunu kullanarak bağlanabilir; özel VStream uyumlu bağdaştırıcılara veya doğrudan MySQL erişimine gerek yoktur.</li>
+<li><strong>gRPC</strong>: <code>vtgateservice</code>'deki yeni <code>BinlogDumpGTID</code> akış RPC'si, MySQL protokolü bağımlılığı olmadan özel client'ler için yerel gRPC erişimi sağlar.
+Not: Yalnızca GTID tabanlı akış desteklenir. Dosya/konum bazlı akış, <code>COM_BINLOG_DUMP</code> veya <code>COM_BINLOG_DUMP_GTID</code> aracılığıyla kullanılamaz ve bir hata döndürür.
+Bu özellik varsayılan olarak devre dışıdır. <code>--enable-binlog-dump</code> ile etkinleştirin.
+<strong>Yeni bayraklar:</strong></li>
+<li><code>--enable-binlog-dump</code>: Binlog dökümü desteğini etkinleştirir. Bu bayrak olmadan binlog dökümü istekleri bir hata döndürür.</li>
+<li><code>--binlog-dump-authorized-users</code>: Binlog dökümü işlemlerini yürütmeye yetkili kullanıcıların virgülle ayrılmış listesi veya tüm kullanıcılara izin vermek için <code>%</code>.
+<strong>Gereksinimler:</strong>
+Bir binlog dökümü bağlantısı başlatırken clients şunları belirtmelidir:</li>
+<li>Boş bir dosya adı</li>
+<li>4'lük bir dosya konumu (<code>filepos</code>)</li>
+<li>Bir GTID konumu
+gRPC client'ler için anahtar alanını, parçayı ve isteğe bağlı olarak tablet türünü veya tablet takma adını doğrudan <code>BinlogDumpGTIDRequest</code>'de belirtin.
+<strong>Sınırlamalar:</strong></li>
+<li>Her akış tek bir tablette çalışır; parçalar arasında veri toplama yoktur.</li>
+<li>Otomatik yük devretme yoktur; hedeflenen tablet kullanılamaz hale gelirse akış başarısız olur ve client'in farklı bir tablete yeniden bağlanması gerekir.</li>
+<li><code>MoveTables</code> veya <code>Reshard</code> işlemleriyle uyumlu değildir. Bu kullanım durumları için VStream API'yi kullanın.</li>
+</ul>
+<h4>&lt;a id=&quot;structured-logging&quot;/&gt;Yapılandırılmış günlük kaydı&lt;/a&gt;</h4>
+<p>Vitess artık varsayılan olarak yapılandırılmış JSON günlük kaydını kullanıyor. Günlük çıktısı stderr'e JSON olarak gönderilir. Minimum günlük düzeyini yapılandırmak için <code>--log-level</code>'yi (<code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>'den biri; varsayılan <code>info</code>) iletin. Otomatik renk algılamalı, insan tarafından okunabilen bir format için <code>--log-format=text</code>'yi iletin. Önceki <code>glog</code> arka ucuna geri dönmek için <code>--log-structured=false</code>'yi iletin.
+<code>glog</code>, v24 itibarıyla kullanımdan kaldırılmıştır ve v25'te kaldırılacaktır.</p>
+<h3>&lt;a id=&quot;breaking-changes&quot;/&gt;Son Değişiklikler&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;vttablet-external-decompressor-manifest&quot;/&gt;Harici Sıkıştırıcı Artık Varsayılan Olarak Yedek MANIFEST'ten Okunmuyor&lt;/a&gt;</h4>
+<p>Yedeklemenin <code>MANIFEST</code> dosyasında saklanan harici açma komutu artık geri yükleme sırasında varsayılan olarak kullanılmamaktadır. Daha önce <code>--external-decompressor</code> bayrağı sağlanmadığında VTTablet, <code>MANIFEST</code>'de belirtilen komuta geri dönüyordu. Bu bir güvenlik riski oluşturuyordu: Yedek depolama alanına yazma erişimi olan bir saldırgan, <code>MANIFEST</code>'yi tablette rastgele komutlar yürütecek şekilde değiştirebilir.
+V24'ten başlayarak, yeni <code>--external-decompressor-use-manifest</code> işaretini açıkça seçmediğiniz sürece <code>MANIFEST</code> tabanlı açıcı göz ardı edilir. Bu davranışa güveniyorsanız bayrağı VTTablet yapılandırmanıza ekleyin ancak güvenlik sonuçlarına dikkat edin.
+Ayrıntılar için bkz. <a href="https://github.com/vitessio/vitess/pull/19460">#19460</a>.</p>
+<h2>&lt;a id=&quot;minor-changes&quot;/&gt;Küçük Değişiklikler&lt;/a&gt;</h2>
+<h3>&lt;a id=&quot;minor-changes-vreplication&quot;/&gt;VReplication&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;vreplication-shards-flag-start-stop&quot;/&gt;MoveTables/Reshard başlatma ve durdurma için <code>--shards</code> işareti&lt;/a&gt;</h4>
+<p>MoveTables ve Reshard iş akışlarına yönelik <code>start</code> ve <code>stop</code> komutları artık <code>--shards</code> bayrağını destekleyerek kullanıcıların iş akışlarını tüm parçalar yerine belirli bir parça alt kümesinde başlatmasına veya durdurmasına olanak tanıyor.
+<strong>Örnek kullanım:</strong></p>
+<pre><code class="language-bash"># Start workflow on specific shards only
+vtctldclient MoveTables --target-keyspace customer --workflow commerce2customer start --shards=&quot;-80,80-&quot;
+
+# Stop workflow on specific shards only
+vtctldclient Reshard --target-keyspace customer --workflow cust2cust stop --shards=&quot;80-&quot;
+</code></pre>
+<h4>&lt;a id=&quot;vreplication-tablet-error-retry&quot;/&gt;Tablete özgü hatalar için tableti otomatik olarak yeniden deneme&lt;/a&gt;</h4>
+<p>VReplication iş akışları artık tablete özgü hatalarla karşılaştığında farklı tabletlerle otomatik olarak yeniden deneyecek. Daha önce, hücre tercihi olmayan iş akışları varsayılan olarak yerel hücreyi kullanıyordu ve başarısız olan aynı tableti süresiz olarak yeniden denemek zorunda kalabiliyordu.
+Bir tablet, ikili günlük temizleme (MySQL hatası 1236 veya 1789) veya GTID kümesi uyuşmazlıkları gibi hatalarla karşılaştığında, VReplication bu tableti bir yoksayma listesine ekler ve tüm hücrelerde diğer tabletleri dener. Eşleşen tüm tabletler denendikten sonra, yoksayma listesi temizlenir ve iş akışı sıfırdan yeniden denenir.
+Bu, özellikle yerel hücredeki bir tabletin gerekli ikili günlüklere sahip olamayabileceği ancak diğer hücrelerdeki tabletlerin hâlâ bunlara sahip olduğu çok hücreli dağıtımlarda kullanışlıdır.</p>
+<h3>&lt;a id=&quot;minor-changes-vtgate&quot;/&gt;VTGate&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;vtgate-removed-grpc-send-session-in-streaming&quot;/&gt;<code>--grpc-send-session-in-streaming</code> işareti kaldırıldı&lt;/a&gt;</h4>
+<p>VTGate bayrağı <code>--grpc-send-session-in-streaming</code> kaldırıldı. Bu işaret v22'de <a href="https://github.com/vitessio/vitess/pull/17907">#17907</a> aracılığıyla kullanımdan kaldırıldı ve varsayılan olarak <code>true</code> olarak ayarlandı.
+Oturum artık <code>StreamExecute</code> ve <code>StreamExecuteMulti</code> RPC'ler için akış yanıtında her zaman son paket olarak gönderiliyor. Bu davranış, akıştaki işlemleri desteklemek için gereklidir ve devre dışı bırakılamaz.
+<strong>Etki</strong>: <code>--grpc-send-session-in-streaming</code> bayrağının tüm kullanımını VTGate başlangıç ​​komut dosyaları veya yapılandırmasından kaldırın.</p>
+<h4>&lt;a id=&quot;vtgate-new-default-legacy-replication-lag-algorithm&quot;/&gt;<code>--legacy-replication-lag-algorithm</code> bayrağı için yeni varsayılan&lt;/a&gt;</h4>
+<p>VTGate bayrağı <code>--legacy-replication-lag-algorithm</code> artık varsayılan olarak <code>false</code>'ye ayarlanıyor ve varsayılan olarak çoğaltma gecikmesini işlemeye yönelik eski yaklaşımı devre dışı bırakıyor.
+Bunun yerine, tamamen düşük gecikmeye, yüksek gecikmeye ve minimum tablet sayısına dayalı, birçok üretim ortamında daha kararlı olduğu kanıtlanmış daha basit bir algoritma kullanılır. İki yaklaşımın ayrıntılı bir açıklaması <a href="https://github.com/vitessio/vitess/blob/main/go/vt/discovery/replicationlag.go#L125-L149">bu kod yorumunda açıklanmıştır</a>.
+V25'te bu bayrak kullanımdan kaldırılacak ve bir sonraki sürümde kaldırılacaktır. Bu arada eski davranış <code>--legacy-replication-lag-algorithm=true</code> ayarlanarak kullanılabilir. Bu kullanımdan kaldırma https://github.com/vitessio/vitess/issues/18914.'de izlenmektedir</p>
+<h4>&lt;a id=&quot;vtgate-session-balancer-mode&quot;/&gt;<code>--vtgate-balancer-mode</code> işareti için yeni &quot;oturum&quot; modu&lt;/a&gt;</h4>
+<p>VTGate bayrağı <code>--vtgate-balancer-mode</code> artık mevcut &quot;hücre&quot;, &quot;hücre tercihi&quot; ve &quot;rastgele&quot; modlara ek olarak yeni bir &quot;oturum&quot; modunu destekliyor. Oturum modu, oturum süresi boyunca her oturumu tutarlı bir şekilde aynı tablete yönlendirir.
+Oturum modunu etkinleştirmek için VTGate'i başlatırken bayrağı ayarlayın:</p>
+<pre><code>--vtgate-balancer-mode=session
+</code></pre>
+<h3>&lt;a id=&quot;minor-changes-query-serving&quot;/&gt;Sorgu Sunumu&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;query-serving-json-extract-dynamic-args&quot;/&gt;JSON_EXTRACT artık dinamik yol bağımsız değişkenlerini destekliyor&lt;/a&gt;</h4>
+<p><code>JSON_EXTRACT</code> işlevi artık bağlama değişkenleri veya diğer işlev çağrılarından elde edilen sonuçlar gibi dinamik yol bağımsız değişkenlerini destekliyor. Daha önce <code>JSON_EXTRACT</code>, yol bağımsız değişkenleri için yalnızca statik dize değişmezleriyle çalışıyordu.
+NULL işleme artık MySQL davranışıyla eşleşiyor. Belge veya yol bağımsız değişkeni NULL olduğunda işlev NULL değerini döndürür.
+Statik yol bağımsız değişkenleri, dinamik bağımsız değişkenlerle karıştırıldığında bile hala optimize edilir; böylece mevcut sorgularda herhangi bir performans gerilemesi görülmez.</p>
+<h3>&lt;a id=&quot;minor-changes-vttablet&quot;/&gt;VTTablet&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;vttablet-init-tablet-type-lookup&quot;/&gt;Yeni Deneysel işaret <code>--init-tablet-type-lookup</code>&lt;/a&gt;</h4>
+<p>VTTablet için yeni deneysel işaret <code>--init-tablet-type-lookup</code>, tabletlerin, her zaman statik <code>--init-tablet-type</code> değerini kullanmak yerine, mevcut topoloji kaydına bakarak yeniden başlatma sırasında otomatik olarak önceki tablet türlerini geri yüklemelerine olanak tanır.
+Etkinleştirildiğinde tablet, yeniden başlatma sırasında mevcut topoloji kaydından tablet türünü aramak için takma adını kullanır. Bu, tabletlerin manuel yeniden yapılandırmaya gerek kalmadan yeniden başlatmalarda değiştirilen rollerini (ör. RDONLY/DRAINED) korumalarına olanak tanır. Devre dışı bırakılırsa veya topoloji kaydı yoksa bunun yerine standart <code>--init-tablet-type</code> değeri kullanılacaktır.
+<strong>Not</strong>: Vitess Operatörü tarafından yönetilen dağıtımlar genellikle kapsül değişimlerinde topoda eşleşen tablet kayıtlarını tutmaz; dolayısıyla bu özelliğin bu ortamlarda daha sınırlı bir etkisi olacaktır.</p>
+<h4>&lt;a id=&quot;vttablet-querythrottler-metrics&quot;/&gt;QueryThrottler Gözlemlenebilirlik Metrikleri&lt;/a&gt;</h4>
+<p>VTTablet artık QueryThrottler davranışını izlemek için yeni ölçümler sunuyor.
+Dört yeni ölçüm eklendi:</p>
+<ul>
+<li><strong>QueryThrottlerRequests</strong>: Sorgu kısıtlayıcı tarafından değerlendirilen isteklerin toplam sayısı</li>
+<li><strong>QueryThrottlerThrottled</strong>: Kısıtlanan isteklerin sayısı</li>
+<li><strong>QueryThrottlerTotalLatencyNs</strong>: Değerlendirme, ölçüm kontrolleri ve diğer ek yükler de dahil olmak üzere her isteğin sorgu azaltmada harcadığı toplam süre (nanosaniye cinsinden)</li>
+<li><strong>QueryThrottlerEvaluateLatencyNs</strong>: Azaltma kararını vermek için geçen süre (nanosaniye cinsinden)
+Tüm metrikler <code>Strategy</code>, <code>Workload</code> ve <code>Priority</code> etiketlerini içerir. <code>QueryThrottlerThrottled</code> metriği, hangi metriğin azaltmayı tetiklediğini ve bunun deneme modunda meydana gelip gelmediğini belirlemek için <code>MetricName</code>, <code>MetricValue</code> ve <code>DryRun</code> için ek etiketlere sahiptir.
+Bu ölçümler, kısıtlama modellerinin izlenmesine, hangi iş yüklerinin kısıtlandığının belirlenmesine, performans ek yükünün ölçülmesine ve yapılandırma değişikliklerinden önce deneme modundaki davranışın doğrulanmasına yardımcı olur.</li>
+</ul>
+<h4>&lt;a id=&quot;vttablet-querythrottler-config-watch&quot;/&gt;QueryThrottler Olay Odaklı Yapılandırma Güncellemeleri&lt;/a&gt;</h4>
+<p>QueryThrottler yapılandırması artık topoloji sunucusu içindeki <code>SrvKeyspace</code> kaydına yayılır ve burada depolanır ve standart topoloji araçları kullanılarak yönetilir. Daha önce tabletlerde her 60 saniyede bir yapılandırma değişikliği sorgulanıyordu. Tabletler artık sorgu kısıtlama yapılandırması değiştiğinde güncellemeleri hemen almak için olay odaklı saatleri (<code>WatchSrvKeyspace</code>) kullanıyor. Bir anahtar alanındaki tüm tabletler, yapılandırma değişikliklerini hemen hemen aynı anda görür ve topoloji sunucusu değişiklikleri sürümlendirilir ve denetlenebilir.
+Bu değişiklik, önceki dosya tabanlı yapılandırma yükleyicisini, topolojide saklanan protobuf tanımlı bir yapılandırma yapısıyla değiştirir. Yeni yapılandırma, azaltmayı etkinleştirme/devre dışı bırakma, azaltma stratejisini seçme ve stratejiye özgü kuralları yapılandırmaya yönelik alanlar içerir.</p>
+<h4>&lt;a id=&quot;vttablet-conn-pool-waiter-cap&quot;/&gt;Tablet Bağlantılı Havuz Garson Kepi&lt;/a&gt;</h4>
+<p>VTTablet artık kullanıcıların bağlantı havuzundan bağlantı almayı bekleyen isteklerin sayısı için bir sınır belirlemesine olanak tanıyor.
+sorgu, akış ve işlem bağlantı havuzları. Sınırlar aşağıdaki işaretlerle belirlenir:</p>
+<ul>
+<li><code>--queryserver-config-query-pool-waiter-cap</code></li>
+<li><code>--queryserver-config-stream-pool-waiter-cap</code></li>
+<li><code>--queryserver-config-txpool-waiter-cap</code>
+Yukarıdakilerin hepsinin varsayılan değeri <code>0</code>'dir, yani sınır yoktur, böylece önceki sürümün davranışı korunur.</li>
+</ul>
+<h3>&lt;a id=&quot;minor-changes-tracing&quot;/&gt;İzleme&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;tracing-opentelemetry&quot;/&gt;OpenTelemetry izleme desteği&lt;/a&gt;</h4>
+<p>Vitess artık izleme arka ucu olarak <a href="https://opentelemetry.io/">OpenTelemetry</a>'yi destekliyor. Bunu kullanmak için herhangi bir Vitess ikili dosyasında <code>--tracer opentelemetry</code>'yi ayarlayın. İzler, aşağıdaki işaretlerle yapılandırılabilen OTLP/gRPC aracılığıyla dışa aktarılır:</p>
+<ul>
+<li><code>--otel-endpoint</code>: OpenTelemetry toplayıcı uç noktası. Boşsa <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> env var kullanılır; bu da ayarlanmazsa, OTel SDK varsayılan olarak <code>localhost:4317</code>'ye ayarlanır.</li>
+<li><code>--otel-insecure</code> (varsayılan <code>false</code>): toplayıcıya güvenli olmayan bağlantı kullanın.</li>
+<li><code>--tracing-sampling-rate</code> (varsayılan <code>0.1</code>): izler için örnekleme hızı (tüm izleme arka uçlarında paylaşılır).
+OTLP uyumlu herhangi bir arka uç (Jaeger v1.35+, Grafana Tempo, Datadog Agent, vb.) bu izleri alabilir.</li>
+</ul>
+<h4>&lt;a id=&quot;tracing-opentracing-deprecation&quot;/&gt;OpenTracing tabanlı izleme arka uçlarının kullanımdan kaldırılması&lt;/a&gt;</h4>
+<p>Aşağıdaki izleme arka uçları v24 itibarıyla kullanımdan kaldırılmıştır ve v25'te kaldırılacaktır:</p>
+<ul>
+<li><code>opentracing-jaeger</code> — Arşivlenen <a href="https://github.com/uber/jaeger-client-go">Jaeger client-go</a> kitaplığını kullanır. Jaeger projesi <a href="https://www.jaegertracing.io/docs/next-release/getting-started/#migrating-from-jaeger-clients-to-opentelemetry-sdk">OpenTelemetry'ye geçilmesini önerir</a>. Kullanıcılar, OTLP uyumlu bir Jaeger uç noktası (v1.35+) ile <code>--tracer opentelemetry</code>'ye geçiş yapmalıdır.</li>
+<li><code>opentracing-datadog</code> — <code>dd-trace-go</code>'deki OpenTracing köprüsünü kullanır. Kullanıcılar, Datadog Agent'ın OTLP besleme uç noktasıyla <code>--tracer opentelemetry</code>'ye geçiş yapmalıdır.
+<code>--tracer opentracing-jaeger</code> ve <code>--tracer opentracing-datadog</code> seçenekleri v24'te çalışmaya devam eder ancak başlangıçta bir kullanımdan kaldırma uyarısı günlüğe kaydeder. Aşağıdaki Jaeger'e özgü işaretler de kullanımdan kaldırıldı ve v25'te kaldırılacak:
+-<code>--jaeger-agent-host</code>
+-<code>--tracing-sampling-type</code>
+<strong>Geçiş</strong>: <code>--tracer opentracing-jaeger</code>'yi <code>--tracer opentelemetry</code> ile ve <code>--jaeger-agent-host host:port</code>'yi <code>--otel-endpoint host:4317</code> ile değiştirin. Jaeger dağıtımınızın OTLP'yi kabul ettiğinden emin olun (Jaeger v1.35+ varsayılan olarak 4317 numaralı bağlantı noktasını dinler).</li>
+</ul>
+<h3>&lt;a id=&quot;minor-changes-vtorc&quot;/&gt;VTOrc&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;vtorc-cell-flag&quot;/&gt;Yeni <code>--cell</code> Bayrağı&lt;/a&gt;</h4>
+<p>VTOrc artık VTOrc işleminin hangi Vitess hücresinde çalıştığını belirten bir <code>--cell</code> bayrağını desteklemektedir. Bayrak v24'te isteğe bağlıdır ancak VTGate'in <code>--cell</code> bayrağına benzer şekilde v25+'da gerekli olacaktır.
+Sağlandığında VTOrc, başlangıçta hücrenin topoloji hizmetinde var olduğunu doğrular. Bayrak olmadan VTOrc, v25+ bayrağı gereksinimiyle ilgili bir uyarıyı günlüğe kaydeder.
+Bu, VTOrc'un kurtarma eylemlerini gerçekleştirmeden önce başka bir hücreden tespit edilen sorunları doğrulamasını isteyebileceği gelecekte hücreler arası sorun doğrulamayı mümkün kılar. Bayrak şu anda doğrulanmıştır ancak henüz VTORc kurtarma mantığında kullanılmamaktadır.
+<strong>Not</strong>: VTOrc'u çok hücreli bir dağıtımda çalıştırıyorsanız v25 gereksinimine hazırlanmak için şimdi <code>--cell</code> işaretini kullanmaya başlayın.</p>
+<h4>&lt;a id=&quot;vtorc-ordered-recovery-semi-sync&quot;/&gt;Sıralı Kurtarma Yürütme ve Yarı Senkronizasyon Kullanıma Alma&lt;/a&gt;</h4>
+<p>VTOrc artık kurtarmaları tablet başına ayrı ayrı yürütmek yerine, tanımlı bir sıralamayla parça başına yürütüyor. Sıralama bağımlılıklarına sahip problemler (örneğin, yarı-senkron konfigürasyon) önce seri olarak yürütülürken, bağımsız problemler eş zamanlı olarak yürütülür. Bu, bağımlı kurtarmaların bir parça içinde doğru sırada gerçekleşmesini sağlar.
+Kullanıcıya yönelik ana iyileştirme, yarı senkronize kullanıma yöneliktir: VTOrc artık birincil kopyayı güncellemeden önce kopyaların yarı senkronizasyonun etkinleştirilmesini sağlıyor. Önceden, yeterli kopya hazır olmadan birincil üzerinde yarı senkronizasyonun etkinleştirilmesi, birincil kopyanın gönderilmeye hazır olmadığı yarı senkronizasyon bildirimlerini beklerken yazma işlemlerini durdurabiliyordu.
+Ayrıntılar için bkz. <a href="https://github.com/vitessio/vitess/pull/19427">#19427</a>.</p>
+<h4>&lt;a id=&quot;vtorc-deprecated-metric-removed&quot;/&gt;Kullanımdan Kaldırılan VTOrc Metriği Kaldırıldı&lt;/a&gt;</h4>
+<p><code>DiscoverInstanceTimings</code> metriği v24'te VTOrc'dan kaldırıldı. Bu metrik v23'te kullanımdan kaldırıldı.
+<strong>Geçiş</strong>: Bunun yerine, örnek keşif eylemleri (Arka Uç, Örnek, Diğer) için aynı zamanlama bilgilerini sağlayan <code>DiscoveryInstanceTimings</code>'yi kullanın.
+<strong>Etki</strong>: <code>DiscoverInstanceTimings</code> kullanan izleme kontrol panelleri veya uyarı sistemleri, <code>DiscoveryInstanceTimings</code> kullanacak şekilde güncellenmelidir.</p>
+<h4>&lt;a id=&quot;vtorc-snapshot-topology-deprecation&quot;/&gt;Anlık Görüntü Topolojisi özelliğinin kullanımdan kaldırılması&lt;/a&gt;</h4>
+<p><code>--snapshot-topology-interval</code>'nin sıfır dışında bir değere ayarlanmasıyla etkinleştirilen VTOrc'un Anlık Görüntü Topolojisi özelliği, v24 itibarıyla kullanımdan kaldırılmıştır ve mantığın v25'te kaldırılması planlanmaktadır.
+Bu özellik tarafından oluşturulan anlık görüntüleri okumaya yönelik olanakların bulunmaması, VTOrc'un arka ucunun bellek içi yapısıyla birleştiğinde, bu mantığın sınırlı kullanışlılığa sahip olduğu anlamına gelir. Bu kullanımdan kaldırma https://github.com/vitessio/vitess/issues/18691.'de ayrıntılı olarak açıklanmakta ve takip edilmektedir.
+<strong>Geçiş</strong>: v25'ten önceki VTOrc bayrağı <code>--snapshot-topology-interval</code>'yi kaldırın.
+<strong>Etki</strong>: VTOrc artık arka uç veritabanındaki topolojinin anlık görüntülerini oluşturamaz.</p>
+<h4>&lt;a id=&quot;vtorc-replication-analytics-api-removed&quot;/&gt;Kullanımdan Kaldırıldı <code>/api/replication-analysis</code> Uç Noktası Kaldırıldı&lt;/a&gt;</h4>
+<p><code>/api/replication-analysis</code> uç noktası v24'te VTOrc'tan kaldırıldı. Bunun yerine aynı işlevselliği sağlayan <code>/api/detection-analysis</code>'yi kullanın.
+<strong>Geçiş</strong>: <code>/api/replication-analysis</code>'yi çağıran tüm komut dosyalarını, izleme sistemlerini veya otomasyonu bunun yerine <code>/api/detection-analysis</code> kullanacak şekilde güncelleyin. Değiştirme uç noktası aynı sorgu parametrelerini (<code>keyspace</code>, <code>shard</code>) kabul eder ve aynı JSON yanıt biçimini döndürür.
+<strong>Etki</strong>: <code>/api/replication-analysis</code>'ye yapılan HTTP istekleri 404 Bulunamadı hatası döndürecektir.</p>
+<h3>&lt;a id=&quot;minor-changes-metrics&quot;/&gt;Metrikler&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;metrics-extulated-go-runtime&quot;/&gt;Prometheus aracılığıyla Genişletilmiş Go Çalışma Zamanı Metrikleri&lt;/a&gt;</h4>
+<p>Vitess artık Prometheus aracılığıyla Go çalışma zamanı ölçümlerinin tamamını sunuyor. Varsayılan Prometheus <code>GoCollector</code> yalnızca üç <code>runtime/metrics</code> (<code>/gc/gogc:percent</code>, <code>/gc/gomemlimit:bytes</code>, <code>/sched/gomaxprocs:threads</code>) artı eski <code>go_memstats_*</code> setini ortaya çıkarır. V24'ten başlayarak, tüm Vitess bileşenleri Go'nun <code>runtime/metrics</code> paketinden yaklaşık 150 ek ölçümü açığa çıkarıyor.
+<strong>Yeni metrikler şunları içerir:</strong></p>
+<ul>
+<li>Yığın tahsisi histogramları</li>
+<li>GC döngüsü histogramları sayar ve duraklatır</li>
+<li>Bellek sınıfı dökümleri</li>
+<li>Goroutine durum dökümleri</li>
+<li>Zamanlayıcı gecikme histogramları</li>
+<li>Sınıfa göre CPU zamanı dökümleri (kullanıcı, GC, temizleme, boşta)
+<code>compiler</code>, <code>GOARCH</code> ve <code>GOOS</code> etiketleriyle yeni bir <code>go_info_ext</code> göstergesi de eklenerek standart <code>go_info</code> ölçümünün ötesinde genişletilmiş yapı ortamı bilgileri sağlanır.
+<strong>Etkilenen bileşenler</strong>: vtgate, vttablet, vtctld, vtorc, vtbackup, mysqlctld
+<strong>Yapılandırma gerekmez</strong> — Prometheus arka ucunu kullanan tüm bileşenler için ölçümler <code>/metrics</code> uç noktasında otomatik olarak görünür.</li>
+</ul>
+<h3>&lt;a id=&quot;minor-changes-backup-restore&quot;/&gt;Yedekle ve Geri Yükle&lt;/a&gt;</h3>
+<h4>&lt;a id=&quot;mysql-clone-support&quot;/&gt;Çoğaltma Sağlama için MySQL CLONE Desteği&lt;/a&gt;</h4>
+<p>VTTablet ve VTBackup artık ağ üzerinden doğrudan bir donör tabletinden veri kopyalayarak yeni kopyalar hazırlamak için MySQL'nin yerel <a href="https://dev.mysql.com/doc/refman/en/clone-plugin.html">CLONE eklentisini</a> kullanmayı destekliyor. Fiziksel düzeyde veri kopyalama, özellikle büyük veri kümeleri için mantıksal yedekleme ve geri yüklemeden çok daha hızlıdır. MySQL 8.0.17+ ve yalnızca InnoDB tablolarını gerektirir.
+<strong>Yeni Bayraklar:</strong>
+| Bayrak | Açıklama |
+|------|-----------------|
+| <code>--mysql-clone-enabled</code> | MySQL CLONE eklentisini etkinleştirin ve MySQL başlatma sırasında klon kullanıcısını oluşturun. CLONE işlemlerine katılacak tüm tabletler için gereklidir. |
+| <code>--clone-from-primary</code> | Verileri yedekten geri yüklemek yerine parçanın birincil tabletinden kopyalayın. <code>--clone-from-tablet</code> ile karşılıklı olarak özel. |
+| <code>--clone-from-tablet</code> | Yedeklemeden geri yüklemek yerine belirli bir tabletteki verileri takma adla (ör. <code>zone1-123</code>) kopyalayın. <code>--clone-from-primary</code> ile karşılıklı olarak özel. |
+| <code>--restore-with-clone</code> | Yedeklemeden geri yüklemek yerine geri yükleme aşaması için MySQL CLONE kullanın. <code>--clone-from-primary</code> veya <code>--clone-from-tablet</code> gerektirir. |
+| <code>--clone-restart-wait-timeout</code> | CLONE REMOTE tamamlandıktan sonra MySQL'nin yeniden başlatılmasını beklemek için zaman aşımı. Varsayılan: 5 dakika. |
+<strong>Kullanıcı Yapılandırmasını Klonla:</strong>
+| Bayrak | Açıklama |
+|------|-----------------|
+| <code>--db-clone-user</code> | CLONE işlemleri için MySQL kullanıcı adı (bağışçı kimlik doğrulaması). |
+| <code>--db-clone-password</code> | CLONE kullanıcısının şifresi. |
+| <code>--db-clone-use-ssl</code> | CLONE işlemleri için donöre bağlanırken SSL kullanın. |
+<strong>Örnek Kullanım:</strong>
+Parçanın birincilinden klonlayın:</p>
+<pre><code class="language-bash">vttablet \
+  --mysql-clone-enabled \
+  --restore-with-clone \
+  --clone-from-primary \
+  ...
+</code></pre>
+<p>Belirli bir tabletten klonlama:</p>
+<pre><code class="language-bash">vtbackup \
+  --mysql-clone-enabled \
+  --restore-with-clone \
+  --clone-from-tablet=zone1-0000000100 \
+  ...
+</code></pre>
+<p><strong>Not:</strong> CLONE işlemlerine katılan tüm tabletlerde (hem bağışçılar hem de alıcılar), CLONE eklentisinin yüklendiğinden ve klon kullanıcısının mevcut olduğundan emin olmak için MySQL başlatma sırasında <code>--mysql-clone-enabled</code> ayarlanmış olmalıdır.</p>
+<h4>&lt;a id=&quot;restore-hook-backup-engine-env&quot;/&gt;Kancayı Geri Yükleme İyileştirmeleri&lt;/a&gt;</h4>
+<h2><strong>Genişletilmiş Kanca Kapsamı</strong>: <code>vttablet_restore_done</code> kancası artık geri yüklemeler <code>vtctldclient RestoreFromBackup</code> aracılığıyla tetiklendiğinde etkinleşiyor. Daha önce bu kanca yalnızca tablet başlatılırken veya klonlama işlemleri sırasında çalışıyordu.
+<strong>Yeni Ortam Değişkeni</strong>: Kanca artık <code>TM_RESTORE_DATA_BACKUP_ENGINE</code>'yi hangi yedek motorun kullanıldığını gösterecek şekilde ayarlıyor. Değer, yedekleme bildiriminin <code>BackupMethod</code> alanından gelir.
+<code>TM_RESTORE_DATA_BACKUP_ENGINE</code> yalnızca bir geri yükleme gerçek bir yedeklemeden okunduğunda ayarlanır; klon tabanlı geri yüklemeler için veya hiçbir yedekleme kullanılmadığında ayarlanmaz. Hook komut dosyaları, geri yüklemede <code>builtin</code>, <code>xtrabackup</code> veya başka bir motorun kullanılmasına bağlı olarak motora özel eylemler gerçekleştirmek için bunu kullanabilir.</h2>
+<h2>Bu sürüme ait changelog'nin tamamı <a href="https://github.com/vitessio/vitess/blob/main/changelog/24.0/24.0.0/changelog.md">burada</a> bulunabilir.
+Sürüm, 460 birleştirilmiş Çekme İsteği içeriyor.
+Tüm katkıda bulunanlarımıza teşekkür ederiz: @ChaitanyaD48, @Devanshusharma2005, @MargaretMorehead, @anujagrawal380, @aparajon, @app/dependabot, @app/promptless, @app/vitess-bot, @arthurschreiber, @c-r-dev, @chengyuan, @connorolaya, @dasl-, @dbussink, @demmer, @derekperkins, @ejortegau, @esignorelli, @farhann-saleem, @frouioui, @ghostframe, @harshit-gangal, @jdoupe, @khkim6040, @lizztheblizz, @maksimov, @mattlord, @maxenglander, @mcpherrinm, @mcrauwel, @mhamza15, @nickvanw, @pourtorabehsan, @rjlaine, @rvrangel, @sbaker617, @shlomi-noach, @siddharth16396, @stefanb, @stutibiyani, @systay, @tanjinx, @tetsuro-ohyama, @timvaillancourt, @ttran397, @twthorn, @varundeepsaini, @speedbot, @yushuqin</h2>
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/vitessio/vitess">hız</a> · <code>v24.0.0</code> · 2026-04-30 · <a href="https://github.com/vitessio/vitess/releases/tag/v24.0.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Her hakkı saklıdır.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/vitess/23.0.4"> <span class="k">← Sonraki</span> <span class="t">v23.0.4</span> </a> <a href="/releases/vitess/23.0.3"> <span class="k">Öncesi →</span> <span class="t">v23.0.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/vitessio/vitess/releases/tag/v24.0.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/vitessio/vitess" target="_blank" rel="noopener"> <span>vitessio/vitess</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Özet</a><a href="#" class="lv3">İçindekiler</a><a href="#" class>&lt;a id=&quot;major-changes&quot;/&gt;Önemli Değişiklikler&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;new-support&quot;/&gt;Yeni Destek&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;breaking-changes&quot;/&gt;Son Değişiklikler&lt;/a&gt;</a><a href="#" class>&lt;a id=&quot;minor-changes&quot;/&gt;Küçük Değişiklikler&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-vreplication&quot;/&gt;VReplication&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-vtgate&quot;/&gt;VTGate&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-query-serving&quot;/&gt;Sorgu Sunumu&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-vttablet&quot;/&gt;VTTablet&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-tracing&quot;/&gt;İzleme&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-vtorc&quot;/&gt;VTOrc&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-metrics&quot;/&gt;Metrikler&lt;/a&gt;</a><a href="#" class="lv3">&lt;a id=&quot;minor-changes-backup-restore&quot;/&gt;Yedekle ve Geri Yükle&lt;/a&gt;</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/vitess/24.0.5"> <span class="v">v24.0.5</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/vitess/23.0.8"> <span class="v">v23.0.8</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/vitess/24.0.4"> <span class="v">v24.0.4</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/vitess/23.0.7"> <span class="v">v23.0.7</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/vitess/24.0.3"> <span class="v">v24.0.3</span> <span class="d">26-09-03</span> </a> </li><li> <a href="/releases/vitess/23.0.6"> <span class="v">v23.0.6</span> <span class="d">26-09-03</span> </a> </li><li> <a href="/releases/vitess/24.0.2"> <span class="v">v24.0.2</span> <span class="d">26-06-24</span> </a> </li><li> <a href="/releases/vitess/23.0.5"> <span class="v">v23.0.5</span> <span class="d">26-06-24</span> </a> </li> </ul> <a href="/tr/releases/vitess" class="mono rail-all"> View all 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

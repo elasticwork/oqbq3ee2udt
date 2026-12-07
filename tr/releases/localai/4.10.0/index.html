@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LocalAI v4.10.0 — STAGS NextStack</title><meta name="description" content="Twenty-eight days and 280 pull requests. The work landed on three fronts: operating a fleet, feeding it models from private sources, and fixing the backends you depend on."><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/localai/4.10.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="LocalAI v4.10.0 — STAGS NextStack"><meta property="og:description" content="Twenty-eight days and 280 pull requests. The work landed on three fronts: operating a fleet, feeding it models from private sources, and fixing the backends you depend on."><meta property="og:url" content="https://www.stags.cn/tr/releases/localai/4.10.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/localai/4.10.0/#article","headline":"LocalAI v4.10.0 release notes","datePublished":"2026-09-17","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/mudler/LocalAI"},"opinion":"集群或私有源部署该升，修了四个 CVE；单节点可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/localai/4.10.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/LocalAI/LocalAI_v4.10.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/localai/4.10.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/localai/4.10.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/localai/4.10.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/localai/4.10.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/localai/4.10.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/localai/4.10.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/localai/4.10.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/localai/4.10.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/localai/4.10.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/localai/4.10.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/localai/4.10.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/localai/4.10.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/localai/4.10.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/localai/4.10.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/localai/4.10.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/localai/4.10.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/localai/4.10.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/localai/4.10.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/localai/4.10.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/localai/4.10.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/localai/4.10.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/localai/4.10.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/localai/4.10.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/localai/4.10.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/localai/4.10.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/localai/4.10.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/localai/4.10.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/localai/4.10.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/localai/4.10.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/localai/4.10.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/localai/4.10.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/localai/4.10.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/localai/4.10.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/localai">LocalAI</a> </nav> <h1 class="detail-title"> <span class="p">LocalAI</span> v4.10.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>7242 kelimeler · 33 dk okuma</span>  <span class="by-mode mode-analysis">STAG analizi</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>17 Eyl 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span class="k">Kaynak</span>mudler/LocalAI </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/localai/4.10.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/localai/4.10.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAG ANALİZİ</p> <div class="verdict-hd"> <h2 id="verdict-h">Upgrade verdict</h2> <span class="verdict-level level-upgrade">Önerilen yükseltme</span> </div> <p class="verdict-text">集群或私有源部署该升，修了四个 CVE；单节点可等</p> <div class="verdict-row"> <span class="verdict-k">Kim umursamalı</span> <span class="verdict-tags"> <span class="tag">集群运维</span><span class="tag">私有源</span><span class="tag">benchmark</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk notu</span> <span>修了四个 CVE 与 M5 崩溃，无破坏性变更</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Kanıt</span> <span class="verdict-links"> <a href="https://github.com/mudler/LocalAI/pull/11632" target="_blank" rel="noopener">Kanıt 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>Yerel AI v4.10.0</h1>
+<h2>Öne Çıkanlar</h2>
+<ul>
+<li><strong>Filo operasyonları düz düğüm izlemenin yerini alıyor</strong> — Düğümler sayfası artık sınırlı eşzamanlılıkla küme durumu, kapasite, çoğaltma yerleştirme ve toplu Boşaltma/Devam Etme/Kaldırma eylemleri sağlıyor (#12046). Yaşam döngüsü geçişleri atomiktir ve uç noktalar artık anlamlı 404/409 yanıtları döndürmektedir; otomasyon genel 500'leri beklemek yerine bunları ele almalıdır.</li>
+<li><strong>Özel kaynak kimlik doğrulaması merkezileştirilmiş ve döndürülebilir</strong> — OCI kayıtları, galeriler, HTTP indirmeleri ve <code>github:</code> kaynakları için <code>credentials.yaml</code>'yi <code>--credentials-file</code> veya <code>LOCALAI_CREDENTIALS_FILE</code> aracılığıyla yapılandırın. <code>_env</code> ve <code>_file</code> gizli dizileri kullanım sırasında okunur ve yeniden başlatmaya gerek kalmadan döndürülmüş Kubernetes montajlarına olanak tanır; ana bilgisayarlar arası yönlendirmeler kimlik bilgilerini almaz. Bilinmeyen anahtarlar ve satır içi URL kimlik bilgileri reddedildiğinden, yükseltmeden önce kuralları doğrulayın.</li>
+<li><strong>CLI kıyaslama tekrarlanabilir performans kontrollerini destekler</strong> — <code>local-ai benchmark MODEL ...</code>, yapılandırılabilir ısınma, çalıştırma ve belirteç limitleriyle uçtan uca minimum/ortalama/maksimum gecikme süresini ve tamamlanma belirteçlerini/sn'yi ölçer. Tablo ve JSON çıkışı CI entegrasyonunu destekler; yönlendirmeler engellenir, API anahtarları düzenlenir ve raporlar yalnızca istenen her model başarılı olduktan sonra yayınlanır.</li>
+<li><strong>Model entegrasyonu ve hızlı işlem daha açık hale geldi</strong> — <code>/v1/models/capabilities</code> artık client tarafı token bütçeleme için <code>context_size</code>'yi kullanıma sunuyor. Aracı çerçeveleri Qwen3.x şablonlarını bozan sistem dönüşleri eklediğinde <code>template.system_messages_after_first</code>'yi <code>merge</code> veya <code>user</code> olarak ayarlayın. vllm-cpp video arka ucu aynı zamanda yapılandırılmış LoRA adaptörlerini yükleme sırasında LTX2.5 ve MiniMax-H3 ağırlıklarına birleştirir; adaptörler istek başına etkinleştirilmek yerine her zaman yüklenir.</li>
+<li><strong>Güvenlik ve platform düzeltmeleri dağıtım riskini azaltır</strong> — Bağımlılık güncellemeleri yaması CVE-2026-69192, CVE-2026-46680, CVE-2026-53488 ve GHSA-qwww-vcr4-c8h2. <code>go-m1cpu</code> v0.2.2 tümseği aynı zamanda Apple M5 startup'ı SIGSEGV'yi de çözüyor.</li>
+<li><strong>Uyumluluk</strong> — Herhangi bir değişiklik yok.</li>
+</ul>
+<h1>🎉 LocalAI 4.10.0 Sürümü! 🚀</h1>
+&lt;h1 align = &quot;orta&quot;&gt;
+  &lt;br&gt;
+  &lt;img height = &quot;300&quot; src = &quot;https://raw.githubusercontent.com/mudler/LocalAI/refs/heads/master/core/http/static/logo.png&quot;&gt;
+  &lt;br&gt;
+  &lt;br&gt;
+&lt;/h1&gt;
+LocalAI 4.10.0 çıktı!
+Yirmi sekiz gün ve 280 çekme isteği. Çalışma üç alanda gerçekleşti: bir filoyu işletmek, modellerini özel kaynaklardan beslemek ve bağımlı olduğunuz arka uçları düzeltmek. Filo operasyonları kontrol paneli, düz düğüm listesini küme çapında sağlık, kapasite, çalışan modeller ve toplu yaşam döngüsü eylemleriyle değiştirir. Kimlik bilgileri dosyası, bir `credentials.yaml`'nin, ortam değişkenleri arasında belirteçleri dağıtmadan OCI kayıtlarının, galerilerinin ve doğrudan indirme işlemlerinin kimliğini doğrulamasına olanak tanır. Ve `local-ai benchmark`, CLI'den uçtan uca gecikmeyi ve verimi ölçer.
+DS4 arka ucunda, onu CUDA'da güvenilir kılan dört düzeltme vardı: çekirdekler artık hedef mimari için oluşturuluyor, terkedilmiş çıkarım iptal ediliyor, üretim sınırları uygulanıyor ve önceden doldurulmuş akıl yürütme içerikten ayrılıyor. Dağıtılmış mod, aşamalandırma, canlılık, sanal modeller ve kontrol düzlemi veritabanı genelinde yedi stabilizasyon düzeltmesi kazandı. Dört CVE'ye yama uygulandı, `enable_thinking=false` artık her metin arka ucunda kabul ediliyor ve Apple M5 artık başlangıçta SIGSEGV değil.
+**Öne çıkanlar:**
+- 📊 **Filo operasyonları kontrol paneli** - düz düğüm listesinin yerini alan gerçek zamanlı kümeye genel bakış. Toplu sağlık bantları, VRAM/RAM/CPU/disk için kapasite göstergeleri, çalışanlar arasında replika yerleşimini gösteren çalışan modeller sekmesi, sınırlı eş zamanlılıkla toplu boşaltma/devam ettirme/kaldırma ve dışarı kayan düğüm denetçisi. Çalışanlar artık kayıt sırasında ve kalp atışında CPU telemetrisini rapor ediyor.
+- 🔑 **Özel kaynaklar için kimlik bilgileri dosyası** - bir `credentials.yaml`, OCI kayıtlarının, galerilerinin, HTTP indirmelerinin ve `github:` URI'lerinin kimliğini doğrular. Temel kimlik doğrulamayı, taşıyıcı belirteçleri ve özel başlıkları destekler; sırlar kullanım sırasında okunur, böylece döndürülen K8'in gizli bağlantıları yeniden başlatmaya gerek kalmadan etkili olur ve günlüklerde ve hata mesajlarında tam maskeleme sağlanır.
+- 📏 **`local-ai benchmark` CLI komutu** - yapılandırılmış metin modellerine göre uçtan uca gecikmeyi ve verimi ölçer. Tablo ve JSON çıktısı, yönlendirme engelleme ve API anahtar düzeltmesi ile ısınma ve ölçülen çalıştırmalar boyunca min/ortalama/maks gecikmeyi ve tamamlama belirteçlerini/sn'yi raporlar.
+- 🔧 **yükleme sırasında vllm-cpp LoRA füzyonu** - `lora_adapters` ve `lora_scales` artık vllm-cpp video motoru tarafından tüketiliyor ve LoRA deltaları motor yükünde DiT ağırlıklarıyla birleşiyor. Tek bir genel yol üzerinden hem LTX2.5 hem de MiniMax-H3 için çalışır.
+- 🌍 **Model başına ortam değişkenleri** - model yapılandırmasındaki bir `env:` haritası, değişkenleri arka uç süreç ortamına enjekte eder, böylece `CUDA_VISIBLE_DEVICES` veya `VLLM_CACHE_DIR`, arka ucu bir komut dosyasına sarmadan model başına sabitlenebilir.
+- 💬 **`template.system_messages_after_first`** - Konuşmanın ortasında sistem talimatlarını ekleyen aracı çerçeveleri artık Qwen3.x modellerini çökertmiyor. Geç sistem dönüşleri, ana sistem mesajıyla birleştirilebilir veya kullanıcı dönüşlerine göre iletilebilir.
+- 🧠 **`/v1/models/capabilities`'deki `context_size`** - client'ler artık her modelin etkili bağlam penceresini okuyabilir ve belirteçleri bütçelendirebilir ve bant dışı model yapılandırmasını incelemeden istemleri kesebilir.
+- 🛡️ **Dört CVE yamalı** - ip adresi 10.3.1 (CVE-2026-69192), konteynerli 1.7.32 ve 1.7.33 (CVE-2026-46680, CVE-2026-53488) ve tepki yönlendiricisi (GHSA-qwww-vcr4-c8h2).
+- 🍎 **Apple M5 SIGSEGV düzeltildi** - `go-m1cpu`, v0.2.2'ye çarparak başlangıçta Apple M5 donanımındaki bir segmentasyon hatasını düzeltti.
+Ayrıca sohbet ayarlarında odak modu geçişi, 1:N kaydı için yüz kaydının tekrar oynatılması, `stablediffusion-ggml`'nin ROCm yapısı, dağıtılmış planlama kurallarının yerinde düzenlenmesi, OCI katmanı indirme işleminin devam ettirilmesi ve 140 yeni galeri girişi.
+---
+## 📊 Rakamlarla bu sürüm
+| | |
+|---|---|
+| Çekme istekleri birleştirildi | **280** |
+| Taahhütler | 382 |
+| Dosyalar değiştirildi | 633 (**+46.550** / -3.316) |
+| Geliştirme penceresi | 28 gün (2026-08-20 - 2026-09-17) |
+| İnsan katkıda bulunanlar | 29, bunlardan **16'sı ilk kez** |
+| Galeri girişleri | 1.707 - **1.847** (+140) |
+İşin geldiği yer:
+| Alan | Değiştir |
+|---|---|
+| `core/` | 314 dosyada +25.773 / -1.993 |
+| `gallery/` | +6,734 / -417 |
+| `backend/` | 154 dosyada +4.932 / -433 |
+| `pkg/` | 55 dosyada +4.392 / -91 |
+| `docs/` | 48 dosyada +2.526 / -101 |
+| `swagger/` | +322 |
+---
+## 📌TL;DR
+| Alan | Özet |
+|------|---------|
+| 📊 **Filo kontrol paneli** | Düğümler sayfası, filo operasyonları panosu olarak yeniden yazıldı. ClusterOverview, tek `GET /api/nodes` yanıtından türetilen VRAM, RAM, CPU ve disk için sağlık bantlarını (sağlıklı/boşaltma/dikkat) ve kapasite göstergelerini gösterir. NodeFleetTable, filtreler ve sayfalar arasında onay kutusu seçimiyle sıralanabilir, gruplandırılabilir, sayfalandırılmış satırlar ve sınırlı eşzamanlılıkla (sınır 8) toplu Boşaltma/Devam Etme/Kaldırma olanağı sunar. Çalışan Modeller sekmesi, sağlıklı çalışanlar üzerindeki yüklü tüm replikaları, replika sayısı, düğüm sayısı, uçuş içi istekler ve arka uç türleriyle birlikte modele göre gruplandırılmış olarak gösterir. Düğümler ve modeller için dışarı kayan denetçiler ayrıntı ve detaya inme sağlar. İşçiler artık kayıt ve kalp atışı sırasında `cpu_logical_cores`, `cpu_usage_percent` ve `cpu_load_1`'yi rapor ediyor. Yaşam döngüsü geçişleri atomiktir: `MarkDraining` durumu çevirir ve model kayıtlarını tek bir işlemde siler, `ResumeNode` koşulludur (yalnızca sağlıklı olana boşaltılır) ve HTTP uç noktaları genel 500 yerine uygun 404/409'u döndürür.
+| 🔑 **Kimlik bilgileri dosyası** | `--credentials-file` / `LOCALAI_CREDENTIALS_FILE`, her biri bir URL ön ekiyle eşleşen ve bir kimlik doğrulama türü taşıyan bir YAML kural listesi yükler: temel (`username` + `password`/`password_env`/`password_file`), taşıyıcı (`bearer`/`bearer_env`/`bearer_file`) veya özel başlık (`header.name` + `header.value`/`_env`/`_file`). OCI kayıtları önce mağazaya, ardından docker yapılandırmasına danışır. HTTP indirmeleri, galerileri ve `github:` URI'leri, yönlendirme atlaması başına isteği kopyalayan bir `RoundTripper` aracılığıyla kimlik doğrulaması yapar, böylece ana bilgisayarlar arası yönlendirme hiçbir zaman kimlik bilgisini taşımaz. Sırlar, yükleme zamanında değil, kullanım zamanında okunur, böylece döndürülmüş bir K8'in gizli montajı, yeniden başlatmaya gerek kalmadan etkili olur. `Credential` ve `Store`, `String`, `GoString` ve `LogValue`'yi uygular; böylece hiçbir `fmt` fiili veya `slog` çağrısı gizli materyali yazdıramaz. Bilinmeyen YAML anahtarları hatadır; `user:token@`, `?` veya `#` ile eşleşen dizeler yükleme sırasında reddedilir. |
+| 📏 **CLI karşılaştırması** | `local-ai benchmark MODEL [MODEL ...]`, yapılandırılabilir `--runs` (varsayılan 3), `--warmup` (varsayılan 1), `--max-tokens` (varsayılan 128) ve `--timeout` (varsayılan 5m) ile `temperature:0`'de akışsız `POST /v1/chat/completions` isteklerini gönderir. Model başına minimum/ortalama/maksimum gecikmeyi ve uçtan uca tamamlama belirteçlerini/sn'yi raporlar. Çıkış, varsayılan olarak bir tablodur veya örnek başına gecikme ve null yapılabilir jeton sayılarına sahip yapılandırılmış veriler için `--json`'dir. HTTP client yönlendirmeleri reddeder, API anahtarı hata mesajlarından çıkarılır ve raporun tamamı arabelleğe alınır ve yalnızca tüm modeller başarılı olduktan sonra yazılır, böylece bir hata kısmi çıktı bırakmaz. |
+| 🔧 **vllm-cpp LoRA füzyonu** | `lora_adapters`, `lora_scales`, `lora_adapter` ve `lora_scale` yapılandırma alanları artık vllm-cpp video arka ucu tarafından kullanılıyor. `buildLoraExtras`, bunları indekslenmiş `lora_path`/`lora_strength` anahtar/değer çiftlerine dönüştürür (ilk adaptör eklenmemiş, sonrakiler `_2`, `_3`, ...), bunları ABI v18 ekstralar dikişi yoluyla paketler ve `vllmVideoEngineLoad`'ye verir. vllm.cpp, LoRA deltalarını yükteki DiT ağırlıklarıyla birleştirir. Tek bir genel yol hem LTX2.5'e hem de MiniMax-H3'e hizmet eder. Adaptörler her zaman yüklenir; istek başına istemle etkinleştirilen LoRA kapsam dışındadır. |
+| 🌍 **Modele göre ortam değişkenleri** | Model yapılandırmasındaki bir `env:` haritası, temel ortamdan sonra alt süreç ortamına eklenir, böylece model değişkenleri, devralınan sistem değişkenlerini geçersiz kılar. `pkg/model/process.go`'deki ortak süreç oluşturma katmanı yoluyla teslim edilir, böylece her gRPC arka ucu, arka uç başına kablolama olmadan onu devralır. Kullanıcı arayüzü düzenlenebilir bir anahtar/değer haritası oluşturur. Model değişkenleri yalnızca bir model, çalışan tarafından denetlenen bir süreci yeniden kullandığında değil, kendi arka uç sürecini oluşturduğunda etkili olur. |
+| 💬 **Geç sistem mesajları** | `template.system_messages_after_first`, önde gelen sistem bloğundan sonra sistem rolü mesajlarına ne olacağını kontrol eder. `&quot;merge&quot;`, bunları bir `\n\n` ayırıcıyla ilk sistem mesajına katlar; `&quot;user&quot;`, `user` rolüne uygun olarak bunları yeniden yazar; huzursuzluk geçer. Aracı çerçeveleri konuşmanın ortasında sistem talimatlarını eklediğinde Qwen3.x belirteç şablonları tarafından ortaya çıkan bir Jinja istisnasını (`System message must be at the beginning`) düzeltir. `stripEmptySystemMessages`'den sonra ve tokenizer şablonu `system_prompt` enjeksiyonundan önce çalışır. |
+| 🧠 **context_size açığa çıktı** | `/v1/models/capabilities`, sonuç pozitif olduğunda artık `entry.ContextSize`'yi `backend.EffectiveContextSize(cfg)` ile dolduruyor ve client'in bütçe belirteçlerini kullanmasına ve bant dışı model yapılandırmasını incelemeden istemleri kesmesine olanak tanıyor. |
+| 🛡️ **CVE düzeltmeleri** | ip adresi 10.3.1'ye (CVE-2026-69192), 1.7.32'ye (CVE-2026-46680) ve ardından 1.7.33'ye (CVE-2026-53488), reaksiyon yönlendiricisi 7.18.2 / 8.3.0'ye (GHSA-qwww-vcr4-c8h2). |
+| 🍎 **Apple M5** | `go-m1cpu`, v0.2.2'ye çarparak başlangıçta Apple M5'te bir SIGSEGV'yi düzeltti. |
+| 🧠 **Modeller** | 140 yeni galeri girişi: Qwopus 3.6, OpenResearcher, LFM2.5 DSpark, Qwen3.8 küçük distiller ve Flash Next, UI-Mate 27B, Homura 30B, Ornith 1.5 35B ve 9B, Granite 4.2, Tiel-Coder 35B, Thomson 1.0 Small, PhoneLLM, WeMM yerleştirme, EXL3 vllm.cpp, Gemma 4 E4B, NeMo konuşması için Orukeet ve daha fazlası. |
+---
+## 🚀 Yeni Özellikler ve Önemli Geliştirmeler
+### 📊 Filo operasyonları kontrol paneli
+Düğümler sayfası, düğüm başına kartların düz bir listesiydi. Size neyin kayıtlı olduğunu gösterdi ancak kümenin ne yaptığını göstermedi ve her yaşam döngüsü eylemi, her seferinde bir düğümdü.
+Yeniden yazma, iki sekmeli ve paylaşılan bir özet yoklayıcıdan oluşan bir filo operasyonları kontrol panelidir.
+**ClusterOverview** en üstte yer alır. Bir sağlık grubu, düğümleri sağlıklı, yorucu ve dikkat sayılarına ayırır. Kapasite göstergeleri VRAM, RAM, CPU ve diski gösterir; her biri kaç çalışanın söz konusu ölçümü raporlamadığını rapor eder, böylece sayı raporlama düğümleri üzerinden ortalama olarak alınmak yerine dürüst olur. Dikkat kuyruğu, onay bekleyen, çevrimdışı/sağlıksız, düşük VRAM, düşük RAM ve düşük disk için filtreler ve başlık toplamını iki kez saymadan işlem yapılması gereken düğümleri ortaya çıkarır.
+**NodeFleetTable** sıralanabilir, gruplanabilir (etikete veya türe göre) ve sayfa başına 50 satır olacak şekilde sayfalandırılır; onay kutusu seçimi filtreler ve sayfalar arasında devam eder. Toplu Tahliye, Sürdürme ve Kaldırma, sınırlı eş zamanlılıkla (sınır 8) çalıştırılır, böylece binlerce kayıt içeren bir filo kullanılabilir. Sütunlar: durum hapı, adres, kapasite (VRAM + RAM), CPU, iş yükü ve kalp atışı. Bekleyen düğümlerde bir Onayla düğmesi görünür.
+**Çalışan modeller sekmesi.** Modele göre gruplandırılmış, sağlıklı çalışanlara yüklenen replikaların filo çapında görünümü: model adı, replika sayısı, düğüm sayısı, hareket halindeki istekler, arka uç türleri ve son kullanılan. Model başına Durdurma, `POST /backend/shutdown {model}` aracılığıyla tüm yerleşimleri kapatır; `POST /backend/shutdown {model}` artık yerel bir işlem mevcut olduğunda bile uzak boşaltıcıyı çalıştırır ve durdurma mesajları göndermeden önce düğümleri tekilleştirir.
+**Denetçiler.** Kaydırmalı bir NodeInspector, Onayla/Boşaltma/Devam Etme eylemleriyle sağlığı, etiketleri, kaynak çubuklarını, CPU'yu, yüklü model sayısını, arka uçları (tembel yüklü) ve uçuş sırasında gösterir. ModelInspector, bir NodeInspector'ı detaylandıran clickable düğüm adlarıyla, düğüme göre gruplandırılmış kopya yerleşimini gösterir.
+İşçiler artık `cpu_logical_cores`, `cpu_usage_percent` ve `cpu_load_1`'yi kayıt ve kalp atışı sırasında rapor ediyor. Gösterge paneli, `cpu_logical_cores * (1 - cpu_usage_percent / 100)` olarak türetilen boş çekirdeklerle CPU kapasitesini ve kullanımını gösterir.
+Yaşam döngüsü geçişleri artık atomiktir. `MarkDraining`, `SetNodeModel` ile araya girebilecek ayrı işlemler yerine tek bir işlemde durumu çevirir ve model kayıtlarını siler. `ResumeNode` koşulludur: yalnızca sağlıklı duruma boşaltma, bekleyen onayın veya eşzamanlı durum değişikliklerinin üzerine yazılmasını önler. HTTP uç noktaları, genel 500 yerine uygun 404 (bulunamadı) ve 409 (durum çakışması) döndürür.
+&lt;img width = &quot;2880&quot; height = &quot;1800&quot; alt = &quot;ui-fleet-dashboard&quot; src = &quot;https://github.com/user-attachments/assets/14311767-9b0e-4c32-82a4-421c76d0f406&quot; /&gt;
+&gt; 🔗 PR'ler: #12046
+### 🔑 Özel kaynaklar için kimlik bilgileri dosyası
+Arka uçlar, modeller ve galeri dizinleri özel OCI kayıtlarının, dahili HTTP sunucularının veya özel GitHub depolarının arkasında yaşayabilir. Bundan önce, her indirme yolunun kendi geçici kimlik doğrulama mekanizması vardı ve belirteçler ortam değişkenlerine dağılmıştı.
+`--credentials-file` / `LOCALAI_CREDENTIALS_FILE` tarafından yüklenen bir `credentials.yaml` dosyası hepsinin kimliğini doğrular. Bu, üst düzey bir YAML kural listesidir. Her kuralın bir `match` URL öneki ve tam olarak bir kimlik doğrulama türü vardır: temel (`username` + `password` / `password_env` / `password_file`), taşıyıcı (`bearer` / `bearer_env` / `bearer_file`) veya özel başlık (`header.name` + `header.value` / `header.value_env` / `header.value_file`). Tam olarak düz, `_env` veya `_file` formlarından biri sır başına; bilinmeyen anahtarlar hatadır, dolayısıyla yanlış yazılan `pasword_env` yüksek sesle başarısız olur.
+OCI kayıtları (arka uç görüntüleri, `oci://` ve `ollama://` modelleri, özet arama, Aralık özgeçmişi, ortak imza doğrulaması) önce mağazaya, ardından `authn.DefaultKeychain`'ye (docker yapılandırması) danışın. HTTP indirmeleri, galerileri ve `github:` URI'leri, kimlik bilgisini isteğin bir kopyasına yerleştiren bir `http.RoundTripper` aracılığıyla kimlik doğrulaması yapar. net/http her yönlendirme atlamasını orijinal başlıklardan yeniden oluşturur, böylece başka bir ana bilgisayara yapılan yönlendirme hiçbir zaman kimlik bilgisini taşımaz. Arayan tarafından sağlanan bir kimlik bilgisi (örneğin `HF_TOKEN`) önceliklidir: aktarım mevcut bir `Authorization` başlığını yalnız bırakır.
+Sırlar, yükleme zamanında değil, kullanım zamanında okunur, böylece döndürülmüş bir K8'in gizli montajı, yeniden başlatmaya gerek kalmadan etkili olur. `Credential` ve `Store`, `String`, `GoString` ve `LogValue`'yi uygular; dolayısıyla, dışa aktarılmamış alanlara yerleştirilmiş olanlar da dahil olmak üzere hiçbir `fmt` fiili veya `slog` çağrısı, gizli materyali yazdıramaz. Kimlik bilgileri yalnızca `https`'ye veya kural `allow_insecure`'yi ayarladığında `http`'ye gider. `user:token@`, `?` (imzalı URL'lerin belirteç taşıdığı yer) veya `#` içeren eşleşme dizeleri yükleme sırasında reddedilir. YAML kod çözme hataları düzeltilir: alıntılanan skaler değerler (genellikle sırlar) çıkarılır, yalnızca satır numaraları ve ayrıştırıcı ifadeleri tutulur.
+&gt; 🔗 PR'ler: #12028
+### 📏 `local-ai benchmark` CLI komutu
+Terminalden ayrılmadan &quot;bu model bu donanımda ne kadar hızlı&quot; sorusunu yanıtlayan, yapılandırılmış metin modelleri için bir kıyaslama komutu.
+`local-ai benchmark MODEL [MODEL ...]`, yapılandırılabilir `--runs` (varsayılan 3), `--warmup` (varsayılan 1), `--max-tokens` (varsayılan 128) ve `--timeout` (varsayılan 5 m) ile `temperature:0`'de akışsız `POST /v1/chat/completions` isteklerini gönderir. Model başına minimum, ortalama ve maksimum gecikme süresini ve uçtan uca tamamlama belirteçlerini/sn'yi raporlar.
+Performans ölçümü, ölçülen çalıştırmalar genelinde `sum(completion_tokens) / sum(latencies)`'dir. Herhangi bir numunenin yanıt kullanımında `completion_tokens`'yi çıkarması veya toplam gecikmenin sıfır olması durumunda `nil`/`N/A` olur. Komut, yalnızca kod çözme hızını veya ilk jetona kadar geçen süreyi ölçmez; HTTP aktarımını, sıraya koymayı, istem işlemeyi, oluşturmayı ve ayrıştırmayı kapsayan uçtan uca bir client karşılaştırmasıdır.
+HTTP client, ​​yönlendirmeleri varsayılan olarak reddeder, dolayısıyla bir yönlendirmenin arkasındaki yanlış yapılandırılmış bir uç nokta sessizce başarılı olamaz. API anahtarı, hata mesajlarından çıkarılır ve ham aktarım hataları, kimlik bilgilerinin yankılanmasını önlemek için `HTTP request failed` olarak maskelenir. Raporun tamamı bir `bytes.Buffer`'de arabelleğe alınır ve yalnızca tüm modeller başarılı olduktan sonra `io.Copy` aracılığıyla yazılır, böylece bir arıza kısmi çıktı bırakmaz. Sinyal işleme, SIGINT/SIGTERM'deki etkin isteği iptal eder.
+Çıkış, varsayılan olarak bir tablodur veya örnek başına gecikme süresine ve geçersiz belirteç sayılarına sahip yapılandırılmış veriler için `--json`'dir. API anahtarı JSON'ye dahil değildir. Arka uçları karşılaştırmak için arka uç başına ayrı model takma adları yapılandırın ve bu takma adları iletin.
+&gt; 🔗 PR'ler: #12020
+### 🔧 vllm-cpp LoRA füzyonu yükleme sırasında
+`lora_adapters` ve `lora_scales` yapılandırma alanları, LoRA adaptör ağırlık dosyalarını ve adaptör başına güç çarpanlarını listeleyen standart LocalAI alanlarıdır. Vllm-cpp video arka ucu artık bunları ilk kez tüketiyor ve LoRA deltalarını motor yükünde DiT (difüzyon transformatörü) ağırlıklarıyla birleştiriyor.
+`buildLoraExtras`, yapılandırma alanlarını indekslenmiş `lora_path` / `lora_strength` anahtar/değer çiftlerine dönüştürür. İlk bağdaştırıcının eki yoktur; sonrakiler `_2`, `_3`, vb. alır. Tekil `lora_adapter` ayarlanmışsa, çoğul listenin önüne ilk bağdaştırıcı olarak eklenir. Göreli bağdaştırıcı yolları model yoluna birleştirilir; mutlak yollar geçer. Herhangi bir ölçek sağlanmadığında güç varsayılan olarak 1.0 olur.
+Çiftler ABI v18 ekstra dikişi yoluyla paketlenir ve `vllmVideoEngineLoad`'ye teslim edilir. vllm.cpp'nin `ResolveDitLoraSpecs`'si, LoRA deltalarını yükteki DiT ağırlıklarıyla birleştirir. Motor DiT ailesini kontrol noktasından otomatik olarak algıladığından, tek bir genel yol hem LTX2.5'e hem de MiniMax-H3'e hizmet eder.
+Adaptörler her zaman yüklenir; bu yolda istek başına etkinleştirme yoktur. Çalışma zamanında istemle etkinleştirilen LoRA (punica tarzı `&lt;lora:name:strength&gt;`) kapsam dışındadır ve ayrı olarak izlenir.
+&gt; 🔗 PR'ler: #12082
+### 🌍 Model başına ortam değişkenleri
+Model yapılandırmasındaki bir `env:` haritası, değişkenleri arka uç işlem ortamına enjekte eder. Birincil kullanım durumu, GPU yerleşimini kontrol etmek için model başına `CUDA_VISIBLE_DEVICES`'yi sabitlemektir ancak bu, ortam değişkenlerini okuyan tüm arka uçlar için geçerlidir.
+```yaml
+name: vllm-model
+backend: vllm
+env:
+  CUDA_VISIBLE_DEVICES: &quot;0,1&quot;
+  VLLM_CACHE_DIR: &quot;/tmp/vllm_cache&quot;
+```
+Harita, `pkg/model/process.go`'deki ortak süreç oluşturma katmanı aracılığıyla iletilir, böylece her gRPC arka ucu, arka uç başına kablolama olmadan haritayı devralır. Model değişkenleri temel ortamdan sonra en son eklenir, böylece aynı adlı kalıtsal sistem değişkenlerini geçersiz kılarlar. Kullanıcı arayüzü düzenlenebilir bir anahtar/değer haritası oluşturur.
+Model değişkenleri yalnızca bir model, çalışan tarafından denetlenen bir süreci yeniden kullandığında değil, kendi arka uç sürecini oluşturduğunda etkili olur. İzin verilenler listesi veya engellenenler listesi yoktur: Model yapılandırmaları, LocalAI'nin genel duruşuyla tutarlı bir trust operatör sınırıdır.
+&gt; 🔗 PR'ler: #10721
+### 💬`template.system_messages_after_first`
+Aracı çerçeveleri, sistem talimatlarını konuşmanın ortasında meşru bir şekilde ekler: çağrıdan önce bir araç parametresi istemi, sonuçtan sonra bir ayarlama istemi. Qwen3.x belirteç şablonları ailesi, ilk turdan sonra herhangi bir sistem rolü mesajı için `Jinja Exception: System message must be at the beginning`'yi yükseltir ve HTTP 500'ü döndürür. Sade sohbet sağlıklı görünüyor; her temsilci görevi başarısız olur.
+`template.system_messages_after_first`, bitişik ana sistem bloğundan sonra görünen sistem rolü mesajlarına ne olacağını kontrol eder:
+- `&quot;merge&quot;`, geç sistem mesajlarını bir `\n\n` ayırıcıyla ilk sistem mesajına katlayarak bunları orijinal konumlarından çıkarır.
+- `&quot;user&quot;`, konumunu ve içeriğini koruyarak, `user` rolünü üstlenmek için her geç sistem mesajını yerinde yeniden yazar.
+- ayarlanmamış (varsayılan) değişmeden geçer; tokenizer şablonu karar verir.
+Normalleştirme, `stripEmptySystemMessages`'den sonra ve tokenizer şablonu `system_prompt` enjeksiyonundan önce `ChatEndpoint`'de çalışır, böylece Jinja şablonu hiçbir zaman yerinde olmayan bir sistem mesajı görmez. Yalnızca model yapılandırması kabul edilen isteklere dokunur, dolayısıyla varsayılan davranış değişmez.
+`&quot;user&quot;`, aracı iş yükleri için önerilen moddur: talimat, çerçevenin yerleştirdiği yerde kalır ve model onu takip eder.
+&gt; 🔗 PR'ler: #11906
+### 🧠 `context_size`, `/v1/models/capabilities`'de
+Yetenek uç noktası artık sonuç pozitif olduğunda `entry.ContextSize`'yi `backend.EffectiveContextSize(cfg)` ile dolduruyor. Client'ler, bütçe belirteçlerine yönelik her modelin etkili bağlam penceresini okuyabilir, istemleri ve geçmişi kısaltabilir ve bant dışı model yapılandırmasını araştırmaya gerek kalmadan modelin kabul ettiğinden daha fazla bağlam göndermekten kaçınabilir.
+&gt; 🔗 PR'ler: #12083
+### 🕵️ Yüz kaydı tekrarı
+Yüz tanıma 1:N kaydı bir yeniden oynatma yolu kazanır. `FaceRegisterRequest` artık bir `Embedding` (önceden hesaplanmış vektör) ve `RegisteredAt` (orijinal zaman damgası) kabul eder, böylece daha önce `/v1/face/embed` aracılığıyla bir yerleştirmeyi çıkaran bir client, ​​kaydedilen vektörü, adı, etiketleri ve zaman damgasını doğrudan yeniden oynatabilir, görüntü kod çözmeyi ve `FaceEmbed` çıkarım çağrısını tamamen atlayabilir.
+Mağaza, `uuid.NewSHA1` aracılığıyla yerleştirme baytlarından ve mağaza ad alanından deterministik bir kimlik alır, böylece aynı vektörün yeniden başlatmanın ardından veya başka bir kopyada yeniden oynatılması, kopyalar oluşturmadan aynı kimliği döndürür. Sunucu, kayıt defterini kendisi sürdürmez; client'ler, yeniden başlatmanın ardından kayıt defterini geri yüklemek için kayıtları saklamalı ve yeniden oynatmalıdır.
+&gt; 🔗 PR'ler: #11908
+### 🎯 Odak modu geçişi
+Odaklanma modu (genel uygulama kenar çubuğunu daraltır ve bir konuşmada en az bir mesaj olduğunda başlığı inceler, Esc bunları geçici olarak geri yükler) zaten yalnızca oturuma özgü bir davranış olarak mevcuttu. Bu, sohbet ayarları çekmecesine `localai_chat_focus_mode` altında `localStorage` tarafından desteklenen kalıcı bir devre dışı bırakma seçeneği ekler. Varsayılan olarak etkindir; geçiş kapalıyken, tam düzen aktif bir görüşmede bile kalır.
+&gt; 🔗 PR'ler: #11750
+### 🧰 Bilmeye değer daha küçük özellikler
+- **`stablediffusion-ggml`, bir ROCm varyantı oluşturur.** Hızlandırıcı kapsamını CUDA ve Metal'in ötesine genişleten, kararlı difüzyonlu ggml arka ucunun bir ROCm yapısı.
+- **Zamanlama kuralları yerinde düzenlenebilir.** Dağıtılmış planlama kuralları artık yapılandırma dosyasına gidiş dönüş yerine kullanıcı arayüzünde yerinde düzenlenebilir.
+- **Model takma adı tarafından anahtarlanan planlama kuralları.** Dağıtılmış planlama kuralları yalnızca bir model adı tarafından değil, bir model takma adı tarafından da anahtarlanabilir; böylece takma ad verilen modeller planlamaya doğru şekilde katılır.
+- **XIO kopya arabellek boyutu yapılandırılabilir.** XIO aktarımları için kopya arabellek boyutu artık sabit yerine yapılandırılabilir.
+- **OCI katmanı indirme işlemine devam edilmesi.** Kesintiye uğrayan OCI katmanı indirme işlemleri, sıfırdan yeniden başlamak yerine devam ettirilir.
+- **İlerleme güncellemeleri artık indirme işlemlerini kısıtlamıyor.** Durum güncellemeleri indirme işlemlerini kısıtlıyordu; ilerleme yolu artık sınırlanmıştır, dolayısıyla aktarımla rekabet etmez.
+- **Düğüm işlem kontrolleri geri yüklendi.** Düğüm ayrıntıları sayfasının işlem kontrolleri (boşaltma, devam ettirme, kaldırma), onları gizleyen bir gerileme sonrasında geri yüklenir ve arka uç eylemleri, menüleri aracılığıyla test edilir.
+&gt; 🔗 PR'ler: #11774, #11667, #11771, #11660, #11688, #11661, #12068, #12069
+---
+## 🐛 Hata Düzeltmeleri (özet)
+**Güvenlik / CVE:**
+- `fix`: ip adresini 10.3.1'ye yükseltin (CVE-2026-69192) - #11632
+- `fix`: Containerd'ı 1.7.32'ye (CVE-2026-46680) yükseltin - #11634
+- `fix`: reaksiyon yönlendiricisini 7.18.2, 8.3.0'ye (GHSA-qwww-vcr4-c8h2) yükseltin - #11644
+- `fix`: Containerd'ı 1.7.33'ye (CVE-2026-53488) yükseltin - #11655
+- `fix(auth)`: CORS ön kontrol (SEÇENEKLER) istekleri için API anahtarı kimlik doğrulamasını atlayın - #11113
+**ds4:**
+- `fix(ds4)`: önceden doldurulmuş muhakemeyi içerikten ayırın - #11802
+- `fix(ds4)`: nesil sınırlarını uygulayın - #11821
+- `fix(ds4)`: terkedilmiş çıkarımı iptal et - #11822
+- `fix(ds4)`: hedef mimari için CUDA çekirdekleri oluşturun - #11840
+- `fix(ds4)`: Hugging Face deposu içe aktarmalarını çözümleyin - #11340
+**Dağıtılmış mod:**
+- `fix(distributed)`: düğüm canlılık testlerini geri yükleme - #11694
+- `fix(distributed)`: yavaş bir kontrol düzlemi veritabanından kurtulun - #11837
+- `fix(distributed)`: sahne sesi algılama sesi - #11907
+- `fix(distributed)`: durdurulan model yüklemelerini sonlandırın - #11910
+- `fix(distributed)`: sanal modeller için yolları çözümle - #11911
+- `fix(distributed)`: bağlı geçici evreleme - #11924
+- `fix(distributed)`: ham JPEG base64'ü aşamalandırmadan geçirin - #11956
+- `fix(distributed)`: aşamalandırma operasyonlarını sabit tutun - #11663
+- `fix(distributed)`: model kopyalarını yapılandırma açısından tutarlı tutun - #11664
+**Gerçek zamanlı:**
+- `fix(realtime)`: GA WebRTC sinyalini kabul et - #11778
+- `fix(realtime)`: boş transkriptler için yanıtları atla - #11940
+- `fix(realtime)`: ardışık düzen ses profillerini çözümle - #11942
+- `fix(realtime)`: ses profili değiştirmeyi destekler - #11948
+**Arka uçlar:**
+- `fix(backends)`: sglang ve vllm'de active_thinking=false'ı onurlandırın - #11715
+- `fix(backends)`: mlx ve vllm-omni'de active_thinking=false'ı onurlandırın - #11962
+- `fix(diffusers)`: varsayılan CPU'ya ayarlamak yerine CUDA'yı otomatik olarak algıla - #11891
+- `fix`: başlangıçta Intel difüzörleri venv SYCL çalışma zamanını tercih edin - #11971
+- `fix(qwen-tts)`: CUDA 13 SDPA yedeğini geri yükleme - #12067
+- `fix(faster-whisper)`: ctranslate2'yi rocm desteğiyle manuel olarak yükleyin - #9839
+- `fix(whisper)`: konumsal dinleme adresi bağımsız değişkenini dikkate alın - #11652
+- `fix(backends)`: bağlı geçici karalama dosyaları - #11941
+- `fix(openresponses)`: Codex WebSocket ısınmasını destekler - #11608
+**Galeri ve modeller:**
+- `fix(gallery)`: MTP özellikli modelleri etiketleyin - #11653
+- `fix(gallery)`: yinelenen Qwopus girişlerini kaldırın - #11670
+- `fix(gallery)`: qwythos-9b için yayınlanmış F16 mmproj'u kullanın - #11792
+- `fix(gallery)`: yükleyicinin okuduğu yerde kalıcı çıkarım varsayılanları - #11232
+- `fix(gallery)`: arka uç için varsayılan ses-cpp modelleri:en iyisi - #11892
+- `fix(gallery)`: toplu PR uygulamasıyla kapatılan girişleri geri yükleme - #12016
+- `fix(gallery)`: yerel Ministral araç ayrıştırmayı kullanın - #12022
+- `fix(vram)`: uzaktan araştırma meta verilerini sürdür - #11487
+- `fix(ollama)`: kabul et: model aramadaki en son etiket - #11732
+**Kullanıcı arayüzü:**
+- `fix(ui)`: model varsayılanının geçerli olması için boş sistem istemini atlayın - #11838
+- `fix(ui)`: uymayan GPU önerilerini atlayın - #11945
+- `fix(ui)`: rota parametrelerindeki yüzde işaretlerini koru - #11883
+- `fix(ui)`: düğüm işlem kontrollerini geri yükleme - #12068
+- `fix(ui)`: menüleri aracılığıyla arka uç eylemlerini test edin - #12069
+- `fix(ui)`: kümeye uygun boyutlu model - #11765
+**Diğer:**
+- `fix(deps)`: Apple M5'te SIGSEGV'yi düzeltmek için go-m1cpu'yu v0.2.2'ye yükseltin - #11736
+- `fix(downloader)`: file:// kurulumlarını tekrar erişilebilir hale getirin - #11734
+- `fix(detection)`: geçici görüntü dosyalarından kaçının - #11938
+- `fix(worker)`: testlerdeki geçici yolları çözümle - #11944
+- `fix(ci)`: ciltli Discord sürüm özetleri - #11695
+- `fix(ci)`: e2e sökme işleminin yeşil paketin başarısız olmasını önleyin - #11816
+- `fix(ci)`: e2e yapısını ve darwin vllm-metal pinini kırın - #11849
+- `fix(progress)`: indirmeleri kısıtlayan durum güncellemelerini durdur - #11661
+- `fix(oci)`: kesintiye uğrayan katman indirmelerine devam et - #11688
+---
+## 🧠 Modeller
+Bu döngüde 140 yeni galeri girişi oldu ve dizini 1.707'den 1.847'ye çıkardı.
+Metin oluşturma: Qwopus 3.6, OpenResearcher, LFM2.5 DSpark, Qwen3.8 küçük distiller, Qwen3.8 Flash Next, Qwen3.8 OBLITERATED, Qwen3.8 Cold Fusion, Qwen3.8 GSQ-RCO, UI-Mate 27B, Homura 30B, Ornith 1.5 35B ve 9B (dahil) OBLITERATED), Granit 4.2, Tiel-Coder 35B, Thomson 1.0 Small, PhoneLLM ve Huihui Qwen3.8 Flash Sonraki.
+Yerleştirmeler: WeMM yerleştirme çeşitleri.
+EXL3: vllm.cpp EXL3 modelleri.
+Vizyon: Gemma 4 E4B HauhauCS çeşitleri.
+Konuşma: Orukeet, NeMo konuşma arka ucuna eklendi.
+&gt; 🔗 PR'ler: #11662, #11658, #11676, #11675, #11672, #11680, #11691, #11714, #11719, #11723, #11766, #11772, #11763, #11775, #11779, #11754, #11751, #11787, #11803, #11912, #11625, #11903, #11921, #11998, #11716
+---
+## 👒 Bağımlılıklar
+Alt modül ve pin bu döngüyü bozar:
+| Proje | çarpmalar |
+|---|---|
+| 0xShug0/audio.cpp | 16 |
+| ggml-org/llama.cpp | 12 |
+| CrispStrobe/CrispASR | 10 |
+| ikawrakow/ik_llama.cpp | 8 |
+| leejet/stable-diffusion.cpp | 7 |
+| Mudler/vllm.cpp | 6 |
+| ggml-org/whisper.cpp | 6 |
+| antirez/ds4 | 6 |
+| ServeurpersoCom/omnivoice.cpp | 5 |
+| NVIDIA/NeMo-Speech.cpp | 4 |
+| PrismML-Eng/llama.cpp | 3 |
+| çamurcu/derinlik-herhangi bir şey.cpp | 2 |
+| vllm-project/vllm cu130 çarkı, vllm-metal (darwin), OpenNMT/CTranslate2 ROCm çarkı, TheTom/llama-cpp-turboquant | her biri 1 |
+Ayrıca Python arka uçlarında vllm 0.26.0'den 0.29.0'ye, coqui/rerankers/vllm/şablon genelinde 2.13.0+xpu'dan 2.14.0+xpu'ya, grpcio'dan 1.83.1'ye meşale, 3.5.1'ye karakter seti normalleştiricisi, securego/gosec 2.29.0, LocalAGI ve v0.6.5'ye localrecall, 16 eski bağımlı bot girişi kaldırıldı, npm_and_yarn grup güncellemeleri ve çıkarım varsayılanları tembellikten yenilendi.
+---
+## 📖 Belgeler
+CLI kıyaslama komutu ve kimlik bilgileri dosyası/özel kaynaklar kılavuzu için yeni sayfalar. Dağıtılmış mod belgeleri, filo kontrol panelini, CPU telemetrisini ve yeni uç nokta hata kodlarını belgelemektedir. Model konfigürasyonu `env:` haritası, `template.system_messages_after_first` ve `context_size` belgelerini aldı. DCO kılavuzu, bakımcı tarafından çalıştırılan otomasyonun imzalanabileceğini açıklığa kavuşturuyor. Kurulum yolları basitleştirildi, bir Apache APISIX ters proxy örneği eklendi, ölü bağlantılar ve bölüm bağlantıları düzeltildi, belgelenen env var ve CLI işaret adları düzeltildi ve kapsayıcılar sayfası Podman görüntü niteliği için düzeltildi. Bir SSS notu, LocalAI'de client'leri işaret etmek için `OPENAI_BASE_URL`'yi kapsar ve Solstone, README ve ADOPTERS.md'ye eklenmiştir.
+&gt; 🔗 PR'ler: #11631, #11294, #11850, #11700, #11885, #11884, #11886, #11749, #11904, #11310, #12044, #12045
+---
+## 🙌 Yeni Katkıda Bulunanlar
+- @localai-org-bot ilk katkısını #11631'de yaptı
+- @DanielSwift1992 ilk katkısını #11686'da yaptı
+- @leilei3167 ilk katkısını #11715'te yaptı
+- @sz-po ilk katkısını #11736'da yaptı
+- @blackd ilk katkısını #11750'de yaptı
+- @ginavalent ilk katkısını #11806'da yaptı
+- @FiloSpaTeam ilk katkısını #11802'de yaptı
+- @aimansour ilk katkısını #11700'de yaptı
+- @simpleqt ilk katkısını #11885'te yaptı
+- @alex-mazzariol #11749'da ilk katkısını yaptı
+- @seven7763 ilk katkısını #11310'da yaptı
+- @QiuLsG ilk katkısını #11883'te yaptı
+- @SomSamantray ilk katkısını #11652'de yaptı
+- @devv-shayan ilk katkısını #11962'de yaptı
+- @Nathan-Roll1 ilk katkısını #11998'de yaptı
+- @quartzjer ilk katkısını #12045'te yaptı
+Ayrıca bu döngüdeki katkılarından dolayı @mudler, @anupamme, @mvanhorn, @jimmykarily, @Nold360, @Anai-Guo, @SuperMarioYL, @eglia ve @walcz-de'ye teşekkür ederiz.
+&lt;!-- Release note'ler ana öğedeki .github/release.yml dosyasındaki yapılandırma kullanılarak oluşturuldu --&gt;
+## Neler Değişti
+### Hata düzeltmeleri :hata:
+* düzeltme: IP adresini https://github.com/mudler/LocalAI/pull/11632'de @anupamme tarafından 10.3.1'ye (CVE-2026-69192) yükseltin
+* düzeltme: github.com/containerd/containerd adresini https://github.com/mudler/LocalAI/pull/11634'de @anupamme tarafından 1.7.32'ye (CVE-2026-46680) yükseltin
+* düzeltme: reaksiyon yönlendiricisini https://github.com/mudler/LocalAI/pull/11644'de @anupamme tarafından 7.18.2, 8.3.0 (GHSA-qwww-vcr4-c8h2) sürümüne yükseltme
+* düzeltme (galeri): MTP özellikli modelleri https://github.com/mudler/LocalAI/pull/11653'de @localai-org-maint-bot ile etiketleyin
+* düzeltme: github.com/containerd/containerd adresini https://github.com/mudler/LocalAI/pull/11655'de @anupamme tarafından 1.7.33'ye (CVE-2026-53488) yükseltin
+* düzeltme (galeri): https://github.com/mudler/LocalAI/pull/11670'de @localai-org-maint-bot tarafından yapılan yinelenen Qwopus girişlerini kaldırın
+* düzeltme (vram): https://github.com/mudler/LocalAI/pull/11487'de @localai-org-maint-bot tarafından uzaktan araştırma meta verilerini sürdürme
+* düzeltme (dağıtılmış): https://github.com/mudler/LocalAI/pull/11694'de @localai-org-maint-bot tarafından yapılan düğüm canlılık testlerini geri yükleme
+* düzeltme (arka uçlar): https://github.com/mudler/LocalAI/pull/11715'de @leilei3167 tarafından sglang ve vllm'de active_thinking=false'ı onurlandırın
+* düzeltme(ollama): kabul et :https://github.com/mudler/LocalAI/pull/11732'de @leilei3167 tarafından yapılan model aramasındaki en son etiket
+* düzeltme (deps): https://github.com/mudler/LocalAI/pull/11736'de @sz-po tarafından Apple M5'te SIGSEGV'yi düzeltmek için go-m1cpu'yu v0.2.2'ye yükseltin
+* düzeltme (gerçek zamanlı): https://github.com/mudler/LocalAI/pull/11778'de @localai-org-maint-bot tarafından GA WebRTC sinyalini kabul edin
+* düzeltme (galeri): https://github.com/mudler/LocalAI/pull/11792'de @leilei3167 tarafından qwythos-9b için yayınlanan F16 mmproj'u kullanın
+* düzeltme(ds4): https://github.com/mudler/LocalAI/pull/11802'de @FiloSpaTeam'in içeriğinden önceden doldurulmuş akıl yürütmeyi ayırın
+* düzeltme(ds4): https://github.com/mudler/LocalAI/pull/11821'de @FiloSpaTeam tarafından üretim sınırlarının uygulanması
+* düzeltme (dağıtılmış): https://github.com/mudler/LocalAI/pull/11837'de @localai-org-maint-bot tarafından yavaş bir kontrol düzlemi veritabanında hayatta kalma
+* fix(ui): boş sistem istemini atlayın, böylece model varsayılanı https://github.com/mudler/LocalAI/pull/11838'de @leilei3167 tarafından uygulanır
+* düzeltme(ds4): https://github.com/mudler/LocalAI/pull/11822'de @FiloSpaTeam tarafından iptal edilen çıkarımı iptal et
+* düzeltme(ds4): https://github.com/mudler/LocalAI/pull/11840'de @FiloSpaTeam tarafından hedef mimari için CUDA çekirdekleri oluşturun
+* düzeltme (galeri): yükleyicinin https://github.com/mudler/LocalAI/pull/11232'de @jimmykarily tarafından okuduğu yerde çıkarım varsayılanlarını sürdür
+* düzeltme (indirici): @Anai-Guo tarafından https://github.com/mudler/LocalAI/pull/11734'de file:// kurulumlarını tekrar erişilebilir hale getirin (#11701)
+* düzeltme (dağıtıldı): https://github.com/mudler/LocalAI/pull/11907'de @localai-org-maint-bot tarafından sahne ses algılama sesi
+* düzeltme (dağıtılmış): https://github.com/mudler/LocalAI/pull/11910'de @localai-org-maint-bot tarafından durdurulan model yüklemelerini sonlandırın
+* düzeltme (dağıtılmış): https://github.com/mudler/LocalAI/pull/11911'de @localai-org-maint-bot tarafından sanal modeller için yolları çözümleyin
+* düzeltme (difüzörler): https://github.com/mudler/LocalAI/pull/11891'de @blackd tarafından varsayılan CPU'ya ayarlamak yerine CUDA'yı otomatik olarak algılama
+* düzeltme (galeri): arka uç için varsayılan ses-cpp modelleri: https://github.com/mudler/LocalAI/pull/11892'de @blackd tarafından en iyisi
+* düzeltme (dağıtıldı): https://github.com/mudler/LocalAI/pull/11924'de @localai-org-maint-bot tarafından bağlı geçici aşamalandırma
+* düzeltme (algılama): https://github.com/mudler/LocalAI/pull/11938'de @localai-org-maint-bot tarafından yapılan geçici görüntü dosyalarından kaçının
+* düzeltme (gerçek zamanlı): https://github.com/mudler/LocalAI/pull/11940'de @localai-org-maint-bot'un boş transkriptleri için yanıtları atla
+* düzeltme (gerçek zamanlı): https://github.com/mudler/LocalAI/pull/11942'de @localai-org-maint-bot tarafından boru hattı ses profillerini çözümleyin
+* düzeltme (arka uçlar): https://github.com/mudler/LocalAI/pull/11941'de @localai-org-maint-bot tarafından geçici karalama dosyalarını bağladı
+* düzeltme(işçi): https://github.com/mudler/LocalAI/pull/11944'de @localai-org-maint-bot tarafından yapılan testlerdeki geçici yolları çözümle
+* düzeltme (gerçek zamanlı): https://github.com/mudler/LocalAI/pull/11948'de @localai-org-maint-bot tarafından ses profili değiştirme desteği
+* düzeltme (dağıtılmış): ham JPEG base64'ü https://github.com/mudler/LocalAI/pull/11956'de @localai-org-maint-bot tarafından aşamalandırma yoluyla geçirin
+* düzeltme(ui): https://github.com/mudler/LocalAI/pull/11945'de @localai-org-maint-bot tarafından uymayan GPU önerilerini atlayın
+* düzeltme: https://github.com/mudler/LocalAI/pull/11971'de @mvanhorn tarafından başlatılan Intel difüzörleri venv SYCL çalışma zamanını tercih etme
+* düzeltme(ds4): https://github.com/mudler/LocalAI/pull/11340'de @localai-org-maint-bot tarafından Hugging Face deposunun içe aktarılmasını çözümledi
+* düzeltme (openresponses): https://github.com/mudler/LocalAI/pull/11608'de @aimansour tarafından Codex WebSocket ısınmasını destekleyin
+* fix(ui): https://github.com/mudler/LocalAI/pull/11883'de @QiuLsG tarafından rota parametrelerindeki yüzde işaretlerini koru
+* düzeltme (fısıltı): https://github.com/mudler/LocalAI/pull/11652'de @SomSamantray tarafından yapılan konumsal dinleme adresi argümanını onurlandırın
+* düzeltme (kimlik doğrulama): https://github.com/mudler/LocalAI/pull/11113'de @SuperMarioYL tarafından yapılan CORS ön kontrol (SEÇENEKLER) istekleri için API anahtarı kimlik doğrulamasını atlayın
+* düzeltme (arka uçlar): https://github.com/mudler/LocalAI/pull/11962'de @devv-shayan tarafından mlx ve vllm-omni'de active_thinking=false'ı onurlandırın
+* düzeltme (daha hızlı fısıltı): https://github.com/mudler/LocalAI/pull/9839'de @eglia tarafından diğer bağımlılıkları yüklemeden önce ctranslate2'yi rocm desteğiyle manuel olarak yükleyin
+* düzeltme (galeri): https://github.com/mudler/LocalAI/pull/12016'de @localai-org-maint-bot tarafından uygulanan toplu PR tarafından gizlenen girişleri geri yükleme
+* düzeltme (galeri): https://github.com/mudler/LocalAI/pull/12022'de @localai-org-maint-bot tarafından yapılan yerel Ministral araç ayrıştırmasını kullanın
+* düzeltme(ui): https://github.com/mudler/LocalAI/pull/12068'de @localai-org-maint-bot tarafından düğüm işlem kontrollerini geri yükleyin
+* düzeltme(qwen-tts): https://github.com/mudler/LocalAI/pull/12067'de @localai-org-maint-bot tarafından CUDA 13 SDPA yedeğini geri yükleme
+* düzeltme(ui): https://github.com/mudler/LocalAI/pull/12069'deki @localai-org-maint-bot tarafından arka uç eylemlerini kendi menüleri aracılığıyla test edin
+### Heyecan Verici Yeni Özellikler 🎉
+* feat(ui): https://github.com/mudler/LocalAI/pull/11750'de @blackd tarafından kenar çubuğunun otomatik olarak daraltılmasını kalıcı olarak değiştirmek için sohbet ayarlarına 'Odaklanma modu' seçeneğini ekleyin
+* feat(faces): https://github.com/mudler/LocalAI/pull/11908'de @localai-org-maint-bot tarafından kaydedilen yüz kayıtlarını tekrar oynat
+* [sohbet] özelliği: şablon.system_messages_after_first — https://github.com/mudler/LocalAI/pull/11906'de @walcz-de tarafından yapılan geç sistem dönüşlerini birleştirin veya iletin
+* [model-config] feat: https://github.com/mudler/LocalAI/pull/10721'de @Nold360 tarafından arka uçlar için ortam değişkenleri desteği eklendi
+* feat(cli): https://github.com/mudler/LocalAI/pull/12020'de @localai-org-maint-bot tarafından yapılandırılmış metin modellerini karşılaştırın
+* beceri (indirmeler): https://github.com/mudler/LocalAI/pull/12028'de @localai-org-maint-bot tarafından yapılan kimlik bilgileri dosyasındaki kayıtların, galerilerin ve indirmelerin kimliğini doğrulayın
+* feat(nodes): https://github.com/mudler/LocalAI/pull/12046'de @localai-org-maint-bot tarafından filo operasyonları kontrol panelini ekleyin
+* beceri: https://github.com/mudler/LocalAI/pull/12083'de @localai-org-maint-bot tarafından /v1/models/capaibility dosyasındaki context_size'ı ortaya çıkarın
+* [vllm-cpp] https://github.com/mudler/LocalAI/pull/12082'de @localai-org-maint-bot tarafından lora_adapters/lora_scales'i DiT yükleme süresi füzyonuna bağlayın
+### 🧠 Modeller
+* feat(galeri): https://github.com/mudler/LocalAI/pull/11662'ye @localai-org-maint-bot tarafından yazılan Qwopus 3.6 çeşitlerini ekleyin
+* feat(gallery): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11658'ye OpenResearcher çeşitlerini ekleyin
+* feat(gallery): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11676'ye LFM2.5 DSpark varyantlarını ekleyin
+* feat(gallery): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11675'ye Qwen3.8 küçük distillerini ekleyin
+* feat(gallery): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11672'ye UI-Mate 27B varyantlarını ekleyin
+* feat(galeri): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11680'ye Homura 30B'yi ekleyin
+* feat(gallery): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11691'ye Qwen3.8 OBLITERATED varyantlarını ekleyin
+* feat(galeri): https://github.com/mudler/LocalAI/pull/11714'ye @localai-org-maint-bot tarafından yazılan Ornith 1.5 35B çeşitlerini ekleyin
+* feat(galeri): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11719'ye Granit 4.2 çeşitlerini ekleyin
+* feat(gallery): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11723'ye Tiel-Coder 35B varyantlarını ekleyin
+* feat(galeri): Thomson 1.0'nin küçük varyantlarını https://github.com/mudler/LocalAI/pull/11766'ye @localai-org-maint-bot tarafından ekleyin
+* feat(gallery): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11772'ye PhoneLLM çeşitlerini ekleyin
+* feat(galeri): Qwen3.8 Flash Next'i @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11763'ye ekleyin
+* beceri (galeri): https://github.com/mudler/LocalAI/pull/11775'ye @localai-org-maint-bot tarafından WeMM yerleştirme varyantlarını ekleyin
+* feat(galeri): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11779'ye Granit 4.2 çeşitlerini ekleyin
+* feat(gallery): https://github.com/mudler/LocalAI/pull/11754'ye @localai-org-maint-bot tarafından yazılan Qwen3.8 Cold Fusion'ı ekleyin
+* feat(gallery): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11751'ye LFM2.5 8B DSpark varyantlarını ekleyin
+* feat(galeri): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11787'ye Qwen3.8 GSQ-RCO varyantlarını ekleyin
+* feat(galeri): https://github.com/mudler/LocalAI/pull/11803'de @localai-org-maint-bot tarafından Ornith 1.5 9B OBLITERATED'i ekleyin
+* feat(gallery): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11912'ye EXL3 vllm.cpp modellerini ekleyin
+* feat(galeri): https://github.com/mudler/LocalAI/pull/11625'ye @localai-org-maint-bot tarafından yazılan Ornith 1.5 35B çeşitlerini ekleyin
+* feat(gallery): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11903'ye Gemma 4 E4B HauhauCS varyantlarını ekleyin
+* feat(gallery): @localai-org-maint-bot tarafından https://github.com/mudler/LocalAI/pull/11921'ye Huihui Qwen3.8 Flash Next'i ekleyin
+* [galeri] becerisi: https://github.com/mudler/LocalAI/pull/11998'de @Nathan-Roll1 tarafından yazılan NeMo konuşma arka ucuna Orukeet'i ekleyin
+### 📖 Belgeler ve örnekler
+* docs(web sitesi): https://github.com/mudler/LocalAI/pull/11631'de @localai-org-bot ile kurulum yollarını basitleştirin
+* belgeler: https://github.com/mudler/LocalAI/pull/11294'ye @localai-org-maint-bot tarafından yazılan Apache APISIX ters proxy örneğini ekleyin
+* docs(dco): bakımcı tarafından çalıştırılan otomasyonun https://github.com/mudler/LocalAI/pull/11850'de @localai-org-maint-bot tarafından imzalanmasına izin verin
+* docs(llama-cpp): https://github.com/mudler/LocalAI/pull/11700'de @aimansour tarafından yapılan multimodal spekülatif kod çözme işlemini netleştirin
+* belgeler: https://github.com/mudler/LocalAI/pull/11885'de @simpleqt tarafından ölü çapaları ve ölü bölüm bağlantısını düzeltin
+* dokümanlar: PR şablonundaki ölü bağlantıları düzeltin ve https://github.com/mudler/LocalAI/pull/11884'de @simpleqt tarafından dokümanları arka uçlara ekleyin
+* belgeler: https://github.com/mudler/LocalAI/pull/11886'de @simpleqt tarafından belgelenen env var ve CLI bayrak adlarını düzeltin
+* https://github.com/mudler/LocalAI/pull/11749'de @alex-mazzariol tarafından podman görüntü niteliğini düzeltmek için Container.md'yi güncelleyin
+* docs(entegrasyonlar): https://github.com/mudler/LocalAI/pull/11904'de @blackd tarafından Dağıtım Paketleri bölümünü ekleyin
+* belgeler (sss): https://github.com/mudler/LocalAI/pull/11310'de @seven7763 tarafından LocalAI'de clients'i işaret eden OPENAI_BASE_URL env değişkenine dikkat edin
+* https://github.com/mudler/LocalAI/pull/12044'de @mudler tarafından yazılan README'ye Solstone uygulama bağlantısını ve resmini ekleyin
+* https://github.com/mudler/LocalAI/pull/12045'de @quartzjer tarafından ADOPTERS.md'ye solstone eklendi
+### 👒 Bağımlılıklar
+* chore(deps): https://github.com/mudler/LocalAI/pull/11637'de @dependabot[bot] tarafından karakter kümesi normalleştirici gereksinimini /backend/python/vllm'de &gt;=3.4.9'den &gt;=3.5.1'ye güncelleyin
+* chore(deps): https://github.com/mudler/LocalAI/pull/11686'de @DanielSwift1992 tarafından artık mevcut olmayan dizinler için 16 Dependabot girişini kaldırın
+* chore(deps): https://github.com/mudler/LocalAI/pull/11752'de @dependabot[bot] tarafından /backend/python/vllm'de vllm'yi 0.26.0'den 0.28.0'ye yükseltin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11793'de @localai-org-maint-bot tarafından leejet/stable-diffusion.cpp'yi `6b3edaaf32cc19e5bb2d819c788bd557eddc8eba`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11796'de @localai-org-maint-bot tarafından ggml-org/whisper.cpp dosyasını `eacbd8234c6654cdbf2c377f72b2106875479bdc`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11799'de @localai-org-maint-bot tarafından CrispStrobe/CrispASR'yi `18b3e3f8456748a6380dc4c13817df244b695d39`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11809'de @localai-org-maint-bot tarafından ikawrakow/ik_llama.cpp'yi `3c58ae373a0081c884099f435fb16ca720852bf7`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11797'de @localai-org-maint-bot tarafından çamurlar/vllm.cpp'yi `6a544bdb89eb5a3512ac922241439e45f24d74d4`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11794'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `bf3315fe4aaa16dc1125f580c29aff90a8900b36`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11810'de @localai-org-maint-bot tarafından çamurlar/derinlik-anything.cpp'yi `02ba082274e001a63e50de5a1eb0ccc50c6af4b1`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11811'de @localai-org-maint-bot tarafından CrispStrobe/CrispASR'yi `78c545eb80409b91291642ddb23b3a6dc044fd34`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11818'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `3497b7cc44753e2c141d8fe60ac42cec433e3281`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11817'de @localai-org-maint-bot tarafından Mudler/vllm.cpp'yi `839ea1ceddb787778b6bd86a38a917a1aab74d8f`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11798'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `3466812d1f06728effe7c0f3c0671117f461672d`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11830'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `f334cff70a68ea3d2e40d6638733e8c1ec434164`'ye güncelleyin
+* görev: :arrow_up: Mudler/vllm.cpp'yi https://github.com/mudler/LocalAI/pull/11828'de @localai-org-maint-bot tarafından `6bf3abb580982f4fd2e4525ef37802ee0ce28981`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11842'de @localai-org-maint-bot tarafından ikawrakow/ik_llama.cpp'yi `caf7eae5282d840d77e9f91a56df7d2ef28fa612`'ye güncelleyin
+* chore: :arrow_up: https://github.com/mudler/LocalAI/pull/11846'de @localai-org-maint-bot tarafından NVIDIA/NeMo-Speech.cpp'yi `56b60d432f1731d6d5b28a4c5a31cbaf871daba1`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11829'de @localai-org-maint-bot tarafından CrispStrobe/CrispASR'yi `ff3945c94cab9191199a5d531a32c4e9535c094b`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11843'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `c18b7f737aac0a2855e9f963a427498739ad40fe`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11845'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `9cffdcc801582616250520966699cb5b25d28243`'ye güncelleyin
+* chore(deps): https://github.com/mudler/LocalAI/pull/11835'de @dependabot[bot] tarafından yapılan 2 güncellemeyle npm_and_yarn grubunu 1 dizine dağıtın
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11864'de @localai-org-maint-bot tarafından ikawrakow/ik_llama.cpp'yi `fe215a8ccdce6b844d2a3a3bbde08ae76a6284bf`'ye güncelleyin
+* görev (deps): https://github.com/mudler/LocalAI/pull/11856'de @dependabot[bot] tarafından /backend/python/coqui'de grpcio'yu 1.83.0'den 1.83.1'ye yükseltin
+* görev (deps): https://github.com/mudler/LocalAI/pull/11852'de @dependabot[bot] tarafından /backend/python/rerankers'ta grpcio'yu 1.82.1'den 1.83.1'ye yükseltin
+* görev (deps): https://github.com/mudler/LocalAI/pull/11853'de @dependabot[bot] tarafından /backend/python/vllm'de grpcio'yu 1.83.0'den 1.83.1'ye yükseltin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11861'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `8fe1ab805555c72aaf06d83828b523dfc6ed796d`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11865'de @localai-org-maint-bot tarafından ServeurpersoCom/omnivoice.cpp'yi `78ce63c90d36b94a765073e8cbe0d241fc114590`'ye güncelleyin
+* chore: :arrow_up: https://github.com/mudler/LocalAI/pull/11863'de @localai-org-maint-bot tarafından NVIDIA/NeMo-Speech.cpp'yi `69d7fd46b253043ed6649bf35d68407448912a8e`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11877'de @localai-org-maint-bot tarafından ggml-org/whisper.cpp'yi `52a939a2a762224e255d366c1182b2af4dd1a032`'ye güncelleyin
+* görev (deps): https://github.com/mudler/LocalAI/pull/11858'de @dependabot[bot] tarafından /backend/python/common/template'de grpcio'yu 1.82.1'den 1.83.1'ye yükseltin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11878'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `cd98afb3264044aeff33618df486c81de1bee7e7`'ye güncelleyin
+* chore(deps): https://github.com/mudler/LocalAI/pull/11869'de @dependabot[bot] tarafından yapılan 3 güncellemeyle npm_and_yarn grubunu 1 dizine dağıtın
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11866'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `427291b5b34cd914a31b3fd3b61a68f6184f4b9f`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11862'de @localai-org-maint-bot tarafından CrispStrobe/CrispASR'yi `c6d4265ae2ee2b8931b09d7d25d5c65c75c36a41`'ye güncelleyin
+* chore(deps): https://github.com/mudler/LocalAI/pull/11859'de @dependabot[bot] tarafından /backend/python/common/template içinde meşaleyi 2.13.0+xpu'dan 2.14.0+xpu'ya yükseltin
+* chore: :arrow_up: https://github.com/mudler/LocalAI/pull/11887'de @localai-org-maint-bot tarafından NVIDIA/NeMo-Speech.cpp'yi `ffa38cb2408f1e832a36d46fef5e3e1e80d07e6c`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11890'de @localai-org-maint-bot tarafından ServeurpersoCom/omnivoice.cpp'yi `040c8b344d8c670ce1475194751d119b5ef82c78`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11888'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `c41ffefb44c16345c0ac57a0030f4cd3b5fbc4b8`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11889'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `74a7c897f049c17e7080423aa2111776eff6ebbf`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11899'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `f6277c1695a83cf388a8282c1c1a8757cf626f18`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11897'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `465e49b9cea78a68b9c244ffb48d0ee24a82873d`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11808'de @localai-org-maint-bot tarafından antirez/ds4'ü `9ab705347c1775e7599ede7eb81a6255ec7dccb5`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11898'de @localai-org-maint-bot tarafından leejet/stable-diffusion.cpp'yi `d8fb10c02977c8ca999f3fb4e02df9ecf10f7ba6`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11920'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `67672dc5b76f8bc17785a19d3dc6d1463fc2902c`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11919'de @localai-org-maint-bot tarafından leejet/stable-diffusion.cpp'yi `d04e8950c1ec8d30248cbe996682b3182fb1adf6`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11918'de @localai-org-maint-bot tarafından çamurlar/derinlik-anything.cpp'yi `14f7461d1f704761a038ac9f50dbde8fdb7275e2`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11917'de @localai-org-maint-bot tarafından antirez/ds4'ü `f62ca29a308724cde5bc99134ede19104b2a3260`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11916'de @localai-org-maint-bot tarafından CrispStrobe/CrispASR'yi `301acd87b036764973b8bfba71e0a21818036d33`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11915'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `9c6a282337cc83f227cc10428867a478947706ad`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11937'de @localai-org-maint-bot tarafından ggml-org/whisper.cpp dosyasını `c44b60b8053bbf2a5c1e014f11323fb3f2485177`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11936'de @localai-org-maint-bot tarafından antirez/ds4'ü `6289c516273979173abbc062209a81dd3706b804`'ye güncelleyin
+* chore: :arrow_up: https://github.com/mudler/LocalAI/pull/11935'de @localai-org-maint-bot tarafından NVIDIA/NeMo-Speech.cpp'yi `a5b6953c4a579a2bbd1c0913ad8a85c2a4d99953`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11933'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `05e508a70e3600b01454c647cdb122133ba8e64c`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11932'de @localai-org-maint-bot tarafından ikawrakow/ik_llama.cpp'yi `1a2a8604a6c6c6413c06bf9adfc2f64329af4366`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11934'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `f3f1a8f2760f28325a5ec20c05b171e5b7c83a29`'ye güncelleyin
+* chore(deps): https://github.com/mudler/LocalAI/pull/11957'de @dependabot[bot] tarafından yapılan 2 güncellemeyle npm_and_yarn grubunu 1 dizine dağıtın
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11955'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `fa5aaac9266a98c68f8a5c9fcd1ba6ff65875416`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11952'de @localai-org-maint-bot tarafından ikawrakow/ik_llama.cpp'yi `3e416d7f5a9d4cc3195e8171dbf891541ca59c6a`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11953'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `434ddbbc0e30522e897670681e503b797c12b7c1`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11954'de @localai-org-maint-bot tarafından vllm-project/vllm cu130 tekerleğini `0.29.0`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11964'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `efb04233dab73aeee4b2912042a90e7b36329061`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11967'de @localai-org-maint-bot tarafından ikawrakow/ik_llama.cpp'yi `3bb386eb68ffee0a5dc7db21da0735d594929eeb`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11966'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `df03399b885831b2a1603b3abb0d8c156808e363`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11965'de @localai-org-maint-bot tarafından leejet/stable-diffusion.cpp'yi `b68d58624d227682eb4b95ef8bcf569cd1311eb5`'ye güncelleyin
+* chore(deps): https://github.com/mudler/LocalAI/pull/11854'de @dependabot[bot] tarafından securego/gosec'i 2.27.1'den 2.29.0'ye yükseltin
+* görev (deps): https://github.com/mudler/LocalAI/pull/11961'de @dependabot[bot] tarafından /backend/python/vllm'de vllm'yi 0.28.0'den 0.29.0'ye yükseltin
+* görev (deps): https://github.com/mudler/LocalAI/pull/11985'de @localai-org-maint-bot tarafından LocalAGI'yi artırın ve v0.6.5'ye yerel çağrı yapın
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12012'de @localai-org-maint-bot tarafından leejet/stable-diffusion.cpp'yi `7f410a3793c5bba8eb198e962ce7a3d6095f9d89`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12011'de @localai-org-maint-bot tarafından CrispStrobe/CrispASR'yi `ab87fba65a4ade1ef30ccaa881458a0914aae557`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12010'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `5ba81ac54fb071b835680973f8868546b4db372b`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12009'de @localai-org-maint-bot tarafından ggml-org/whisper.cpp dosyasını `1da4dc82fa7996d4edda05890dca65aeceaafd6d`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12004'de @localai-org-maint-bot tarafından OpenNMT/CTranslate2 ROCm tekerleğini `v4.8.2`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12006'de @localai-org-maint-bot tarafından ServeurpersoCom/omnivoice.cpp'yi `2ebbdcf281ce4b632e326011974da5a8b35c6b27`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12007'de @localai-org-maint-bot tarafından vllm-metal'i (darwin) `v0.29.0`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12035'de @localai-org-maint-bot tarafından CrispStrobe/CrispASR'yi `a4db74cfd13c8674a7815608baaa505e673ce930`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12033'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `ff1bcc4555ff99c4383329b0b21b52a18cc8b3cd`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12013'de @localai-org-maint-bot tarafından antirez/ds4'ü `a04f46fa423e45712c8c7e430eff422479f314a3`'ye güncelleyin
+* görev: :arrow_up: Mudler/vllm.cpp'yi https://github.com/mudler/LocalAI/pull/12014'de @localai-org-maint-bot tarafından `60990ee784101f74f6d1775575e9e89dfb26f73a`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12008'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `5f436dddb440a288ee5611d7d1eca564a6aca9f4`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12034'de @localai-org-maint-bot tarafından leejet/stable-diffusion.cpp'yi `42d6c0ab92fe6595776b28e3f7c8925db79b31f5`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12005'de @localai-org-maint-bot tarafından PrismML-Eng/llama.cpp'yi `d8f26eec76da6d09bb708bcba51ef64b8cd868a3`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12003'de @localai-org-maint-bot tarafından TheTom/llama-cpp-turboquant'ı `407f3237bfb3eeaff61546797de3d8c1a96be748`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12052'de @localai-org-maint-bot tarafından ikawrakow/ik_llama.cpp'yi `7434a014237e55b2e0d36edc2ace6acfb82fea1c`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12054'de @localai-org-maint-bot tarafından CrispStrobe/CrispASR'yi `97cea0919f1b5abfa2395f5791f88a05a0151223`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12056'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `582a63ca8b6f76235f1b8636e734930218c78c05`'ye güncelleyin
+* görev: :arrow_up: Mudler/vllm.cpp'yi https://github.com/mudler/LocalAI/pull/12053'de @localai-org-maint-bot tarafından `67c81102777296fdd506945860eb3030b9fad71a`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12062'de @localai-org-maint-bot tarafından antirez/ds4'ü `9139e2ae58a41503968a500f36f75895c1ba63fc`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12055'de @localai-org-maint-bot tarafından PrismML-Eng/llama.cpp'yi `6ac5eb087009a762a3f61876f7dc152bc8600bf4`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12057'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `96ffdc41ceb055e1c2d3d96667ae6d9f0ccb710b`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12059'de @localai-org-maint-bot tarafından ServeurpersoCom/omnivoice.cpp'yi `3d341e55d365423476f8739d396b9a03d5277055`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12060'de @localai-org-maint-bot tarafından ggml-org/whisper.cpp dosyasını `1d549b3cecc2d98d76d4ddc2edca0d1512f5d7a0`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12061'de @localai-org-maint-bot tarafından leejet/stable-diffusion.cpp'yi `59c23bce0d82be3a922023ab811194f05b3e2faa`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12079'de @localai-org-maint-bot tarafından ServeurpersoCom/omnivoice.cpp'yi `3c30bdcfe6cc53121bd7a7b377bf8b55f526efa3`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12078'de @localai-org-maint-bot tarafından ikawrakow/ik_llama.cpp'yi `d85a1d7e91e5bc2f83a796542a8d5c436d32c99f`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12077'de @localai-org-maint-bot tarafından CrispStrobe/CrispASR'yi `89dfbc05d1466f6c7517986c6ff85179507431f8`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12073'de @localai-org-maint-bot tarafından 0xShug0/audio.cpp dosyasını `4af143229384fb6da3f373dc87de145ae954609b`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12076'de @localai-org-maint-bot tarafından ggml-org/whisper.cpp dosyasını `da54572229bcf64ba367d96c7ef15770376c4280`'ye güncelleyin
+* görev: :arrow_up: Mudler/vllm.cpp'yi https://github.com/mudler/LocalAI/pull/12074'de @localai-org-maint-bot tarafından `b54db871e8478d0a3450132fa793d30cc336b321`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12075'de @localai-org-maint-bot tarafından ggml-org/llama.cpp'yi `38a5b42d9a3e82e0a586bcd1caed121f36c87a73`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12072'de @localai-org-maint-bot tarafından PrismML-Eng/llama.cpp'yi `7dffb158de30ebb8ef9d64f33c6b0b2d7c1e6313`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12093'de @localai-org-maint-bot tarafından antirez/ds4'ü `8db1d1d155cb0400a86a86b9c62d0defb3a6148b`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/12092'de @localai-org-maint-bot tarafından CrispStrobe/CrispASR'yi `ba3499e7c7f6013a73738cad530b252d59675f49`'ye güncelleyin
+### Diğer Değişiklikler
+* dokümanlar(blog): 4.9 yayın gönderisini ve @localai-bot tarafından yazılan clips demosunu https://github.com/mudler/LocalAI/pull/11629'ye ekleyin
+* dokümanlar: :arrow_up: https://github.com/mudler/LocalAI/pull/11643'de @localai-bot tarafından dokümanlar çamurlayıcı/LocalAI sürümünü güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11618'de @localai-bot tarafından ggml-org/llama.cpp'yi `d59d455fd8ea09e5a2e87ce2a9d668267ffb5ccd`'ye güncelleyin
+* görev: https://github.com/mudler/LocalAI/pull/11654'de @github-actions[bot] tarafından yapılan tembellikten çıkarım varsayılanlarını çarpma
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11649'de @localai-bot tarafından 0xShug0/audio.cpp dosyasını `43001a7e0f452d80f4588e613f13332940dd4d3a`'ye güncelleyin
+* chore(model-gallery): :arrow_up: sağlama toplamını https://github.com/mudler/LocalAI/pull/11645'de @localai-bot tarafından güncelleyin
+* feat(xio): kopyalama arabelleği boyutunu https://github.com/mudler/LocalAI/pull/11660'de @localai-bot tarafından yapılandırılabilir hale getirin
+* düzeltme (ilerleme): https://github.com/mudler/LocalAI/pull/11661'de @localai-bot tarafından yapılan indirmeleri kısıtlayan durum güncellemelerini durdur
+* düzeltme (dağıtılmış): https://github.com/mudler/LocalAI/pull/11663'de @localai-bot tarafından aşamalandırma işlemlerini sabit tutun
+* feat(ui): https://github.com/mudler/LocalAI/pull/11667'de @localai-bot tarafından uygulanan planlama kurallarını düzenleyin
+* chore(model-gallery): :arrow_up: sağlama toplamını https://github.com/mudler/LocalAI/pull/11665'de @localai-bot tarafından güncelleyin
+* düzeltme (dağıtılmış): https://github.com/mudler/LocalAI/pull/11664'de @localai-bot tarafından model kopyalarının yapılandırmayla tutarlı tutulması
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11650'de @localai-bot tarafından CrispStrobe/CrispASR'yi `74bb374a8cc74284348d76a0a6e944180fbe6b07`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11666'de @localai-bot tarafından 0xShug0/audio.cpp dosyasını `4d383be1bff107e823ffc19120dcb6c78d493c0f`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11648'de @localai-bot tarafından ggml-org/whisper.cpp dosyasını `233fe1fc9b48a09e361d3594520838ca266537fe`'ye güncelleyin
+* chore(model-gallery): :arrow_up: sağlama toplamını https://github.com/mudler/LocalAI/pull/11690'de @localai-bot tarafından güncelleyin
+* chore: :arrow_up: https://github.com/mudler/LocalAI/pull/11685'de @localai-bot tarafından antirez/ds4'ü `c1d4597a80e300b803dc642519718f2c999589da`'ye güncelleyin
+* görev (web sitesi): https://github.com/mudler/LocalAI/pull/11697'de @localai-bot tarafından sayaçları yenileyin
+* düzeltme(ci): https://github.com/mudler/LocalAI/pull/11695'de @localai-org-maint-bot tarafından yapılan bağlı Discord sürüm özetleri
+* düzeltme(oci): https://github.com/mudler/LocalAI/pull/11688'de @localai-bot tarafından kesintiye uğrayan katman indirmelerine devam etme
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11684'de @localai-bot tarafından CrispStrobe/CrispASR'yi `ae4474dd8306384a0e697183d863dfc52e69a2fb`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11683'de @localai-bot tarafından 0xShug0/audio.cpp dosyasını `288a2712316470847a730e55db9ac9e5062a2b03`'ye güncelleyin
+* feat(swagger): https://github.com/mudler/LocalAI/pull/11682'de @localai-bot tarafından yapılan swagger'ı güncelleyin
+* görev (model galerisi): :robot: https://github.com/mudler/LocalAI/pull/11692'deki @localai-bot tarafından galeri aracısı aracılığıyla 1 yeni model ekleyin
+* chore(model-gallery): :arrow_up: https://github.com/mudler/LocalAI/pull/11707'de @localai-bot tarafından sağlanan sağlama toplamını güncelle
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11708'de @localai-bot tarafından ikawrakow/ik_llama.cpp'yi `0ed847d3140baead542abe3e5e6fe841013e7340`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11710'de @localai-bot tarafından 0xShug0/audio.cpp dosyasını `d25ffac094a9d5a240940b4955ea79ad9b7b4c78`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11646'de @localai-bot tarafından ggml-org/llama.cpp dosyasını `f280b26983ad0fdb705a0d9ebf0503e76f2899b0` olarak güncelleyin
+* feat(galeri): https://github.com/mudler/LocalAI/pull/11716'ye @localai-org-maint-bot tarafından yazılan Ornith 1.5 397B çeşitlerini ekleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11726'de @localai-bot tarafından ikawrakow/ik_llama.cpp'yi `08b500b958a3f1102e6500e5c425e65517d6fb7e`'ye güncelleyin
+* chore: :arrow_up: https://github.com/mudler/LocalAI/pull/11722'de @localai-bot tarafından 0xShug0/audio.cpp dosyasını `c79e58899bf13db4d78fd06372da23cc13f55b28`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11711'de @localai-bot tarafından ggml-org/whisper.cpp dosyasını `978113305b2ead22249b881deafa131dc8884911`'ye güncelleyin
+* chore(model-gallery): :arrow_up: sağlama toplamını https://github.com/mudler/LocalAI/pull/11730'de @localai-bot tarafından güncelleyin
+* https://github.com/mudler/LocalAI/pull/11717'de @Copilot ile @mudler tarafından modeladmin test paketindeki hatalı &quot;test-apple&quot; CI işini düzeltin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11724'de @localai-bot tarafından ggml-org/llama.cpp'yi `eab8ee41f889ef7823af517e8098fb8a9b3cf601`'ye güncelleyin
+* görev: :arrow_up: leejet/stable-diffusion.cpp'yi https://github.com/mudler/LocalAI/pull/11725'de @localai-bot tarafından `50d640568388f876b0d63ee6ddb6bc86d997ec64`'ye güncelleyin
+* görev: :arrow_up: Mudler/vllm.cpp'yi https://github.com/mudler/LocalAI/pull/11647'de @localai-bot tarafından `6738e0b4639199f3ff0998815e4d32bfa7fe5be2`'ye güncelleyin
+* chore(model-gallery): :arrow_up: sağlama toplamını https://github.com/mudler/LocalAI/pull/11742'de @localai-bot tarafından güncelleyin
+* görev: :arrow_up: PrismML-Eng/llama.cpp'yi https://github.com/mudler/LocalAI/pull/11740'de @localai-bot tarafından `312bb2a93ea2bf798333fa859614fbf913ecb9e2`'ye güncelleyin
+* görev: :arrow_up: vllm-project/vllm cu130 tekerleğini https://github.com/mudler/LocalAI/pull/11741'de @localai-bot tarafından `0.28.0`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11743'de @localai-bot tarafından ikawrakow/ik_llama.cpp'yi `ef40550042973817ac391ca95a2ff041f512257b`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11744'de @localai-bot tarafından ggml-org/llama.cpp dosyasını `925e1179947ea0c0ebfb0032df18af3a729822be` olarak güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11746'de @localai-bot tarafından 0xShug0/audio.cpp dosyasını `db21cbdd60f3d2ff62114bc863781ff8073ac39b`'ye güncelleyin
+* chore: :arrow_up: https://github.com/mudler/LocalAI/pull/11758'de @localai-bot tarafından çamurlar/derinlik-anything.cpp'yi `739992d10bf9472c46dcd4622b14d2b20766c58d`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11757'de @localai-bot tarafından ikawrakow/ik_llama.cpp'yi `7cff686d3732bfef5ce18bc4a6115fbceda29c14`'ye güncelleyin
+* görev: :arrow_up: leejet/stable-diffusion.cpp'yi https://github.com/mudler/LocalAI/pull/11760'de @localai-bot tarafından `be0e34480dada95f8ce9a021bbb95c5de85d67c7`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11759'de @localai-bot tarafından 0xShug0/audio.cpp dosyasını `17751c0e8c48a3d56dcf05eeb60464409ecc69ce`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11755'de @localai-bot tarafından ggml-org/llama.cpp'yi `e70802a01f03f0ed31a26338a5664796f3824371`'ye güncelleyin
+* düzeltme(ui): kümeye sığacak şekilde boyut modeli ve https://github.com/mudler/LocalAI/pull/11765'deki @localai-bot tarafından düğüm etiketlerini seçiciye taşıyın
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11767'de @localai-bot tarafından ikawrakow/ik_llama.cpp'yi `15dddc60b3fc937a9e2a210359ecce392ccdf446`'ye güncelleyin
+* chore: :arrow_up: https://github.com/mudler/LocalAI/pull/11768'de @localai-bot tarafından antirez/ds4'ü `8db89fe083ae4d17c9a2428ccd29803d3ae8f577`'ye güncelleyin
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11770'de @localai-bot tarafından ggml-org/llama.cpp dosyasını `d7bd3bfcad3e29c7e49fd26f38c79ee3e9a3fd6b` olarak güncelleyin
+* feat(dağıtılmış): https://github.com/mudler/LocalAI/pull/11771'de @localai-bot tarafından kullanılan bir model takma adına göre anahtar planlama kuralları
+* görev: https://github.com/mudler/LocalAI/pull/11773'de @github-actions[bot] tarafından yapılan tembellikten çıkarım varsayılanlarını çarpma
+* görev: :arrow_up: https://github.com/mudler/LocalAI/pull/11769'de @localai-bot tarafından 0xShug0/audio.cpp dosyasını `89a0e9803380880305e9e1b83c93614f9df2c893`'ye güncelleyin
+* görev: :arrow_up: Mudler/vllm.cpp'yi https://github.com/mudler/LocalAI/pull/11745'de @localai-bot tarafından `150b37852c123f7855fb219b37347572ca9427e7`'ye güncelleyin
+* feat(stablediffusion-ggml): https://github.com/mudler/LocalAI/pull/11774'de @localai-bot tarafından bir ROCm varyantı oluşturun
+* görev (model galerisi): :robot: https://github.com/mudler/LocalAI/pull/11777'deki @localai-bot tarafından galeri aracısı aracılığıyla 1 yeni model ekleyin
+* refactor(worker): https://github.com/mudler/LocalAI/pull/11806'de @ginavalent tarafından SplitSeq ile düğüm etiketi çiftlerini yineleyin
+* düzeltme(ci): https://github.com/mudler/LocalAI/pull/11816'de @localai-org-maint-bot tarafından yapılan yeşil paketin e2e sökümünün başarısız olmasını önleyin
+* chore(model-gallery): :arrow_up: sağlama toplamını https://github.com/mudler/LocalAI/pull/11831'de @localai-org-maint-bot tarafından güncelleyin
+* fix(ci): https://github.com/mudler/LocalAI/pull/11849'de @localai-org-maint-bot tarafından e2e yapısını ve darwin vllm-metal pinini kırın
+* chore(model-gallery): :arrow_up: sağlama toplamını https://github.com/mudler/LocalAI/pull/11868'de @localai-org-maint-bot tarafından güncelleyin
+* görev (model galerisi): :robot: https://github.com/mudler/LocalAI/pull/11880'deki @localai-org-maint-bot tarafından galeri aracısı aracılığıyla 1 yeni model ekleyin
+* feat(swagger): https://github.com/mudler/LocalAI/pull/11914'de @localai-org-maint-bot tarafından yapılan swagger'ı güncelleyin
+* görev (web sitesi): https://github.com/mudler/LocalAI/pull/11902'de @localai-org-maint-bot ile sayaçları yenileyin
+* chore(model-gallery): :arrow_up: sağlama toplamını https://github.com/mudler/LocalAI/pull/11939'de @localai-org-maint-bot tarafından güncelleyin
+* chore(model-gallery): :arrow_up: sağlama toplamını https://github.com/mudler/LocalAI/pull/11968'de @localai-org-maint-bot tarafından güncelleyin
+## Yeni Katkıda Bulunanlar
+* @localai-org-bot https://github.com/mudler/LocalAI/pull/11631'ye ilk katkısını yaptı
+* @DanielSwift1992 https://github.com/mudler/LocalAI/pull/11686'ye ilk katkısını yaptı
+* @leilei3167 https://github.com/mudler/LocalAI/pull/11715'ye ilk katkısını yaptı
+* @sz-po https://github.com/mudler/LocalAI/pull/11736'ye ilk katkısını yaptı
+* @blackd ilk katkısını https://github.com/mudler/LocalAI/pull/11750'de yaptı
+* @ginavalent ilk katkısını https://github.com/mudler/LocalAI/pull/11806'de yaptı
+* @FiloSpaTeam https://github.com/mudler/LocalAI/pull/11802'ye ilk katkısını yaptı
+* @aimansour ilk katkısını https://github.com/mudler/LocalAI/pull/11700'de yaptı
+* @simpleqt ilk katkısını https://github.com/mudler/LocalAI/pull/11885'ye yaptı
+* @alex-mazzariol https://github.com/mudler/LocalAI/pull/11749'ye ilk katkısını yaptı
+* @seven7763 ilk katkısını https://github.com/mudler/LocalAI/pull/11310'de yaptı
+* @QiuLsG ilk katkısını https://github.com/mudler/LocalAI/pull/11883'ye yaptı
+* @SomSamantray https://github.com/mudler/LocalAI/pull/11652'ye ilk katkısını yaptı
+* @devv-shayan https://github.com/mudler/LocalAI/pull/11962'ye ilk katkısını yaptı
+* @Nathan-Roll1 https://github.com/mudler/LocalAI/pull/11998'ye ilk katkısını yaptı
+* @quartzjer https://github.com/mudler/LocalAI/pull/12045'ye ilk katkısını yaptı
+**Tam Changelog**: https://github.com/mudler/LocalAI/compare/v4.9.0...v4.10.0
+---
+&gt; **Kaynak** [mudler/LocalAI](https://github.com/mudler/LocalAI) · `v4.10.0` · 2026-09-17 · [yukarı akış sürümü](https://github.com/mudler/LocalAI/releases/tag/v4.10.0)
+*İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/localai/4.11.0"> <span class="k">← Sonraki</span> <span class="t">v4.11.0</span> </a> <a href="/releases/localai/4.9.0"> <span class="k">Öncesi →</span> <span class="t">v4.9.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.10.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span>mudler/LocalAI</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Öne Çıkanlar</a><a href="#" class>📊 Rakamlarla bu sürüm</a><a href="#" class>📌TL;DR</a><a href="#" class>🚀 Yeni Özellikler ve Önemli Geliştirmeler</a><a href="#" class="lv3">📊 Filo operasyonları kontrol paneli</a><a href="#" class="lv3">🔑 Özel kaynaklar için kimlik bilgileri dosyası</a><a href="#" class="lv3">📏 local-ai benchmark CLI komutu</a><a href="#" class="lv3">🔧 vllm-cpp LoRA füzyonu yükleme sırasında</a><a href="#" class="lv3">🌍 Model başına ortam değişkenleri</a><a href="#" class="lv3">💬template.systemmessagesafterfirst</a><a href="#" class="lv3">🧠 contextsize, /v1/models/capabilities&#39;de</a><a href="#" class="lv3">🕵️ Yüz kaydı tekrarı</a><a href="#" class="lv3">🎯 Odak modu geçişi</a><a href="#" class="lv3">🧰 Bilmeye değer daha küçük özellikler</a><a href="#" class>🐛 Hata Düzeltmeleri (özet)</a><a href="#" class>🧠 Modeller</a><a href="#" class>👒 Bağımlılıklar</a><a href="#" class>📖 Belgeler</a><a href="#" class>🙌 Yeni Katkıda Bulunanlar</a><a href="#" class>Neler Değişti</a><a href="#" class="lv3">Hata düzeltmeleri :hata:</a><a href="#" class="lv3">Heyecan Verici Yeni Özellikler 🎉</a><a href="#" class="lv3">🧠 Modeller</a><a href="#" class="lv3">📖 Belgeler ve örnekler</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/localai/4.12.1"> <span class="v">v4.12.1</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/localai/4.12.0"> <span class="v">v4.12.0</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/localai/4.11.0"> <span class="v">v4.11.0</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/localai/4.10.0" aria-current="true"> <span class="v">v4.10.0</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/releases/localai/4.9.0"> <span class="v">v4.9.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/localai/4.8.2"> <span class="v">v4.8.2</span> <span class="d">26-08-07</span> </a> </li><li> <a href="/releases/localai/4.8.1"> <span class="v">v4.8.1</span> <span class="d">26-08-06</span> </a> </li><li> <a href="/releases/localai/4.8.0"> <span class="v">v4.8.0</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/tr/releases/localai" class="mono rail-all"> View all 19 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

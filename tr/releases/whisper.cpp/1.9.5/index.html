@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>whisper.cpp v1.9.5 — STAGS NextStack</title><meta name="description" content="Maintenance release. Updates to ggml v0.26.0."><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/whisper.cpp/1.9.5/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="whisper.cpp v1.9.5 — STAGS NextStack"><meta property="og:description" content="Maintenance release. Updates to ggml v0.26.0."><meta property="og:url" content="https://www.stags.cn/tr/releases/whisper.cpp/1.9.5/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/whisper.cpp/1.9.5/#article","headline":"whisper.cpp v1.9.5 release notes","datePublished":"2026-10-06","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/ggml-org/whisper.cpp"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/whisper.cpp/1.9.5/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/whisper.cpp/whisper.cpp_1.9.5" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/whisper.cpp/1.9.5/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/whisper.cpp/1.9.5/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/whisper.cpp/1.9.5/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/whisper.cpp/1.9.5/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/whisper.cpp/1.9.5/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/whisper.cpp/1.9.5/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/whisper.cpp/1.9.5/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/whisper.cpp/1.9.5/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/whisper.cpp/1.9.5/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/whisper.cpp/1.9.5/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/whisper.cpp/1.9.5/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/whisper.cpp/1.9.5/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/whisper.cpp/1.9.5/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/whisper.cpp/1.9.5/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/whisper.cpp/1.9.5/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/whisper.cpp/1.9.5/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/whisper.cpp/1.9.5/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/whisper.cpp/1.9.5/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/whisper.cpp/1.9.5/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/whisper.cpp/1.9.5/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/whisper.cpp/1.9.5/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/whisper.cpp/1.9.5/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/whisper.cpp/1.9.5/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/whisper.cpp/1.9.5/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/whisper.cpp/1.9.5/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/whisper.cpp/1.9.5/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/whisper.cpp/1.9.5/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/whisper.cpp/1.9.5/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/whisper.cpp/1.9.5/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/whisper.cpp/1.9.5/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/whisper.cpp/1.9.5/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/whisper.cpp/1.9.5/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/whisper.cpp/1.9.5/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/whisper.cpp">whisper.cpp</a> </nav> <h1 class="detail-title"> <span class="p">whisper.cpp</span> v1.9.5 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>3161 kelimeler · 15 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--patch">yama</span> <span><span class="k">Yayınlandı</span>6 Eki 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener"> <span class="k">Kaynak</span>ggml-org/whisper.cpp </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/whisper.cpp/1.9.5/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/whisper.cpp/1.9.5/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>fısıltı.cpp v1.9.5</h1>
+<h2>Genel Bakış</h2>
+<p>Bakım sürümü. <a href="https://github.com/ggml-org/ggml/releases/tag/v0.26.0">ggml v0.26.0</a> güncellemeleri.
+<strong>Gecelik derleme:</strong> <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/b5454">b5454</a>
+<strong>Daha fazla bilgi:</strong> <a href="https://github.com/ggml-org/ggml/discussions/1579">dist: ggml-org projelerinin sürümleri ve sürümleri</a></p>
+<h2>Changelog, v1.9.4'den beri</h2>
+<h2>d1be6fde fısıltı: sürümü 1.9.5'ye (#4102) yükseltin
+4afec37b talk-llama: llama.cpp'yi v0.6.0 olarak güncelleyin
+3d451abe senkronizasyonu: ggml
+47f1c7dc ggml : sürümü 0.26.0'ye (ggml/1652) yükselt
+e71b7844 CUDA: alloc_deps kontrol grubunu bağımsız yap (llama/29986)
+cdc87302 vulkan: Flash Attention shmem'in sınırların dışına yazılmasını düzeltin (llama/29988)
+563a9f7a vulkan: mul_mat_id döşeme seçimini geri döndür PR #29182 (llama/29936)
+ebb8a170 cuda: MUSA'da vektör yıldırım indeksleyici çekirdeğini kullanın (llama/29990)
+8c6ca4ab CUDA: NVFP4 türü için mmq cinsinden birikimi optimize edin (llama/29857)
+82fa9df7 vulkan: flash dikkat ve soft_max genelinde eski prealloc_y yeniden kullanımını düzeltin (llama/29591)
+f6915422 vulkan: nicelenmiş K/V için seyrek flaş dikkati (lama/29639)
+d477de3c lama : k-havuz modellerinde beklenmedik grafik yeniden tahsisini düzeltin (llama/29958)
+95283ca7 ggml-cpu: SpacemiT X60 için Q8_0 IME1 matris çekirdeği ekleyin (llama/28479)
+155c5c28 vulkan : -DGGML_VULKAN_RUN_TESTS=AÇIK (llama/29912) olduğunda bildirilmemiş tanımlayıcıları düzeltin
+7091d4a2 webgpu: Q1_0/Q5_0/Q5_1/Q3_K/Q5_K/Q6_K/MXFP4 (llama/29483) için MMVQ desteği ekleyin
+4cc62b81 cuda: yıldırım indeksleyiciyi 4 kafa için anahtarların ve jetonların üzerine döşeyin (llama/29901)
+7e576cbd metal: birkaç sıralı MMA mat-mul (llama/29869)
+91da4702 CUDA: küçük parti boyutunda ince f16/bf16 mul_mat için MMVF kullanın (llama/29633)
+8bb85d96 CUDA: verimli iki aşamalı çekirdekler için tüm döşemeli FlashAttention planlamasını tercih edin (llama/29435)
+ce6552ef CUDA: swizzling kodunu yeniden düzenleme (llama/29612)
+bfe3dc63 ggml-cpu: x86'da TinyBLAS'ta BF16/FP16/FP32 K kuyruklarını destekler (llama/29806)
+25453c0a cuda : neu_padded'i kullanıldığı yere taşı (llama/29940)
+7914776a cuda : blokları_per_col'u kullanıldığı yere taşıyın (llama/29939)
+6421d2c1 CUDA: n_expert &gt;&gt; n_ubatch (llama/29941) ise MMQ bellek hatasını düzeltin
+05d4d89a vulkan: rdna4 mat_vec ayarını düzeltin (llama/29934)
+51bfbd61 webgpu: fill/set_rows'a f16 desteği ekleyin (llama/29897)
+f2aa80ad ggml-openvino: 2026.4.1'ye güncelleyin, performansı optimize edin, işlemleri genişletin, cihaz listesini iyileştirin. (lama/29852)
+7f4a67a5 qwen4exp : indeksleyici puan belleğini yarıya indirin (llama/29825)
+cf5d9e30 CUDA: paylaşılan uzmanları MMVQ'da birleştirin (llama/29184)
+d7682b58 ggml-cuda: bitişik olmayan dst'yi bozan cpy'nin aktarılan yolunu düzeltin (llama/27663)
+6b704713 ggml-quants: qkx3 ölçekli aramada geçersiz yuvarlamadan kaçının (llama/29817)
+0b35d1f3 ggml-cpu: dst takma adları src1 (llama/27096) olduğunda soft_max_back yanlış çıktısını düzeltin
+d0dc4363 metal: F16 KV için tensör API flaş dikkat çekirdeği ekleyin (llama/29570)
+cca8f72b opencl: bf16 için sigmoid f16'yı kullanın (llama/29787)
+cd1bee52 SYCL: Q8_0 DMMV ESIMD ve MMVQ geniş yük (llama/29186)
+95a05ed4 vulkan: 32KB paylaşılan belleğe sahip Samsung GPU'larda büyük matmul döşemesini devre dışı bırakın (llama/28531)
+c4051a33 sycl: D=512 FA vec çekirdekleri için büyük kayıt dosyası (llama/29062)
+ae92605f sycl : yavaş oneDNN referans matmul ve fattn kullanmayın (llama/28985)
+9c968f7e qwen4exp : maske yapılarını optimize edin (llama/29824)
+4435763c ggml: arabellek türü arayüzüne <code>alloc_buffer_n</code> ekleyin (llama/23671)
+8291ab84 vulkan: ardışık düzen derleme sorunlarına günlük kaydı ekleme (llama/29794)
+eaadab3d altıgen: yeniden oluşturulmuş HTP iskeletlerini yükleyin (llama/29828)
+0295ef68 altıgen: q2_k ve q3_k nicelik türü desteği ekleyin (llama/29717)
+396f68d3 CUDA: 2 bozuk Volta FA kasasını düzeltin (llama/29803)
+3a3598cc lama: bölüm belgelerine bakın [no ci] (llama/29074)
+15229ac9 altıgen: CPY ve CONCAT için paylaşılan adımlı DMA kopyası, DMA yoluyla herhangi bir karartılmış CONCAT (llama/29685)
+aa538005 cuda : sm70'i Turing MMVQ nwarps tablosuna yönlendir (llama/29753)
+81ca4f81 metal: geçici özel aktarım arabelleklerini serbest bırakın (llama/29777)
+88948bdb webgpu: MUL_MAT/MUL_MAT_ID/GET_ROWS- #29358 (llama/29358) için bfloat16 desteği ekleyin
+10872be7 CUDA: cublass yolunda NVFP4 için hesaplama türünü işle (llama/29173)
+3b68f901 CUDA: CCCL'yi yapılandırılabilir yapın + CI işleri için 3.4.3'ye sabitleyin (llama/29792)
+56500f4f meta: etkin olmayan AllReduce parçalarını SCALE ile değil FILL ile temizleyin (llama/29793)
+817294a9 HIP: Fattn_mma dqk 576'da (llama/29572) cDNA'yı gqa_ratio 20 için dgx spark olarak değerlendirmekten kaçının
+b4a085a0 hex-workqueue: idx_read/write (llama/29785) ile senkronize olmayan sıradaki yarış durumunu düzeltin
+0ecc317e BLAS : AOCL-BLAS yapısını belgeleyin ve AOCL-BLAS cihazını etiketleyin (llama/29640)
+67ad86d0 opencl: vec alt grubu bcast'i Adreno E17 derleyicisi için desteklendiği şekilde işaretleyin (llama/29698)
+61ea5027 metal: mxfp4 mul-mat için bf16 math'i kullanın (llama/29770)
+d371e376 webgpu: SSM_SCAN bağlama takma adını düzeltin (llama/29750)
+c1c13908 ggml-opencl : alloca()'yı std::vector (llama/29765) ile değiştirin
+bffb6e4b cuda: iq4_nl dequantize satır çekirdeğini kısa satırlara karşı koruyun (llama/29683)
+6773ef87 Hexagon: ALLREDUCE'u güvenli dağılım modu desteğiyle optimize edin (lama/29757)
+02ea0c2e ggml/gguf : tam sayı taşmasını düzeltin (llama/29384)
+067bb06b ggml-et : işe yaramaz alloca()'yı kaldır (llama/29663)
+fd66b6ec ggml : BF16 tekli, GLU, ikili ve ölçek işlemlerini (CPU, CUDA) ekleyin (llama/29675)
+c1b3fb10 işlemci: mul_mat'ın src1'indeki BF16'yı kabul et (llama/28937)
+d0af734d openvino: temel sabitten ağırlık görünümünde GET_ROWS'a servis yapın (llama/28381)
+1cbf7e79 musa: cihaz geçişleri için <strong>CUDA_ARCH</strong> tanımlayın (llama/29508)
+d03bfd7f SYCL: tensörü azaltın, sabitlenmiş ana bilgisayar arabellekleriyle senkronizasyonu azaltın (llama/29604)
+66e8b957 ggml-zdnn: impl arabellek sıfırlama, bellek sızıntılarını düzeltme (llama/29637)
+b8051db8 Altıgen f16 etkinleştirme işlemleri (lama/29209)
+6e48a365 gguf : dolgulamadan sonra sarılan tensör boyutunu reddet (llama/26979)
+14423995 ggml : get_rows_back'te satır sınırlarını kontrol edin (llama/29575)
+8d2a2cb4 altıgen: birleştirme işlemini optimize et (llama/29673)
+45093fc8 CUDA: bitonik argsort, bir bloktan daha geniş satırları işler (llama/28957)
+482baacd ggml-cuda: HIP: paketlenmiş bayt çıkarmayı optimize edin (<code>__vsubss4</code> -&gt; <code>__vsub4</code>) (llama/29478)
+3b86cabd ci: zdnn arka uç yapısını ekleyin ancak test etmeyin (llama/29541)
+9f12c9fe opencl: q5_K adreno gemm_nonshuffle çekirdeği için get_tensor'u düzeltin (llama/29555)
+5439f3d9 vulkan: GDN çekirdeğini ayarlayın, Intel performansını düzeltin (llama/29476)
+6c07d821 vulkan : F32 A matrisini 2'yi 2 hizalıyken yükleyin (llama/29254)
+8cc3ca48 vulkan: MOE uyumlu mat_mul_id döşeme seçimi (llama/29182)
+deae6f34 ggml : GGML_COMMON_DECL_CPP (llama/29504) kullanarak c++ odr'yi doğru şekilde düzeltin
+b97d4193 ggml : AVX512-FP16'da f32'de f16 nokta ürünlerini biriktirir (llama/29545)
+4d4817ed ggml: giriş tensörlerinin GGML_OP_NONE (llama/29647) olmasını gerektirir
+5e1914a7 altıgen: FP32 GELU_ERF ve GEGLU_ERF desteği ekleyin (llama/29631)
+763b67fd ggml : tüm giriş tensörlerini graph_inputs'ta toplayın (llama/29634)
+84781290 ggml-zdnn: 0 satırlı tensör çökmesini düzeltin (llama/29636)
+f449de94 ggml : model yüklemeyi hızlandırın (llama/29598)
+b30ef05f metal: FWHT performans optimizasyonları (llama/29602)
+eecee67b vulkan: bağlamalar sabit olduğunda tanımlayıcı kümeleri yeniden kullanın (llama/29280)
+97690105 vulkan: işlevsel başlık içerir (lama/29597)
+830dc664 ggml-openvino: hizalanmamış toplu adım görünümlerini desteklenmeyen olarak işaretleyin (llama/29603)
+81b951e0 webgpu: ggml_backend_webgpu_buffer_set_tensor'da (llama/29471) hizalanmamış yazma işlemlerini yönetin
+ee86a150 testleri: yeniden faktör testi-tekrarlayan-durum-geri alma (llama/29426)
+83fd1554 ggml-cpu: x86'da vektör olmayan çoklu kafa kararmaları için döşenmiş flaş dikkatini etkinleştirin (llama/29423)
+65449dbc vulkan: qwen4exp'nin SCALE'sini sigortalayın -&gt; SIGMOID -&gt; SCALE -&gt; hc_post zinciri (llama/29520)
+0c17f7d6 HIP: DKQ &gt; 256 mfma çekirdeği için şablon atlama sorununu düzeltin (llama/29559)
+0e537510 metal: GGML_OP_PAD'de sol ve dairesel dolguyu destekler (llama/29561)
+b7b84950 MSVC cl.exe (llama/28362) ile Windows ARM64 derlemesini etkinleştirir
+85f69261 vulkan: mul_mat daha büyük bir önbelleğin bir dilimini okuduğunda oluşan yanlış sonuçları düzeltin (llama/28956)
+51db4755 opencl: bin çekirdeği yükleme durumunu iyileştir (llama/29503)
+55a695da sycl: 512'nin üzerindeki blok genişlikleri için FWHT çekirdekleri (llama/29243)
+846af526 CUDA: 40-112 kafa boyutları için fp16 döşemesi FlashAttention yapılandırmalarını ayarlayın (lama/26289)
+743f1ad2 HIP: Büyük toplu iş boyutları için dkq &gt; 256 için cdna'da fattn-mma çekirdeğini etkinleştirin (llama/28907)
+14d1aa70 vulkan: Adreno için argsort çekirdek seçimini düzeltin (llama/29469)
+24cf265b RPC: dönmemek için RDMA tamamlama kanalını kullanın (llama/29440)
+7eea5188 altıgen: döşemeli Q4_0 ve Q8_0 GET_ROWS (llama/29511) desteği
+fe06027d altıgen: arka uç örnekleyici desteği (llama/29502)
+fc1ebfab cuda: ssm taraması için Nemotron 3 Puzzle state size 96'yı destekler (llama/28717)
+dfe8fbd7 cuda: FWHT'ye F16 girişi ekleyin (llama/29096)
+447a7751 ggml-cpu: k-quant'lar için kiremitli mul_mat (llama/27851)
+bf1d787a opencl: A8 Q8_0 MoE olmayan dp4a ikili çekirdeği ekleyin (llama/29439)
+9731f6fd altıgen: ikili inceleme aracını kullanarak yazılım bölme çağrılarını bulun (llama/29449)
+2d91497a opencl: bin çekirdeği <code>kernel_gemm_noshuffle_q5_k_f32_32b_trans_ila_a8_bin</code>, <code>kernel_gemm_noshuffle_q5_k_q8_1_dp4a_ila_a8_bin</code> (llama/29401) ekleyin
+669188ef İşbirliğiMatrix API desteği olmayan eski GLSLC sürümünün vulkan derleme sorununu düzeltme (https://github.com/ggml-org/llama.cpp/issues/29373) (llama/29409)
+9a919424 metal: 512'nin üzerindeki blok genişlikleri için FWHT çekirdekleri (lama/29095)
+331d3c8a senkronizasyonu: ggml
+4b0998ad metal : fa çekirdeklerini dtype kitaplıklarına böler (llama/29329)
+bad9b546 senkronizasyonu: ggml
+afc10c26 lama : <code>llama_prec_policy</code> + model odaklı W4A4 yolunu ekleyin (lama/24364)
+d7e83b18 HIP: 6.2'de __hip_fp8_e4m3 desteğinin kaçırılmasını önlemek için fp8 için HIP_VERSION'ı yükseltmek gerekiyor (llama/29231)
+26bfdc66 rpc: get_alloc_size önbellek anahtarına nb'yi ekleyin ve sonucu ggml_nbytes (llama/29283) olarak belirtin
+93c4308a seyrek FA'yı destekler (lama/28796)
+f7d5bf38 musa: PH1 (MTT S5000) operatör hatalarını ve derleme sorunlarını düzeltin (llama/29193)
+40c872b2 CUDA: RMS_NORM + SCALE'i tek bir çekirdekte birleştirin (llama/29393)
+0458c9eb altıgen: q5_k nicelik türü desteği ekleyin (llama/29123)
+eea9aa63 altıgen: bitişik dim1 CONCAT için DMA'yı kullanın (llama/29404)
+4550b9db metal: grafik yakalamayı düzeltin ve boş grafikleri yönetin (llama/29390)
+e1b93a51 metal : seyrek FA'yı optimize edin + temizleme (llama/29377)
+61032a2b altıgen: concat_2d'deki çoklu diziyi yönetin (llama/29344)
+845d1c02 altıgen: dinamik niceleyici iyileştirmeleri (lama/29395)
+e5a88776 altıgen: I32 CPY ve CONT'u destekler (lama/29379)
+5a9a3c06 cuda : CONV_2D_DW (llama/29064) için F16 çekirdek desteği ekleyin
+cf0852d2 vulkan: AMD RDNA3 ve RDNA4 için int8 coopmat1 matmul uygulaması (llama/27952)
+6d0197cc ggml: sürümü 0.25.3'ye (ggml/1645) yükselt
+a2b9a22e ggml : <code>ggml_graph_nbytes</code>'deki ubsan hatasını düzeltin (ggml/1644)
+7ab1529b ggml : sürümü 0.25.2'ye (ggml/1642) yükselt
+f938f319 vulkan: conv_2d ve conv_3d'deki yanlış hizalamayı giderin (llama/29365)
+bf8128ec vulkan: Adreno GPU'lar için KHR ortak matris desteğini ayarlayın (llama/29328)
+3ef6a832 cuda: örtülü GEMM ile conv3d'yi ekleyin (llama/29137)
+6f2a84af altıgen: src1 hassasiyeti F32 olduğunda MUL_MAT_ID'yi reddet (llama/29348)
+0adffd58 opencl: A8 Q6_K MoE olmayan dp4a ikili çekirdeği ekleyin (llama/29057)
+60c0be6a fısıltı: fısıltı ve muhabbet kuşundaki ttype'ı kontrol edin (#4091)
+6e4ab854 cli: dosyalar başarısız olduğunda yanlış hata kodunu düzeltin (#4080)
+d09f61a7 ci : ubuntu-22-clang-arm64'te (#4047) GGML_BACKEND_DL'yi örtün
+a664346e senkronizasyonu: ggml
+84f080e9 ggml : sürümü 0.25.1'ye (ggml/1637) yükselt
+8f5ac2a6 CUDA: eski GCC yapılarında sahte uyarıları önlemek için bir yedek ekleyin (llama/29317)
+8917ea04 metal: eksik f32 x bf16 mul_mv varyantlarını ekleyin (llama/28741)
+f48aebe2 CUDA: dsv4 ön doldurması için seyrek fa'yı etkinleştir (tekrar) (llama/29298)
+6bc51cc7 metal : SKU yerine aileye göre fa-vec ayarlı tabloyu anahtarlayın (llama/29075)
+18521323 vulkan: IQ4_XS MMQ/MMV matmul çekirdeklerini ekleyin (lama/28415)
+ed1339a5 senkronizasyonu: ggml
+3e7723fe ggml : sürümü 0.25.0'ye (ggml/1635) yükselt
+711ef844 ortak: top_k sözcük dağarcığı boyutunu aştığında iki işlev için düzeltme. (ggml/1633)
+f6b039ff sycl : derleme uyarılarını düzeltin
+431ecf57 ggml-meta: çoklu arabellek görünümlerini çözümle (llama/29266)
+e0ca36d0 cuda: top-k MoE her zaman ateş etmeli (llama/28432)
+d6075ffc sycl : mul_mat_hadamard fp16 (llama/29218) için yeni UT durumunu destekler
+6570b79e sycl: MMVQ GLU füzyonunu genişletin, rms_norm+scale ve ssm_conv+silu füzyonlarını ekleyin (llama/28931)
+a1c7f973 sycl : op get_rows_back'i destekler, yalnızca fp32/fp16'yı destekler (llama/25266)
+fbcb94d0 vulkan: yinelenen durum yıkımını önlemek için dahili sembolleri gizle (llama/29139)
+b18bad0d hex-dma: HVX FA maskesi işlemeye daha uygun olan doğrudan eşlemeli DMA önbelleğini tanıtın (llama/29282)
+e59366ba HIP: SWAR (llama/27962) kullanarak IQ2/IQ3'ü (<code>__vsub4</code> <code>__vcmpne4</code>) optimize edin
+736efcf9 opencl: bin çekirdeğini ekle <code>kernel_gemm_noshuffle_q4_k_q8_1_dp4a_ila_a8_bin</code> (lama/29056)
+e900c888 vulkan: Intel Xe flaş dikkat optimizasyonu çekirdeklerini ekleyin (2/3, Xe-LPG Plus/Xe2/Xe3) (llama/24406)
+ad0058be metal: geçit mul_mm_id src1 ggml_prec'in arkasında yeniden ölçeklendirilir (llama/29029)
+ff565cf3 ggml : IQ1_M derleme öneki toplamı blok başına bir kez (llama/28706)
+0409ed26 gemma4-26b-a4b flaş dikkat şekli için performans ayarı. (lama/28450)
+dd67678e opencl: A8 Q4_0 MoE olmayan dp4a ikili çekirdeği ekleyin (llama/29055)
+898392b7 altıgen: yeni HMX için optimize edilmiş GATED_DELTA_NET (llama/29199)
+63412d34 metal: flaş dikkat engelleme ön geçişinde maske sınırlarını düzeltin (llama/29220)
+0e640a18 cuda: sm_70 döşeme derleme hatasını düzeltin (llama/29224)
+9a7d43df ggml-cuda : bitişik tensörleri aynı anda dört öğeye dönüştürün (llama/29155)
+86ef1b15 cuda: örtülü GEMM ile conv2d'yi hızlandırın (llama/29135)
+d18a4222 ggml : ggml_permute'da boyut ve adım kesintisini düzeltin (llama/29227)
+eb279cf6 sycl: geçitli DSV4_HC_PRE ve isteğe bağlı HC_POST tarak matrisini destekler (llama/29132)
+0ecf57d7 sycl: sabitlenmiş bellek 0 yerine doğru aygıt içeriğini kullanıyor (llama/28895)
+34a4c124 CUDA: #25635'in takibi, FA paylaşılan smem swizzle'ın yeniden düzenlenmesi (llama/28536)
+b7b1fe47 ggml-metal : füzyon modeli işlem listesi bildirimini basitleştirin (llama/29206)
+42c873a2 sycl: satır başına bir iş öğesi yerine MKL-FA softmax yüklerini birleştirir (llama/28918)
+b0c51495 ggml-cpu: Q1_0 için ARM Repack çekirdekleri (lama/23492)
+b50d5c31 altıgen: 64 bit eşlemeleri ve iyileştirmeleri desteklemek için arabellek ve DMA işlemenin elden geçirilmesi (llama/29197)
+76d02a12 cuda: SM70 (Volta) için MMVQ'yu MMQ geçişine ayarlayın (llama/28912)
+87b6876b metal: macOS 27 SDK'deki kullanımdan kaldırma uyarılarını düzeltin (llama/29136)
+29e710c4 webgpu: kaynaşmış gdn + cpy ekleyin (llama/28976)
+4ef9fd70 CUDA: Ampere veya daha yeni bir sürümde Gemma 4 için FA'yı ayarlayın (llama/29152)
+984e400c metal: dsv4_hc_pre'de isteğe bağlı hc'yi destekler (llama/29169)
+3d949a36 CUDA: qwen4 için seyrek fa'yı etkinleştir (llama/28770)
+c77f6bbe metal: FWHT'ye F16 girişi ekleyin (llama/29094)
+7f5ac73e altıgen: I32 GET_ROWS'u etkinleştirin (llama/29116)
+232d7189 altıgen: GEGLU_QUICK (lama/29114) için destek ekleyin
+099090cf altıgen: TOP_K işlemi için desteği etkinleştirin (llama/29113)
+a00fa32e metal: MoE ve SSM_CONV füzyon optimizasyonlarını ekleyin (llama/28948)
+47456f6f metal: FA destek kontrollerini düzeltin (llama/29122)
+4f1cce14 metal: qwen4exp hc operasyonlarını destekler (llama/29000)
+58844b02 cuda: yerinde anahtarların neden olduğu CUB argsort bozulmasını düzeltin (llama/28389)
+97dc0171 opencl: bin çekirdeği <code>flash_attn_f32_f16_bin</code> (llama/29046) için destek ekleyin
+b29b4398 altıgen: ROLL operasyon desteği ekle (llama/29105)
+e2358dff altıgen: im2col güncellemesi (lama/29103)
+c01abcec altıgen: HMX flash-attention head_dim dolgusu (destek DK=DV=72) (llama/26539)
+1b6c6a95 opencl: bin çekirdeğini ekle <code>kernel_gemm_noshuffle_q6_k_f32_32b_trans_ila_a8_bin</code> (lama/28678)
+8f386039 ggml-cpu: FWHT'ye F16 girişi ekleyin (llama/27779)
+bdf289e0 ggml-webgpu: GET_ROWS için support_op koşulunu düzeltin (llama/28978)
+26d6dcfc ggml : grafik arabellek ayırma hatasını işle (llama/26070)
+8e336cd0 vulkan: IQ3_S MMQ matmul çekirdeklerini ekleyin (llama/28822)
+6b752e5e vulkan: mul_mat_id için yükseltilmiş satır kimliği sınırını 256 uzmandan 512 uzmana yükseltin (llama/28501)
+f455712a openvino : OpenVINO'yu 2026.4'ye güncelleyin; clangd, MSVC uyarılarını düzeltin; (lama/29009)
+fbdbbc78 vulkan: arabellekleri ve hata ayıklama kodunu ayrı dosyalara bölün, paylaşılan başlıklar ekleyin (llama/28732)
+78264220 gguf : veri bölümünü dosyaya değil, GGUF başlangıcına göre hizalayın (llama/28993)
+b9e5f3ac sycl: &gt;19,3 GB olduğunda B70 bellek ayırma hatasını düzeltin (llama/28953)
+84a020e3 vulkan: mul_mm coopmat1 yolunda gereksiz MoE çalışmasını atlayın (llama/25483)
+cb44896d sycl: ssm_conv: SiLU sonsözünü ssm_conv çekirdeğiyle birleştirir (llama/28929)
+d4b9101e opencl: çeşitli uyarıları düzeltin (llama/28984)
+d375e3c1 vulkan: im2col gölgelendiricilerde buffer_reference hizalamasını düzeltin (llama/28996)
+31c972a9 vulkan: qwen4exp hc operasyonlarını destekler (llama/28988)
+d673fbac <code>ggml_backend_sycl_split_buffer_type</code> (lama/28981) için işlev imzasını düzeltin
+67cf515a vulkan: argsort_large.comp (llama/28975) ile NV hatasını çözün
+6e220ab6 altıgen: K-Quants Q4_K ve Q6_K desteği (llama/28994)
+6ca20bb3 altıgen: support_op'ta sıfırlanmış halat probunu kabul edin (llama/28995)
+94d6e24e CUDA/HIP: im2col'deki erişim modellerini iyileştirin (llama/28013)
+af5153ce spacemit: int16 verileri için yanlış transpoze işlevini düzeltin (llama/25161)
+dce52b19 rpc : başvurulan bir arabellek serbest bırakıldığında önbelleğe alınmış hesaplama grafiğini geçersiz kıl (llama/24292)
+fa2c801c qwen4exp: hc operasyonlarını ekle (llama/28901)
+f9ad9868 HIP: RDNA3.5 mimarisi üzerinde MoE ncols_opt döşeme buluşsal yöntemini genişletin (llama/28935)
+0b9fb0f2 vulkan: MUL_MAT_ID BN/2 kuyruğunu koşulsuz yap (llama/28923)
+edbb13e4 metal: aktivasyonlar f16 aralığını aştığında mul_mm_id'deki NaN'yi düzeltin (llama/26223)
+7dd0ce90 altıgen: her çalıştırma için eksik bitişik hızlı yolu ve hvx_copy_uu'yu geri ekleyin (llama/28886)
+9e6e308e hex-cpy: src ve dst bitişikse dma kullanın (llama/28906)
+43f7501f HIP: ROCm için AllReduce'ı etkinleştirin (llama/27825)
+bae0f977 opencl: spekülatif kod çözme/MTP için parti boyutuna göre MoE uzman matmulunu seçin (llama/27637)
+1fc756a2 rpc : yalnızca karma önbellek ağırlıkları (llama/28789)
+6189e6fc cuda: satır bitişik SUM_ROWS'u destekler (llama/26308)
+f69f5904 vulkan: seyrek Flash Attention'ı destekler (llama/28105)
+4c341e28 OpenVINO: durum bilgisi kod çözmeyi ve GPU MoE çıkarımını optimize edin (lama/28638)
+67630d00 opencl: genel ssm_scan ekle (llama/28881)
+4be99fe7 metal: HSK=96, HSV=64 (MiniCPM3) (llama/28599) için FA çekirdekleri ekleyin
+b1fd0cab cuda : DUP için i16 ve i32'yi etkinleştirin (llama/28897)
+50e4eedd HIP: fattn-mma: MFMA cihazlarında fp32 birikimini kullanın (llama/28576)
+398997ed fısıltı: dil tespitine abort_callback eklendi (#4077)
+a44e0784 vad : model yükünde 4 dışındaki n_encoder_layers'ı reddet (#4064)
+307869af geliştirmeleri: Vulkan Docker görüntüsünü orijinal boyutunun %39.4'sine (şimdi 692 MB) (#4038) düşürün
+5670d5c0 düzeltmesi(yt-wsp): GNU gerçek yolu olmadan komut dosyası yolunu çözümle (#4072)
+b27fbff4 cli : giriş dosyalarını doğruladıktan sonra arka uçları yükle (#4069)
+fd7d8abb ci : android eylemlerini v4.0.4 (#4074) olarak güncelleyin
+d5d6e59b docs: VAD modu zaman damgalarını ve CWD modeli yol hatalarını netleştirin (#4019)
+7a2ceef9 benioku: ANEForge kodlayıcı arka ucunu belgeleyin (#4073)
+4afa0094 fısıltı: isteğe bağlı ANEForge kodlayıcı arka ucu (Apple Neural Engine) (#3905)
+da545722 fısıltı: fısıltı_full_parallel yığın uzaklıklarındaki int taşmasını düzeltin (#4044)
+1d549b3c senkronizasyonu: ggml
+ce5c557b ggml : sürümü 0.24.0'ye (ggml/1627) yükselt
+950a4a42 testleri(s390x): testlere vxe olmayan yapıyı ekleyin (llama/28776)
+0a866737 sycl: rfc: top_k için sayı tabanı seçimini kullanın (llama/28670)
+a3d26001 ggml-cpu: yığın bozulmasını düzeltmek için PCH'yi devre dışı bırakın ve CACHE_LINE_SIZE belirsizliğini düzeltin (llama/28882)
+0bea2893 sycl: oneDNN karalama defterinin havuzun ücretsiz düzenini bozmasını düzeltin (llama/28704)
+ac78ae98 ggml-cuda: BF16 donanım hızlandırması olmayan cihazda F32'ye geri dönüş (llama/28846)
+8f4cd19c ggml-cpu(s390x): yalnızca VXE'yi koruyan yeniden paketleme yardımcıları (llama/28775)
+51ee9279 sycl : Bellek alma hatasını düzeltin (llama/28227)
+f59047cf vulkan: geçici çözüm NV kuyruk gönderme sürücüsü hatası (lama/28830)
+17e63925 opencl: noshuffle satır hizalama kuralını yalnızca q6_K'ye değil, q4_K, q5_K ve q8_0'a uygulayın (llama/28575)
+8751eaeb ggml-cuda: AMD GCN için özel yapılandırma tablosu ekleme (llama/27841)
+24035835 syscl : Desteklenmeyen tq1_0 quant'ları (llama/28681) işleyin (incelikle başarısız olun)
+df31856c rpc : BUILD_SHARED_LIBS=OFF (llama/28492) ile derlerken bağlantıyı düzeltin
+07825dc1 opencl: arka ucun iptal edildiği bazı hataları düzeltin (llama/27630)
+ec82a96f opencl: bin çekirdeğini <code>kernel_gemm_noshuffle_q4_k_f32_32b_trans_ila_a8_bin</code> ekleyin (lama/28677)
+b0e076d6 webgpu: tensör bağlamalarını tür bloğu boyutuna hizalayın (llama/28382)
+ea3ef8f5 altıgen: çoklu cihaz model ayrımı (diğer adıyla satır bölme) desteği (llama/28589)
+b1779413 ggml-webgpu: Dawn'ın yeni bir sürümüne güncelleme (llama/28683)
+2c1b5257 ggml: seçilen uzmanların yükünü boşaltırken 0 boyutlu kimlik tensörünü atla (llama/28739)
+5f310fa1 metal : mul_mm_id belirteci kutucuğunun boş yarısını atlayın (llama/28301)
+76da3529 cmake : yapım sürelerini iyileştirmek için PCH ve birlik yapısı ekleyin (llama/28091)
+9d70ac2f metal: tek kaynaklı füzyon tablosu + füzyon hata ayıklama yeniden çalışması (llama/28164)
+59cca2c7 metal: ne00 &lt; 1024 (llama/28692) için kalan iq mul_mv çekirdeklerindeki boş iş parçacıklarını düzeltin
+61b318f4 CUDA/HIP: Flaş Dikkat ayarı (gfx1201) (lama/28102)
+468710cc vulkan: argsort(large)'de veri yarışını ve OOB erişimini düzeltin (llama/28705)
+e5369a69 opencl: A8 Q4_0 mm ikili çekirdek desteği ekleyin (lama/28268)
+14e868eb vulkan: bağlam boşsa ggml_backend_vk_cpy_tensor_async'te CPU yazmalarını kullanın (llama/28618)
+fb8f4274 vulkan: ön doldurma için topk_moe füzyonunu etkinleştirmek amacıyla add_alloc_dep'i kullanın (llama/28422)
+e955658b vulkan: qwen için küçük M matrisi optimizasyonları (llama/28457)
+d374147d vulkan: PowerVR'de dmmv için paylaşılan bellek azaltımına geri dönme (llama/28341)
+a6e85dd5 vulkan : GPU profil oluşturucuları için komut arabelleği hata ayıklama etiketleri ekleyin (llama/28101)
+9f7331f7 ggml-cpu(s390x): q4_0 (llama/28667) için yeniden paketleme desteği ekleyin
+d3945bf9 ggml-cpu(s390x): Q1_0 vektör içsel desteğini ekleyin (llama/28606)
+3a54d53e vulkan: A tipi matris matris çarpımı için spesifikasyon sabitini kullanın (llama/25773)
+bafeaca8 altıgen: halat güncellemeleri (lama/28628)
+84b8db90 vulkan: maxComputeWorkGroupCount'un (llama/28592) aşılmasını önlemek için çalışma gruplarını 2D olarak dağıtmak üzere FILL'ı dönüştürün
+f55b67f0 CUDA: RDNA3'te tipik uzman genişliğinden yönlendirilmiş MoE MMQ N-karolarının boyutu (llama/28552)
+4d506f58 CUDA: GGML_FA_ALL_QUANTS'ı GGML_FA_QUANTS ile değiştirin, derlenenler üzerinde daha fazla kontrol (llama/28079)
+dca2df42 vulkan: özel iq4_xs mat-vec gölgelendirici ekleyin (llama/28426)
+355d90b4 vulkan: Intel coopmat1 (llama/27471) için f16 B tipi matmul işlem hatları ve warp döşeme boyutu ayarlamasını ekleyin
+facf4b50 MoE için IQ tipi işleme ekleme (llama/28476)
+32a749dc ggml: msvc+clang ggml_vld1q_u32'yi düzeltin (llama/28284)
+006e53e4 &quot;ggml-cuda: HIP yapılarında prop.integrated'i geri yükle (llama/24233)&quot; (llama/28604)
+5b984949 metal: ne00 &lt; 1024 için mul_mv_iq3_xxs'deki boşta kalan konuları düzeltin (llama/28086)
+8bae0820 lama: eksik başlıkları ekleyin (lama/28566)
+b1275431 vulkan : sigorta UNARY(GELU|SIGMOID|SILU|SOFTPLUS) + MUL (llama/27220)
+69fcec3b 32 bit hedeflerde Vulkan-Hpp tanıtıcı kullanımını düzeltin. (lama/22892)
+37b210d8 opencl: conv2d'ye (llama/28503) bitişik olmayan girişleri düzgün şekilde işleyin
+33cadde1 ggml : ggml_prec spesifikasyonunu güncelle (llama/26675)
+707c3ee1 altıgen: RELU ve LEAKY_RELU işlemlerini ekleyin (llama/28585)
+34f53363 &quot;CUDA: RDNA3 (#24546) üzerindeki tipik uzman genişliğinden boyut yönlendirilmiş MoE MMQ N-karelerini geri döndür&quot; (llama/28551)
+0f9591a1 webgpu: GET_ROWS büyük harf bloğunu biçimlendirin (llama/28542)
+b61186de sycl: toplu L2_NORM çekirdeği ekleyin (llama/28222)
+8ce432f1 vulkan: DeepSeek-V4 hiper bağlantıyla birleştirilmiş operasyonları ekleyin (DSV4_HC_COMB/PRE/POST) (llama/26578)
+4c5a9a02 CUDA: RDNA3'te tipik uzman genişliğinden yönlendirilmiş MoE MMQ N-karolarının boyutu (llama/24546)
+f15e1a67 ggml: gfx90c HIP desteği ekleyin (llama/26454)
+a11d16a8 CUDA: mmvq'yi hızlandırmak için dalsız Q4_K/Q5_K paketini açma, DGX Spark'ta L2 önceden getirme (llama/26705)
+60e475f2 vulkan: türe göre hizalanmış GET_ROWS'u destekler (lama/28253)
+c6135ac2 ggml-cuda: f16 flash dikkatindeki farklı bariyeri düzeltin (llama/27870)
+1da558c5 ggml: arka uç girişlerinin başka bir bölme oluşturmamasına izin ver (llama/28387)
+8d3ed200 vulkan: rms_norm füzyon fırsatları (llama/28024)
+088b3b4a vulkan: TQ1_0 desteği ekleyin (mm, mat-vec, mat-vec-id, dequant, get_rows) (llama/27765)
+ad344d16 opencl: q4_K, q5_K mul_mat (llama/28402) için ağırlık paketini doğru şekilde seçin
+a0e75c84 cuda: mmid ve mmf'deki yarışları düzeltir (llama/28475)
+1299eb6c metal: M2 Max için kalan fa-vec akortlarını ekleyin (llama/28458)
+614c74ab metal: erken dönüşte bellek sızıntısını düzeltin (lama/28399)
+0006e3e2 sycl: test-backend-ops CI kesintisini düzeltin &amp;&amp; Kronecker ürün FWHT desteğini geri yükleyin (#28016) (llama/28254)
+07796107 sycl: siteye göre cihaz tahsislerini öznitelik (GGML_SYCL_MEMTRACE) (llama/27631)
+ad218df4 metal : M3 için kalan fa-vec akortlarını ekleyin (llama/28396)
+25c6ab5d opencl: öğe bazında ve veri hareketi operasyon kapsamını genişletin (#27633)
+7fb2dafc opencl: Adreno xmem SDPA yolunu ekleyin (llama/26331)
+70598eee komut dosyaları: senkronizasyonu düzeltin (#0)
+f133970b ci : npu-amd-windows (#4060) için devlab-dispatch'i kullanın
+1da4dc82 ci : Release.yml'de cublas'ı Cuda olarak yeniden adlandırın (#4057)
+02612981 ci : npu-amd-linux (#4056) için devlab-dispatch'i kullanın</h2>
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/ggml-org/whisper.cpp">ggml-org/whisper.cpp</a> · <code>v1.9.5</code> · 2026-10-06 · <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.5">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/whisper.cpp/1.9.4"> <span class="k">Öncesi →</span> <span class="t">v1.9.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.5" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener"> <span>ggml-org/whisper.cpp</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/whisper.cpp/1.9.5" aria-current="true"> <span class="v">v1.9.5</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.4"> <span class="v">v1.9.4</span> <span class="d">26-09-11</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.2"> <span class="v">v1.9.2</span> <span class="d">26-08-04</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.1"> <span class="v">v1.9.1</span> <span class="d">26-06-19</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.0"> <span class="v">v1.9.0</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.7"> <span class="v">v1.8.7</span> <span class="d">26-06-16</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.6"> <span class="v">v1.8.6</span> <span class="d">26-06-02</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.5"> <span class="v">v1.8.5</span> <span class="d">26-05-29</span> </a> </li> </ul> <a href="/tr/releases/whisper.cpp" class="mono rail-all"> View all 15 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

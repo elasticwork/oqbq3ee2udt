@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v3.3.0 — STAGS NextStack</title><meta name="description" content="PIP-315: Configurable max delay limit for delayed delivery (#21798) · PIP-321 Introduce allowed-cluster at the namespace level (#21648) · PIP-324: Alpine Docker images (#21716)"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/pulsar/3.3.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v3.3.0 — STAGS NextStack"><meta property="og:description" content="PIP-315: Configurable max delay limit for delayed delivery (#21798) · PIP-321 Introduce allowed-cluster at the namespace level (#21648) · PIP-324: Alpine Docker images (#21716)"><meta property="og:url" content="https://www.stags.cn/tr/releases/pulsar/3.3.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/pulsar/3.3.0/#article","headline":"pulsar v3.3.0 release notes","datePublished":"2024-06-05","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/pulsar/3.3.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v3.3.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pulsar/3.3.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pulsar/3.3.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pulsar/3.3.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pulsar/3.3.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pulsar/3.3.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pulsar/3.3.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pulsar/3.3.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pulsar/3.3.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pulsar/3.3.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pulsar/3.3.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pulsar/3.3.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pulsar/3.3.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pulsar/3.3.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pulsar/3.3.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pulsar/3.3.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pulsar/3.3.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pulsar/3.3.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pulsar/3.3.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pulsar/3.3.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pulsar/3.3.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pulsar/3.3.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pulsar/3.3.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pulsar/3.3.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pulsar/3.3.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pulsar/3.3.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pulsar/3.3.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pulsar/3.3.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pulsar/3.3.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pulsar/3.3.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pulsar/3.3.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pulsar/3.3.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pulsar/3.3.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pulsar/3.3.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/pulsar">pulsar</a> </nav> <h1 class="detail-title"> <span class="p">pulsar</span> v3.3.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>3758 kelimeler · 18 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>5 Haz 2024</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span class="k">Kaynak</span>apache/pulsar </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pulsar/3.3.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/pulsar/3.3.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>pulsar v3.3.0</h1>
+<h3>PIP</h3>
+<ul>
+<li>PIP-315: Gecikmeli teslimat için yapılandırılabilir maksimum gecikme sınırı (#21798)</li>
+<li>PIP-321 <code>allowed-cluster</code>'yi ad alanı düzeyinde (#21648) tanıtın</li>
+<li>PIP-324: Alp Docker görüntüleri (#21716)</li>
+<li>PIP-325: İşlemi iptal etmek için komut ekleyin (#21731)</li>
+<li>PIP-326: Bağımlılık yönetimini kolaylaştırmak için bir Malzeme Listesi oluşturun (#21747)</li>
+<li>PIP-329: Pulsar docker görüntülerine (#21872) yönelik en son etiketi koruma stratejisi</li>
+<li>PIP-330: getMessagesById tüm mesajları alır (#21873)</li>
+<li>PIP 342: Pulsar client'te (#22178) OpenTelemetry ölçümlerini destekleyin</li>
+<li>PIP-343: jcommander (#22181) yerine picocli kullanın</li>
+<li>PIP-344 Genel API pulsarClient.getPartitionsForTopic(topicName) (#22182) davranışını düzeltin</li>
+<li>PIP-335: Oxia meta veri eklentisi (#22009)</li>
+<li>PIP-339: Pulsar Havuzları ve Kaynakları için --log-topic Seçeneğiyle Tanışın (#22071)</li>
+</ul>
+<h3>Komisyoncu</h3>
+<ul>
+<li>[yönetici] komisyoncu] Aboneliği silmeye zorlamanın çalışmamasını düzeltin (#22423)</li>
+<li>[temizleme][yönetici] PersistentTopicsBase'de kullanılmayan yöntemleri kaldırın (#22424)</li>
+<li>[temizleme][broker] OwnershipCache (#22482) oluşturulurken kullanılmayan NamespaceBundleFactory parametresini kaldırın</li>
+<li>[temizleme][broker]∂ TransactionBuffer#isTxnAborted (#21956) için düzeltme belgesi</li>
+<li>[cleanup][broker] TransactionTimeoutTrackerImpl#addTransaction (#22020) dönüş değerini düzeltin</li>
+<li>[temizleme][komisyoncu] gereksiz kod yorumunu kaldır (#22459)</li>
+<li>[temizleme][meta] com.beust.jcommander.internal import'u kaldır (#22294)</li>
+<li>[temizleme] [ml] Yönetilen İmleç temizliği. (#22246)</li>
+<li>[temizleme] [test] işe yaramaz TestAuthorizationProvider2'yi (#22595) kaldırın</li>
+<li>[feat][admin] Yönetici Client (#22464)'de Gzip Sıkıştırmasını Varsayılan Olarak Etkinleştirin</li>
+<li>[feat][admin] PIP-330: getMessagesById tüm mesajları alır (#21918)</li>
+<li>[feat][broker] PIP-323'ün Uygulanması: İş Listesi Kota Telemetrisinin Tamamlanması (#21816)</li>
+<li>[feat][broker] PIP-264: Java çalışma zamanı ölçümlerini ekleyin (#22616)</li>
+<li>[feat][broker] PIP-264: Konu mesajlaşma ölçümlerini ekleyin (#22467)</li>
+<li>[feat][çeşitli] Pulsar BOM'u (Malzeme Listesi) Ekle (#21871)</li>
+<li>[feat][misc] PIP-264: OpenTelemetry (#22058) kullanarak konu arama metriklerini uygulayın</li>
+<li>[feat] [çeşitli] PIP-320: OpenTelemetry iskelesini ekleyin (#22010)</li>
+<li>[düzeltme] Düzeltme Okuyucusu, işlem iptal edilen mesajlardan dolayı takılıp kalabilir. (#22610)</li>
+<li>[düzeltme] Long -&gt; int (#22055) öğesinden örtülü dönüşümler düzeltildi</li>
+<li>[düzeltme] Gölgeli client lib'e (#22570) havalı ek açıklamalar ekleyin</li>
+<li>[düzeltme] AbstractMetadataStore'da kullanımdan kaldırılan yöntem geri yüklendi (#21950)</li>
+<li>[düzeltme] Test, client örneğini null olarak bırakıyordu (#22631)</li>
+<li>[düzeltme] admin] API'yi (#22783) açmada REST API'yi açıkça tanımlayın</li>
+<li>[düzeltme] admin] Namesaces@v2 (#22775) için Açık API'de REST API'yi açıkça tanımlayın</li>
+<li>[düzeltme] admin] Konular için Açık API'de REST API'yi açıkça tanımlayın (#22782)</li>
+<li>[düzeltme][yönetici] Düzeltme v1 (#22550) için kiracıyı silemiyor</li>
+<li>[düzeltme][yönetici] Kullanımdan kaldırılan kontrolü düzeltin (#22653)</li>
+<li>[düzeltme][admin] Ad alanı yöneticisi api istisna yanıtını düzeltin (#22587)</li>
+<li>[fix][admin][part-1]API'yi (#22774) açmada REST API'yi açıkça tanımlayın</li>
+<li>[düzeltme][broker] Cevapsız opentelemetry-sdk testi bağımlılığını pulsar-broker-auth-sasl testlerine ekleyin (#22665)</li>
+<li>[düzeltme] komisyoncu] Genişletilebilir yük yöneticisiyle aracıyı kapatırken takılıp kalmayın (#22573)</li>
+<li>[düzeltme][broker] Tüketicilerin yeniden bağlandıktan sonra sıkıştırılmış konudan onaylanan mesajlar almasını önleyin (#21187)</li>
+<li>[düzeltme][broker] Ad alanı silinmişse, hazırlığıInitPoliciesCacheAsync'in yürütülmesinden kaçının (#22268)</li>
+<li>[düzeltme][broker] Süresi dolmuş mesajları defter kapatma zamanına göre kontrol ederken süresi dolmuş kapatılmamış defterlerden kaçının (#22335)</li>
+<li>[düzeltme][broker] <code>waitingCursors</code>'ye (#22191) eklemeden önce imleç durumunu kontrol edin</li>
+<li>[düzeltme][broker] ExtensibleLoadManager etkinleştirildiğinde aracının SLA izleme paketi için kullanılabilir olup olmadığını kontrol edin (#22485)</li>
+<li>[düzeltme][broker] Dispatcher.consumerList ve dispenser.consumerSet (#22270) arasındaki uyumsuzluk nedeniyle yakın sevk görevlileri takılı kaldı</li>
+<li>[düzeltme][broker] Yürütücü kapatıldığında bile kapanmaya devam et (#22599)</li>
+<li>[düzeltme][broker] Mevcut defter kapatıldıktan sonra yeni defter oluştur (#22034)</li>
+<li>[düzeltme][broker] Konu silindiğinde sıkıştırılmış defteri sil (#21745)</li>
+<li>[düzeltme][broker] Sistem konu mesajı tekilleştirmeyi devre dışı bırakın (#22582)</li>
+<li>[düzeltme][broker] ExtensibleLoadBalancer kullanıldığında Mavi-Yeşil Geçiş sırasında dahili konuları taşımayın (#22478)</li>
+<li>[düzeltme] komisyoncu] Toplu işlemin etkinleştirilmesi, onay ve teslim eşzamanlılığı nedeniyle olumsuz onaylanmamış Mesajlara neden oluyor (#22090)</li>
+<li>[düzeltme][broker] client saat çarpıklığını önlemek için genel muhasebe kapanış zamanına göre mesajların süresi dolsun (#21940)</li>
+<li>[düzeltme][broker] /metrics gzip sıkıştırmasındaki BufferOverflowException ve EOFException hatalarını düzeltin (#22576)</li>
+<li>[düzeltme][broker] Key_Shared modu ve AllowOutOfOrderDelivery=true (#22533) kullanılırken gönderimin durmasına neden olan NPE'yi düzeltin</li>
+<li>[düzeltme][broker] OpReadEntry.skipCondition NPE sorununu düzeltin (#22367)</li>
+<li>[düzeltme][broker] PersistentSubscription yinelenen uygulama arayüzü aboneliğini düzeltin (#22359)</li>
+<li>[düzeltme][broker] ExtensibleLoadManager etkinleştirildiğinde Çoğaltılmış Konuyu kaldırma hatasını düzeltin (#22496)</li>
+<li>[düzeltme][broker] ResourceGroup raporunun yerel kullanımını düzeltin (#22340)</li>
+<li>[düzeltme][broker] ResourceGroups yüklemesini düzeltin (#21781)</li>
+<li>[düzeltme][broker] Dizenin yanlış biçimini düzeltin (#21829)</li>
+<li>[düzeltme][broker] NamespaceEventsSystemTopicFactory init (#22528) sırasında SystemTopicBasedTopicPoliciesService'deki kilitlenmeyi düzeltin</li>
+<li>[düzeltme] komisyoncu] Ara değişikliğini düzeltin: PIP-145 (#21885) hatası nedeniyle sonekle eşleşen normal ifadeyle bölümlenmiş konuya abone olunamadı</li>
+<li>[düzeltme][broker] Eski pulsar sürümüyle (#22535) bozuk konu politikası uygulama uyumluluğunu düzeltin</li>
+<li>[düzeltme][broker] Hem işlemler hem de Genişletilebilir Yük Yöneticisi etkinleştirildiğinde aracının başlamamasını düzeltin (#22139)</li>
+<li>[düzeltme][broker] Düzeltme, sonekle eşleşen normal ifadeyle (#22025) bölümlenmiş konuya abone olamıyor</li>
+<li>[düzeltme][broker] İletilerin süresi dolduğunda sıkıştırma/çoğaltma veri kaybını düzeltin (#21865)</li>
+<li>[düzeltme][broker] Yapılandırmayı düzeltMetadataSyncEventTopic, dinamik ayarı destekler şekilde işaretlendi, ancak uygulanmadı (#22684)</li>
+<li>[düzeltme][broker] Büyük birikmiş işler işlenirken tüketicinin ileti almayı durdurmasını düzeltin (#22454)</li>
+<li>[düzeltme] komisyoncu] Kurtarılamaz defterleri atlarken ortaya çıkan kilitlenmeyi düzeltin. (#21915)</li>
+<li>[düzeltme][broker] getMessageById'in 500 atmasını düzeltin (#21919)</li>
+<li>[düzeltme][broker] Bir sayıyla (#22053) biten bir tüketici adı kullanıldığında karma çarpışmayı düzeltin</li>
+<li>[düzeltme][broker] Günlüğe kaydetme istisnalarındaki geçersiz durumu düzeltin (#22412)</li>
+<li>[düzeltme][broker] GetSchema isteği işlenirken 'konu' alanının ayarlanmaması sorununu düzeltin (#22377)</li>
+<li>[düzeltme][broker] GetMessageIdByTimestamp ile sıkıştırılmış defterden eşleşen messageId'yi bulamama sorununu düzeltin (#21600)</li>
+<li>[düzeltme][broker] Tanıtılan adres ve tanıtılan dinleyiciler yapılandırıldığında, düzeltme lideri aracı belirlenemiyor (#21894)</li>
+<li>[düzeltme][broker] Üretici istatistiğindeki mesaj düşme kaydını düzeltin (#22458)</li>
+<li>[fix][broker] Kalıcı olmayan konu yükleme başarısız olduğunda pulsar_topic_load_failed_count ölçümlerini 0 olarak düzeltin ve hatalı test testBrokerStatsTopicLoadFailed (#22580) sorununu düzeltin</li>
+<li>[düzeltme][broker] Dinamik yapılandırmalar kaldırıldıktan sonra değişen hiçbir şeyi düzeltmeyin (#22673)</li>
+<li>[düzeltme][broker] Canlılık kontrolünü devre dışı bırakırken olası NPE'yi düzeltin (#21840)</li>
+<li>[düzeltme][broker] Sıkıştırılmış konuyu okuma modunu devre dışı bırakarak sıkıştırılmış konudan okurken okuyucunun takılmasını düzeltin (#21969)</li>
+<li>[düzeltme] komisyoncu] Hem webServicePort hem de webServicePortTls ayarlandığında düzeltme yanlış webServiceUrl döndürüyor (#21842)</li>
+<li>[düzeltme][broker] Birçok bölüm ve şema içeren bölümlenmiş bir konuyu silerken şema silme hatasını düzeltin (#21977)</li>
+<li>[düzeltme][broker] loadSheddingTask ve loadResourceQuotaTask alanlarının iş parçacığı güvenliğini düzeltin (#22660)</li>
+<li>[düzeltme][broker] Yazım hatasını düzeltin (#21843)</li>
+<li>[düzeltme][broker] CompactedTopicImpl'deki yazım hatasını düzeltin. (#22235)</li>
+<li>[düzeltme][broker] Tüketici sınıfındaki yazım hatalarını düzeltin (#22532)</li>
+<li>[düzeltme][broker] PersistentTopic sınıfındaki yazım hatalarını düzeltin (#22364)</li>
+<li>[düzeltme][broker] ÜniformaLoadShedder sınıfındaki yazım hatalarını düzeltin (#21907)</li>
+<li>[düzeltme][broker] Tüm sıkıştırılmış girişlerin sıkıştırılmış konuya yazılmasını düzeltin (#21917)</li>
+<li>[düzeltme] komisyoncu] Dağıtım programında readOnActiveConsumerTask için iki kez kontrol edilen yanlış kilitlemeyi düzeltin (#22279)</li>
+<li>[düzeltme][broker] ExtensibleLoadManagerImpl.getOwnedServiceUnits'i eşzamansız hale getirin (#22727)</li>
+<li>[düzeltme][broker] Bir konu aynı anda birden çok kez kapatılabilir (#17524)</li>
+<li>[düzeltme][broker] metricsBufferResponse modunda /metrics'i optimize edin, sınırsız istek kuyruğu sorununu düzeltin ve yarış koşullarını düzeltin (#22494)</li>
+<li>[düzeltme][broker] Bölüm-1: Önceki konu sahibindeki (#21946) yetim çoğaltıcı nedeniyle çoğaltıcı başarıyla oluşturulamıyor</li>
+<li>[düzeltme][broker] Bölüm-2: Önceki konu sahibindeki (#21948) yetim çoğaltıcı nedeniyle çoğaltıcı başarıyla oluşturulamıyor</li>
+<li>[düzeltme][broker] Konu yüklemenin zaman aşımına uğramaması için uzun tekilleştirme imleç birikimini önleyin (#22479)</li>
+<li>[düzeltme][broker] replikateSubscriptionState etkinleştirildiğinde hasMessageAvailable çağrısından sonra okuyucu takılı kaldı (#22572)</li>
+<li>[düzeltme][broker] Konunun kaldırılamaması nedeniyle çoğaltma durduruldu (#21947)</li>
+<li>[düzeltme][broker] Broker kimliğini mevcut Pulsar sürümlerinde kullanılan formatla eşleşecek şekilde geri yükleyin (#21937)</li>
+<li>[düzeltme] komisyoncu] Atama ve Serbest Bırakma sonrasında kaynak aracısını beklemeden getOwnerAsync'i döndürün ve rol başlatma sırasında rol değişikliğini yönetin (#22112)</li>
+<li>[düzeltme][broker] Apply-config-from-env.py betiğinde oturum açmadan önce değerleri temizleyin (#22044)</li>
+<li>[düzeltme][broker] ServiceUnitStateChannel konu sıkıştırma eşiğini açıkça ayarlayın, getOwnerAsync'i iyileştirin ve diğer hataları düzeltin (#22064)</li>
+<li>[düzeltme][broker] Konunun geleceği sahiplik kontrolünde başarısız olursa, boşaltma sırasında konu.close'u atlayın ve isBundleOwnedByAnyBroker'ı ExtensibleLoadBalancer için ns.checkOwnershipPresentAsync'i kullanacak şekilde düzeltin (#22379)</li>
+<li>[düzeltme][broker] Abonelik, Yönetici API analyzeSubscriptionBacklog'un (#22019) çağrılması nedeniyle takıldı</li>
+<li>[düzeltme] komisyoncu] Anahtarlarda ayarlanan alg alanı olmadan JWK ile OIDC sağlayıcılarını destekleyin (#22421)</li>
+<li>[düzeltme][broker] Genişletilebilir yük yöneticisi için destek arama seçenekleri (#22487)</li>
+<li>[düzeltme][broker] docker konteynerini gid != 0 (#22081) ile çalıştırma desteği</li>
+<li>[düzeltme][broker] Konu düzeyindeki politikaları birleştirerek karar koşullarını etkinleştirin (#19501)</li>
+<li>[düzeltme][broker] Maksimum yüklenen aracının msgThroughputEMA'sını dikkate almak için TransferShedder'ın az yüklenen aracı denetimini güncelleyin ve IsExtensibleLoadBalancerImpl denetimini güncelleyin (#22321)</li>
+<li>[düzeltme] komisyoncu] maxNumPartitionsPerPartitionedTopic&lt;0 (#22397) yapılandırıldığında konu bölümü güncellenemedi</li>
+<li>[düzeltme][broker] Eski bir kişi atıldığında konu politikalarını mümkün olduğunca güncelleyin (#21810)</li>
+<li>[düzeltme] komisyoncu durum denetimi okuması için zaman aşımı ekledi. (#21990)</li>
+<li>[düzeltme][broker] sistem konusunu boşaltmaktan kaçının (#22497)</li>
+<li>[düzeltme][broker] doğru sıkıştırma aşaması birinci zaman aşımı anlamı (#21908)</li>
+<li>[düzeltme][broker] dağıtıcı.consumerList ve dağıtıcı.consumerSet (#22283) arasındaki uyumsuzluğu düzeltin</li>
+<li>[düzeltme] komisyoncu, BrokerSrevice.maxUnackedMsgsPerDispatcher'ın yanlış değerini düzeltti (#21765)</li>
+<li>[düzeltme] komisyoncu, bölümlenmiş konunun silinmesi başarısız olduğunda günlük dışı yazdır (#22153)</li>
+<li>[düzeltme][broker]NonPersistentDispatcherMultipleConsumers ArrayIndexOutOfBoundsException (#21856) sorununu düzeltin</li>
+<li>[düzeltme][broker]<code>autoSkipNonRecoverableData</code>'nin son kullanma tarihinde dinamik olarak ayarlanmasını destekleyin… (#21991)</li>
+<li>[düzeltme][broker][yönetici] Düzeltme, NonDurable aboneliğindeki özellikleri güncelleyemiyor. (#22411)</li>
+<li>[düzeltme][çeşitli] ConcurrentBitSet iş parçacığını güvenli hale getirin (#22361)</li>
+<li>[düzeltme] [çeşitli] Bağımsız kapatma sırasında NPE (#22636)</li>
+<li>[düzeltme][çeşitli] Tüm gölgeli Netty yerel kitaplıklarını yeniden adlandırın (#22415)</li>
+<li>[fix][ml] Sonlandırılmış bir yönetilen defteri kurtarırken getValidPositionAfterSkippedEntries'in NPE'sini düzeltin (#22552)</li>
+<li>[fix][ml] Geçersiz hale getirilecek defterlerin silinmesine ilişkin yeniden deneme mekanizması düzeltildi (#21869)</li>
+<li>[fix][ml] İmleç defterinin değiştirilmesi nedeniyle işaret silme işlemi takıldı (#22662)</li>
+<li>[fix][ml] Meta veri hizmeti geçersiz olduğunda devreden etkin olmayan defterler yok (#22284)</li>
+<li>[fix][ml]Defter zaman damgasını açığa çıkar (#22338)</li>
+<li>[düzeltme] boşaltma] EOF (#22722) ile karşılaşıldığında doldurma ara belleği döngüsünü kırın</li>
+<li>[düzeltme][boşaltma] Sınırlandırılmamış ofset önbelleğinin neden olduğu katmanlı depolamadaki OOM'u düzeltin (#22679)</li>
+<li>[düzelt] [offload] Offload'ı düzelt readHandle birden çok kez kapanamıyor. (#22162)</li>
+<li>[düzeltme][boşaltma] GCP/GCS boşaltma için dosya yükleme sınırını 2048MiB'den 4096MiB'a artırın (#22554)</li>
+<li>[fix][sec] Geri döndür &quot;[fix][sec] Giriş zamanı değeri için bir kontrol ekleyin (apache#22023)&quot; (#22243)</li>
+<li>[düzeltme][san] Giriş zamanı değeri için bir kontrol ekleyin (#22023)</li>
+<li>[fix][sec] Bu kullanım durumları için yeterli olduğundan MD5 ile ilgili uyarıyı yoksay (#22282)</li>
+<li>[düzeltme][san] Go Functions güvenlik güncellemeleri (#21844)</li>
+<li>[fix][sec] bileşik atamada örtülü daraltma dönüşümü (#22074)</li>
+<li>[düzeltme][depolama] ReadonlyManagedLedger başlatma özellikleri doldurmuyor (#22630)</li>
+<li>[fix][txn] Yönetilen deftere göre önceki pozisyonu alın. (#22024)</li>
+<li>[fix][txn]TopicTransactionBuffer'ın olası iş parçacığı güvenliği sorununu düzeltin (#22149)</li>
+<li>[fix][txn]Ack init bekleyen işlemdeki istisnaları işleme (#21274)</li>
+<li>[fix][ws] Websocket hizmetini başlatmadan önce yapılandırmanın geçerliliğini kontrol edin (#22231)</li>
+<li>[geliştirme] CodeQL statik tarayıcı eklendi (#22037)</li>
+<li>[geliştirme] <code>metricsBufferResponse</code> yapılandırma açıklamasını daha etkili hale getirin (#22490)</li>
+<li>[iyileştirme] PIP-335: Oxia entegrasyon testine sahip Pulsar (#22045)</li>
+<li>[iyileştirme] PIP-342: OTel client ölçüm desteği (#22179)</li>
+<li>[geliştirme] Docker görüntülerinden gereksiz yerel kitaplıklar kaldırıldı (#22230)</li>
+<li>[geliştirme] Hatalardan sonra geri çekilme ile ResourceLock'u yeniden doğrulamayı yeniden deneyin (#22617)</li>
+<li>[geliştirme] Trivy görüntü tarayıcısını mevcut görüntüyle (#22386) çalıştırın</li>
+<li>[iyileştirme] Oxia client'i 0.1.6 (#22525) olarak güncelleyin</li>
+<li>[geliştirme][yönetici] Kimlik doğrulamayı hizalayın ve API (#22507) ile ilgili konu için ilk etapta kontrol edin</li>
+<li>[geliştirme][yönetici] Şema için yetkilendirme testi ekleyin ve işlem için kimlik doğrulamasını hizalayın (#22399)</li>
+<li>[geliştirme][yönetici] Kimlik doğrulamayı hizalayın ve API (#22342) ile ilgili konu için ilk etapta kontrol edin</li>
+<li>[geliştirme][yönetici] Konunun izin işlemlerinden önce mevcut olup olmadığını kontrol edin (#22547)</li>
+<li>[geliştirme][yönetici] Boşaltma eşiğini amdin'e saniyeler içinde gösterin (#22101)</li>
+<li>[geliştirme][yönetici] <code>createMissingPartitions</code>'nin doğru yanıt vermemesini düzeltin (#22311)</li>
+<li>[iyileştirme][broker] Aracı kayıt defterinin başlatılmasındaki başarısızlığı gidermek için bir hata günlüğü ekleyin. (#22065)</li>
+<li>[improve][broker] RawReader yapıcısına createTopicIfDoesNotExist seçeneğini ekleyin (#22264)</li>
+<li>[iyileştirme][broker] Ns/konu yönetimi uç noktalarına ayrıntılı yetkilendirme ekleyin (#22305)</li>
+<li>[iyileştirme][broker] Saklama yöneticisi API'ye ayrıntılı yetkilendirme ekleyin (#22163)</li>
+<li>[iyileştirme][broker] Lider seçimine günlük kaydı ekleyin (#22645)</li>
+<li>[iyileştirme][broker] Şema defteri kaybolduğunda sorunu hızlı bir şekilde bulmak için <code>getInternalStats</code>'ye günlükler ekleyin (#22233)</li>
+<li>[iyileştirme][broker] Yakalama okumalarını önbelleğe almak için eksik yapılandırma anahtarlarını ekleyin (#22295)</li>
+<li>[iyileştirme][broker] Yayılan hata mesajlarına konu adını ekleyin. (#22506)</li>
+<li>[improve][broker] LeastResourceUsageWithWeight'ta (#22549) loadBalancerDebugModeEnabled'ı uygulayın</li>
+<li>[geliştirme][broker] Key_Shared modunu kullanırken tekrarlanan Okuma ve atma işlemlerinden kaçının (#22245)</li>
+<li>[geliştir] [broker] Sistem konusuna gönderildiğinde dahili yazıcıyı önbelleğe alın. (#22099)</li>
+<li>[improve][broker] Yinelenen günlükleri azaltmak için günlük düzeyini değiştirin (#22147)</li>
+<li>[iyileştirme][broker] Pulsar brokerinin sorunsuz kapanmasına izin vermek için TopicPoliciesService'i kapatın (#22589)</li>
+<li>[iyileştirme][broker] REST API'ye (#22202) tutarlı bir şekilde ayrıntılı yetkilendirme ekleyin</li>
+<li>[iyileştirme][broker] Konu düzeyinde çoğaltmayı etkinleştirdiğinizde bölümlenmiş konuları otomatik olarak oluşturun (#22537)</li>
+<li>[improve][broker] Kullanılmayan activeNamespaceIsolationUpdateOnTime config (#22449) kullanımdan kaldır</li>
+<li>[iyileştirme][broker] OpenTelemetry (#22669)'de JFR metrik raporlamasını devre dışı bırakın</li>
+<li>[iyileştirme][broker] LockBusyException (#21993) nedeniyle arama başarısız olursa soketi kapatmayın</li>
+<li>[iyileştirme][broker] <code>Admin API</code>'yi çağırırken ve konu mevcut olmadığında <code>HTTP-404</code>'ye yanıt verirken bir Hata günlüğü yazdırmayın. (#21995)</li>
+<li>[iyileştirme][broker] Sistem konusundaki verileri saklama (#22022)</li>
+<li>[iyileştirme][broker] Konu metası mevcut olmadığında ML'yi açmaya çalışmayın ve yeni bir meta oluşturmayı beklemeyin. #21995 (#22004)</li>
+<li>[iyileştirme][broker] AracıClientAuthenticationParameters ve muhasebeciClientAuthenticationParameters'ı varsayılan olarak kaydetmeyin (#22395)</li>
+<li>[iyileştirme][komisyoncu] Hareketsizlikten dolayı boş defterleri devretmeyin (#21893)</li>
+<li>[geliştirme][broker] Bölümlenmiş konuları silmek için varsayılan olarak forkjoin havuzunu kullanmayın (#22598)</li>
+<li>[iyileştirme][broker] Coğrafi çoğaltma için üreticileri yayıncının konu istatistikleri alanından hariç tutun (#22556)</li>
+<li>[improve][broker] Gzip sıkıştırmasını iyileştirin, belirli yolların hariç tutulmasına veya devre dışı bırakılmasına izin verin (#22370)</li>
+<li>[improve][broker] NamespaceUnloadStrategy hata mesajını iyileştirin (#21880)</li>
+<li>[iyileştirme][broker] Sunucu dağıtımına çalışma zamanı bağımlılıklarını dahil et (#22001)</li>
+<li>[geliştirme][broker] BrokerSelectionStrategy'yi takılabilir hale getirin (#22553)</li>
+<li>[improve][broker] Sıkıştırılmış sonucu paylaşarak/önbelleğe alarak /metrics uç noktası için gzip sıkıştırmasını optimize edin (#22521)</li>
+<li>[geliştirme][broker] Web arayüzünü optimize et deleteDynamicConfiguration dönüş hata mesajını (#22356)</li>
+<li>[improve][broker] PIP-299-part-1: Bireysel onaylar kalıcı depolamada (#21423) kaybolacaksa mesajları göndermeyi durdurun</li>
+<li>[geliştirme] [broker] PIP-299-part-2: yapılandırma dağıtıcısını ekleyinPauseOnAckStatePersistentEnabled (#21370)</li>
+<li>[geliştirme][broker] PIP-299-part-3: Dinamik yapılandırma desteği ekleyin: dağıtıcıPauseOnAckStatePersistentEnabled (#21837)</li>
+<li>[geliştirme] [broker] PIP-299-part-4: Konu düzeyinde politika ekleyin: dağıtıcıPauseOnAckStatePersistent (#21874)</li>
+<li>[geliştirme] [broker] PIP-299-part-5: Ad alanı düzeyinde politika ekleyin: dağıtıcıPauseOnAckStatePersistent (#21926)</li>
+<li>[geliştirme][broker] PIP-307: Özellik bayrağı yapılandırma seçeneği ekle (#21866)</li>
+<li>[iyileştirme][komisyoncu] PIP-307: Üreticilerin/tüketicilerin hassas bir şekilde kapatılması için izleme ölçümleri ekleyin (#21854)</li>
+<li>[iyileştirme][broker] Uygun olduğunda TopicBusyException'da neden istisnasını yayın (#22596)</li>
+<li>[iyileştirme][broker] Bozuk şema defteri konusunda abonelik oluşturma işlemini kurtarın (#22469)</li>
+<li>[improve][broker] ResourceGroup günlüğünü azaltın (#21957)</li>
+<li>[improve][broker] LeaderElectionService (#22465) için yinelenen boş denetimi azaltın</li>
+<li>[geliştirme][broker] Bir dağıtıcının aktif tüketicisindeki atomikliği kaldırın (#22285)</li>
+<li>[improve][broker] ConfigurationMetadataStore, localMetadataStore'a (#22519) eşit olduğunda,handleMetadataChanges geri çağrısını tekrarlayın</li>
+<li>[geliştirme] komisyoncu Servlet desteği yanıt sıkıştırması (#21667)</li>
+<li>[improve][broker] Yapılandırılmadıysa NAR paketlerini yüklemeyi atlayın (#21867)</li>
+<li>[geliştirme][broker] http/https isteklerinin orijinal client IP'sini çözmek için X-Forwarded-For ve HA Proxy Protokolünü destekler (#22524)</li>
+<li>[iyileştirme][broker] Yapılandırmaya dayalı olarak RawReader oluşturmayı destekler (#22280)</li>
+<li>[iyileştirme] [komisyoncu] biriktirme listesi kotası limiti aşma günlüğü <code>debug</code> (#22488) ile değiştirildi</li>
+<li>[improve][broker] sahip etkin değilse sahiplik kontrollerini erteleyin (ExtensibleLoadManager) (#21811)</li>
+<li>[geliştirme] mükemmellik: PAYLAŞILAN aboneliklerdeki kalıcı olmayan konuların stickyHash hesaplamalarını azaltın (#22536)</li>
+<li>[iyileştirme][belge] ConsumerBuilder'ın <code>maxTotalReceiverQueueSizeAcrossPartitions</code> ve <code>receiverQueueSize</code>'sine ilişkin belgeyi iyileştirin (#21841)</li>
+<li>[geliştirme][günlük] Etkinleştirildiğinde kaynak client adresini yazdır haProxyProtocolEnabled (#22686)</li>
+<li>[improve][meta] ZK toplu işlemi bağlantı kaybıyla başarısız olduğunda (#22566) bir uyarı günlüğe kaydedin</li>
+<li>[geliştirme][çeşitli] Sorun şablonuna sürüm politikası hakkında zorunlu onay kutusunu ekleyin (#22267)</li>
+<li>[geliştirme] [çeşitli] arm64 (#22319) için Netty'ye yönelik yerel epoll kitaplığını ekleyin</li>
+<li>[geliştirme][çeşitli] Sun InetAddressCachePolicy (#22329) çağrısını kaldırın</li>
+<li>[geliştirme][çeşitli] Alpine tabanlı görüntüde (#22447) kullanıcının ana dizini olarak /pulsar/data'yı belirtin</li>
+<li>[improve][ml] Kayıt defterinden girişleri okumadan önce silinen girişleri filtreleyin. (#21739)</li>
+<li>[geliştirme][boşaltma] AutoSkipNonRecoverableData yapılandırmasını katmanlı depolamaya uygulayın (#22531)</li>
+<li>[iyileştirme] [offload] OffsetsCache'de (#22683) gölgeli sınıfın kullanımını değiştirin</li>
+<li>[improve][proxy] Henüz çoklu uri'yi desteklemeyen brokerServiceURL için bir kontrol ekleyin (#21972)</li>
+<li>[geliştirme][depolama] İmleç defterlerini periyodik olarak devretme (#22622)</li>
+<li>[improve][pip] PIP-339: Pulsar Havuzları ve Kaynakları için --log-topic Seçeneğinin Tanıtılması (#22071)</li>
+<li>[improve][txn] İşlemi iptal etmek için komut ekleyin (#21630)</li>
+<li>[improve][ws] Websocket proxy'sinde (#22666) kullanılan Pulsar client için bellek sınırı yapılandırması ekleyin</li>
+<li>[iyileştirme][pip] PIP-324: Alp görüntüsü (#22054)</li>
+</ul>
+<h3>Pulsar IO ve Pulsar İşlevleri</h3>
+<ul>
+<li>[bug][fn] <code>putstate</code>'nin boş değerler kullanmasını önleyin (#22127)</li>
+<li>[düzeltme][fn] Eksik <code>version</code> alanını <code>querystate</code> API'ye (#21966) geri ekleyin</li>
+<li>[düzeltme][fn] Var olmayan örnekler için API çağrılarından durum tablosu oluşturulmasını engelle (#22107)</li>
+<li>[fix][fn] Durum anahtarı bulunamadığında 404 RestException'ı atın (#21921)</li>
+<li>[fix][fn] Paketleri indirmek için birleşik PackageManagement hizmetini kullanın (#21955)</li>
+<li>[fix][fn] bozuk işlev-çalışma testini düzeltin (#22260)</li>
+<li>[düzeltme][fn]ContextImpl için sınıf yükleyicinin farklı çalışma zamanlarında (#22501) <code>functionClassLoader</code> olduğundan emin olun</li>
+<li>[improve][fn] Bağlayıcı ve işlev paketi URL kaynakları için yapılandırma ekleyin (#22184)</li>
+<li>[improve][fn] Bazı <code>log.error</code>'ye (#22140) eksik &quot;istisna&quot; bağımsız değişkenini ekleyin</li>
+<li>[geliştirme][fn] <code>RuntimeFlags</code>'yi Pulsar Fonksiyonları ve Konektörleri için CLI seçeneği olarak gösterin (#22514)</li>
+<li>[improve][fn] Yavaş yükleme ve doğrudan posta/bayt kodu erişimiyle İşlev Çalışanı başlangıcını optimize edin (#22122)</li>
+<li>[improve][fn] Go örneğine FunctionDetails'ı iletin (#22350)</li>
+<li>[improve][fn] Pulsar fonksiyonları için istisnaların sınıf adını göster (#21833)</li>
+<li>[feat][io] AzureDataExplorer/Kusto Sink for Pulsar (#22006)</li>
+<li>[düzeltme][io] CompressionEnabled, elasticsearch havuzunda (#22565) çalışmadı</li>
+<li>[fix][io] Dizin oluşturma sorunu düzeltildi (#22654)</li>
+<li>[fix][io] Kafka Kaynak konektörü sıkışmış olabilir (#22511)</li>
+<li>[geliştirme][io]: İlkel şemayı desteklemeyen JDBC havuzu için doğrulama ekleyin (#22376)</li>
+</ul>
+<h3>CLI</h3>
+<ul>
+<li>[temizleme][cli] jcommander'ı temizleyin (#22337)</li>
+<li>[geliştirme][cli] CmdConsume yazdırma yayınlamaZamanı ve olayZamanı bilgisini tüketin. (#22308)</li>
+<li>[geliştirme][cli] PIP-343: Pulsar-perf'i alt komuta (#22388) yeniden düzenleyin</li>
+<li>[geliştirme][cli] PIP-343: bin/pulsar'da (#22288) jcommander yerine picocli kullanın</li>
+<li>[geliştirme][cli] PIP-343: pulsar-client-tools'ta (#22209) jcommander yerine picocli kullanın</li>
+<li>[geliştirme][cli] PIP-343: Pulsar işlevinde (#22331) jcommander yerine picocli kullanın</li>
+<li>[geliştirme][cli] PIP-343: pulsar-perf'te (#22303) jcommander yerine picocli kullanın</li>
+<li>[geliştirme][cli] Gereksiz cli kodunu kaldırın (#22161)</li>
+<li>--bundle boş olduğunda --destinationBroker ayarlandığında [improve][cli] hatası oluştu (#21879)</li>
+<li>[düzeltme][cli] Yardım seçeneğini düzeltin (#22408)</li>
+<li>[düzeltme][cli] -T (#22150) ile belirtilen boyutun ayarlanması sırasında oluşan hatayı düzeltin</li>
+<li>[düzeltme][cli] CmdSinks sınıfındaki yazım hatalarını düzeltin (#22358)</li>
+<li>[düzeltme] [cli] CmdFunctions (#22764) için kiracının/ad alanının defaultValue değerini kaldırın</li>
+</ul>
+<h3>Client</h3>
+<ul>
+<li>[feat][client] TableView'da API Yenilemesini Tanıtın (#21417)</li>
+<li>[düzeltme][client] Toplu mesajla (#22353) onaylanan yarış durumu nedeniyle tüketici mesaj onayını kaybetti</li>
+<li>[düzeltme] [client] AllowAutoSubscriptionCreation devre dışı bırakıldığında aboneliğin bulunamaması nedeniyle yeniden denemeyin (#22164)</li>
+<li>[düzeltme][client] Tüketicinin yapılandırılmış toplu maksimum ileti alma işlemini geri döndürmesi sorununu düzeltin (#22619)</li>
+<li>[fix][client] 2.12.0'den (#21985) önce pulsar-client:3.0.x'yi jackson-annotations ile kullanırken ConsumerBuilderImpl#subscribe sessizliğinin sıkışmasını düzeltin</li>
+<li>[düzeltme][client] Birden fazla tüketici DLQ'ya mesaj gönderdiğinde DLQ üreticisi adı çakışmalarını düzeltin (#21890)</li>
+<li>[fix][client] messageImpl.create çağrıldığında client tarafındaki bellek sızıntısını düzeltin ve kesin olmayan client tarafı ölçümlerini düzeltin: pendingMessagesUpDownCounter, pendingBytesUpDownCounter, latencyHistogram (#22393)</li>
+<li>[fix][client] Toplu iş kapsayıcısındaki iletilerin beklenmedik şekilde zaman aşımına uğramasını düzeltin (#21889)</li>
+<li>[düzeltme][client] Çoklu konu tüketicisinin arama sonrasında eski mesajları alabilmesi düzeltildi (#21945)</li>
+<li>[düzeltme][client] HasMessageAvailable'ın yanlış sonuçlarını düzeltin ve zaman damgasına göre aradıktan sonra readNext'i (#22363)</li>
+<li>[düzeltme] [client] GenericProtobufNativeSchema, getNativeSchema yöntemini uygulamıyor. (#22204)</li>
+<li>[düzeltme][client] TopicListWatcher'ın yeniden bağlanması nedeniyle iletiler kayboldu (#21853)</li>
+<li>[düzeltme][client] Aynı iki konuya sahip bir tüketici oluştururken net olmayan hata mesajı (#22255)</li>
+<li>[düzeltme] [client] Reader.hasMessageAvailable'ın en son (#22201) arandıktan sonra doğru sonuç vermesine neden olabilecek düzeltme</li>
+<li>[düzeltme] [client], yarım toplu mesaj (#22091) alındığında çok büyük izinleri düzeltti</li>
+<li>[düzeltme][client]Aynı işlemde birden fazla kümeye erişirken yanlış <code>maxMessageSize</code> değerinin alınması düzeltildi (#22306)</li>
+<li>[improve][client] Yük devretme önceliği düzeyinde bölümlendirmeden bahsedin JavaDoc (#21980)</li>
+<li>[geliştirme][client] bağlantı havuzu anahtarının (#22196) bir parçası olarak fizikselAdresi ekleyin
+Kitaplık güncellemeleri</li>
+<li>[düzeltme] /pulsar-function-go/examples (#22262) konumunda google.golang.org/protobuf'u 1.32.0'den 1.33.0'ye yükseltin</li>
+<li>[düzeltme] golang.org/x/net'i /pulsar-function-go'da (#22540) 0.17.0'den 0.23.0'ye yükseltin</li>
+<li>[düzeltme] org.Apache.solr:solr-core'u /pulsar-io/solr (#22047) içinde 8.11.1'den 8.11.3'ye yükseltin</li>
+<li>[düzeltme] CVE-2023-4236'yı (#22763) düzeltmek için derleme sırasında Alpine paketlerini yükseltin</li>
+<li>[düzeltme] Jose4j'yi 0.9.4'ye (#22273) yükseltin</li>
+<li>[düzeltme] komisyoncu jclouds 2.5.0'yi yükseltin -&gt; 2.6.0 (#22220)</li>
+<li>[düzeltme][san] Bouncycastle'ı 1.78'ye (#22509) yükseltin</li>
+<li>[düzeltme][san] CVE-2023-4586'yı (#22641) önlemek için Debezium oracle bağlayıcı sürümünü yükseltin</li>
+<li>[düzeltme][san] CVE-2024-22201 (#22144) adresine ulaşmak için İskeleyi 9.4.54.v20240208'ye yükseltin</li>
+<li>[düzeltme][san] CVE-2024-23944 (#22275) adresine Zookeeper'yi 3.9.2'ye yükseltin</li>
+<li>[düzeltme][sn] CVE-2024-21634'ü (#22633) önlemek için aws-sdk.versiyonunu yükseltin</li>
+<li>[düzeltme][san] Commons-compress'i 1.26.0'ye (#22086) yükseltin</li>
+<li>[düzeltme][san] CVE-2023-4043'ü (#22640) önlemek için elasticsearch-java sürümünü yükseltin</li>
+<li>[geliştirme] Oxia client 0.2.0'ye (#22663) yükseltme</li>
+<li>[geliştirme][çeşitli] Bookkeeper 4.17.0 (#22551)'e yükseltme</li>
+<li>[geliştirme][çeşitli] Muhasebeci 4.16.5'ye Yükseltme (#22484)</li>
+<li>[improve][bk] BookKeeper bağımlılığını 4.16.4'ye (#21983) yükseltin</li>
+<li>[geliştirme] [derleme] Lombok'u Java 22 desteği için 1.18.32'ye yükseltin (#22425)</li>
+<li>[geliştir] [derleme] OTel kütüphane sürümlerini yükseltin (#22649)</li>
+<li>[geliştirme] [derleme] OWASP Bağımlılık kontrolü sürümünü 9.1.0'ye (#22530) yükseltin</li>
+<li>[improve][ci] Kullanımdan kaldırılma uyarısını düzeltmek için GitHub Actions sürümlerini yükseltin (#21978)</li>
+<li>[iyileştirme][ci] Gradle Enterprise maven uzantısı sürümünü yükseltin (#22096)</li>
+<li>[geliştirme][ci] Codecov-action sürümünü yükseltin (#22123)</li>
+<li>[improve][ci] Kullanımdan kaldırılan GitHub Eylemlerini desteklenen sürümlere yükseltin (#22620)</li>
+<li>[iyileştirme][ci] CVE-2023-1428'den (#21899) kaçınmak için pulsar-client-python'yi 3.4.0'ye yükseltin</li>
+<li>[improve][ci] Actions/upload-artifact@v4'e yükseltme (#21836)</li>
+<li>[geliştirme] [çeşitli] Netty sürümünü 4.1.105.Final (#21923) sürümüne yükseltin</li>
+<li>[geliştirme][çeşitli] Kontrol stilini 10.14.2'ye (#22291) yükseltin</li>
+<li>[geliştirme][çeşitli] Formayı 2.41'ye (#22290) yükseltin</li>
+<li>[geliştirme][çeşitli] log4j2'yi 2.23.1'ye (#22327) yükseltin</li>
+<li>[geliştirme][çeşitli] slf4j'yi 2.0.13'ye (#22391) yükseltin</li>
+<li>[geliştirme] [çeşitli] Netty 4.1.108'ye ve yerel 2.0.65'ye (#22369) yükseltme</li>
+<li>[geliştirme] [derleme] Slf4j sürümlerini hizalamak için slf4j-bom'u kullanın (#22646)</li>
+</ul>
+<h3>Testler ve CI</h3>
+<ul>
+<li>[feat][ci] Trivy konteyner taraması Github iş akışını ekleyin (#22063)</li>
+<li>[düzeltme][ci] Başarılı sonuç olmadan PR'nin birleştirilmesine izin verme (#22563)</li>
+<li>[düzeltme] [ci] OWASP depo kontrolü GH eylemleri iş akışını düzeltin (#21831)</li>
+<li>[düzeltme][ci] Etiketleyici GitHub Eylemler iş akışını düzeltin, v5 yapılandırma formatına uyarlayın (#22628)</li>
+<li>[düzeltme][ci] Kesintili test GitHub sorun şablonu için etiketleri düzeltin (#22434)</li>
+<li>[düzeltme][ci] Snappy-java yerel kütüphanesinin x86 alpine (#22804) yüklenememesini düzeltin</li>
+<li>[düzeltme] [ci] CI'da (#22241) tolerans ekleme seçeneği değişikliği başarısız oluyor</li>
+<li>[improve][ci] Sorun çözülene kadar OOME'ye neden olan testi devre dışı bırakın (#22586)</li>
+<li>[improve][ci] OWASP bağımlılık kontrollerini geliştirin (#21817)</li>
+<li>[improve][ci] CodeQL'yi yalnızca PR, test dışı Java kodunda (#22146) değişiklikler içerdiğinde çalıştırın</li>
+<li>[improve][ci] PR'leri birleştirmeden önce koddaki tüm konuşmaların çözülmesini zorunlu kılın (#21832)</li>
+<li>[improve][ci] Pulsar CI iş akışında zorunlu kontrol olarak CodeQL'yi çalıştırın (#22132)</li>
+<li>[improve][ci] Ana kontrol başarısız olsa bile boşaltıcılar ve pulsar-io için OWASP bağımlılık kontrolünü çalıştırın (#21826)</li>
+<li>[geliştirme][ci] JDK dağıtımını temurin'den corretto'ya değiştir (#22238)</li>
+<li>[iyileştirme][ci] tune-runner-vm eylemini tekrar ziyaret edin, docker (#22448) için ayarlamayı bırakın</li>
+<li>[düzeltme] test] Test çalışma zamanı bellek sızıntısını önlemek için MockedPulsarServiceBaseTest alanlarını temizleyin (#22659)</li>
+<li>[düzeltme][test] Bellek tüketimini azaltmak için test temizlemedeki alanları temizleyin (#22583)</li>
+<li>[düzeltme][test] BookKeeperClusterTestCase gözyaşıDown'daki NPE'yi düzeltin (#22493)</li>
+<li>[düzeltme][test] Thread.getThreadGroup().getName() NPE'yi düzeltin (#22070)</li>
+<li>[fix][test] Sorunlu ManagedLedgerErrorsTest.recoverAfterZnodeVersionError'ı düzeltin (#22368)</li>
+<li>[düzeltme][test] Sorunlu RGUsageMTAggrWaitForAllMsgsTest'i düzeltin (#22252)</li>
+<li>[düzeltme][test] Sorunlu testi düzeltin BrokerServiceAutoSubscriptionCreationTest (#22190)</li>
+<li>[fix][test] Sorunlu testi düzeltin ManagedLedgerTest.testGetNumberOfEntriesInStorage (#22344)</li>
+<li>[düzeltme][test] Kesintili testi düzeltin ReplicatorTest (#22594)</li>
+<li>[düzeltme][test] Kesintili testi düzeltin testPerTopicExpiredStat (#22018)</li>
+<li>[düzeltme][test] Test kodunun ad alanı çakışması oluşturmasını düzeltin (#21941)</li>
+<li>[düzeltme][test] Test testAsyncFunctionMaxPending'i düzeltin (#22121)</li>
+<li>[düzeltme][test] Test testTransactionBufferMetrics'i (#22117) düzeltin</li>
+<li>[fix][test] ManagedLedgerImplUtilsTest'in hatalı testlerini düzeltin (#22611)</li>
+<li>[düzeltme][test] Aynı ad alanı adına (#22240) sahip testleri düzeltin</li>
+<li>[düzeltme] [test] InjectedClientCnxClientBuilder ve EnableProxyProtocolTest'teki (#21878) iş parçacığı sızıntısını düzeltin</li>
+<li>[düzeltme][test] TopicPoliciesAuthZTest'te (#22257) iş parçacığı sızıntısını düzeltin</li>
+<li>[düzeltme] [test] Kesintili test: ManagedLedgerTest.testTimestampOnWorkingLedger (#22600)</li>
+<li>[fix][test] Kesintili test: testMessageExpiryWithTimestampNonRecoverableException ve testIncorrectClientClock (#22489)</li>
+<li>[düzeltme][test] Temel test sınıfı yöntemini, ReportUnannotatedMethods doğrulamasını geçecek şekilde korumalı hale getirin (#21976)</li>
+<li>[fix][test] ExtensibleLoadManagerImplTest'i kesintili testlere taşıyın (#22495)</li>
+<li>[düzeltme][test] AutoConsumeSchema'daki SchemaMap yeniden kullanıldı (#22500)</li>
+<li>[düzeltme][test] kesintili testi düzelt, ShouldProvideConsistentAnswerToTopicLookupsUsingAdminApi (#22249)</li>
+<li>[düzeltme][test] test düzeltme testSyncNormalPositionWhenTBRecover (#22120)</li>
+<li>[geliştirme][test] API (#22398) ad alanı için işlem kimlik doğrulama testi ekleyin</li>
+<li>[iyileştirme][test] API (#22593) ad alanı için politika kimlik doğrulama testi ekleyin</li>
+<li>[iyileştirme][test] API (#22468) konusu için konu işlem denetleyicisi ekleyin</li>
+<li>[iyileştirme][test] API (#22546) konusu için konu politikası testi ekleyin</li>
+<li>[improve][test] Temizleme sırasında AuthZTest sınıflarındaki alanları temizleyin (#22661)</li>
+<li>[improve][test] MultiBrokerTestZKBaseTest (#22250) için Mockito casusluğunu yapılandırmayın</li>
+<li>[improve][test] ShadowManagedLedgerImplTest'i kesintili testlere taşıyın (#22526)</li>
+<li>[iyileştirme][test] Kesintili testlerin çoğunu kesintili gruba taşıyın (#22433)</li>
+<li>[improve][test] AdvertisedListenersMultiBrokerLeaderElectionTest düzensizliğini azaltın (#22258)</li>
+<li>[improve][test] Testlerdeki günlük kaydı yükünü azaltın (#22251)</li>
+<li>[improve][test] Yedekli test kodunu kaldırın (#21999)</li>
+<li>[improve][test] Java testinde curl kullanımını değiştirin ve akış sızıntılarını düzeltin (#22463)- [fix][test] Test çalışma zamanı bellek sızıntısını önlemek için MockedPulsarServiceBaseTest alanlarını temizleyin (#22659)</li>
+<li>[düzeltme][test] Bellek tüketimini azaltmak için test temizlemedeki alanları temizleyin (#22583)</li>
+<li>[düzeltme][test] BookKeeperClusterTestCase gözyaşıDown'daki NPE'yi düzeltin (#22493)</li>
+<li>[düzeltme][test] Thread.getThreadGroup().getName() NPE'yi düzeltin (#22070)</li>
+<li>[fix][test] Sorunlu ManagedLedgerErrorsTest.recoverAfterZnodeVersionError'ı düzeltin (#22368)</li>
+<li>[düzeltme][test] Sorunlu RGUsageMTAggrWaitForAllMsgsTest'i düzeltin (#22252)</li>
+<li>[düzeltme][test] Sorunlu testi düzeltin BrokerServiceAutoSubscriptionCreationTest (#22190)</li>
+<li>[fix][test] Sorunlu testi düzeltin ManagedLedgerTest.testGetNumberOfEntriesInStorage (#22344)</li>
+<li>[düzeltme][test] Kesintili testi düzeltin ReplicatorTest (#22594)</li>
+<li>[düzeltme][test] Kesintili testi düzeltin testPerTopicExpiredStat (#22018)</li>
+<li>[düzeltme][test] Test kodunun ad alanı çakışması oluşturmasını düzeltin (#21941)</li>
+<li>[düzeltme][test] Test testAsyncFunctionMaxPending'i düzeltin (#22121)</li>
+<li>[düzeltme][test] Test testTransactionBufferMetrics'i (#22117) düzeltin</li>
+<li>[fix][test] ManagedLedgerImplUtilsTest'in hatalı testlerini düzeltin (#22611)</li>
+<li>[düzeltme][test] Aynı ad alanı adına (#22240) sahip testleri düzeltin</li>
+<li>[düzeltme] [test] InjectedClientCnxClientBuilder ve EnableProxyProtocolTest'te (#21878) iş parçacığı sızıntısını düzeltin</li>
+<li>[düzeltme][test] TopicPoliciesAuthZTest'te (#22257) iş parçacığı sızıntısını düzeltin</li>
+<li>[düzeltme] [test] Kesintili test: ManagedLedgerTest.testTimestampOnWorkingLedger (#22600)</li>
+<li>[fix][test] Kesintili test: testMessageExpiryWithTimestampNonRecoverableException ve testIncorrectClientClock (#22489)</li>
+<li>[düzeltme][test] Temel test sınıfı yöntemini, ReportUnannotatedMethods doğrulamasını geçecek şekilde korumalı hale getirin (#21976)</li>
+<li>[fix][test] ExtensibleLoadManagerImplTest'i kesintili testlere taşıyın (#22495)</li>
+<li>[düzeltme][test] AutoConsumeSchema'daki SchemaMap yeniden kullanıldı (#22500)</li>
+<li>[düzeltme][test] kesintili testi düzelt, ShouldProvideConsistentAnswerToTopicLookupsUsingAdminApi (#22249)</li>
+<li>[düzeltme][test] test düzeltme testSyncNormalPositionWhenTBRecover (#22120)</li>
+<li>[geliştirme][test] API (#22398) ad alanı için işlem kimlik doğrulama testi ekleyin</li>
+<li>[iyileştirme][test] API (#22593) ad alanı için politika kimlik doğrulama testi ekleyin</li>
+<li>[geliştirme][test] API (#22468) konusu için konu işlem denetleyicisi ekleyin</li>
+<li>[iyileştirme][test] API (#22546) konusu için konu politikası testi ekleyin</li>
+<li>[improve][test] Temizleme sırasında AuthZTest sınıflarındaki alanları temizleyin (#22661)</li>
+<li>[improve][test] MultiBrokerTestZKBaseTest (#22250) için Mockito casusluğunu yapılandırmayın</li>
+<li>[improve][test] ShadowManagedLedgerImplTest'i kesintili testlere taşıyın (#22526)</li>
+<li>[iyileştirme][test] Kesintili testlerin çoğunu kesintili gruba taşıyın (#22433)</li>
+<li>[improve][test] AdvertisedListenersMultiBrokerLeaderElectionTest düzensizliğini azaltın (#22258)</li>
+<li>[improve][test] Testlerdeki günlük kaydı yükünü azaltın (#22251)</li>
+<li>[improve][test] Yedekli test kodunu kaldırın (#21999)</li>
+<li>[improve][test] Java testinde curl kullanımını değiştirin ve akış sızıntılarını düzeltin (#22463)</li>
+</ul>
+<h3>Diğer</h3>
+<ul>
+<li>[düzeltme] [derleme] Pulsar görüntüsü için kıvrılma komutu ekleyin (#22732)</li>
+<li>[düzeltme] [derleme] set-project-version.sh (#22272) dosyasına pulsar-bom için özel işlem eklendi</li>
+<li>[düzeltme][derleme] docker görüntüsünde (#22731) OpenSSL'ye yükselterek CVE-2024-2511'i düzeltin</li>
+<li>[düzeltme] [derleme] IMAGE_JDK_MAJOR_VERSION (#22095) ayarını yapmadan Java-test-image oluşturmayı düzeltin</li>
+<li>[düzeltme] [derleme] Protostuff ile ilgili olası yetersiz yapılandırmaları düzeltin (#21629)</li>
+<li>[düzeltme] [derleme] PS komutunu düzeltin (#22451)</li>
+<li>[düzeltme][derleme] ARM kemerinde pulsar-client-python kurulumunu düzeltin (#22733)</li>
+<li>[düzeltme] [derleme] Hataya açık maven profilini düzeltin (#21834)</li>
+<li>[düzeltme][derleme] Windows cmd (#22426) için yeniden adlandırma komut dosyasındaki yazım hatasını düzeltin</li>
+<li>[düzeltme] [derleme] docker görüntüsünde (#22730) <code>packages-storage</code> dizininin oluşturulması düzeltildi</li>
+<li>[düzeltme] [derleme] docker-oluşturulan yaml dosyasındaki (#21979) yinelenen eşleme anahtarını kaldırın</li>
+<li>[geliştirme] [derleme] Sürümü 3.3.0-SNAPSHOT'ye (#21818) yükselt</li>
+<li>[geliştirme][derleme] Telif hakkı tarihini güncelleyin (#21830)</li>
+</ul>
+<blockquote>
+<p>Pulsar 3.3.0'ye katkıda bulunan aşağıdaki katılımcılara özel teşekkürler:
+@freeznet, @dragosvictor, @poorbarcode, @merlimat, @jiangpengcheng, @heesung-sn, @crossoverJie, @mattisonchao, @hanmz, @nikhilerigila09, @izumo27, @pgier, @sherlock-lin, @yaalsn, @thetumbled, @chenhongSZ, @mukesh154, @hangc0276, @gvanyao, @nodece, @Denovo1998, @coderzc, @zhangqian321, @eolivelli, @rdhabalia, @lhotari, @Shawyeok, @BewareMyPower, @dao-jun, @massakam, @teet-vaher-sympower, @Demogorgon314, @Technoboy-, @AnonHxy, @codelipenghui, @liangyepianzhou, @zymap, @jianyun8023, @shibd, @dlg99, @onobc, @nicoloboschi</p>
+</blockquote>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/apache/pulsar">apache/pulsar</a> · <code>v3.3.0</code> · 2024-06-05 · <a href="https://github.com/apache/pulsar/releases/tag/v3.3.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pulsar/3.0.6"> <span class="k">← Sonraki</span> <span class="t">v3.0.6</span> </a> <a href="/releases/pulsar/3.2.3"> <span class="k">Öncesi →</span> <span class="t">v3.2.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/pulsar/releases/tag/v3.3.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span>apache/pulsar</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class="lv3">PIP</a><a href="#" class="lv3">Komisyoncu</a><a href="#" class="lv3">Pulsar IO ve Pulsar İşlevleri</a><a href="#" class="lv3">CLI</a><a href="#" class="lv3">Client</a><a href="#" class="lv3">Testler ve CI</a><a href="#" class="lv3">Diğer</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/pulsar/5.0.1"> <span class="v">v5.0.1</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/pulsar/5.0.0"> <span class="v">v5.0.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.2.5"> <span class="v">v4.2.5</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.0.14"> <span class="v">v4.0.14</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/5.0.0-m2"> <span class="v">v5.0.0-M2</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/pulsar/4.2.4"> <span class="v">v4.2.4</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.0.13"> <span class="v">v4.0.13</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.2.3"> <span class="v">v4.2.3</span> <span class="d">26-07-06</span> </a> </li> </ul> <a href="/tr/releases/pulsar" class="mono rail-all"> View all 100 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

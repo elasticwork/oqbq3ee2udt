@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tempo v3.0.0 — STAGS NextStack</title><meta name="description" content="Tempo 3.0 is a major release that completes the transition to the new ingest/write architecture, removes deprecated 2.x components, graduates TraceQL metrics to general availability, and adds migration tooling for Tempo…"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/tempo/3.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="tempo v3.0.0 — STAGS NextStack"><meta property="og:description" content="Tempo 3.0 is a major release that completes the transition to the new ingest/write architecture, removes deprecated 2.x components, graduates TraceQL metrics to general availability, and adds migration tooling for Tempo…"><meta property="og:url" content="https://www.stags.cn/tr/releases/tempo/3.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/tempo/3.0.0/#article","headline":"tempo v3.0.0 release notes","datePublished":"2026-05-28","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/grafana/tempo"},"opinion":"要新摄取或指标的可升并按迁移指南；实验特性评估后用，其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/tempo/3.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/tempo/tempo_v3.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tempo/3.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tempo/3.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tempo/3.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tempo/3.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tempo/3.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tempo/3.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tempo/3.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tempo/3.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tempo/3.0.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tempo/3.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tempo/3.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tempo/3.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tempo/3.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tempo/3.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tempo/3.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tempo/3.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tempo/3.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tempo/3.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tempo/3.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tempo/3.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tempo/3.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tempo/3.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tempo/3.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tempo/3.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tempo/3.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tempo/3.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tempo/3.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tempo/3.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tempo/3.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tempo/3.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tempo/3.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tempo/3.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tempo/3.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/tempo">tempo</a> </nav> <h1 class="detail-title"> <span class="p">tempo</span> v3.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>2403 kelimeler · 11 dk okuma</span>  <span class="by-mode mode-analysis">STAG analizi</span> </div> <div class="detail-meta"> <span class="chip chip--major">ae</span> <span><span class="k">Yayınlandı</span>28 May 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/grafana/tempo" target="_blank" rel="noopener"> <span class="k">Kaynak</span>grafana/tempo </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tempo/3.0.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/tempo/3.0.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAG ANALİZİ</p> <div class="verdict-hd"> <h2 id="verdict-h">Upgrade verdict</h2> <span class="verdict-level level-upgrade">Önerilen yükseltme</span> </div> <p class="verdict-text">要新摄取或指标的可升并按迁移指南；实验特性评估后用，其余可等</p> <div class="verdict-row"> <span class="verdict-k">Kim umursamalı</span> <span class="verdict-tags"> <span class="tag">摄取架构</span><span class="tag">TraceQL指标</span><span class="tag">编辑</span><span class="tag">读取路径</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk notu</span> <span>按迁移指南规划，警报与更快读取仍实验</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>tempo v3.0.0</h1>
+<p>Tempo 3.0, yeni alma/yazma mimarisine geçişi tamamlayan, kullanımdan kaldırılan 2.x bileşenlerini kaldıran, TraceQL metriklerini genel kullanılabilirliğe yükselten ve Tempo 2.x kullanıcıları için geçiş araçları ekleyen önemli bir sürümdür.
+Bu sürüm, son yapılandırma ve dağıtım değişikliklerini içermektedir. Özellikle eski besleyicileri, eski geçersiz kılmaları, v2 bloklarını, OpenCensus'u, localblock'ları veya özel canlı mağaza/sorgu ön uç ayarlarını kullanıyorsanız, yükseltme yapmadan önce geçiş kılavuzunu inceleyin.</p>
+<h2>Öne Çıkanlar</h2>
+<ul>
+<li>Yeni alma/yazma mimarisi, eski alma/yazma mimarisinin yerini alıyor.</li>
+<li>TraceQL ölçümleri genel olarak mevcuttur; TraceQL ölçümlerine ilişkin uyarılar ve daha hızlı okuma yolu deneysel olmaya devam ediyor.</li>
+<li>vParquet5 iyileştirmeleri ve daha hızlı metrik sorgu yolları.</li>
+<li>Önem yönetimi için genişletilmiş metrik oluşturucu kontrolleri.</li>
+<li>Redaksiyon desteğini izleyin.</li>
+<li>Otelpyroskop aracılığıyla yayılma profili oluşturma desteği.</li>
+<li>Canlı mağaza ve blok oluşturucu doğruluğu ve gözlemlenebilirlik düzeltmeleri.
+Yararlı bağlantılar:</li>
+<li>Release note'ler: https://grafana.com/docs/tempo/latest/release-notes/v3-0/</li>
+<li>Geçiş kılavuzu: https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/migrate-to-3/</li>
+<li>Yükseltme kılavuzu: https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/upgrade/</li>
+<li>Changelog: https://github.com/grafana/tempo/blob/v3.0.0/CHANGELOG.md#v300</li>
+</ul>
+<h2>Özellikler</h2>
+<ul>
+<li>#7012'de @stoewer'ın yapılandırma ve sorgu ipuçları aracılığıyla bireysel AST dönüşümlerini atlanabilir hale getirin</li>
+<li>Otelpyroskop aracılığıyla yayılma profili oluşturma desteği ekleyin. #7063'te @simonswine tarafından OTel aralıklarına pprof etiketleri eklemek için <code>span_profiling: true</code> veya <code>-span-profiling</code> CLI bayrağıyla etkinleştirin</li>
+<li>Tempo 2.x yapılandırmalarını 3.0'ye taşımak için #6982'de @mapno tarafından <code>tempo-cli migrate config</code> komutu eklendi</li>
+<li>jsonnet: #6970'de @mapno tarafından mikro hizmet dağıtımı için KEDA tabanlı yatay kapsül otomatik ölçeklendirme desteği eklendi</li>
+<li>Otomatik GOMEMLIMIT yapılandırması için automemlimit desteği ekleyin. #6313'te @oleg-kozlyuk-grafana tarafından yazılan <code>memory.automemlimit_enabled: true</code> ile etkinleştirin</li>
+<li>#6474'te @ruslan-mikhailov tarafından yapılan TraceQL Metrics sorgularındaki karşılaştırma operatörlerini destekleyin</li>
+<li>metrics-generator: #6453'te @javiermolinar tarafından <code>filter_policies</code> aracılığıyla hizmet grafiklerine aralık filtrelemesi eklendi</li>
+<li>Spanmetrics filtresi için yeni <code>include_any</code> filtre politikası @javiermolinar tarafından #6392'ye eklendi</li>
+<li>Geçersiz kılmalara <code>span_multiplier_key</code> ekleyin. Bu, kiracıların #6260'da @carles-grafana tarafından yapılan kafa tabanlı örneklemeyi telafi etmek amacıyla yayılma çarpanı değerleri için kullanılan nitelik anahtarını belirtmesine olanak tanır.</li>
+<li>metrik oluşturucu: #6414'te @electron0zero tarafından kardinaliteyi kontrol etmek için etiket başına sınırlayıcı ekleyin
+<ul>
+<li>Etiket başına önem talebini tahmin etmek için kiracı başına <code>max_cardinality_per_label</code> geçersiz kılma ve yeni ölçümler ekler.</li>
+</ul>
+</li>
+<li>#6758'de @stoewer tarafından kiracı başına geçersiz kılmalar için bir uzatma mekanizması eklendi</li>
+<li>#6811'de @stoewer tarafından <code>ErrTraceHidden</code> aracılığıyla tüm izlerin gizlenmesini desteklemek için <code>TraceRedactor</code> arayüzünü genişletin</li>
+<li>Tek ikili mod: Dağıtıcının yerel alımını Kafka olmadan doğrudan canlı mağazaya ve metrik oluşturucuya aktarın @javiermolinar tarafından #6729'da</li>
+<li>#6098'de @Logiraptor tarafından benzer yayılma adlarını kümeleyerek metriklerin önemliliğini azaltmak için metrik oluşturucuya deneysel drenaj sınırlayıcı / aralık adı temizleme eklendi</li>
+</ul>
+<h2>Geliştirmeler</h2>
+<ul>
+<li>Sorgu ön ucu: daha iyi varsayılan client uyumluluğu için akışlı arama ve ölçüm yanıtlarını daha küçük gRPC paketlerine bölün ve #6607 / #7239'da @mdisibio tarafından ölçüm serisi sınırlarına ulaşıldıktan sonra son akış güncellemelerini düzeltin</li>
+<li>canlı mağaza: <code>atomic.Pointer[blockSnapshot]</code> aracılığıyla kilitsiz blok okumaları; @zhxiaogg tarafından #7132'de blok silme iki aşamalı ve kilitlenme korumalıdır</li>
+<li>#6827'de @ie-pham tarafından etiket adı ve etiket değeri otomatik tamamlama (arama etiketleri v2) için VEYA koşulları desteği</li>
+<li>#6561'de @rwhitty tarafından S3 yapılandırması aracılığıyla MinIO yeniden deneme ayarlarını gösterin</li>
+<li>Varsayılan livestore WAL boyutunu azaltın ve sorgu varsayılanlarını hizalayın: <code>max_block_duration</code> 1 m - 30 sn, <code>max_block_bytes</code> 100 MiB - 50 MiB, <code>complete_block_timeout</code> 1 sa - 20 m, metrikler <code>query_backend_after</code> 30 m - 15 m, #6974'te @zhxiaogg tarafından</li>
+<li><code>tempo_request_duration_seconds</code> dahil tüm promauto kayıtlı histogramlar için yerel histogram emisyonunu etkinleştirin. Hem klasik hem de yerel formatlar aynı anda yayınlanır; Mevcut sıyırıcılar #6910'daki @zalegrala'dan etkilenmez</li>
+<li>tempo-cli: #6768'de @Nouuu tarafından özel başlıklar için api komutlarını sorgulamak üzere <code>--header</code> bayrağını ekleyin</li>
+<li>tempo-cli: #6832'de @zalegrala tarafından iz redaksiyon işlerini arka uç zamanlayıcıya göndermek için <code>redact</code> komutunu ekleyin</li>
+<li>Blok oluşturucu: blok oluşturma sırasında izler içindeki yinelenenleri tekilleştirin ve kaldırılan kopyaları @zhxiaogg tarafından #6539'da <code>tempo_block_builder_spans_deduped_total</code> metriği aracılığıyla izleyin</li>
+<li>metrik oluşturucu: #6684'te @csmarchbanks tarafından <code>enable_tracestate_span_multiplier</code> yapılandırma seçeneği aracılığıyla W3C tracestate OTel olasılık örnekleme eşiğinden yayılma çarpanının çıkarılmasını destekler</li>
+<li>#6276'ya @javiermolinar tarafından yeni uyarılar ve runbook girişleri ekleyin</li>
+<li>vParquet5'teki maksimum tahsis edilmiş dize sütunu sayısını iki katına çıkarın ve #6282'deki @mdisibio tarafından veriler için optimum sayıyı belirlemek üzere tempo-cli'yi güncelleyin</li>
+<li>TraceQL metrikleri: çoğu metrik sorgusu için deneysel daha hızlı okuma yolu; <code>unsafe_query_hints</code> #6359'da @mdisibio tarafından etkinleştirildiğinde <code>spanonly_fetch=true</code> sorgu ipucunun arkasından erişilebilir</li>
+<li>TraceQL ölçümleri: #6849'da @mdisibio tarafından yapılan çoğu ölçüm sorgusu için yeni deneysel daha hızlı okuma yolunu etkinleştirmek veya devre dışı bırakmak için yeni kiracı başına geçersiz kılma ekleyin</li>
+<li>Vulture: veri tutarlılığı kontrollerini kaynak/yayılım/olay kapsamlarında daha fazla dize, tamsayı ve blob içerecek şekilde genişletin ve #6731'de @mdisibio tarafından daha derin izleme içeriği kontrolleri gerçekleştirin</li>
+<li>#6400'de @javiermolinar tarafından özniteliğin kısaltılmasının gözlemlenebilirliği iyileştirildi</li>
+<li>#6467'de @carles-grafana tarafından kısaltılmış büyük boyutlu öznitelikleri günlüğe kaydedin</li>
+<li>canlı mağaza: #6371'de @carles-grafana tarafından yazılan <code>trace_too_large</code> günlük satırına bir bakış açısı kazandırın</li>
+<li>#6409'da @oleg-kozlyuk-grafana tarafından yapılan eski sahip girişlerini önlemek için canlı mağaza bölümü sahibini kapatma sırasında halkadan kaldırın</li>
+<li>Canlı mağaza hazırlık kontrolü iyileştirildi ve <code>readiness_target_lag</code> ve <code>readiness_max_wait</code> yapılandırma parametreleri eklendi. Artık canlı mağaza, eğer <code>readiness_target_lag</code> ayarlanmışsa, Kafka gecikmesi @oleg-kozlyuk-grafana ve @ruslan-mikhailov tarafından #6238 ve #6405'te belirtilen değerin altına getirilene kadar <code>/ready</code>'yi rapor etmeyecektir.</li>
+<li>#6343'te @javiermolinar tarafından sorgu başına iş dağılımını takip etmek için yeni bir histogram metriği kullanıma sunuldu</li>
+<li>#6407'de @electron0zero tarafından API tarafından yapılandırılabilen API geçersiz kılmalarında filtre politikaları için derin doğrulama yapın</li>
+<li><code>span_name_sanitization</code>'nin @Logiraptor tarafından #6411'de kullanıcı tarafından yapılandırılabilen API geçersiz kılmaları yoluyla ayarlanmasına izin verin</li>
+<li>Canlı depolamanın #6363, #6567 ve #7066'da @ruslan-mikhailov ve @carles-grafana tarafından gecikmesi durumunda başarısız olmasına izin vermek için <code>fail_on_high_lag</code> parametresini ekleyin</li>
+<li>#6489'da @mapno tarafından kiracı başına izleme kimliklerinin sol dolgusu için destek eklendi</li>
+<li>Jeneratör halka boyutu için yeni metrik ekleyin: #5686'da @zalegrala tarafından yazılan <code>tempo_distributor_metrics_generator_tenant_ring_size</code></li>
+<li>vParquet5 sıkıştırıcı/blok oluşturma işleminde açık <code>runtime.GC()</code> çağrılarını ve #6603'te @oleg-kozlyuk-grafana tarafından yapılan CLI çağrılarını kaldırın</li>
+<li>WAL yazmaları sırasında <code>extendReuseSlice</code> büyüme yolundaki tahsisleri azaltın ve #6863'te @mapno tarafından oluşturulmasını engelleyin</li>
+<li>#6757'de @zhxiaogg tarafından aynı canlı deposu bölgesindeki bölmeler için anti-afinite uygulandı</li>
+<li>Livestore: #6839'da @zhxiaogg tarafından kapatma sırasında WAL tamamlama işlemi atlandı</li>
+<li>#6922'de @zhxiaogg tarafından canlı mağaza blok kesme nedenlerini takip etmek için metrik ekleyin</li>
+<li>#6967'de @zhxiaogg tarafından WAL tamamlama yolu için eşzamansız parke okuma modunu etkinleştirin</li>
+<li>metrics-generator: #6575'te @zalegrala tarafından oturum zaman aşımını beklemek yerine, bölümün anında yeniden atanması için kapanma durumunda LeaveGroup'u göndermek üzere <code>leave_consumer_group_on_shutdown</code>'yi ekleyin</li>
+</ul>
+<h2>Son Değişiklikler</h2>
+<p>Tempo 3.0, operatörü etkileyen çeşitli kaldırma işlemleri ve varsayılan değişiklikler içerir. Yükseltmeden önce geçiş kılavuzunu inceleyin.</p>
+<ul>
+<li>Eski alım tabanlı yazma yolu kaldırıldı. Dağıtımların 3.0 alma/yazma mimarisine taşınması gerekir.
+<ul>
+<li>#6504 / #6959'da @javiermolinar tarafından besleyiciler ve alım modülü kaldırıldı</li>
+<li>#6667 / #6873'te kalan uygulama alma yapılandırması ve <code>ingest.enabled</code> @javiermolinar tarafından kaldırıldı</li>
+<li>#6981'de @javiermolinar tarafından bölüm halkası canlı mağaza yapılandırması kaldırıldı</li>
+<li>#6369'da @javiermolinar tarafından alınan besleme ve sıkıştırıcı uyarıları kaldırıldı</li>
+</ul>
+</li>
+<li>#6273'te @joe-elliott tarafından v2 blok kodlaması ve eski v2 sıkıştırıcı bileşeni kaldırıldı
+<ul>
+<li>v2'ye özgü CLI komutları kaldırıldı: <code>list block</code>, <code>list index</code>, <code>view index</code>, <code>gen index</code> ve <code>gen bloom</code>.</li>
+</ul>
+</li>
+<li>Merkezi blok ve WAL yapılandırması: <code>block_builder</code> ve <code>live_store</code> artık her zaman <code>storage.trace.block</code> ayarlarını kullanıyor; modül başına blok yapılandırma alanları #6647'de @stoewer tarafından kaldırıldı</li>
+<li>Son veri sorguları artık bir örneğin gecikmesi durumunda başarısız olarak tam sonuçları garanti ediyor. #7210 / #7232'de @mapno tarafından varsayılan olarak <code>query_frontend.query_end_cutoff</code>'yi <code>30s</code>'ye ve <code>live_store.fail_on_high_lag</code>'yi <code>true</code>'ye ayarlar</li>
+<li>Eski (düz, kapsam dışı) geçersiz kılmalar varsayılan olarak devre dışı bırakıldı. Eski geçersiz kılmalar tespit edilirse Tempo başlamayı reddeder. Geçici olarak tekrar etkinleştirmek için <code>enable_legacy_overrides: true</code> veya <code>-config.enable-legacy-overrides=true</code>'yi ayarlayın. Eski geçersiz kılmalar @electron0zero tarafından gelecek bir sürümde #6741'de kaldırılacaktır.</li>
+<li>Kullanıcı tarafından yapılandırılabilir geçersiz kılmalar yapılandırması <code>metrics_generator.processors</code> artık çalışma zamanı geçersiz kılmalarıyla birleştirilmez. <code>metrics_generator.processors</code> artık kullanıcı tarafından yapılandırılabilen geçersiz kılmalardaki diğer tüm yapılandırmalarla eşleşerek çalışma zamanı geçersiz kılmalarına göre önceliklidir. <code>processors: []</code>'nin ayarlanması #7176 / #7185'te @electron0zero tarafından kiracının tüm işlemcilerini devre dışı bırakır</li>
+<li>Varsayılan olarak RetryInfo etkinleştirildi. <code>distributor.retry_after_on_resource_exhausted</code> artık varsayılan olarak <code>5s</code>'ye ayarlanmıştır (eskiden <code>0</code>'ydi), bu nedenle OTLP client'ler #7088'de @electron0zero tarafından ResourceExhausted hataları hakkında yeniden deneme ipucu alıyor
+<ul>
+<li>Küme genelinde devre dışı bırakmak için <code>0</code> olarak ayarlayın veya tek bir kiracı için devre dışı bırakmak üzere kiracı başına geçersiz kılmayı <code>ingestion.retry_info_enabled: false</code> olarak ayarlayın.</li>
+</ul>
+</li>
+<li>#6909'da @electron0zero tarafından CompactorConfig CLI bayraklarından yinelenen <code>compaction</code> öneki kaldırıldı.
+<ul>
+<li><code>compaction.compaction.block-retention</code> → <code>compaction.block-retention</code></li>
+<li><code>compaction.compaction.max-objects-per-block</code> → <code>compaction.max-objects-per-block</code></li>
+<li><code>compaction.compaction.max-block-bytes</code> → <code>compaction.max-block-bytes</code></li>
+<li><code>compaction.compaction.compaction-window</code> → <code>compaction.compaction-window</code></li>
+</ul>
+</li>
+<li>#6523'te @javiermolinar tarafından OpenCensus alıcısı kaldırıldı</li>
+<li>#6403'te @orkhan-huseyn tarafından eski <code>mem-ballast-size-mbs</code> CLI bayrağı kaldırıldı</li>
+<li>tempo-cli: Başlangıç/bitiş argümanları için göreceli zamanı (<code>now</code>, <code>now-1h</code>) destekleyin ve #6458'de @electron0zero ile tüm komutlarda RFC3339'da standartlaştırın
+<ul>
+<li><code>query search</code> komutu artık zaman dilimi olmayan zaman damgalarını kabul etmiyor; örneğin <code>2024-01-01T00:00:00</code>; RFC3339'u (örneğin <code>2024-01-01T00:00:00Z</code>) veya bunun yerine göreli zamanı kullanın.</li>
+</ul>
+</li>
+<li>Son veri kesintisi için birleştirilmiş okuma yapılandırması. <code>query_frontend.search.query_ingesters_until</code>, #6507'de @mapno tarafından yalnızca <code>query_frontend.search.query_backend_after</code> lehine kaldırıldı</li>
+<li>Kullanımdan kaldırılan <code>querier.query_live_store</code> yapılandırması kaldırıldı. Bu alan #7048'de @javiermolinar tarafından yükseltme sırasında yapılandırmalardan kaldırılmalıdır.</li>
+<li>TraceQL AST, aynı öznitelikteki koşulların #6353'te @stoewer tarafından dizi eşdeğerlerine yeniden yazılmasıyla optimize edildi
+<ul>
+<li><code>!=</code> ve <code>!~</code> operatörlerinin dizi eşleştirme semantiğini biraz değiştirir ve normal ifade değişmezleri için daha katı kurallar getirir.</li>
+</ul>
+</li>
+<li>#6618'de @javiermolinar tarafından span-metrics artıkları ve tembel başlatma oluşturucu client'ler kaldırıldı</li>
+<li>@javiermolinar tarafından #6615'te canlı mağaza MetricsGenerator sorgulama hizmeti kullanımdan kaldırıldı</li>
+<li>#6555'te @javiermolinar tarafından metrik oluşturucu yerel blok işlemcisi ve ilgili yerel blok depolama tesisatı kaldırıldı.</li>
+<li><code>SpanMetricsSummary</code> kaldırıldı ve #6496 ve #6510'da @javiermolinar tarafından sorgulama kodu basitleştirildi</li>
+<li><code>all</code> hedefini 3.0-compatible olarak ayarlayın ve <code>scalable-single-binary</code> hedefini #6283'te @joe-elliott tarafından kaldırıldı.</li>
+<li>#6505'te @javiermolinar tarafından jsonnet kuruluşu temizlendi</li>
+</ul>
+<h2>Değişiklikler</h2>
+<ul>
+<li>32 bit ARM ikili arşivlerinin yayınlanmasını durdurun. Sürüm eserleri #7106'da @javiermolinar tarafından yazılan amd64 ve arm64 ikili dosyalarını içermeye devam ediyor</li>
+<li>#6443'te @stoewer tarafından Tempo to Go 1.26.2'yi yükseltin</li>
+<li>Yayılma metrikleri ve hizmet grafikleri için yinelenen boyutlara izin verin. Bu, <code>deployment.environment</code> ve diğer <code>deployment_environment</code>'ye sahip aralıklara sahip farklı enstrümantasyon kitaplıkları kullanılıyorsa geçerli bir kullanım durumudur; örneğin #6288'de @carles-grafana tarafından</li>
+<li>TraceQL metrik sorguları için varsayılan maksimum süreyi #6285'te @javiermolinar tarafından bir güne kadar güncelleyin</li>
+<li>Vulture'da TraceQL sorgu ölçüm kontrollerini varsayılan olarak #6275'te @javiermolinar tarafından ayarlayın</li>
+<li>Tempo'nun tek ikili örneğinin #7033'te @javiermolinar tarafından yerel arka ucu kullanmasını sağlayın</li>
+<li>@javiermolinar tarafından #7034'te alım limitleri artırıldı</li>
+<li>#7291'de @javiermolinar tarafından <code>grafana/tempo:3.0.0</code>'ye yönelik sürüm örnekleri ve oluşturulan işlemler yapılandırması düzeltildi</li>
+<li>TraceQL ölçümleri: #6413'te @mdisibio tarafından yazılan yeni vParquet5 zaman damgası sütunlarıyla hizalamak için varsayılan adım aralıklarını değiştirin</li>
+<li>#6352'de @javiermolinar tarafından tüm besleme izlerini kontrol panellerinden kaldırın</li>
+<li>jsonnet: #6648'de @mapno tarafından blok oluşturucu StatefulSet'e emptyDir veri birimi ekleyin</li>
+<li>#6696'da @javiermolinar tarafından yazılan tempo karıştırma runbook'una hızlı kontroller ekleyin</li>
+<li>#6707'de @javiermolinar tarafından metrics-generator no-local-blocks'un kullanımdan kaldırılması</li>
+<li>#6808'de @javiermolinar tarafından sunulan yerel blok ve bölme halkası yardımcılarına sahip olun</li>
+<li>@javiermolinar tarafından #6799'da geçersiz izleme ve yayılma kimliği atma işlemlerinin takibi</li>
+<li><code>query_frontend.rf1_after</code>'yi kullanımdan kaldırın ve metrik olmayan yollar için çoğaltma faktörüne bakılmaksızın tüm blokları sorgulayın. #6969'da @mapno tarafından 2.x'in 3.0'ye geçişini basitleştirir</li>
+<li>#6941'de @javiermolinar tarafından tek ikili modda Live deposundan arka uç depolamaya yönelik blokları temizleme</li>
+<li>#6980'de @javiermolinar tarafından verilen örneklerden eski yapılandırmayı kaldırın</li>
+<li>tempo-cli: <code>migrate overrides-config</code>'yi yeniden yazın ve eski düz geçersiz kılmaların yeni kapsamlı formata taşınmasına yardımcı olmak için #6793'te @electron0zero tarafından <code>migrate overrides-config</code>'yi yeniden yazın ve <code>migrate overrides-per-tenant</code> komutunu ekleyin.</li>
+<li>#6506 ve #6535'te @javiermolinar tarafından metrics-generator'dan canlı mağazanın ayrıştırılması</li>
+<li>#6296'da @javiermolinar tarafından Docker örnekleri için OTLP HTTP ve gRPC bağlantı noktalarını açığa çıkarın</li>
+</ul>
+<h2>Güvenlik düzeltmeleri</h2>
+<ul>
+<li>#7267'de @renovate-sh-app[bot] tarafından <code>golang.org/x/net</code> v0.55.0 olarak güncellendi</li>
+<li>#7266'da @renovate-sh-app[bot] tarafından <code>golang.org/x/crypto</code> v0.52.0 olarak güncellendi</li>
+<li>#7265'te @renovate-sh-app[bot] tarafından <code>github.com/apache/thrift</code> v0.23.0 olarak güncellendi</li>
+<li>#6580'de @Proximyst tarafından TraceQL ifadelerinde sıfıra bölme hatası düzeltildi</li>
+<li>#6581'de @Proximyst tarafından <code>intPow</code>'nin belirli girişlerde asılı kalması düzeltildi</li>
+<li>İmzasız tamsayı alanları için #6612'de @ricardbejarano tarafından <code>strconv.Atoi</code>/<code>strconv.ParseInt</code> yerine <code>strconv.ParseUint</code> kullanılarak sorgu parametrelerindeki tamsayı taşması düzeltildi</li>
+</ul>
+<h2>Hata düzeltmeleri</h2>
+<ul>
+<li>Eski etiket tabanlı aramada vParquet5 bloklarına karşı #7135'te @mdisibio tarafından tamsayıya ayrılmış sütunlarda saklanan nitelikler eşleştirildiğinde canlı mağaza paniği düzeltildi</li>
+<li><code>iterateBlocks</code> blok başına yollarda canlı mağaza panik işlemesi düzeltildi, böylece hatalı biçimlendirilmiş parke değerleri, #7134'te @zhxiaogg tarafından işlemin çökmesi yerine bir hata döndürmesi sağlandı.</li>
+<li>#6976'da @zachfi tarafından normal çalışma modunda tempo-akbabanın <code>-tempo-push-tls</code> bayrağını görmezden gelmesi düzeltildi</li>
+<li>canlı mağaza: @zhxiaogg tarafından #6911'de SearchRecent ve QueryRange sorgularının gecikmeden önce hazır olup olmadığını kontrol edin</li>
+<li>#6858'de @mapno tarafından canlı mağaza SearchTagValuesV2 disk önbelleğinin hiçbir zaman tam bloklara doldurulmamasını düzeltin</li>
+<li>#6647'de @stoewer tarafından geçersiz kılma yoluyla ayarlanmadığında <code>storage.trace.block.parquet_dedicated_columns</code>'yi kullanmak için <code>block_builder</code> ve <code>live_store</code>'deki özel sütunların geri dönüşü düzeltildi</li>
+<li>PVC silme veya yeni düğüm gibi yerel veriler eksik olduğunda, #6428'de @oleg-kozlyuk-grafana ile taahhüt edilen tüketici grubu dengelemesinden devam etmek yerine, canlı mağazayı Kafka yeniden inceleme döneminden yeniden nemlendirmeye zorlayın</li>
+<li>#6435'te @electron0zero tarafından çalışma zamanı sırasında <code>span_name_sanitization</code> geçersiz kılmalarının yeniden yüklenmesi düzeltildi</li>
+<li>canlı mağaza, #6509'da @mdisibio tarafından blok ve WAL sürümleri için yapılandırma seçeneklerini onurlandırıyor</li>
+<li>blok oluşturucu, #6532'de @Harry-kp tarafından yazılan blok ve WAL sürümleri için küresel depolama bloğu yapılandırmasını onurlandırır</li>
+<li>#6481'de @javiermolinar tarafından izin verilenler listesi haritasını oluştururken izin verilenler listesi başlıklarını normalleştirin</li>
+<li>#6586'da @stoewer tarafından yapılan özel sütun filtrelemeyle ilgili hata düzeltildi</li>
+<li>Sıkıştırıcının tekilleştirilmiş açıklık ölçüsünü sayaç yerine yanlış tür kullanarak düzeltin, #6576'da @bejaratommy tarafından</li>
+<li>metrics-generator: Taşma serisi #6568'de @carles-grafana tarafından silindiğinde yerel seri sınırlayıcıda aktif seri sayacının yetersiz akışını düzeltin</li>
+<li>#6660'da @electron0zero tarafından metrics-generator'da target_info ve host_info metrikleri için etiket başına sınırlayıcıyı ve temizleyiciyi atlayın</li>
+<li>#6815'te @mdisibio tarafından yeni blob sütunlarındaki bazı sorgular için yanlış arama sonuçları düzeltildi</li>
+<li>#6914'te @mdisibio tarafından, özel sütunlardaki olay niteliklerinin ek aralıklarda ve olaylarda kalıcı olabileceği vParquet5 arabelleği yeniden kullanım hatasını düzeltin</li>
+<li>#6693'te @oleg-kozlyuk-grafana tarafından bölüm sahibinin ringde kalmasına neden olan <code>remove_owner_on_shutdown</code> bayrağının çok geç ayarlandığı yarış durumu düzeltildi</li>
+<li>#6694'te @ruslan-mikhailov tarafından yazılan query_range veya query_instant istekleri ayrıştırılamaz başlangıç/bitiş parametrelerine sahip olduğunda 500 yerine 400 değerini döndür</li>
+<li>#6578'de @WinterCabbage tarafından blok oluşturucu getirme ölçümlerini göstergeler yerine sayaçları kullanacak şekilde düzeltin</li>
+<li>#6780'de @javiermolinar tarafından alıcı push hatalarında kiracının günlüğe kaydedilmesi</li>
+<li>#6773'te @ruslan-mikhailov tarafından WAL bloğundaki yarış koşulları düzeltildi</li>
+<li>metrics-generator: #6774'te @carles-grafana tarafından kaynak nitelikleri boş değerlere sahip olduğunda target_info'nun atlanması düzeltildi</li>
+<li>metrik oluşturucu: Sınırlayıcı sızıntısını ve kalıcı taşmayı önlemek için metrik değişiminde eski seriyi boşaltın, #6653'te @carles-grafana tarafından</li>
+<li>canlı mağaza: #6848'de @zhxiaogg tarafından kapatma sırasında üyelik/bölüm halkalarından başarısız kayıt silme işlemi düzeltildi</li>
+<li>#6928'de @zhxiaogg tarafından yazılan WAL blok yineleyicisini okurken bağlam iptaline saygı gösterin</li>
+<li>#6906'da @javiermolinar tarafından yapılan hatalarda yaşam döngüleyicinin kapatılmasını tamamlayın</li>
+<li>livestore: #6972'de @zhxiaogg tarafından periyodik ve kapatma temizlemelerinden eş zamanlı WAL yazma işlemleri düzeltildi</li>
+<li>canlı mağaza: @ruslan-mikhailov tarafından #7000'de etiket değerleri uç noktası için yarış koşulları düzeltildi</li>
+<li>canlı mağaza: #6999'da @ruslan-mikhailov tarafından doğru geri çekilme süresi hesaplaması</li>
+<li>akbaba: #7018'de @ruslan-mikhailov tarafından <code>query_end_cutoff</code> etkinleştirildiğindeki son izler için düzeltme</li>
+<li>#6971'de @ruslan-mikhailov tarafından büyük miktarda boşta iz yığınını temizlerken <code>max_block_bytes</code>'yi aşan canlı mağaza üreten WAL blokları düzeltildi</li>
+<li>canlı mağaza: #7101'de @zhxiaogg tarafından ölçek küçültme sırasında bölüm Etkin Değil olduğunda geriye dönük yeniden oynatmayı atla</li>
+</ul>
+<h2>Yeni Katkıda Bulunanlar</h2>
+<p>Aşağıdaki ilk kez katkıda bulunanlara teşekkür ederiz:</p>
+<ul>
+<li>@evan361425 ilk katkısını #5968'de yaptı</li>
+<li>@mihaelmiklec #6442'de ilk katkısını yaptı</li>
+<li>@Harry-kp ilk katkısını #6532'de yaptı</li>
+<li>@bejaratomy ilk katkısını #6576'da yaptı</li>
+<li>@jasuade ilk katkısını #6610'da yaptı</li>
+<li>@antonio-mazzini ilk katkısını #6609'da yaptı</li>
+<li>@orkhan-huseyn #6403'te ilk katkısını yaptı</li>
+<li>@ricardbejarano ilk katkısını #6612'de yaptı</li>
+<li>@rwhitty ilk katkısını #6561'de yaptı</li>
+<li>@WinterCabbage ilk katkısını #6578'de yaptı</li>
+<li>@csmarchbanks ilk katkısını #6684'te yaptı</li>
+<li>@gounthar ilk katkısını #6756'da yaptı</li>
+<li>@Nouuu ilk katkısını #6768'de yaptı</li>
+<li>@EoinTrial ilk katkısını #6905'te yaptı</li>
+<li>@sethmccombs #7108'de ilk katkısını yaptı
+Tam Changelog: https://github.com/grafana/tempo/compare/v2.10.5...v3.0.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/grafana/tempo">grafana/tempo</a> · <code>v3.0.0</code> · 2026-05-28 · <a href="https://github.com/grafana/tempo/releases/tag/v3.0.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/tempo/2.10.6"> <span class="k">← Sonraki</span> <span class="t">v2.10.6</span> </a> <a href="/releases/tempo/2.9.2"> <span class="k">Öncesi →</span> <span class="t">v2.9.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/grafana/tempo/releases/tag/v3.0.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/grafana/tempo" target="_blank" rel="noopener"> <span>grafana/tempo</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Öne Çıkanlar</a><a href="#" class>Özellikler</a><a href="#" class>Geliştirmeler</a><a href="#" class>Son Değişiklikler</a><a href="#" class>Değişiklikler</a><a href="#" class>Güvenlik düzeltmeleri</a><a href="#" class>Hata düzeltmeleri</a><a href="#" class>Yeni Katkıda Bulunanlar</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/tempo/3.1.1"> <span class="v">v3.1.1</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/tempo/3.0.5"> <span class="v">v3.0.5</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/tempo/2.10.10"> <span class="v">v2.10.10</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/tempo/2.10.9"> <span class="v">v2.10.9</span> <span class="d">26-10-20</span> </a> </li><li> <a href="/releases/tempo/3.0.4"> <span class="v">v3.0.4</span> <span class="d">26-10-16</span> </a> </li><li> <a href="/releases/tempo/3.1.0"> <span class="v">v3.1.0</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/tempo/3.0.3"> <span class="v">v3.0.3</span> <span class="d">26-08-13</span> </a> </li><li> <a href="/releases/tempo/2.9.5"> <span class="v">v2.9.5</span> <span class="d">26-08-13</span> </a> </li> </ul> <a href="/tr/releases/tempo" class="mono rail-all"> View all 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

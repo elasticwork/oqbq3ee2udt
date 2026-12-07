@@ -1,0 +1,661 @@
+<!DOCTYPE html><html lang="pl" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>druid 28.0.0 — STAGS NextStack</title><meta name="description" content="Apache Druid 28.0.0 contains over 420 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 57 contributors."><meta name="keywords" content="open source release note, śledzenie wydań, agregator changelog, najważniejsze zmiany, śledzenie wycofania, wydania Kafki, wydania Spring Boot, wydania Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/pl/releases/druid/28.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/pl/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="druid 28.0.0 — STAGS NextStack"><meta property="og:description" content="Apache Druid 28.0.0 contains over 420 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 57 contributors."><meta property="og:url" content="https://www.stags.cn/pl/releases/druid/28.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="pl"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"pl","description":"STAGS indeksuje release note z projektów infrastrukturalnych i AI — istotne zmiany, wycofanie i migracje — w jednym, pierwszym w języku angielskim pliku danych.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/pl/releases/druid/28.0.0/#article","headline":"druid 28.0.0 release notes","datePublished":"2023-11-15","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/druid"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Przejdź do treści</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/pl/" class="brand" aria-label="STAGS NextStack — Informacje o wydaniach typu open source"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/pl/releases">Wydania</a><a href="/pl/projects">Projektowanie</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/pl/releases" class="navmenu-item">Wydania</a><a href="/pl/projects" class="navmenu-item">Projektowanie</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Wyszukaj wydania"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Szukaj</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Język"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">PL</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Język"> <p class="langmenu-head">Język</p> <a class="langmenu-item" href="/releases/druid/28.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/druid/druid_druid-28.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/druid/28.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/druid/28.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/druid/28.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/druid/28.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/druid/28.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/druid/28.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/druid/28.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/druid/28.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/druid/28.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/druid/28.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/druid/28.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/druid/28.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/druid/28.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/druid/28.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/druid/28.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/druid/28.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/druid/28.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/druid/28.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/druid/28.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/druid/28.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/druid/28.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/druid/28.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/druid/28.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/druid/28.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/druid/28.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/druid/28.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/druid/28.0.0/" hreflang="pl" lang="pl" aria-current="true" data-on="true"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/druid/28.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/druid/28.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/druid/28.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/druid/28.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/druid/28.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/druid/28.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/pl/">De</a> <span class="sep">/</span> <a href="/pl/releases">Wydania</a> <span class="sep">/</span> <a href="/pl/releases/druid">druid</a> </nav> <h1 class="detail-title"> <span class="p">druid</span> 28.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redakcyjny</span>  <span class="sep" aria-hidden="true"></span> <span>7196 słowa · 33 min. przeczytaj</span>  <span class="by-mode mode-mirror">Dosłowne lustro</span> </div> <div class="detail-meta"> <span class="chip chip--major">główny</span> <span><span class="k">Opublikowany</span>Nov 15, 2023</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span class="k">Źródło</span>apache/druid </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/druid/28.0.0/"> Oryginał angielski </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/pl/releases/druid/28.0.0/">Skopiuj link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Ta strona została przetłumaczona maszynowo. Wiążący jest oryginalny angielski tekst.</p>      <section data-strength="weak" class="prose analysis-body"><h1>druid druid-28.0.0</h1>
+<h2>Najważniejsze informacje</h2>
+<ul>
+<li><strong>Zmiana semantyki SQL (przerwanie, domyślne włączenie)</strong> — 28.0.0 odwraca trzy flagi: <code>druid.generic.useThreeValueLogicForNativeFilters = true</code>, <code>druid.expressions.useStrictBooleans = true</code> i <code>druid.generic.useDefaultValueForNull = false</code> (PR #15058, #14734, #14792). Filtry natywne są teraz zgodne z logiką trójwartościową SQL (<code>true</code>/<code>false</code>/<code>unknown</code>), wartości logiczne to ściśle <code>1</code>/<code>0</code> z wyrażeniami takimi jak <code>True &amp;&amp; NULL</code> zwracającymi wartość null, a puste rekordy są odróżniane od wartości null. Może to po cichu zmienić wyniki zapytania, więc każdy, kto korzysta z kodu SQL zawierającego wartości logiczne/NULL, musi przeprowadzić test regresyjny przed wdrożeniem; wszystkie trzy flagi można przywrócić do starego zachowania, jeśli nie można przeprowadzić natychmiastowej migracji.</li>
+<li><strong>Aktualizacja Calcite 1.21 → 1.35 (wymagana migracja)</strong> — Planista/optymalizator SQL otrzymuje dużą partię poprawek błędów, ale zmieniono wnioskowanie o typie parametrów dynamicznych. Jawnie <code>CAST</code> każdy parametr dynamiczny (np. <code>CAST (? as DOUBLE)</code>) zamiast polegać na wnioskowaniu (<code>(1 * ?)/2</code>) lub zapytania mogą zakończyć się niepowodzeniem lub błędnym typem. Jest to niewymagająca wysiłku, ale obowiązkowa zmiana kodu w przypadku aplikacji parametryzujących SQL.</li>
+<li><strong>Zapytania do głębokiej pamięci masowej i MSQ trafiają do głównego nurtu</strong> — Zapytania z głębokiej pamięci masowej nie są już eksperymentalne: punkt końcowy <code>/druid/v2/sql/statements/</code> honoruje teraz dowolne <code>resultFormat</code> (poprzednio tylko <code>object</code>), a użytkownicy z uprawnieniami <code>STATE</code> mogą uzyskać dostęp do statusu/wyników zamiast tylko do osoby przesyłającej (PR #14571, #14944) — potrzebne, jeśli chcesz, aby konsola internetowa monitorowała zapytania asynchroniczne. MSQ zyskuje <code>includeSegmentSource=REALTIME</code>, aby uwzględnić segmenty czasu rzeczywistego (PR #15024) i <code>UNION ALL</code> poprzez <code>UnionDataSource</code> (PR #14981). <code>UNNEST</code> również nie jest już eksperymentalny, działa z wsadowym przetwarzaniem opartym na SQL i eliminuje potrzebę <code>enableUnnest: true</code>; zalecana składnia to teraz <code>CROSS JOIN UNNEST(...)</code> z połączeniami przecinkowymi, aby uniknąć problemów z pierwszeństwem (PR #14886).
+— <strong>Nowe możliwości pozyskiwania i współbieżności (z zastrzeżeniem przejścia na starszą wersję)</strong> — Osoby nadzorujące platformę Kafka mogą teraz czytać wiele tematów w jednym źródle danych za pomocą wyrażenia regularnego <code>topicPattern</code> w konfiguracji IO, automatycznie wybierając nowe pasujące tematy (PR #14424, #14865); pamiętaj, że przełożony korzystający z przetwarzania wielotematycznego nie powiedzie się, jeśli później przejdziesz na niższą wersję, więc najpierw przestań to robić. Eksperymentalne, współbieżne dodawanie i zastępowanie (PR #14407, #15039) pozwala na uruchamianie operacji dołączania wraz z zadaniami kompaktowania/przesyłania strumieniowego z blokadami <code>APPEND</code> i <code>REPLACE</code> zamiast blokowania — jest to celowy krok w kierunku wycofania blokowania segmentów. Funkcje okna są również nowe, ale eksperymentalne (<code>enableWindowing: true</code>, PR #15184).</li>
+<li><strong>Werdykt dotyczący aktualizacji</strong> — Jest to istotna wersja nie zawierająca metadanych, warta aktualizacji dla zespołów, które chcą wyrównania ANSI SQL, oszczędności w zakresie zapytań dotyczących głębokiej pamięci masowej oraz jednoczesnego kompaktowania/przetwarzania. Traktuj to jako planowaną migrację, a nie wrzuconą łatkę: budżetowy czas na testowanie regresji zapytań, jawne <code>CAST</code> i przegląd składni UNNEST. Klastry z dużą ilością analiz SQL, wielotematycznym przetwarzaniem Kafki lub rywalizacją o zagęszczanie/pozyskiwanie powinny zostać uaktualnione; blokuje stare zachowanie logiczne/NULL, delikatny sparametryzowany SQL lub osoby planujące przejście na niższą wersję mogą pozostać na miejscu, dopóki nie zatwierdzą zmian.
+Apache Druid 28.0.0 zawiera ponad 420 nowych funkcji, poprawki błędów, ulepszenia wydajności, ulepszenia dokumentacji i dodatkowe testy przeprowadzone przez 57 autorów.
+Zobacz [kompletny zestaw zmian] (https://github.com/apache/druid/issues?q=is%3Aclosed+milestone%3A28.0+sort%3Aupdated-desc+), aby uzyskać dodatkowe szczegóły, w tym poprawki błędów.
+Przed aktualizacją do Druid 28.0.0 przejrzyj [notatki o aktualizacji] (https://github.com/apache/druid/issues/15326#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes) i [niekompatybilne zmiany] (https://github.com/apache/druid/issues/15326#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes).</li>
+</ul>
+<h1>&lt;a name=&quot;28.0.0-important-changes-and-deprecations&quot; href=&quot;#28.0.0-important-changes-and-deprecations&quot;&gt;#&lt;/a&gt; Ważne funkcje, zmiany i wycofania</h1>
+<p>W Druidzie 28.0.0 wprowadziliśmy istotne ulepszenia w zakresie zapytań, aby system był bardziej zgodny z ANSI SQL. Obejmuje to zmiany w obsłudze wartości NULL i wartości logicznych, a także logiki logicznej. Jednocześnie zaktualizowano bibliotekę Apache Calcite do najnowszej wersji. Chociaż udokumentowaliśmy znane zmiany w zachowaniu zapytań, przeczytaj uważnie sekcję <a href="#upgrade-notes">notatki o aktualizacji</a>. Przetestuj swoją aplikację przed wdrożeniem w ogólnych scenariuszach produkcyjnych, dokładnie monitorując stan zapytań.</p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility&quot;&gt;#&lt;/a&gt; Zgodność z SQL</h2>
+<p>Druid w dalszym ciągu sprawia, że wykonywanie zapytań SQL jest bardziej spójne z zachowaniem standardowego SQL. Dostępne są jednak flagi funkcji umożliwiające w razie potrzeby przywrócenie starego zachowania.</p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-three-valued-logic&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-three-valued-logic&quot;&gt;#&lt;/a&gt; Logika trójwartościowa</h3>
+<p>Natywne filtry Druida domyślnie obserwują SQL [logikę trójwartościową] (https://en.wikipedia.org/wiki/Three-valued_logic#SQL) (<code>true</code>, <code>false</code> lub <code>unknown</code>) zamiast klasycznej logiki dwustanowej Druida, gdy mają zastosowanie następujące ustawienia domyślne:</p>
+<ul>
+<li><code>druid.generic.useThreeValueLogicForNativeFilters = true</code></li>
+<li><code>druid.expressions.useStrictBooleans = true</code></li>
+<li><code>druid.generic.useDefaultValueForNull = false</code>
+<a href="https://github.com/apache/druid/pull/15058">#15058</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-strict-booleans&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-strict-booleans&quot;&gt;#&lt;/a&gt; Ścisłe wartości logiczne</h3>
+<p><code>druid.expressions.useStrictBooleans</code> jest teraz domyślnie włączony.
+Druid obsługuje teraz wartości logiczne wyłącznie przy użyciu <code>1</code> (prawda) lub <code>0</code> (fałsz).
+Wcześniej prawda i fałsz mogły być reprezentowane odpowiednio jako <code>true</code> i <code>false</code>, a także <code>1</code> i <code>0</code>.
+Ponadto Druid zwraca teraz wartość null dla porównań logicznych, takich jak <code>True &amp;&amp; NULL</code>.
+Jeśli nie skonfigurujesz jawnie tej właściwości w <code>runtime.properties</code>, klastry będą teraz używać typów LONG dla wszelkich pozyskanych wartości logicznych oraz w danych wyjściowych funkcji boolowskich dla transformacji i operacji w czasie zapytań.
+Aby uzyskać więcej informacji, zobacz <a href="#sql-compatibility-1">Zgodność SQL w uwagach do aktualizacji</a>.
+<a href="https://github.com/apache/druid/pull/14734">#14734</a></p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-null-handling&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-null-handling&quot;&gt;#&lt;/a&gt; Obsługa wartości NULL</h3>
+<p><code>druid.generic.useDefaultValueForNull</code> jest teraz domyślnie wyłączony.
+Druid rozróżnia teraz puste rekordy od zerowych rekordów.
+Wcześniej Druid mógł traktować puste rekordy jako puste lub zerowe.
+Aby uzyskać więcej informacji, zobacz <a href="#sql-compatibility-1">Zgodność SQL w uwagach do aktualizacji</a>.
+<a href="https://github.com/apache/druid/pull/14792">#14792</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-planner-improvements&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-planner-improvements&quot;&gt;#&lt;/a&gt; Udoskonalenia narzędzia do planowania SQL</h2>
+<p>Druid używa Apache Calcite do planowania i optymalizacji SQL. Począwszy od Druida 28.0.0, wersja Calcite została zaktualizowana z 1.21 do 1.35. To uaktualnienie wprowadza wiele poprawek błędów w planowaniu SQL firmy Calcite.</p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-planner-improvements-dynamic-parameters&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-planner-improvements-dynamic-parameters&quot;&gt;#&lt;/a&gt; Parametry dynamiczne</h3>
+<p>W ramach aktualizacji Calcite zmieniło się zachowanie wnioskowania o typie parametrów dynamicznych. Aby uniknąć problemów z zakłóceniami typu, jawnie <code>CAST</code> wszystkie parametry dynamiczne jako określony typ danych w zapytaniach SQL. Na przykład użyj:</p>
+<pre><code class="language-sql">SELECT (1 * CAST (? as DOUBLE))/2 as tmp
+</code></pre>
+<p>Nie używaj:</p>
+<pre><code class="language-sql">SELECT (1 * ?)/2 as tmp
+</code></pre>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage&quot;&gt;#&lt;/a&gt; Zapytanie asynchroniczne i zapytanie z pamięci masowej</h2>
+<p><a href="https://druid.apache.org/docs/latest/querying/query-deep-storage/">Zapytanie z głębokiej pamięci</a> nie jest już funkcją eksperymentalną. Gdy wysyłasz zapytania z magazynu głębokiego, dostępnych jest więcej danych dla zapytań bez konieczności skalowania usług historycznych, aby pomieścić więcej danych. Aby skorzystać z oszczędności miejsca dla tego zapytania z ofert głębokiego magazynu, skonfiguruj reguły ładowania, aby zwolnić dane z usług historycznych.</p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-support-for-multiple-result-formats&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-support-for-multiple-result-formats&quot;&gt;#&lt;/a&gt; Obsługa wielu formatów wyników</h3>
+<p>Zapytania z głębokiej pamięci obsługują teraz wiele formatów wyników.
+Wcześniej punkt końcowy <code>/druid/v2/sql/statements/</code> obsługiwał tylko wyniki w formacie <code>object</code>. Teraz wyniki można zapisać w dowolnym formacie określonym w parametrze <code>resultFormat</code>.
+Aby uzyskać więcej informacji na temat parametrów wyników obsługiwanych przez Druid SQL API, zobacz <a href="https://druid.apache.org/docs/latest/api-reference/sql-api#responses">Odpowiedzi</a>.
+<a href="https://github.com/apache/druid/pull/14571">#14571</a></p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-broadened-access-for-queries-from-deep-storage&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-broadened-access-for-queries-from-deep-storage&quot;&gt;#&lt;/a&gt; Rozszerzony dostęp do zapytań z głębokiej pamięci masowej</h3>
+<p>Użytkownicy z uprawnieniem <code>STATE</code> mogą wchodzić w interakcję ze statusami API w przypadku zapytań z głębokiej pamięci. Wcześniej tylko użytkownik, który przesłał zapytanie, mógł używać tych API. Dzięki temu konsola internetowa może monitorować bieżący stan zapytań. Dostęp do wyników zapytania mają użytkownicy z uprawnieniem <code>STATE</code>.
+<a href="https://github.com/apache/druid/pull/14944">#14944</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-msq-queries-for-realtime-tasks&quot; href=&quot;#28.0.0-important-changes-and-deprecations-msq-queries-for-realtime-tasks&quot;&gt;#&lt;/a&gt; Zapytania MSQ dotyczące zadań w czasie rzeczywistym</h2>
+<p>Silnik zadań MSQ może teraz uwzględniać segmenty w czasie rzeczywistym w wynikach zapytań. Aby to zrobić, użyj parametru kontekstowego <code>includeSegmentSource</code> i ustaw go na <code>REALTIME</code>.
+<a href="https://github.com/apache/druid/pull/15024">#15024</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-msq-support-for-union-all-queries&quot; href=&quot;#28.0.0-important-changes-and-deprecations-msq-support-for-union-all-queries&quot;&gt;#&lt;/a&gt; Obsługa MSQ dla zapytań UNION ALL</h2>
+<p>Możesz teraz używać silnika zadań MSQ do uruchamiania zapytań UNION ALL za pomocą <code>UnionDataSource</code>.
+<a href="https://github.com/apache/druid/pull/14981">#14981</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-ingest-from-multiple-kafka-topics-to-a-single-datasource&quot; href=&quot;#28.0.0-important-changes-and-deprecations-ingest-from-multiple-kafka-topics-to-a-single-datasource&quot;&gt;#&lt;/a&gt; Pozyskiwanie wielu tematów Kafki do jednego źródła danych</h2>
+<p>Możesz teraz pozyskiwać dane przesyłane strumieniowo z wielu tematów platformy Kafka do źródła danych przy użyciu jednego nadzorcy.
+Konfigurujesz tematy dla specyfikacji nadzorcy, używając wzorca wyrażenia regularnego jako wartości <code>topicPattern</code> w konfiguracji IO. Jeśli dodasz nowe tematy do Kafki, które pasują do wyrażenia regularnego, Druid automatycznie rozpocznie przetwarzanie tych nowych tematów.
+Jeśli włączysz pozyskiwanie wielu tematów dla źródła danych, obniżenie wersji spowoduje awarię modułu Supervisor.
+Aby uzyskać więcej informacji, zobacz <a href="#stop-supervisors-that-ingest-from-multiple-kafka-topics-before-downgrade">Zatrzymaj nadzorców, którzy pobierają z wielu tematów Kafki przed obniżoną wersją</a>.
+<a href="https://github.com/apache/druid/pull/14424">#14424</a>
+<a href="https://github.com/apache/druid/pull/14865">#14865</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening&quot;&gt;#&lt;/a&gt; SQL UNNEST i spłaszczanie przyjmowania</h2>
+<p>Funkcja UNNEST nie jest już eksperymentalna.
+Druid obsługuje teraz UNNEST w przetwarzaniu wsadowym opartym na SQL i wysyłaniu zapytań z głębokiej pamięci, dzięki czemu można łatwo spłaszczać tablice. Aby uzyskać więcej informacji, zobacz <a href="https://druid.apache.org/docs/latest/querying/sql/#unnest">UNNEST</a> i <a href="https://druid.apache.org/docs/latest/tutorials/tutorial-unnest-arrays/">Odłącz tablice w kolumnie</a>.
+Aby użyć UNNEST, nie trzeba już dołączać parametru kontekstu <code>enableUnnest: true</code>.
+<a href="https://github.com/apache/druid/pull/14886">#14886</a></p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening-recommended-syntax-for-sql-unnest&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening-recommended-syntax-for-sql-unnest&quot;&gt;#&lt;/a&gt; Zalecana składnia języka SQL UNNEST</h3>
+<p>Zalecana składnia SQL UNNEST została zmieniona. W przypadku większości zapytań zalecamy używanie CROSS JOIN zamiast przecinków, aby zapobiec problemom z pierwszeństwem. Na przykład użyj:</p>
+<pre><code class="language-sql">SELECT column_alias_name1 FROM datasource CROSS JOIN UNNEST(source_expression1) AS table_alias_name1(column_alias_name1) CROSS JOIN UNNEST(source_expression2) AS table_alias_name2(column_alias_name2), ...
+</code></pre>
+<p>Nie używaj:</p>
+<pre><code class="language-sql">SELECT column_alias_name FROM datasource, UNNEST(source_expression1) AS table_alias_name1(column_alias_name1), UNNEST(source_expression2) AS table_alias_name2(column_alias_name2), ...
+</code></pre>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-window-functions-%28experimental%29&quot; href=&quot;#28.0.0-important-changes-and-deprecations-window-functions-%28experimental%29&quot;&gt;#&lt;/a&gt; Funkcje okna (eksperymentalne)</h2>
+<p>Możesz użyć [funkcji okna] (https://druid.apache.org/docs/latest/querying/sql-window-functions) w Apache Druid, aby wygenerować wartości w oparciu o relację jednego wiersza w oknie wierszy do innych wierszy w tym samym oknie. Okno to grupa powiązanych wierszy w zestawie wyników. Na przykład wiersze o tej samej wartości dla określonego wymiaru.
+Włącz funkcje okna w swoim zapytaniu za pomocą parametru kontekstu <code>enableWindowing: true</code>.
+<a href="https://github.com/apache/druid/pull/15184">#15184</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29&quot;&gt;#&lt;/a&gt; Równoczesne dodawanie i zastępowanie (eksperymentalne)</h2>
+<p>Druid 28.0.0 dodaje eksperymentalną obsługę jednoczesnego dołączania i zastępowania.
+Ta funkcja umożliwia bezpieczne zastępowanie istniejących danych w interwale źródła danych podczas dołączania nowych danych do tego interwału. Jednym z najpowszechniejszych zastosowań tego jest dodawanie nowych danych do przedziału, gdy zagęszczanie tego przedziału jest już w toku.
+Aby uzyskać więcej informacji, zobacz [Wspólne dołączanie i zastępowanie] (https://druid.apache.org/docs/latest/data-management/automatic-compaction#concurrent-append-and-replace).
+Blokowanie segmentów zostanie wycofane i usunięte na rzecz jednoczesnego dołączania i zastępowania, co jest znacznie prostsze w projektowaniu. Dzięki jednoczesnemu dołączaniu i zastępowaniu Druid nie blokuje zadań kompaktowania z powodu aktywnego przetwarzania w czasie rzeczywistym.</p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-task-locks-for-append-and-replace-batch-ingestion-jobs&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-task-locks-for-append-and-replace-batch-ingestion-jobs&quot;&gt;#&lt;/a&gt; Blokady zadań wsadowe dla dołączania i zastępowania zadania związane z połykaniem</h3>
+<p>Zadania dołączania wsadowego mogą teraz udostępniać blokady. Umożliwia to uruchamianie wielu zadań pozyskiwania wsadowego dołączania w tym samym czasie wewnętrznym. Zadania zastępowania przetwarzania wsadowego nadal wymagają wyłącznej blokady. Oznacza to, że możesz uruchomić wiele zadań pozyskiwania wsadowego dołączania i jedno zadanie pozyskiwania wsadowego zastępowania w danym przedziale czasu.
+<a href="https://github.com/apache/druid/pull/14407">#14407</a></p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-streaming-ingestion-with-concurrent-replace&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-streaming-ingestion-with-concurrent-replace&quot;&gt;#&lt;/a&gt; Przesyłanie strumieniowe z jednoczesnym zastępowaniem</h3>
+<p>Zadania strumieniowe odczytywane z Kafki i Kinesis za pomocą zamków <code>APPEND</code> mogą teraz być pobierane jednocześnie z zagęszczaniem uruchomionym za pomocą zamków <code>REPLACE</code>. Szczegółowość segmentu zadania przesyłania strumieniowego musi być równa lub większa niż w przypadku współbieżnego zadania zamiany.
+<a href="https://github.com/apache/druid/pull/15039">#15039</a></p>
+<h1>&lt;a name=&quot;28.0.0-functional-area-and-related-changes&quot; href=&quot;#28.0.0-functional-area-and-related-changes&quot;&gt;#&lt;/a&gt; Obszar funkcjonalny i związane z nim zmiany</h1>
+<p>W tej sekcji znajdują się szczegółowe informacje o release note rozdzielone obszarami.</p>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console&quot;&gt;#&lt;/a&gt; Konsola internetowa</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-segment-loading-query-context-parameter&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-segment-loading-query-context-parameter&quot;&gt;#&lt;/a&gt; Dodano obsługę interfejsu użytkownika dla parametru kontekstu zapytania ładującego segment</h3>
+<p>Konsola internetowa obsługuje parametr kontekstu zapytania <code>waitUntilSegmentsLoad</code>.
+&lt;img szerokość=&quot;1505&quot; alt=&quot;UI dla parametru kontekstowego waitUntilSegmentsLoad&quot; src=&quot;https://github.com/apache/druid/assets/30999375/43fb8bb7-651b-4bfb-aac8-3f4e6388fc86&quot;&gt;
+<a href="https://github.com/apache/druid/pull/15110">#15110</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-concurrent-append-and-replace-switches&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-concurrent-append-and-replace-switches&quot;&gt;#&lt;/a&gt; Dodano jednoczesne przełączniki dołączania i zastępowania</h3>
+<p>Konsola internetowa zawiera jednoczesne przełączniki dołączania i zastępowania.
+Poniższy zrzut ekranu przedstawia przełączniki jednoczesnego dołączania i zastępowania w klasycznym kreatorze przetwarzania wsadowego:
+&lt;img szerokość=&quot;1504&quot; alt=&quot;Klasyczny kreator przetwarzania wsadowego&quot; src=&quot;https://github.com/apache/druid/assets/30999375/c07de29b-37fc-4673-925c-7b4904a42885&quot;&gt;
+Poniższy zrzut ekranu przedstawia jednoczesne dołączanie i zastępowanie przełączników w interfejsie użytkownika konfiguracji kompaktowania:
+&lt;img szerokość=&quot;1504&quot; alt=&quot;Interfejs konfiguracji kompaktowania&quot; src=&quot;https://github.com/apache/druid/assets/30999375/8d0da143-ce11-42b5-bdbf-2d46816d623b&quot;&gt;
+<a href="https://github.com/apache/druid/pull/15114">#15114</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-ingesting-from-multiple-kafka-topics-to-a-single-datasource&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-ingesting-from-multiple-kafka-topics-to-a-single-datasource&quot;&gt;#&lt;/a&gt; Dodano obsługę interfejsu użytkownika w celu pozyskiwania wielu tematów Kafki do jednego źródła danych</h3>
+<p>Konsola internetowa obsługuje pozyskiwanie danych przesyłanych strumieniowo z wielu tematów Kafki do źródła danych przy użyciu jednego nadzorcy.
+&lt;img szerokość=&quot;307&quot; alt=&quot;UI dla wielotematycznego przetwarzania platformy Kafka&quot; src=&quot;https://github.com/apache/druid/assets/30999375/26f40b39-942c-46ab-b5b7-6f58b439439a&quot;&gt;
+<a href="https://github.com/apache/druid/pull/14833">#14833</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot;&gt;#&lt;/a&gt; Inne ulepszenia konsoli internetowej</h3>
+<ul>
+<li>Możesz teraz kopiować wyniki zapytań z konsoli internetowej bezpośrednio do tablicy clipboard <a href="https://github.com/apache/druid/pull/14889">#14889</a></li>
+<li>Konsola internetowa wyświetla teraz okno dialogowe wykonywania zadań <code>query_controller</code> w widoku zadania zamiast ogólnego okna dialogowego ze szczegółami nieprzetworzonego zadania. Nadal możesz uzyskać dostęp do nieprzetworzonych szczegółów zadania z menu wielokropka (...) <a href="https://github.com/apache/druid/pull/14930">#14930)</a></li>
+<li>Możesz teraz wybrać zakres poziomy na wykresie czasowym konsoli internetowej, aby zmodyfikować bieżącą klauzulę WHERE <a href="https://github.com/apache/druid/pull/14929">#14929</a></li>
+<li>Możesz teraz ustawić dynamiczne parametry zapytania w konsoli internetowej <a href="https://github.com/apache/druid/pull/14921">#14921</a></li>
+<li>Możesz teraz edytować dynamiczną konfigurację Koordynatora w konsoli internetowej <a href="https://github.com/apache/druid/pull/14791">#14791</a></li>
+<li>Możesz teraz upiększać zapytania SQL i używać spłaszczania z formatem wejściowym Kafki <a href="https://github.com/apache/druid/pull/14906">#14906</a></li>
+<li>Teraz pojawia się ostrzeżenie, gdy próbka CSV lub TSV zawiera znaki nowej linii, których Druid nie akceptuje <a href="https://github.com/apache/druid/pull/14783">#14783</a></li>
+<li>Możesz teraz wybrać format podczas pobierania danych <a href="https://github.com/apache/druid/pull/14794">#14794</a></li>
+<li>Poprawiono przejrzystość domyślnych reguł klastra w oknie przechowywania <a href="https://github.com/apache/druid/pull/14793">#14793</a></li>
+<li>Konsola internetowa wykrywa teraz zapytania wbudowane w tekście zapytania i umożliwia uruchamianie ich indywidualnie <a href="https://github.com/apache/druid/pull/14801">#14810</a></li>
+<li>Możesz teraz zresetować określone przesunięcia partycji dla nadzorcy <a href="https://github.com/apache/druid/pull/14863">#14863</a></li>
+</ul>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion&quot;&gt;#&lt;/a&gt; Połknięcie</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-json-and-auto-column-indexer&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-json-and-auto-column-indexer&quot;&gt;#&lt;/a&gt; JSON i automatyczny indeksator kolumn</h3>
+<p>Typ kolumny <code>json</code> jest teraz odpowiednikiem użycia <code>auto</code> w specyfikacjach wymiarów pozyskiwania wsadowego na podstawie JSON. Uaktualnij specyfikacje przetwarzania do <code>json</code>, aby skorzystać z funkcji i funkcjonalności <code>auto</code>, w tym z następujących elementów:</p>
+<ul>
+<li>Specjalizacje typów, w tym kolumny z typem ARRAY</li>
+<li>Lepsza obsługa zagnieżdżonych tablic ciągów, pozycji długich i podwójnych</li>
+<li>Inteligentniejsze wykorzystanie indeksu
+Kolumny typu <code>json</code> utworzone za pomocą Druida 28.0.0 nie są wstecznie kompatybilne z wersjami Druid starszymi niż 26.0.0.
+Jeśli dokonasz aktualizacji z jednej z tych wersji, możesz kontynuować pisanie zagnieżdżonych kolumn w formacie zgodnym wstecz (wersja 4).
+Aby uzyskać więcej informacji, zobacz <a href="#nested-column-format">Format kolumn zagnieżdżonych w uwagach do aktualizacji</a>.
+<a href="https://github.com/apache/druid/pull/14955">#14955</a>
+<a href="https://github.com/apache/druid/pull/14456">#14456</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-ingestion-status&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-ingestion-status&quot;&gt;#&lt;/a&gt; Stan przetwarzania</h3>
+<p>Raporty przetwarzania zawierają teraz obiekt <code>segmentLoadStatus</code>, który dostarcza informacji związanych z przetwarzaniem, takich jak czas trwania i łączna liczba segmentów.
+<a href="https://github.com/apache/druid/pull/14322">#14322</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion&quot;&gt;#&lt;/a&gt; Przetwarzanie oparte na języku SQL</h3>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-ability-to-ingest-array-types&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-ability-to-ingest-array-types&quot;&gt;#&lt;/a&gt; Możliwość przyjmowania typów ARRAY</h4>
+<p>Pozyskiwanie oparte na języku SQL obsługuje teraz przechowywanie wartości typu ARRAY w [kolumnach typu ARRAY] (https://druid.apache.org/docs/latest/querying/arrays), a także przechowywanie tablic typu VARCHAR i numerycznych.
+Poprzednio aparat zadań MSQ zapisywał wartości typu ARRAY jako [wymiary wielowartościowe] (https://druid.apache.org/docs/latest/querying/multi-value-dimensions) zamiast kolumn typu ARRAY.
+Silnik zadań MSQ zawiera teraz parametr kontekstu zapytania <code>arrayIngestMode</code>, który kontroluje sposób
+Typy <code>ARRAY</code> są przechowywane w segmentach Druid.
+Ustaw parametr kontekstu zapytania <code>arrayIngestMode</code> na <code>array</code>, aby pozyskać typy ARRAY.
+W Druidzie 28.0.0 domyślnym trybem dla <code>arrayIngestMode</code> jest <code>mvd</code> dla kompatybilności wstecznej, który obsługuje tylko tablice z typem VARCHAR i przechowuje je jako wymiary wielowartościowe. To ustawienie domyślne może ulec zmianie w przyszłych wersjach.
+Aby uzyskać informacje na temat migracji do nowego zachowania, zobacz <a href="#ingestion-options-for-array-typed-columns">Opcje przetwarzania kolumn z typem ARRAY w uwagach do aktualizacji</a>.
+Aby uzyskać informacje na temat wstawiania, filtrowania i grupowania kolumn z typem <code>ARRAY</code>, zobacz <a href="https://druid.apache.org/docs/latest/querying/arrays">Kolumny tablicowe</a>.
+<a href="https://github.com/apache/druid/pull/15093">#15093</a></p>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-numeric-array-type-support&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-numeric-array-type-support&quot;&gt;#&lt;/a&gt; Obsługa typu tablicy numerycznej</h4>
+<p>Ramki oparte na wierszach i, co za tym idzie, silnik zadań MSQ obsługują teraz typy tablic numerycznych. Oznacza to, że wszystkie zapytania zużywające lub tworzące tablice działają z silnikiem zadań MSQ. Tablice numeryczne można również pozyskiwać przy użyciu pozyskiwania opartego na języku SQL za pomocą MSQ. Na przykład zapytania takie jak <code>SELECT [1, 2]</code> są teraz prawidłowe, ponieważ zużywają tablicę numeryczną, zamiast kończyć się niepowodzeniem z powodu nieobsługiwanego wyjątku typu kolumny.
+<a href="https://github.com/apache/druid/pull/14900">#14900</a></p>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-azure-blob-storage-support&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-azure-blob-storage-support&quot;&gt;#&lt;/a&gt; Obsługa usługi Azure Blob Storage</h4>
+<p>Dodano obsługę magazynu obiektów Blob Microsoft Azure.
+Możesz teraz korzystać z odporności na awarie i trwałego magazynu w usłudze Microsoft Azure Blob Storage.
+Aby uzyskać więcej informacji, zobacz <a href="https://druid.apache.org/docs/latest/multi-stage-query/reference#durable-storage">Trwałe przechowywanie</a>.
+<a href="https://github.com/apache/druid/pull/14660">#14660</a></p>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-other-sql-based-ingestion-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-other-sql-based-ingestion-improvements&quot;&gt;#&lt;/a&gt; Inne ulepszenia w zakresie przetwarzania opartego na języku SQL</h4>
+<ul>
+<li>Dodano nowy parametr kontekstowy <code>rowsPerPage</code> dla silnika zadań MSQ.
+Użyj <code>rowsPerPage</code>, aby ograniczyć liczbę wierszy na stronę. Aby uzyskać więcej informacji na temat parametrów kontekstu dla silnika zadań MSQ, zobacz <a href="https://druid.apache.org/docs/latest/multi-stage-query/reference#context-parameters">Parametry kontekstu</a> <a href="https://github.com/apache/druid/pull/14994">#14994</a></li>
+<li>Druid ignoruje teraz <code>ServiceClosedException</code> na <code>postCounters</code>, gdy kontroler jest offline <a href="https://github.com/apache/druid/pull/14707">#14707</a></li>
+<li>Poprawione komunikaty o błędach związane ze słowem kluczowym OVERWRITE <a href="https://github.com/apache/druid/pull/14870">#14870</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion&quot;&gt;#&lt;/a&gt; Przetwarzanie strumieniowe</h3>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion-ability-to-reset-offsets-for-a-supervisor&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion-ability-to-reset-offsets-for-a-supervisor&quot;&gt;#&lt;/a&gt; Możliwość resetowania offsetów dla nadzorcy</h4>
+<p>Dodano nowy punkt końcowy API <code>/druid/indexer/v1/supervisor/:supervisorId/resetOffsets</code>, aby zresetować przesunięcia określonych partycji dla osoby nadzorującej bez resetowania całego zestawu.
+Ten punkt końcowy czyści tylko określone przesunięcia w Kafce lub numery sekwencyjne w Kinesis, co skłania osobę nadzorującą do wznowienia odczytu danych.
+<a href="https://github.com/apache/druid/pull/14772">#14772</a></p>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion-other-streaming-ingestion-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion-other-streaming-ingestion-improvements&quot;&gt;#&lt;/a&gt; Inne ulepszenia w zakresie przetwarzania strumieniowego</h4>
+<ul>
+<li>Dodano <code>PropertyNamingStrategies</code> od Jacksona, aby naprawić pobieranie Hadoopa i zapewnić kompatybilność z nowszym Jacksonem <a href="https://github.com/apache/druid/pull/14671">#14671</a></li>
+<li>Dodano nazwę pod do obiektu <code>TaskLocation</code> dla planowania zadań Kubernetes, aby ułatwić debugowanie <a href="https://github.com/apache/druid/pull/14758">#14758</a></li>
+<li>Dodano haki cyklu życia do <code>KubernetesTaskRunner</code> <a href="https://github.com/apache/druid/pull/14790">#14790</a></li>
+<li>Dodano nową metodę dla <code>SqlStatementResource</code> i <code>SqlTaskResource</code> w celu ustawienia atrybutu żądania <a href="https://github.com/apache/druid/pull/14878">#14878</a></li>
+<li>Dodano współczynnik próbkowania dla <code>DeterminePartitionsJob</code> <a href="https://github.com/apache/druid/pull/13840">#13840</a></li>
+<li>Dodano <code>usedClusterCapacity</code> do odpowiedzi <code>GET</code> <code>/totalWorkerCapacity</code>. Użyj tego API, aby uzyskać całkowitą wydajność przyjmowania na Overlordzie <a href="https://github.com/apache/druid/pull/14888">#14888</a></li>
+<li>Poprawiona wydajność modułu zadań Kubernetes <a href="https://github.com/apache/druid/pull/14649">#14649</a></li>
+<li>Poprawiona obsługa długich nazw źródeł danych. Poprzednio moduł uruchamiający zadania Kubernetes zgłaszał błąd, jeśli nazwa źródła danych była za długa <a href="https://github.com/apache/druid/pull/14620">#14620</a></li>
+<li>Poprawiono komunikat o przekroczeniu limitu czasu zakończenia pobierania strumieniowego <a href="https://github.com/apache/druid/pull/14636">#14636</a></li>
+<li>Druid ponownie próbuje pobrać dzienniki zadań S3 w przypadku przejściowych błędów S3 <a href="https://github.com/apache/druid/pull/14714">#14714</a></li>
+<li>Druid raportuje teraz metryki <code>task/pending/time</code> dla przetwarzania opartego na Kubernetes <a href="https://github.com/apache/druid/pull/14698">#14698</a></li>
+<li>Druid raportuje teraz metryki <code>k8s/peon/startup/time</code> dla przetwarzania opartego na Kubernetes <a href="https://github.com/apache/druid/pull/14771">#14771</a></li>
+<li><code>handoffConditionTimeout</code> ma teraz domyślną wartość 15 minut — domyślna zmiana nie będzie miała wpływu na istniejących nadzorców <a href="https://github.com/apache/druid/pull/14539">#14539</a></li>
+<li>Naprawiono NPE z analizą punktu kontrolnego dla pozyskiwania strumieniowego <a href="https://github.com/apache/druid/pull/14353">#14353</a></li>
+<li>Naprawiono problem z zapisywaniem tablic w trybie Hadoop jako <code>objects.toString</code> w wyniku wyrażeń transformacji <a href="https://github.com/apache/druid/pull/15127">#15127</a></li>
+<li><code>PodTemplateTaskAdapter</code> uwzględnia teraz zadania, do których można wysyłać zapytania <a href="https://github.com/apache/druid/pull/14789">#14789</a></li>
+<li>Kroczący nadzorca uruchamia się teraz ponownie w <code>taskDuration</code> <a href="https://github.com/apache/druid/pull/14396">#14396</a></li>
+<li>Żądania S3 <code>deleteObjects</code> są teraz ponawiane, jeśli stan awarii pozwala na ponowną próbę <a href="https://github.com/apache/druid/pull/14776">#14776</a></li>
+<li>Możesz teraz pozyskać nazwę tematu Kafki do źródła danych <a href="https://github.com/apache/druid/pull/14857">#14857</a></li>
+</ul>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying&quot;&gt;#&lt;/a&gt; Zapytanie</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-improved-lookup-function&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-improved-lookup-function&quot;&gt;#&lt;/a&gt; Ulepszona funkcja WYSZUKAJ</h3>
+<p>Funkcja WYSZUKAJ akceptuje teraz opcjonalny ciąg stały jako trzeci argument. Ten ciąg służy do zastępowania brakujących wartości w wynikach. Przykładowo zapytanie <code>LOOKUP(store, 'store_to_country', 'NA')</code> zwraca <code>NA</code> jeśli dla danego <code>store</code> brakuje wartości <code>store_to_country</code>.
+<a href="https://github.com/apache/druid/pull/14956">#14956</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-avg-function&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-avg-function&quot;&gt;#&lt;/a&gt; Funkcja AVG</h3>
+<p>Funkcja agregacji AVG zwraca teraz <code>double</code> zamiast <code>long</code>.
+<a href="https://github.com/apache/druid/pull/15089">#15089</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-improvements-to-earliest-and-latest-operators&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-improvements-to-earliest-and-latest-operators&quot;&gt;#&lt;/a&gt; Ulepszenia operatorów EARLIEST i LATEST</h3>
+<p>Ulepszono operatory EARLIEST i LATEST w następujący sposób:</p>
+<ul>
+<li>Operatory EARLIEST i LATEST teraz przepisują do EARLIEST_BY i LATEST_BY podczas przetwarzania zapytania, aby odwołanie do kolumny <code>__time</code> było jawne dla kalcytu. <a href="https://github.com/apache/druid/pull/15095">#15095</a></li>
+<li>Możesz teraz używać EARLIEST/EARLIEST_BY i LATEST/LATEST_BY dla kolumn STRING bez określania parametru <code>maxBytesPerValue</code>.
+Jeśli pominiesz parametr <code>maxBytesPerValue</code>, agregacje będą domyślnie przyjmować 1024 bajty dla bufora. <a href="https://github.com/apache/druid/pull/14848">#14848</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-functions-for-evaluating-distinctness&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-functions-for-evaluating-distinctness&quot;&gt;#&lt;/a&gt; Funkcje oceniające odrębność</h3>
+<p>Nowe funkcje zapytań SQL i natywnych umożliwiają ocenę, czy dwa wyrażenia są odrębne, czy nie.
+Wyrażenia są różne, jeśli mają różne wartości lub jeśli jedna z nich ma wartość NULL.
+Wyrażenia nie są różne, jeśli ich wartości są takie same lub jeśli oba mają wartość NULL.
+Ponieważ funkcje traktują wartości NULL jako znane wartości, gdy są używane jako operator porównania, zawsze zwracają prawdę lub fałsz, nawet jeśli jedno lub oba wyrażenia mają wartość NULL.
+Poniższa tabela pokazuje różnicę w zachowaniu znaku równości (=) i JEST [NIE] RÓŻNY OD:
+| | B | A=B | A NIE JEST RÓŻNE OD B|
+|---|---|-----|----------------------------|
+| 0 | 0 | prawda | prawda |
+| 0 | 1 | fałszywe | fałszywe |
+| 0 | zero | nieznany | fałszywe |
+| zero | zero | nieznany | prawda |
+<a href="https://github.com/apache/druid/pull/14976">#14976</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-functions-for-evaluating-equalities&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-functions-for-evaluating-equalities&quot;&gt;#&lt;/a&gt; Funkcje obliczania równości</h3>
+<p>Nowe funkcje SQL i natywne zapytania pozwalają ocenić, czy warunek jest prawdziwy, czy fałszywy. Funkcje te różnią się od <code>x == true</code> i <code>x != true</code> tym, że nigdy nie zwracają wartości null, nawet jeśli zmienna ma wartość null.
+| Funkcja SQL | Funkcja natywna |
+|-------------|--------------------------------|
+| <code>IS_TRUE</code> | <code>istrue()</code>|
+| <code>IS_FALSE</code> | <code>isfalse()</code>|
+| <code>IS_NOT_TRUE</code>| <code>nottrue()</code>|
+| <code>IS_NOT_FALSE</code>|<code>notfalse()</code>|
+<a href="https://github.com/apache/druid/pull/14977">#14977</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-function-to-decode-base64-encoded-strings&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-function-to-decode-base64-encoded-strings&quot;&gt;#&lt;/a&gt; Funkcja dekodująca ciągi znaków zakodowane w formacie Base64</h3>
+<p>Nowa funkcja zapytania SQL i natywna <code>decode_base64_utf8</code> dekoduje ciąg znaków zakodowany w formacie Base64 i zwraca ciąg zakodowany w UTF-8. Na przykład <code>decode_base64_utf8('aGVsbG8=')</code>.
+<a href="https://github.com/apache/druid/pull/14943">#14943</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-improved-subquery-guardrail&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-improved-subquery-guardrail&quot;&gt;#&lt;/a&gt; Ulepszona poręcz podzapytania</h3>
+<p>Możesz teraz ustawić poręcz <code>maxSubqueryBytes</code> na jedną z poniższych opcji:</p>
+<ul>
+<li><code>disabled</code>: Ustawienie domyślne. Druid nie stosuje bariery ograniczającej liczbę bajtów, jaką może wygenerować podzapytanie.</li>
+<li><code>auto</code>: Druid oblicza ilość pamięci potrzebnej do materializacji wyników jako część stałej pamięci sterty.<br />
+W kontekście zapytania Druid używa poniższej formuły do określenia górnego limitu liczby bajtów, jakie może wygenerować podzapytanie:
+<pre><code class="language-text">((total JVM space - memory occupied by lookups) * 0.5) / maximum queries that the system can handle concurrently
+</code></pre></li>
+<li>INTEGER: Liczba bajtów używanych do materializacji wyników podzapytania. Ustaw określoną wartość, jeśli rozumiesz wzorce zapytań i chcesz zoptymalizować wykorzystanie pamięci.<br />
+Na przykład ustaw parametr <code>maxSubqueryBytes</code> na 300000000 (<code>300 * 1000 * 1000</code>) dla limitu 300 MB.
+Ustaw parametr <code>maxSubqueryBytes</code> na 314572800 (<code>300 * 1024 * 1024</code>), aby uzyskać limit 300 MiB.
+<a href="https://github.com/apache/druid/pull/14808">#14808</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-other-query-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-other-query-improvements&quot;&gt;#&lt;/a&gt; Inne ulepszenia zapytań</h3>
+<ul>
+<li>Dodano filtry do zestawu filtrów, które współpracują z przepisywaniem i przesuwaniem filtrów UNNEST <a href="https://github.com/apache/druid/pull/14777">#14777</a></li>
+<li>Włączono [buforowanie całego zapytania] (https://druid.apache.org/docs/latest/querying/caching#whole-query-caching) w brokerze dla zapytań [groupBy v2] (https://druid.apache.org/docs/latest/querying/groupbyquery.html) [#11595] (https://github.com/apache/druid/pull/11595)</li>
+<li>Poprawiona wydajność NAJwcześniejszego agregatora z wektoryzacją <a href="https://github.com/apache/druid/pull/14408">#14408</a></li>
+</ul>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-cluster-management&quot; href=&quot;#28.0.0-functional-area-and-related-changes-cluster-management&quot;&gt;#&lt;/a&gt; Zarządzanie klastrami</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-cluster-stability-unused-segments&quot; href=&quot;#28.0.0-functional-area-and-related-changes-cluster-stability-unused-segments&quot;&gt;#&lt;/a&gt; Nieużywane segmenty</h3>
+<p>Druid przestaje teraz ładować i przenosić segmenty, gdy tylko zostaną oznaczone jako nieużywane. Zapobiega to marnowaniu czasu procesów historycznych na niepotrzebne ładowanie segmentów, które zostaną później wyładowane. Możesz oznaczyć segmenty jako nieużywane poprzez regułę upuszczania, przyćmiewanie lub wywołując <a href="https://druid.apache.org/docs/latest/api-reference/data-management-api">Zarządzanie danymi API</a>.
+<a href="https://github.com/apache/druid/pull/14644">#14644</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-cluster-management-encrypt-data-in-transit&quot; href=&quot;#28.0.0-functional-area-and-related-changes-cluster-management-encrypt-data-in-transit&quot;&gt;#&lt;/a&gt; Szyfruj przesyłane dane</h3>
+<p><code>net.spy.memcached</code> client został zastąpiony AWS ElastiCache client. Ta zmiana umożliwia Druidowi szyfrowanie przesyłanych danych przy użyciu protokołu TLS.
+Skonfiguruj go z następującymi właściwościami:
+|Właściwość|Opis|Domyślne|
+|--------|-----------|-------|
+| <code>druid.cache.enableTls</code> | Włącz połączenie oparte na TLS dla Memcached client. Wartość logiczna | fałszywe |
+| <code>druid.cache.clientMode</code> | ZZPH848ZTryb Zenent. Tryb statyczny wymaga od użytkownika określenia poszczególnych węzłów klastra. Tryb dynamiczny wykorzystuje funkcję [AutoDiscovery] (https://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/AutoDiscovery.HowAutoDiscoveryWorks.html) AWS Memcached. Smyczkowy. <a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/AutoDiscovery.Manual.html">„statyczny”</a> lub <a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/AutoDiscovery.Using.ModifyApp.Java.html">„dynamiczny”</a> | statyczny |
+| <code>druid.cache.skipTlsHostnameVerification</code> | Pomiń weryfikację nazwy hosta TLS. Wartość logiczna. | prawda |
+<a href="https://github.com/apache/druid/pull/14827/">#14827</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-cluster-management-new-metadata-in-the-druid-segments-table&quot; href=&quot;#28.0.0-functional-area-and-related-changes-cluster-management-new-metadata-in-the-druid-segments-table&quot;&gt;#&lt;/a&gt; Nowe metadane w tabeli segmentów Druidów</h3>
+<p>Tabela segmentów Druida zawiera teraz kolumnę o nazwie <code>used_status_last_updated</code> (VARCHAR (255)). Ta kolumna jest ciągiem daty UTC odpowiadającym ostatniej modyfikacji używanej kolumny.
+Należy pamiętać, że jest to niezgodna zmiana w tabeli. Aby uzyskać informacje na temat aktualizacji, zobacz <a href="#upgrade-druid-segments-table">Tabela segmentów ulepszeń druidów</a>.
+<a href="https://github.com/apache/druid/pull/12599">#12599</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-cluster-management-other-cluster-management-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-cluster-management-other-cluster-management-improvements&quot;&gt;#&lt;/a&gt; Inne udoskonalenia w zarządzaniu klastrem</h3>
+<ul>
+<li>Możesz teraz używać wielu dodatków konsoli w logowaniu Peon <a href="https://github.com/apache/druid/pull/14521">#14521</a></li>
+<li>Nazwy wątków puli przetwarzania dla procesów Indexer, Peon i Historical zawierają teraz identyfikator zapytania <a href="https://github.com/apache/druid/pull/15059">#15059</a></li>
+<li>Wartość <code>replicationThrottleLimit</code> używana do inteligentnego ładowania segmentów została zwiększona z 2% do 5% całkowitej liczby używanych segmentów. Całkowita liczba replik w kolejce ładowania na początku przebiegu oraz replik przypisanych w przebiegu jest utrzymywana na poziomie mniejszym lub równym limitowi przepustnicy <a href="https://github.com/apache/druid/pull/14913">#14913</a></li>
+<li>Wartość domyślna dla <code>balancerComputeThreads</code> jest teraz obliczana na podstawie liczby procesorów podzielonej przez 2. Poprzednio wartością było <code>1</code>. Inteligentne ładowanie segmentu wykorzystuje tę obliczoną wartość <a href="https://github.com/apache/druid/pull/14902">#14902</a></li>
+<li>Poprawione błędy <code>InvalidNullByteFault</code>. Dla ułatwienia użycia zawierają teraz nazwę kolumny wyjściowej zamiast nazwy kolumny zapytania <a href="https://github.com/apache/druid/pull/14780">#14780</a></li>
+<li>Poprawiono komunikat o wyjątku, gdy <code>DruidLeaderClient</code> nie znajduje węzła lidera <a href="https://github.com/apache/druid/pull/14775">#14775</a></li>
+<li>Zmniejszone logowanie koordynatora podczas normalnej pracy <a href="https://github.com/apache/druid/pull/14926">#14926</a></li>
+<li>Użycie sterty jest teraz bardziej przewidywalne przy bardzo niewielkim koszcie wydajności podczas korzystania z wartości zagnieżdżonych <a href="https://github.com/apache/druid/pull/14919">#14919</a></li>
+<li><strong>Przetwarzanie bez średniego menedżera</strong>:
+<ul>
+<li>Tabela metadanych <code>sys.tasks</code> i konsola internetowa pokazują teraz nazwę kapsuły Kubernetes zamiast lokalizacji peona podczas korzystania z pozyskiwania bez menedżera średniego <a href="https://github.com/apache/druid/pull/14959">#14959</a></li>
+<li>Dodano obsługę pozyskiwania bez menedżera średniego w celu migracji bez przestojów do i z <code>WorkerTaskRunners</code>, które korzystają z menedżerów średniego szczebla <a href="https://github.com/apache/druid/pull/14918">#14918</a></li>
+</ul>
+</li>
+<li>Rozszerzenia Druid nie mogą już wiązać niestandardowych obowiązków Koordynatora z grupami obowiązków <code>IndexingServiceDuties</code> i <code>MetadataStoreManagementDuties</code>. Mają to być przepływy wbudowane w głównego koordynatora i nie powinny mieć na nie wpływu cła. Użytkownicy nadal mogą zdefiniować <code>CustomCoordinatorDuty</code> z niestandardową grupą obowiązków i okresem <a href="https://github.com/apache/druid/pull/14891">#14891</a></li>
+<li>Druid dostosowuje teraz <code>balancerComputeThreads</code> i <code>maxSegmentsToMove</code> automatycznie w oparciu o przesunięcie użycia pomiędzy procesami historycznymi na poziomie <a href="https://github.com/apache/druid/pull/14584">#14584</a></li>
+<li>Usunięto konfigurowalną właściwość <code>druid.coordinator.compaction.skipLockedIntervals</code>, ponieważ zawsze powinna to być <code>true</code> <a href="https://github.com/apache/druid/pull/14807">#14807</a></li>
+<li>Zaktualizowano logikę cyklu życia modułu uruchamiającego zadania o mniejszej wartości mm, aby lepiej dopasować logikę w procesach roboczych HTTP i ZooKeeper <a href="https://github.com/apache/druid/pull/14895">#14895</a></li>
+</ul>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-data-management&quot; href=&quot;#28.0.0-functional-area-and-related-changes-data-management&quot;&gt;#&lt;/a&gt; Zarządzanie danymi</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-data-management-alert-message-for-segment-assignments&quot; href=&quot;#28.0.0-functional-area-and-related-changes-data-management-alert-message-for-segment-assignments&quot;&gt;#&lt;/a&gt; Komunikat ostrzegawczy dotyczący przypisań segmentów</h3>
+<p>Ulepszony komunikat ostrzegawczy dotyczący przypisań segmentów, gdy w regule ładowania określono nieprawidłową warstwę lub gdy w segmencie nie ma zastosowania żadna reguła.
+<a href="https://github.com/apache/druid/pull/14696">#14696</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-data-management-coordinator-api-for-unused-segments&quot; href=&quot;#28.0.0-functional-area-and-related-changes-data-management-coordinator-api-for-unused-segments&quot;&gt;#&lt;/a&gt; Koordynator API dla nieużywanych segmentów</h3>
+<p>Dodano <code>includeUnused</code> jako opcjonalny parametr do koordynatora API.
+Możesz wysłać żądanie <code>GET</code> do <code>/druid/coordinator/v1/metadata/datasources/{dataSourceName}/segments/{segmentId}?includeUnused=true</code> w celu pobrania metadanych dla określonego segmentu przechowywanych w magazynie metadanych.
+API zwraca również nieużywane segmenty, jeśli ustawiony jest parametr <code>includeUnused</code>.
+<a href="https://github.com/apache/druid/pull/14846/">#14846</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-data-management-kill-task-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-data-management-kill-task-improvements&quot;&gt;#&lt;/a&gt; Zakończ ulepszenia zadań</h3>
+<ul>
+<li>Dodano dynamiczne właściwości konfiguracyjne <code>killTaskSlotRatio</code> i <code>maxKillTaskSlots</code>, aby umożliwić kontrolę wykorzystania zasobów zadania generowanego przez zadanie koordynatora <code>KillUnusedSegments</code> <a href="https://github.com/apache/druid/pull/14769">#14769</a></li>
+<li>Wartość dla <code>druid.coordinator.kill.period</code> może być teraz większa lub równa <code>druid.coordinator.period.indexingPeriod</code>. Wcześniej musiała być większa niż <code>druid.coordinator.period.indexingPeriod</code>. Dodatkowo koordynator lidera śledzi teraz ostatnio przesłane zadanie <code>kill</code> dla źródła danych, aby uniknąć przesyłania duplikatów zadań <code>kill</code> <a href="https://github.com/apache/druid/pull/14831">#14831</a></li>
+<li>Dodano nową konfigurację <code>druid.coordinator.kill.bufferPeriod</code> na okres buforowania. Ta konfiguracja określa czas, przez który segment jest nieużywany, zanim <code>KillUnusedSegment</code> może go zabić. Używając domyślnego <code>PT24H</code>, jeśli oznaczysz segment jako nieużywany w <code>2022-06-01T00:05:00.000Z</code>, segmentu nie można zabić aż do lub po <code>2022-06-02T00:05:00.000Z</code> <a href="https://github.com/apache/druid/pull/12599">#12599</a></li>
+<li>Możesz teraz określić następujące parametry dla zadania <code>kill</code>:
+<ul>
+<li><code>batchSize</code>: Maksymalna liczba segmentów do usunięcia w jednej partii <code>kill</code> <a href="https://github.com/apache/druid/pull/14642">#14642</a></li>
+</ul>
+</li>
+<li><code>limit</code>: Maksymalna liczba segmentów dla zadania <code>kill</code> do usunięcia <a href="https://github.com/apache/druid/pull/14662">#14662</a></li>
+<li>Możesz teraz przyspieszyć zadania <code>kill</code>, usuwając zbiorczo wiele segmentów przechowywanych w S3 <a href="https://github.com/apache/druid/pull/14131">#14131</a></li>
+<li>Zadania zabijania, które usuwają nieużywane segmenty, publikują teraz raport zadań zawierający statystyki zabijania, takie jak <code>numSegmentsKilled</code>, <code>numBatchesProcessed</code> i <code>numSegmentsMarkedAsUnused</code> <a href="https://github.com/apache/druid/pull/15023">#15023</a></li>
+<li><code>IndexerSQLMetadataStorageCoordinator</code> używa teraz JDBI <code>PreparedBatch</code> zamiast wydawać pojedyncze instrukcje aktualizacji w ramach transakcji, aby złagodzić wyzwania związane ze skalowaniem <a href="https://github.com/apache/druid/pull/14639">#14639</a></li>
+</ul>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot;&gt;#&lt;/a&gt; Metryki i monitorowanie</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-ingestion-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-ingestion-metrics&quot;&gt;#&lt;/a&gt; Nowe dane dotyczące przetwarzania</h3>
+<p>|Metryczne|Opis|Wymiary|Wartość normalna|
+|------|-----------|----------|------------|
+|<code>ingest/input/bytes</code>|Liczba bajtów odczytanych ze źródeł wejściowych, po dekompresji, ale przed analizą. Obejmuje to wszystkie odczytane dane, w tym dane, które nie są ostatecznie w pełni przetworzone i przyjęte. Obejmuje to na przykład dane, które zostają odrzucone ze względu na brak możliwości analizy lub odfiltrowanie.|<code>dataSource</code>, <code>taskId</code>, <code>taskType</code>, <code>groupId</code>, <code>tags</code>|Zależy od ilości odczytanych danych.|
+<a href="https://github.com/apache/druid/pull/14582">#14582</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-query-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-query-metrics&quot;&gt;#&lt;/a&gt; Nowe dane dotyczące zapytań</h3>
+<p>|Metryczne|Opis|Wymiary|Wartość normalna|
+|------|-----------|----------|------------|
+|<code>mergeBuffer/pendingRequests</code>|Liczba żądań oczekujących na pozyskanie partii buforów z puli buforów scalających.|Ta metryka jest udostępniana przez moduł <code>QueryCountStatsMonitor</code> dla Brokera.| |
+<a href="https://github.com/apache/druid/pull/15025">#15025</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-zookeeper-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-zookeeper-metrics&quot;&gt;#&lt;/a&gt; Nowe dane ZooKeeper</h3>
+<p>|Metryczne|Opis|Wymiary|Wartość normalna|
+|------|-----------|----------|------------|
+|<code>zk/connected</code>|Wskaźnik stanu połączenia. <code>1</code> dla podłączonego, <code>0</code> dla odłączonego. Emitowane raz na okres monitorowania.|Brak|1|
+|<code>zk/reconnect/time</code>|Ilość czasu (w milisekundach), przez który serwer był odłączony od ZooKeeper przed ponownym połączeniem. Emitowane po ponownym podłączeniu. Nie emitowany, jeśli połączenie z ZooKeeper zostanie trwale utracone, ponieważ w tym przypadku nie ma ponownego połączenia.|Brak|Nie występuje|
+<a href="https://github.com/apache/druid/pull/14333">#14333</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-subquery-metrics-for-the-broker&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-subquery-metrics-for-the-broker&quot;&gt;#&lt;/a&gt; Nowe wskaźniki podzapytań dla Brokera</h3>
+<p>Nowy <code>SubqueryCountStatsMonitor</code> emituje metryki odpowiadające podzapytaniom i ich wykonaniu.
+|Metryczne|Opis|Wymiary|Wartość normalna|
+|------|-----------|----------|------------|
+|<code>subquery/rowLimit/count</code>|Liczba podzapytań, których wyniki materializują się w postaci wierszy (obiekty Java na stercie).|Ta metryka jest dostępna tylko wtedy, gdy dołączony jest moduł <code>SubqueryCountStatsMonitor</code>.| |
+|<code>subquery/byteLimit/count</code>|Liczba podzapytań, których wyniki są materializowane w postaci ramek (wewnętrzna reprezentacja bajtowa Druida).|Ta metryka jest dostępna tylko wtedy, gdy dołączony jest moduł <code>SubqueryCountStatsMonitor</code>.| |
+|<code>subquery/fallback/count</code>|Liczba podzapytań, których nie można zmaterializować w postaci ramek|Ta metryka jest dostępna tylko wtedy, gdy dołączony jest moduł <code>SubqueryCountStatsMonitor</code>.| |
+|<code>subquery/fallback/insufficientType/count</code>|Liczba podzapytań, których nie można zmaterializować jako ramki ze względu na niewystarczającą informację o typie w sygnaturze wiersza.|Ta metryka jest dostępna tylko wtedy, gdy dołączony jest moduł <code>SubqueryCountStatsMonitor</code>.| |
+|<code>subquery/fallback/unknownReason/count</code>|Liczba podzapytań, które z innych powodów nie mogą zostać zmaterializowane w postaci ramek.|Ta metryka jest dostępna tylko wtedy, gdy dołączony jest moduł <code>SubqueryCountStatsMonitor</code>.| |
+|<code>query/rowLimit/exceeded/count</code>|Liczba zapytań, których wyniki wstawionego podzapytania przekroczyły podany limit wierszy|Ta metryka jest dostępna tylko wtedy, gdy dołączony jest moduł <code>SubqueryCountStatsMonitor</code>.| |
+|<code>query/byteLimit/exceeded/count</code>|Liczba zapytań, których wyniki wstawionego podzapytania przekroczyły podany limit bajtów|Ta metryka jest dostępna tylko wtedy, gdy dołączony jest moduł <code>SubqueryCountStatsMonitor</code>.| |
+<a href="https://github.com/apache/druid/pull/14808">#14808</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-coordinator-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-coordinator-metrics&quot;&gt;#&lt;/a&gt; Nowe dane Koordynatora</h3>
+<p>|Metryczne|Opis|Wymiary|Wartość normalna|
+|------|-----------|----------|------------|
+|<code>killTask/availableSlot/count</code>| Liczba dostępnych miejsc zadań, które można wykorzystać do zadań automatycznego zabijania w przebiegu automatycznego zabijania. Jest to maksymalna liczba miejsc na zadania pomniejszona o aktualnie uruchomione zadania automatycznego zabijania.| |Różne|
+|<code>killTask/maxSlot/count</code>| Maksymalna liczba miejsc na zadania dostępnych dla zadań automatycznego zabijania w przebiegu automatycznego zabijania.| |Różne|
+|<code>kill/task/count</code>| Liczba zadań wydanych w przebiegu automatycznego zabijania.| |Różne|
+|<code>kill/pendingSegments/count</code>|Liczba nieaktualnych, oczekujących segmentów usuniętych z magazynu metadanych.|<code>dataSource</code>|Różna|
+<a href="https://github.com/apache/druid/pull/14782">#14782</a>
+<a href="https://github.com/apache/druid/pull/14951">#14951</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-compaction-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-compaction-metrics&quot;&gt;#&lt;/a&gt; Nowe wskaźniki zagęszczenia</h3>
+<p>|Metryczne|Opis|Wymiary|Wartość normalna|
+|------|-----------|----------|------------|
+|<code>compact/segmentAnalyzer/fetchAndProcessMillis</code>|Czas potrzebny na pobranie i przetworzenie segmentów w celu wywnioskowania schematu do wykonania zadania kompaktowania.|<code>dataSource</code>, <code>taskId</code>, <code>taskType</code>, <code>groupId</code>,<code>tags</code>| Różnie. Wysoka wartość wskazuje, że zadania kompaktowania zostaną przyspieszone w wyniku jawnego ustawienia schematu danych. |
+<a href="https://github.com/apache/druid/pull/14752">#14752</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-segment-scan-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-segment-scan-metrics&quot;&gt;#&lt;/a&gt; Dane dotyczące skanowania segmentu</h3>
+<p>Dodano nową metrykę, aby sprawdzić użycie <code>druid.processing.numThreads</code> w obiektach historycznych/indeksujących/Peonach.
+|Metryczne|Opis|Wymiary|Wartość normalna|
+|------|-----------|----------|------------|
+|<code>segment/scan/active</code>|Liczba aktualnie skanowanych segmentów. Ta metryka wskazuje również, ile wątków z <code>druid.processing.numThreads</code> jest aktualnie używanych.||Blisko <code>druid.processing.numThreads</code>|</p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-kafka-consumer-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-kafka-consumer-metrics&quot;&gt;#&lt;/a&gt; Nowe dane konsumenckie Kafki</h3>
+<p>Dodano następujące wskaźniki konsumenckie Kafki:</p>
+<ul>
+<li><code>kafka/consumer/bytesConsumed</code>: Odpowiednik miernika konsumenckiego Kafki <code>bytes-consumed-total</code>. Emitowane tylko dla zadań Kafki.</li>
+<li><code>kafka/consumer/recordsConsumed</code>: Odpowiednik miernika konsumenckiego Kafki <code>records-consumed-total</code>. Emitowane tylko dla zadań Kafki.
+<a href="https://github.com/apache/druid/pull/14582">#14582</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-service%2Fheartbeat-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-service%2Fheartbeat-metrics&quot;&gt;#&lt;/a&gt; dane dotyczące usług/pulsu</h3>
+<ul>
+<li>Dane metryczne odsłonięte <code>service/heartbeat</code> względem <code>statsd-reporter</code> <a href="https://github.com/apache/druid/pull/14564">#14564</a></li>
+<li>Zmodyfikowano metrykę <code>service/heartbeat</code>, aby odsłonić wymiar <code>leader</code> <a href="https://github.com/apache/druid/pull/14593">#14593</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-tombstone-and-segment-counts&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-tombstone-and-segment-counts&quot;&gt;#&lt;/a&gt; Liczba nagrobków i segmentów</h3>
+<p>Dodano metryki <code>ingest/tombstones/count</code> i <code>ingest/segments/count</code> w MSQ, aby raportować liczbę nagrobków i segmentów po zakończeniu publikowania segmentów przez Druida.
+<a href="https://github.com/apache/druid/pull/14980">#14980</a></p>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-extensions&quot; href=&quot;#28.0.0-functional-area-and-related-changes-extensions&quot;&gt;#&lt;/a&gt; Rozszerzenia</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-extensions-ingestion-task-payloads-for-kubernetes&quot; href=&quot;#28.0.0-functional-area-and-related-changes-extensions-ingestion-task-payloads-for-kubernetes&quot;&gt;#&lt;/a&gt; Ładunki zadań przetwarzania dla Kubernetes</h3>
+<p>Możesz teraz udostępniać skompresowane ładunki zadań większe niż 128 KB podczas uruchamiania zadań pozyskiwania bez MiddleManager.
+<a href="https://github.com/apache/druid/pull/14887">#14887</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-extensions-prometheus-emitter&quot; href=&quot;#28.0.0-functional-area-and-related-changes-extensions-prometheus-emitter&quot;&gt;#&lt;/a&gt; Prometheus emiter</h3>
+<p>Emiter Prometheus obsługuje teraz nowy opcjonalny parametr konfiguracyjny <code>druid.emitter.prometheus.extraLabels</code>.
+Ten dodatek zapewnia elastyczność dodawania dowolnych dodatkowych etykiet do metryk Prometheus, zapewniając bardziej szczegółową kontrolę w zarządzaniu i identyfikowaniu danych w wielu klastrach Druid lub innych wymiarach.
+Aby uzyskać więcej informacji, zobacz <a href="https://druid.apache.org/docs/latest/development/extensions-contrib/prometheus">Rozszerzenie emitera Prometheus</a>.
+<a href="https://github.com/apache/druid/pull/14728">#14728</a></p>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-documentation-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-documentation-improvements&quot;&gt;#&lt;/a&gt; Ulepszenia dokumentacji</h2>
+<p>Przenieśliśmy notesy Jupyter, które prowadzą Cię przez zapytania, pozyskiwanie i zarządzanie danymi za pomocą Apache Druid do nowego repozytorium <a href="https://github.com/implydata/learn-druid">Learn Druid</a>.
+Repozytorium zawiera także plik Docker Compose, który umożliwi Ci rozpoczęcie pracy w laboratorium edukacyjnym.
+<a href="https://github.com/apache/druid/pull/15136">#15136</a></p>
+<h1>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes&quot;&gt;#&lt;/a&gt; Informacje o aktualizacji i niezgodne zmiany</h1>
+<h2>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot;&gt;#&lt;/a&gt; Informacje o aktualizacji</h2>
+<h3>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table&quot;&gt;#&lt;/a&gt; Uaktualnij tabelę segmentów Druida</h3>
+<p>Druid 28.0.0 dodaje nową kolumnę do tabeli metadanych Druid, która wymaga aktualizacji tabeli.
+Jeśli <code>druid.metadata.storage.connector.createTables</code> jest ustawione na <code>true</code>, a użytkownik magazynu metadanych ma uprawnienia DDL, tabela segmentów zostanie automatycznie zaktualizowana przy uruchomieniu w celu uwzględnienia nowej kolumny <code>used_status_last_updated</code>. Aktualizacja nie wymaga żadnych dodatkowych prac.
+Jeśli którykolwiek z tych wymagań nie jest spełniony, wymagane są kroki przed aktualizacją. Musisz dokonać tych aktualizacji przed aktualizacją do wersji Druid 28.0.0, w przeciwnym razie procesy Coordinator i Overlord zawiodą.
+Chociaż możesz ręcznie zmienić tabelę, aby dodać nową kolumnę <code>used_status_last_updated</code>, Druid udostępnia również narzędzie CLI, aby to zrobić.
+<a href="https://github.com/apache/druid/pull/12599">#12599</a>
+W przykładowych poleceniach poniżej:</p>
+<ul>
+<li><code>lib</code> jest katalogiem bibliotek Druida</li>
+<li><code>extensions</code> to katalog rozszerzeń Druida</li>
+<li><code>base</code> odpowiada wartości <code>druid.metadata.storage.tables.base</code> w konfiguracji, domyślnie <code>druid</code>.</li>
+<li>Parametr <code>--connectURI</code> odpowiada wartości <code>druid.metadata.storage.connector.connectURI</code>.</li>
+<li>Parametr <code>--user</code> odpowiada wartości <code>druid.metadata.storage.connector.user</code>.</li>
+<li>Parametr <code>--password</code> odpowiada wartości <code>druid.metadata.storage.connector.password</code>.</li>
+<li>Parametr <code>--action</code> odpowiada wykonywanej akcji aktualizacji. W tym przypadku jest to <code>add-last-used-to-segments</code></li>
+</ul>
+<h4>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-upgrade-step-for-mysql&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-upgrade-step-for-mysql&quot;&gt;#&lt;/a&gt; Krok aktualizacji dla MySQL</h4>
+<pre><code class="language-bash">cd ${DRUID_ROOT}
+java -classpath &quot;lib/*&quot; -Dlog4j.configurationFile=conf/druid/cluster/_common/log4j2.xml -Ddruid.extensions.directory=&quot;extensions&quot; -Ddruid.extensions.loadList=[\&quot;mysql-metadata-storage\&quot;] -Ddruid.metadata.storage.type=mysql org.apache.druid.cli.Main tools metadata-update --connectURI=&quot;&lt;mysql-uri&gt;&quot; --user USER --password PASSWORD --base druid --action add-used-flag-last-updated-to-segments
+</code></pre>
+<h4>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-upgrade-step-for-postgresql&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-upgrade-step-for-postgresql&quot;&gt;#&lt;/a&gt; Krok aktualizacji dla PostgreSQL</h4>
+<pre><code class="language-bash">cd ${DRUID_ROOT}
+java -classpath &quot;lib/*&quot; -Dlog4j.configurationFile=conf/druid/cluster/_common/log4j2.xml -Ddruid.extensions.directory=&quot;extensions&quot; -Ddruid.extensions.loadList=[\&quot;postgresql-metadata-storage\&quot;] -Ddruid.metadata.storage.type=postgresql org.apache.druid.cli.Main tools metadata-update --connectURI=&quot;&lt;postgresql-uri&gt;&quot; --user  USER --password PASSWORD --base druid --action add-used-flag-last-updated-to-segments
+</code></pre>
+<h4>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-manual-upgrade-step&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-manual-upgrade-step&quot;&gt;#&lt;/a&gt; Krok aktualizacji ręcznej</h4>
+<pre><code class="language-SQL">ALTER TABLE druid_segments
+ADD used_status_last_updated varchar(255);
+</code></pre>
+<h3>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-recommended-syntax-for-sql-unnest&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-recommended-syntax-for-sql-unnest&quot;&gt;#&lt;/a&gt; Zalecana składnia dla języka SQL UNNEST</h3>
+<p>Zalecana składnia SQL UNNEST została zmieniona. W przypadku większości zapytań zalecamy używanie CROSS JOIN zamiast przecinków, aby zapobiec problemom z pierwszeństwem. Na przykład użyj:</p>
+<pre><code class="language-sql">SELECT column_alias_name1 FROM datasource CROSS JOIN UNNEST(source_expression1) AS table_alias_name1(column_alias_name1) CROSS JOIN UNNEST(source_expression2) AS table_alias_name2(column_alias_name2), ...
+</code></pre>
+<p>Nie używaj:</p>
+<pre><code class="language-sql">SELECT column_alias_name FROM datasource, UNNEST(source_expression1) AS table_alias_name1(column_alias_name1), UNNEST(source_expression2) AS table_alias_name2(column_alias_name2), ...
+</code></pre>
+<h3>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-dynamic-parameters&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-dynamic-parameters&quot;&gt;#&lt;/a&gt; Parametry dynamiczne</h3>
+<p>Wersja Apache Calcite została zaktualizowana z 1.21 do 1.35. W ramach aktualizacji Calcite zmieniło się zachowanie wnioskowania o typie parametrów dynamicznych. Aby uniknąć problemów z zakłóceniami typu, jawnie <code>CAST</code> wszystkie parametry dynamiczne jako określony typ danych w zapytaniach SQL. Na przykład użyj:</p>
+<pre><code class="language-sql">SELECT (1 * CAST (? as DOUBLE))/2 as tmp
+</code></pre>
+<p>Nie używaj:</p>
+<pre><code class="language-sql">SELECT (1 * ?)/2 as tmp
+</code></pre>
+<h3>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-nested-column-format&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-nested-column-format&quot;&gt;#&lt;/a&gt; Format kolumny zagnieżdżonej</h3>
+<p>Kolumny typu <code>json</code> utworzone za pomocą Druida 28.0.0 nie są wstecznie kompatybilne z wersjami Druida starszymi niż 26.0.0.
+Jeśli aktualizujesz wersję wcześniejszą niż Druid 26.0.0 i używasz kolumn <code>json</code>, uaktualnij do Druid 26.0.0 przed aktualizacją do Druid 28.0.0.
+Dodatkowo, aby przejść na wersję starszą niż Druid 26.0.0, wszelkie nowe segmenty utworzone w Druidzie 28.0.0 powinny zostać ponownie przetworzone przy użyciu Druida 26.0.0 lub 27.0.0 przed dalszą degradacją.
+Podczas aktualizacji z poprzedniej wersji możesz kontynuować zapisywanie zagnieżdżonych kolumn w formacie zgodnym wstecz (wersja 4).
+W klasycznym zadaniu pozyskiwania wsadowego uwzględnij <code>formatVersion</code> na liście <code>dimensions</code> właściwości <code>dimensionsSpec</code>. Na przykład:</p>
+<pre><code class="language-json">      &quot;dimensionsSpec&quot;: {
+        &quot;dimensions&quot;: [
+          &quot;product&quot;,
+          &quot;department&quot;,
+          {
+            &quot;type&quot;: &quot;json&quot;,
+            &quot;name&quot;: &quot;shipTo&quot;,
+            &quot;formatVersion&quot;: 4
+          }
+        ]
+      },
+</code></pre>
+<p>Aby ustawić domyślną wersję kolumny zagnieżdżonej, ustaw żądaną wersję formatu we wspólnych właściwościach środowiska wykonawczego. Na przykład:</p>
+<pre><code class="language-java">druid.indexing.formats.nestedColumnFormatVersion=4
+</code></pre>
+<h3>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility&quot;&gt;#&lt;/a&gt; Zgodność z SQL</h3>
+<p>Począwszy od Druida 28.0.0, domyślny sposób, w jaki Druid traktuje wartości null i wartości logiczne, uległ zmianie.
+W przypadku wartości null Druid rozróżnia teraz pusty ciąg znaków od rekordu bez danych, a także pusty rekord numeryczny od <code>0</code>.<br />
+Możesz powrócić do poprzedniego zachowania, ustawiając <code>druid.generic.useDefaultValueForNull</code> na <code>true</code>.
+Ta właściwość wpływa zarówno na przechowywanie, jak i na zapytania i musi być ustawiona dla wszystkich typów usług Druid, aby była dostępna zarówno w czasie pozyskiwania, jak i w czasie wykonywania zapytań. Przywrócenie tego ustawienia do starej wartości przywraca poprzednie zachowanie bez ponownego przetwarzania.
+W przypadku wartości logicznych Druid używa teraz wyłącznie <code>1</code> (prawda) lub <code>0</code> (fałsz). Wcześniej prawda i fałsz mogły być reprezentowane odpowiednio jako <code>true</code> i <code>false</code>, a także <code>1</code> i <code>0</code>. Ponadto Druid zwraca teraz wartość null dla porównań logicznych, takich jak <code>True &amp;&amp; NULL</code>.
+Możesz powrócić do poprzedniego zachowania, ustawiając <code>druid.expressions.useStrictBooleans</code> na <code>false</code>.
+Ta właściwość wpływa zarówno na przechowywanie, jak i na zapytania i musi być ustawiona dla wszystkich typów usług Druid, aby była dostępna zarówno w czasie pozyskiwania, jak i w czasie wykonywania zapytań. Przywrócenie tego ustawienia do starej wartości przywraca poprzednie zachowanie bez ponownego przetwarzania.
+Poniższa tabela ilustruje kilka przykładowych scenariuszy i wpływ zmian.</p>
+&lt;details&gt;&lt;summary&gt;Pokaż tabelę&lt;/summary&gt;
+| Zapytanie| Druid 27.0.0 i wcześniejsze| Druid 28.0.0 i nowsze|
+|------|----------------------------|----------------------|
+| Zapytanie o pusty ciąg| Pusty ciąg znaków (`''`) lub null| Pusty ciąg znaków (`''`)|
+| Zapytanie o ciąg zerowy| Null lub pusty| Null|
+| LICZBA(*)| Wszystkie wiersze, łącznie z wartościami null| Wszystkie wiersze, łącznie z wartościami null|
+| LICZBA(kolumna)| Wszystkie wiersze z wyjątkiem pustych ciągów| Wszystkie wiersze, w tym puste ciągi, ale z wyłączeniem wartości null|
+| Wyrażenie 100 &amp;&amp; 11| 11| 1|
+| Wyrażenie 100 || 11| 100| 1|
+| Null kolumna FLOAT/DOUBLE| 0.0| Null|
+| Kolumna Null LONG| 0| Null|
+| Kolumna Null `__time`| 0, co oznacza 1970-01-01 00:00:00 UTC| 1970-01-01 00:00:00 UTC|
+| Nullowa kolumna MVD| `''`| Null|
+| TABLICA| Null| Null|
+| ZŁOŻONY| żaden| Null|
+&lt;/details&gt;
+Przed aktualizacją do Druid 28.0.0 zaktualizuj swoje zapytania, aby uwzględnić zmienione zachowanie, jak opisano w poniższych sekcjach.
+#### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-null-filters&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-null-filters&quot;&gt;#&lt;/a&gt; NULL filtry
+Jeśli w zapytaniu zastosowano warunek filtra NULL w celu dopasowania zarówno ciągów zerowych, jak i pustych, należy dodać jawną klauzulę filtrującą dla pustych ciągów. Na przykład zaktualizuj `s IS NULL` do `s IS NULL OR s = ''`.
+#### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-count-functions&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-count-functions&quot;&gt;#&lt;/a&gt; COUNT funkcji
+`COUNT(column)` zlicza teraz puste ciągi. Jeśli chcesz kontynuować wykluczanie pustych ciągów z zliczania, zamień `COUNT(column)` na `COUNT(column) FILTER(WHERE column &lt;&gt; '')`.
+#### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-groupby-queries&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-groupby-queries&quot;&gt;#&lt;/a&gt; Grupuj według zapytań
+Zapytania GroupBy dotyczące kolumn zawierających wartości null mogą teraz zawierać dodatkowe wpisy, ponieważ wartości null mogą współistnieć z pustymi ciągami.
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-stop-supervisors-that-ingest-from-multiple-kafka-topics-before-downgrading&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-stop-supervisors-that-ingest-from-multiple-kafka-topics-before-downgrading&quot;&gt;#&lt;/a&gt; Zatrzymaj nadzorców, którzy pobierają wiele tematów Kafki przed przejściem na niższą wersję
+Jeśli dodałeś nadzorców, którzy korzystają z wielu tematów Kafki w Druidzie 28.0.0 lub nowszym, zatrzymaj tych nadzorców przed przejściem na wersję wcześniejszą niż Druid 28.0.0, ponieważ nadzorcy nie będą działać w wersjach wcześniejszych niż Druid 28.0.0.
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-%60lenientaggregatormerge%60-przestarzałe&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-%60lenintaggregatormerge%60-przestarzałe&quot;&gt;#&lt;/a&gt; `lenientAggregatorMerge` przestarzałe
+Właściwość `lenientAggregatorMerge` w zapytaniach o metadane segmentu jest przestarzała. Zostanie usunięty w przyszłych wersjach.
+Zamiast tego użyj `aggregatorMergeStrategy`. `aggregatorMergeStrategy` obsługuje także strategie `latest` i `earliest`, oprócz strategii `strict` i `lenient` z `lenientAggregatorMerge`.
+[#14560](https://github.com/apache/druid/pull/14560)
+[#14598](https://github.com/apache/druid/pull/14598)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-broker-parallel-merge-config-options&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-broker-parallel-merge-config-options&quot;&gt;#&lt;/a&gt; Opcje konfiguracji scalania równoległego brokera
+Ścieżki dla `druid.processing.merge.pool.*` i `druid.processing.merge.task.*` zostały spłaszczone, aby zamiast nich używać `druid.processing.merge.*`. Starsze ścieżki konfiguracji są obecnie przestarzałe i zostaną usunięte w przyszłej wersji. Przeprowadź migrację ustawień, aby korzystać z nowych ścieżek, ponieważ stare ścieżki zostaną w przyszłości zignorowane.
+[#14695](https://github.com/apache/druid/pull/14695)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-ingestion-options-for-array-typed-columns&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-ingestion-options-for-array-typed-columns&quot;&gt;#&lt;/a&gt; Opcje przetwarzania kolumn z typem ARRAY
+Począwszy od Druida 28.0.0, silnik zadań MSQ może wykrywać i przyjmować tablice jako kolumny z typem ARRAY, jeśli ustawisz parametr kontekstu zapytania `arrayIngestMode` na `array`.
+Parametr kontekstowy `arrayIngestMode` steruje sposobem przechowywania wartości typu ARRAY w segmentach Druid.
+Po ustawieniu `arrayIngestMode` na `array` (zalecane ze względu na zgodność z SQL), aparat zadań MSQ przechowuje wszystkie wartości typu ARRAY w [kolumnach typu ARRAY] (https://druid.apache.org/docs/latest/querying/arrays) i obsługuje przechowywanie zarówno tablic typu VARCHAR, jak i numerycznych.
+Aby zapewnić kompatybilność wsteczną, domyślnie `arrayIngestMode` to `mvd`. Kiedy `&quot;arrayIngestMode&quot;:&quot;mvd&quot;`, Druid obsługuje tylko tablice z typem VARCHAR i przechowuje je jako [kolumny z ciągami wielowartościowymi] (https://druid.apache.org/docs/latest/querying/multi-value-dimensions).
+Kiedy ustawisz `arrayIngestMode` na `none`, Druid zgłasza wyjątek podczas próby przechowywania dowolnego typu tablic.
+Aby uzyskać więcej informacji na temat pozyskiwania kolumn z typem `ARRAY` za pomocą pozyskiwania opartego na języku SQL, zobacz [Typy danych SQL](https://druid.apache.org/docs/latest/querying/sql-data-types#arrays) i [Kolumny tablicowe](https://druid.apache.org/docs/latest/querying/arrays).
+## &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes&quot;&gt;#&lt;/a&gt; Niekompatybilne zmiany
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-hadoop-2&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-hadoop-2&quot;&gt;#&lt;/a&gt; Usunięto Hadoop 2
+Usunięto obsługę Hadoop 2.
+Przejdź na pozyskiwanie w oparciu o SQL lub pozyskiwanie wsadowe w oparciu o JSON, jeśli obecnie używasz Hadoop 2.x do pozyskiwania.
+Jeśli migracja do wbudowanego przetwarzania Druid nie jest możliwa, przed aktualizacją do Druid 28.0.0 należy zaktualizować infrastrukturę Hadoop do wersji 3.x+.
+[#14763](https://github.com/apache/druid/pull/14763)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-groupby-v1-&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-groupby-v1-&quot;&gt;#&lt;/a&gt; Usunięto GroupBy v1 
+Silnik GroupBy v1 został usunięty. Zamiast tego użyj mechanizmu GroupBy v2, który był domyślnym silnikiem GroupBy w kilku wersjach.
+Nie powinno to mieć żadnego wpływu na Twoje zapytania.
+Ponadto `AggregatorFactory.getRequiredColumns` jest przestarzały i zostanie usunięty w przyszłej wersji. Jeśli masz rozszerzenie implementujące `AggregatorFactory`, to tę metodę należy usunąć z implementacji.
+[#14866](https://github.com/apache/druid/pull/14866)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-coordinator-dynamic-configs&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-coordinator-dynamic-configs&quot;&gt;#&lt;/a&gt; Usunięto dynamiczne konfiguracje koordynatora
+Konfiguracja `decommissioningMaxPercentOfMaxSegmentsToMove` została usunięta.
+Przypadek użycia tej konfiguracji jest teraz obsługiwany przez inteligentne ładowanie segmentów, które jest domyślnie włączone.
+[#14923](https://github.com/apache/druid/pull/14923)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-%60cachingcost%60-strategy&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-%60cachingcost%60-strategy&quot;&gt;#&lt;/a&gt; Usunięto strategię `cachingCost`
+Usunięto strategię `cachingCost` dotyczącą ładowania segmentów.
+Zamiast tego użyj `cost`, który ma te same zalety co `cachingCost`.
+Jeśli masz ustawiony `cachingCost`, system zignoruje to ustawienie i automatycznie użyje `cost`.
+[#14798](https://github.com/apache/druid/pull/14798)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-%60insertcannotorderbydescending%60&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-%60insertcannotorderbydescending%60&quot;&gt;#&lt;/a&gt; Usunięto `InsertCannotOrderByDescending`
+Usunięto przestarzałą usterkę MSQ `InsertCannotOrderByDescending`.
+[#14588](https://github.com/apache/druid/pull/14588)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-the-backward-compatibility-code-for-the-handoff-api&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-the-backward-compatibility-code-for-the-handoff-api&quot;&gt;#&lt;/a&gt; Usunięto kod zgodności wstecznej dla Handoff API
+Kod kompatybilności wstecznej dla Handoff API w `CoordinatorBasedSegmentHandoffNotifier` został usunięty.
+Jeśli aktualizujesz wersję Druid starszą niż 0.14.0, zaktualizuj do nowszej wersji Druid przed aktualizacją do Druid 28.0.0.
+[#14652](https://github.com/apache/druid/pull/14652)
+## &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-developer-notes&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-developer-notes&quot;&gt;#&lt;/a&gt; Notatki programisty
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-developer-notes-dependency-updates&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-developer-notes-dependency-updates&quot;&gt;#&lt;/a&gt; Aktualizacje zależności
+Wersje następujących zależności uległy uszkodzeniu:
+* Gujawa do `31.1-jre`. Jeśli używasz rozszerzenia, które ma przechodnią zależność Guava od Druida, może to mieć wpływ [#14767](https://github.com/apache/druid/pull/14767)
+* Google Client API zostały zaktualizowane z 1.26.0 do 2.0.0 [#14414](https://github.com/apache/druid/pull/14414)
+* Apache Kafka został zaktualizowany do 3.5.1 [#14721](https://github.com/apache/druid/pull/14721)
+* Kalcyt został zaktualizowany do 1.35 [#14510](https://github.com/apache/druid/pull/14510)
+* `RoaringBitmap` został zaktualizowany z 0.9.0 do 0.9.49 [#15006](https://github.com/apache/druid/pull/15006)
+* `snappy-java` został zaktualizowany do 1.1.10.3 [#14641](https://github.com/apache/druid/pull/14641)
+* `decode-uri-component` został zaktualizowany do 0.2.2 [#13481](https://github.com/apache/druid/pull/13481)
+* `word-wrap` został zaktualizowany do 1.2.4 [#14613](https://github.com/apache/druid/pull/14613)
+* `tough-cookie` został zaktualizowany do 4.1.3 [#14557](https://github.com/apache/druid/pull/14557)
+* `qs` został zaktualizowany do 6.5.3 [#13510](https://github.com/apache/druid/pull/13510)
+* `api-util` został zaktualizowany do 2.1.3 [#14852](https://github.com/apache/druid/pull/14852)
+* `commons-cli` został zaktualizowany z 1.3.1 do 1.5.0 [#14837](https://github.com/apache/druid/pull/14837)
+* `tukaani:xz` został zaktualizowany z 1.8 do 1.9 [#14839](https://github.com/apache/druid/pull/14839)
+* `commons-compress` został zaktualizowany z 1.21 do 1.23.0 [#14820](https://github.com/apache/druid/pull/14820)
+* `protobuf.version` został zaktualizowany z 3.21.7 do 3.24.0 [#14823](https://github.com/apache/druid/pull/14823)
+* `dropwizard.metrics.version` został zaktualizowany z 4.0.0 do 4.2.19 [#14824](https://github.com/apache/druid/pull/14824)
+* `assertj-core` został zaktualizowany z 3.19.0 do 3.24.2 [#14815](https://github.com/apache/druid/pull/14815)
+* `maven-source-plugin` został zaktualizowany z 2.2.1 do 3.3.0 [#14812](https://github.com/apache/druid/pull/14812)
+* `scala-library` został zaktualizowany z 2.13.9 do 2.13.11 [#14826](https://github.com/apache/druid/pull/14826)
+* `oshi-core` został zaktualizowany z 6.4.2 do 6.4.4 [#14814](https://github.com/apache/druid/pull/14814)
+* `maven-surefire-plugin` został zaktualizowany z 3.0.0-M7 do 3.1.2 [#14813](https://github.com/apache/druid/pull/14813)
+* `apache-rat-plugin` został zaktualizowany z 0.12 do 0.15 [#14817](https://github.com/apache/druid/pull/14817)
+* `jclouds.version` został zaktualizowany z 1.9.1 do 2.0.3 [#14746](https://github.com/apache/druid/pull/14746)
+* `dropwizard.metrics:metrics-graphite` został zaktualizowany z 3.1.2 do 4.2.19 [#14842](https://github.com/apache/druid/pull/14842)
+* `postgresql` został zaktualizowany z 42.4.1 do 42.6.0 [#13959](https://github.com/apache/druid/pull/13959)
+* `org.mozilla:rhino` został zmodernizowany [#14765](https://github.com/apache/druid/pull/14765)
+* `apache.curator.version` został zaktualizowany z 5.4.0 do 5.5.0 [#14843](https://github.com/apache/druid/pull/14843)
+* `jackson-databind` został zaktualizowany do 2.12.7 [#14770](https://github.com/apache/druid/pull/14770)
+* `icu4j` z 55.1 do 73.2 został zaktualizowany z 55.1 do 73.2 [#14853](https://github.com/apache/druid/pull/14853)
+* `joda-time` został zaktualizowany z 2.12.4 do 2.12.5 [#14855](https://github.com/apache/druid/pull/14855)
+* `tough-cookie` został zaktualizowany z 4.0.0 do 4.1.3 [#14557](https://github.com/apache/druid/pull/14557)
+* `word-wrap` został zaktualizowany z 1.2.3 do 1.2.4 [#14613](https://github.com/apache/druid/pull/14613)
+* `decode-uri-component` został zaktualizowany z 0.2.0 do 0.2.2 [#13481](https://github.com/apache/druid/pull/13481)
+* `snappy-java` został zaktualizowany z 1.1.10.1 do 1.1.10.3 [#14641](https://github.com/apache/druid/pull/14641)
+* Wersja walidatora hibernacji została zaktualizowana [#14757](https://github.com/apache/druid/pull/14757)
+* Zwiększono limit Depabot PR dla zależności Java [#14804](https://github.com/apache/druid/pull/14804)
+* `jetty` został zaktualizowany z 9.4.51.v20230217 do 9.4.53.v20231009 [#15129](https://github.com/apache/druid/pull/15129)
+* `netty4` został zaktualizowany z 4.1.94.Final do 4.1.100.Final [#15129](https://github.com/apache/druid/pull/15129)
+# &lt;a name=&quot;28.0.0-credits&quot; href=&quot;#28.0.0-credits&quot;&gt;#&lt;/a&gt; Kredyty
+@2be tam
+@317briana
+@a2l007
+@abhishekagarwal8
+@abhishekrb19 jest najlepszy
+@adarshsanjeev
+@aho135
+@AlexanderSaydakov
+@AmatyaAvadhanula
+@asdf2014
+@benkrug
+@capistrant
+@clithropopolis
+@chrześcijański-krok
+@krypto
+@demo-kratia
+@zależnybot[bot]
+@ektravel
+@findingrish
+@gargvishesh
+@georgew5656
+@gianm
+@giuliotal
+@hardikbajaj
+@hqx871
+@imply-cheddar
+@Jaehui-Lee
+@jasonk000
+@jon-wei
+@kaisun2000
+@kfaraz
+@kgyrtkirk
+@LakshSingla
+@lorem--ipsum
+@maytasm
+@pagrawal10 nikogo nie obserwuje. Autodesk_nowy
+@panhongan
+@petermarshallio
+@pranavbhole
+@rash67
+@rohangarg
+@SamWheating
+@sergioferragut
+@slfan1989
+@czytaj-sugerowanie
+@suneet-s
+@techdocsmith
+@tejaswini – sugeruje
+@TSFenwick
+@vogievetsky
+@vtlim
+@pisarka-jill
+@xvrl
+@yianni
+@YongGang
+Odpowiedź @yuanlihana
+@zachjsh
+---
+&gt; **Źródło** [Apache/Druid](https://github.com/apache/druid) · `druid-28.0.0` · 15.11.2023 · [wersja wcześniejsza](https://github.com/apache/druid/releases/tag/druid-28.0.0)
+* Dosłowne lustrzane odbicie na potrzeby indeksowania. Wszelkie prawa zastrzeżone.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes come from the upstream project and are kept in full below. The upgrade verdict, diagram and analysis on this page are written by STAGS. Copyright remains with the upstream authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/druid/28.0.1"> <span class="k">← Następny</span> <span class="t">28.0.1</span> </a> <a href="/releases/druid/27.0.0"> <span class="k">Poprzedni →</span> <span class="t">27.0.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/druid/releases/tag/28.0.0" target="_blank" rel="noopener"> <span>Oryginał na GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span>apache/druid</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Na tej stronie</summary> <nav> <a href="#" class>Najważniejsze informacje</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility&quot;&gt;#&lt;/a&gt; Zgodność z SQL</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-three-valued-logic&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-three-valued-logic&quot;&gt;#&lt;/a&gt; Logika trójwartościowa</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-strict-booleans&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-strict-booleans&quot;&gt;#&lt;/a&gt; Ścisłe wartości logiczne</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-null-handling&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-null-handling&quot;&gt;#&lt;/a&gt; Obsługa wartości NULL</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-planner-improvements&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-planner-improvements&quot;&gt;#&lt;/a&gt; Udoskonalenia narzędzia do planowania SQL</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-planner-improvements-dynamic-parameters&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-planner-improvements-dynamic-parameters&quot;&gt;#&lt;/a&gt; Parametry dynamiczne</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage&quot;&gt;#&lt;/a&gt; Zapytanie asynchroniczne i zapytanie z pamięci masowej</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-support-for-multiple-result-formats&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-support-for-multiple-result-formats&quot;&gt;#&lt;/a&gt; Obsługa wielu formatów wyników</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-broadened-access-for-queries-from-deep-storage&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-broadened-access-for-queries-from-deep-storage&quot;&gt;#&lt;/a&gt; Rozszerzony dostęp do zapytań z głębokiej pamięci masowej</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-msq-queries-for-realtime-tasks&quot; href=&quot;#28.0.0-important-changes-and-deprecations-msq-queries-for-realtime-tasks&quot;&gt;#&lt;/a&gt; Zapytania MSQ dotyczące zadań w czasie rzeczywistym</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-msq-support-for-union-all-queries&quot; href=&quot;#28.0.0-important-changes-and-deprecations-msq-support-for-union-all-queries&quot;&gt;#&lt;/a&gt; Obsługa MSQ dla zapytań UNION ALL</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-ingest-from-multiple-kafka-topics-to-a-single-datasource&quot; href=&quot;#28.0.0-important-changes-and-deprecations-ingest-from-multiple-kafka-topics-to-a-single-datasource&quot;&gt;#&lt;/a&gt; Pozyskiwanie wielu tematów Kafki do jednego źródła danych</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening&quot;&gt;#&lt;/a&gt; SQL UNNEST i spłaszczanie przyjmowania</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening-recommended-syntax-for-sql-unnest&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening-recommended-syntax-for-sql-unnest&quot;&gt;#&lt;/a&gt; Zalecana składnia języka SQL UNNEST</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-window-functions-%28experimental%29&quot; href=&quot;#28.0.0-important-changes-and-deprecations-window-functions-%28experimental%29&quot;&gt;#&lt;/a&gt; Funkcje okna (eksperymentalne)</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29&quot;&gt;#&lt;/a&gt; Równoczesne dodawanie i zastępowanie (eksperymentalne)</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-task-locks-for-append-and-replace-batch-ingestion-jobs&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-task-locks-for-append-and-replace-batch-ingestion-jobs&quot;&gt;#&lt;/a&gt; Blokady zadań wsadowe dla dołączania i zastępowania zadania związane z połykaniem</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-streaming-ingestion-with-concurrent-replace&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-streaming-ingestion-with-concurrent-replace&quot;&gt;#&lt;/a&gt; Przesyłanie strumieniowe z jednoczesnym zastępowaniem</a><a href="#" class>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console&quot;&gt;#&lt;/a&gt; Konsola internetowa</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-segment-loading-query-context-parameter&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-segment-loading-query-context-parameter&quot;&gt;#&lt;/a&gt; Dodano obsługę interfejsu użytkownika dla parametru kontekstu zapytania ładującego segment</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-concurrent-append-and-replace-switches&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-concurrent-append-and-replace-switches&quot;&gt;#&lt;/a&gt; Dodano jednoczesne przełączniki dołączania i zastępowania</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-ingesting-from-multiple-kafka-topics-to-a-single-datasource&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-ingesting-from-multiple-kafka-topics-to-a-single-datasource&quot;&gt;#&lt;/a&gt; Dodano obsługę interfejsu użytkownika w celu pozyskiwania wielu tematów Kafki do jednego źródła danych</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot;&gt;#&lt;/a&gt; Inne ulepszenia konsoli internetowej</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historia wersji</summary> <ul class="rail-list"> <li> <a href="/releases/druid/39.0.0"> <span class="v">39.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/druid/38.0.0"> <span class="v">38.0.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/druid/37.0.0"> <span class="v">37.0.0</span> <span class="d">26-05-08</span> </a> </li><li> <a href="/releases/druid/36.0.0"> <span class="v">36.0.0</span> <span class="d">26-02-09</span> </a> </li><li> <a href="/releases/druid/35.0.1"> <span class="v">35.0.1</span> <span class="d">25-12-15</span> </a> </li><li> <a href="/releases/druid/35.0.0"> <span class="v">35.0.0</span> <span class="d">25-11-18</span> </a> </li><li> <a href="/releases/druid/34.0.0"> <span class="v">34.0.0</span> <span class="d">25-08-11</span> </a> </li><li> <a href="/releases/druid/33.0.0"> <span class="v">33.0.0</span> <span class="d">25-04-29</span> </a> </li> </ul> <a href="/pl/releases/druid" class="mono rail-all"> Zobacz wszystkie 71 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/pl/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Informacje o wersjach oprogramowania open source publikowane codziennie.</p> </div> <div class="footer-col"> <h3>Ścieżka</h3> <ul> <li><a href="/pl/releases">Wydania</a></li> <li><a href="/pl/projects">Projektowanie</a></li> <li><a href="/pl/releases.xml">Kanał RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Archiwum</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Archiwum chińskie</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Uwagi techniczne</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Polityka prywatności</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note należą do ich projektów upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Wyszukaj wydania"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Wyszukaj wydania, projekty, wersje…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,835 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-openagent v5.1.73 — STAGS NextStack</title><meta name="description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/oh-my-openagent/5.1.73/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-openagent v5.1.73 — STAGS NextStack"><meta property="og:description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta property="og:url" content="https://www.stags.cn/tr/releases/oh-my-openagent/5.1.73/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/oh-my-openagent/5.1.73/#article","headline":"oh-my-openagent v5.1.73 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/code-yeongyu/oh-my-openagent"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/oh-my-openagent/5.1.73/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-openagent/5.1.73/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-openagent/5.1.73/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-openagent/5.1.73/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-openagent/5.1.73/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-openagent/5.1.73/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-openagent/5.1.73/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-openagent/5.1.73/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-openagent/5.1.73/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-openagent/5.1.73/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-openagent/5.1.73/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-openagent/5.1.73/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-openagent/5.1.73/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-openagent/5.1.73/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-openagent/5.1.73/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-openagent/5.1.73/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-openagent/5.1.73/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-openagent/5.1.73/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-openagent/5.1.73/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-openagent/5.1.73/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-openagent/5.1.73/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-openagent/5.1.73/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-openagent/5.1.73/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-openagent/5.1.73/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-openagent/5.1.73/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-openagent/5.1.73/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-openagent/5.1.73/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-openagent/5.1.73/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-openagent/5.1.73/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-openagent/5.1.73/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-openagent/5.1.73/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-openagent/5.1.73/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-openagent/5.1.73/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-openagent/5.1.73/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/oh-my-openagent">oh-my-openagent</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-openagent</span> v5.1.73 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>11510 kelimeler · 53 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--patch">yama</span> <span><span class="k">Yayınlandı</span>16 Kas 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span class="k">Kaynak</span>code-yeongyu/oh-my-openagent </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-openagent/5.1.73/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/oh-my-openagent/5.1.73/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>ah benim açık ajanım v5.1.73</h1>
+<p><strong>Uzak oturum görünümleri, aktarılan her deltanın alınmasını iki kez durdurur.</strong> Uzaktan oluşturma, açma veya çatallama için <code>open_session</code> artık daha sonraki <code>session.attach</code>'nin devam ettiği uzun ömürlü bağlantıyı paylaşmak yerine uç nokta çeviricisine (çağrı başına yeni bir bağlantı, kurulduktan sonra kapatılır) gidiyor; paylaşılan bağlantıda açılma, ana bilgisayarın yetkilendirilmiş motor bağlantısını da oturuma eklemişti, böylece motor her deltayı iki kez yazıyordu. Arayanın ödünç verdiği bağlantı artık ödünç alınmış olarak adlandırılıyor, böylece CLI'nin paylaşılan tek bağlantısı açık durumda kalıyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13761">#13761</a>, @surlymochan'ın yazdığı <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13075">#13075</a>'yi benimsiyor)
+<strong>Yeni etkinleştirilmiş bir cihazdaki ilk oturum artık bellek senkronizasyonunu başlatıyor.</strong> Senkronizasyon, bellek deposu mevcut olmadan önce başlatılır, alan bağlamasını yazamaz, &quot;bellek senkronizasyonu başlatılamadı&quot; durumunu günlüğe kaydeder ve asla yeniden denemez; şimdi depoyu bekler ve ilk hafıza yazımı onu oluşturduğunda kendi kendine başlar. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13493">#13493</a>, #13486'yı düzeltir) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>Bellek senkronizasyonu, değiştirilen masaüstü hesabını temiz bir şekilde bırakır.</strong> Masaüstü, kullanımdan kaldırıldığını duyurmadan başka bir hesaba taşındığında, motor yeni hesabı açtı ancak eski hesabı yarı canlı bıraktı: masaüstü kanalını dinlemeye devam etti ve açık senkronizasyon oturumları sona ermedi. Artık eski hesap, motor artık geçerli olmadığını anladığında sona eriyor ve bu da oturumlarını da sonlandırıyor. Worker oturumunda, masaüstünün kullanımdan kaldırılmasından hemen önce başlatılan bir işlem, hesabını artık eski hesaptan geri veremez. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13334">#13334</a>, #13327 ve #13329'un devamı) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+OmO, bölünmüş bir oturumun araç tarafında yüklenmeye hazırdır: aracı döngüsü tarafı için ilk boyama başlangıç kapısı bildirilir, böylece araç tarafı bu işleyicileri asla kaydetmez ve araç tarafında ertelenmiş başlatma işi, hiç gelmeyen bir boyayı beklemek yerine hemen çalışır; yerel oturumlar tam olarak daha önce olduğu gibi kaydedilir. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12329">#12329</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Bölünmüş bir oturumun araç tarafı için bilgisayar kullanımı hazırdır: ön plan kontrolü iptal edilir ve motor oturumu, onu tutan oturumun çalışması sona erdiğinde veya o oturum kapatıldığında, döngü olayları yerine o oturumun kendi yaşam döngüsü aracılığıyla sona erdirilir; yerel oturumlar tam olarak eskisi gibi davranır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12328">#12328</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Bilgisayar kullanımının, günümüzün yakalama sınırları altında ve bölünmüş bir oturumun araç tarafında değişmeden, araç çağrısı başına bir ekran görüntüsü döndürdüğüne dair yürütülebilir kanıt ekler; davranış değişikliği yok. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12337">#12337</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Bölünmüş bir oturumun araç tarafı için bilgisayar kullanımı hazırdır: burada, ön plan kontrolü cihazın kendi exec ayarını takip eder (bu cihazda exec etkinleştirilene kadar reddedilir, ardından per-session onayı olmadan herhangi bir oturuma verilir); Yerel oturumlar bugünün onayını tam olarak koruyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12332">#12332</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Bölünmüş bir oturumun araç tarafı için bilgisayar kullanımı hazırdır: bir cihazı paylaşan oturumlar birer birer ön plana çıkar ve onu yalnızca sahibi serbest bırakabilir; yerel oturumlar tam olarak eskisi gibi davranır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12339">#12339</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Bölünmüş bir oturumun araç tarafı için bilgisayar kullanımı hazırdır: burada oluşturulan eksik bir işletim sistemi izni (Ekran Kaydı, Erişilebilirlik), çağrının sahibi olan oturuma, izin başına bir kez, o tarafta bir oturum işaretçisi olmadan bildirilir; yerel oturumlar tam olarak eskisi gibi davranır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12450">#12450</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>Bilgisayar kullanımı v3: sonuç sözleşmesi, doğrulanmamış bir teslimat kapsamında bir makbuzu reddeder ve ret nedenlerini yazar.</strong> <code>not_delivered</code>, <code>delivered_unverified</code> veya <code>unknown/unknown</code> (<a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13147">#13147</a>) kapsamında bir tüketim makbuzu taşıyan bir <code>ActionReport</code>, artık hem oluşturulduğunda hem de kablodan ayrıştırıldığında reddedilir. Arka uç reddinin nedeni kapalı <code>Reason</code> türüdür, dolayısıyla yanlış yazılmış bir neden derleme hatasıdır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13137">#13137</a>)</p>
+<ul>
+<li>CI: bilgisayar kullanımıyla yapılan bir tezgah regresyon işi, masaüstü tezgahını bir tabanla karşılaştırır ve %30'un üzerinde bir p50 regresyonunda başarısız olur; çekme istekleriyle değil, her gece en yeni sürüm etiketiyle ve manuel gönderimle çalışır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12876">#12876</a>)
+<strong>Uzak oturumun sorduğu bir soru veya onay artık yalnızca istemi gönderene değil, üzerindeki her <code>omo remote attach</code>'ye ulaşıyor.</strong> Terminal kullanıcı arayüzü, isteği gösterir ve yanıtınızı, sizin gönderdiğiniz istemlerde zaten yaptığı gibi, istek kimliğine göre geri gönderir ve başka bir cihaz ilk önce yanıtladığında onu reddeder. Gizli bir giriş veya bir onay onayı yalnızca istemi bunu tetikleyen terminalde gösterilir. Eklediğinizde zaten bekleyen veya aktarma bağlantısı kapalıyken başlatılan bir istek de gösterilir ve bir geçiş boşluğu sırasında giderilen bir istek, yeniden bağlanmanın ardından (#13474) reddedilir. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12750">#12750</a>)</li>
+</ul>
+<h3>Değiştirildi</h3>
+<ul>
+<li>Ulw-plan planı şablonu ve referansı, ulw-execute'un ayrıştırma adımı ve Codex baskısının ulw-loop referansı ve plan aracısı artık &quot;dalga başına hedef 5-8; 3'ten azı eksik bölme anlamına gelir&quot; demiyor. Bir dalga, birbirinden bağımsız görevlere göre boyutlandırılır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13851">#13851</a>)</li>
+<li>Mass-ulw becerisinin listeleme açıklaması artık bir grafiğin, yeniden yazılan beceri gövdesiyle eşleşecek şekilde, aşama başına bir çalıştırma olacak şekilde isteğe göre boyutlandırıldığını söylüyor; artık her aşamanın aşamalarının tek bir çalıştırmada önceden tanımlandığını söylemiyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13848">#13848</a>)</li>
+<li>ulw-loop artık AĞIR hedeflere dalga başına 5-8 görevi hedeflemesini söylemiyor veya 3'ten azını eksik bölme olarak değerlendirmiyor; Bir dalga birbirinden bağımsız görevlere göre boyutlandırılır. Kitlesel araştırma, lider düğümlere, hasat düğümleriyle aynı aktarım dosyasını ve kaynak etiketlemesini sağlar ve her iki ulw-araştırma sürümü de, dilim azaltıcıları, kitle-ulw planlama referansının yaptığı gibi koşullu hale getirir. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13847">#13847</a>)</li>
+<li>mass-ulw artık iş akışı grafiğini isteğe göre boyutlandırıyor: varsayılan olarak küçük bir grafik, yalnızca son kontrol satır içi olarak çalıştırılamayacak kadar uzun olduğunda bir doğrulama düğümü, dalgalar arasında bir inceleme düğümü yerine öğe başına zincirler ve 60 açılı bir zemin yerine konunun sahip olduğu açılardan başlayan toplu araştırma. Beceri ve planlama referansı yeniden yazıldı ve yaklaşık dörtte bir oranında kısaltıldı. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13834">#13834</a>)</li>
+<li>Dahili: masaüstü hizmetinin sahte motoru ve test donanımı artık <code>senpi-desktop-service</code>'nin <code>./testing</code> paketi dışa aktarımıdır ve <code>omo-senpi</code> ve <code>senpi-desktop-tool</code>'deki bilgisayar kullanım testleri bunları test ağacına göreceli bir yol yerine oradan içe aktarır. Kullanıcılar açısından değişen bir şey yok. (düzeltmeler <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13614">#13614</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13712">#13712</a>)</li>
+<li>Bellek senkronizasyonu: bir test artık bir senkronizasyon döngüsü çalışırken akışa gelen ve kendisi tarafından uygulanmayan uzak bir kafayı kapsıyor, dolayısıyla motorun onu almak için tam olarak bir döngü daha çalıştırması gerekiyor; orada kaybolan bir uyanma artık testi geçemez. Davranış değişikliği yok. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13656">#13656</a>, düzeltmeler <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11778">#11778</a>)</li>
+<li>Uzak oturumlar artık varsayılan olarak açıktır. <code>omo login</code> tamamladığı anda bu cihaz için onları açar ve bunu tek satırda söyler (&quot;Uzaktan kumanda bu cihaz için açık: diğer oturum açmış cihazlar ona erişebilir. Kapat: omo uzaktan devre dışı bırak&quot;) ve her omo başlangıcında cihazın kurulu kalmasını sağlar. <code>omo remote disable</code> onları kapatır ve bunu hatırlar, dolayısıyla ne daha sonraki bir <code>omo login</code> ne de bir omo başlatma onları tekrar açmaz; <code>omo remote enable</code> onları tekrar açar (#13594). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13602">#13602</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>omo, LA21 kod çözme testinde yanıt satırı olmayan veya uyumluluk testi sahibinin hâlâ hizmet verilmedi (#13491) olarak listelediği bir istek türü göndermeye başladığında, aygıt-hizmet çekirdeğinin yerel-API testleri başarısız olur. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13491">#13491</a>)</li>
+<li><code>omo remote</code>, iş parçacığı araçları ve bellek senkronizasyonu, elle düzenlenmiş bir kopya yerine, aygıt hizmetinin kendi yerel-API client'ini, omo-relay-daemon'dan bayt için satılan baytını kullanır (#1115'ten sonra ana, artı omo-relay-daemon#1130'un okuma tarafı toleransı); bir koruma testi client'i ve bağlantı fabrikalarını cihaz hizmeti katmanının (#13475) arkasında tutar. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13475">#13475</a>)</li>
+</ul>
+<h3>Sabit</h3>
+<ul>
+<li>Bir bütün olarak başarısız olan bir yayılma (bilinmeyen veya belirsiz bir hedef, geçersiz seçenekler, <code>dedup: &quot;reject&quot;</code> altında yinelenen bir hedef) ve <code>timeoutMs</code>'yi geçen bir hedef aynı türde hatayı alır ve başarısız bir <code>resultOf</code>, op kimliğini bir cihaz olarak ele almak yerine isteği adlandırır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>Gönderilen cihaz hesabı, cihaz servisi, bellek senkronizasyonu, uyandırma, iş parçacığı client ve bunshin paketleri ve omo-ai başlatıcısının oturum açma modülü (<code>omo login</code> / <code>logout</code> / <code>whoami</code>) mevcut kaynaklarından yeniden oluşturuldu, böylece piyasaya sürülen eklenti ve başlatıcı artık geliştirici ile birleştirilen kodun gecikmesine neden olmayacak. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13810">#13810</a>)</li>
+<li>Gönderilen client iş parçacığı ve SDK iş parçacığı paketleri artık #13494'ten yalnızca oturuma yönelik model değişikliğini taşıyor; bu nedenle, uzak bir oturumun modelinin değiştirilmesi artık hedef cihazın varsayılan modelini yayımlanan yapıda yeniden yazmıyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13786">#13786</a>)</li>
+<li>Bellek: Ölmüş bir sahipten kilidi kurtaran bir yarışmacı, kilit dosyası onu kaldırdığında zaten gitmiş olduğunda artık başarısız olmaz (Windows'ta görülür, burada bellek yansıma denetçileri daha sonra kabulü başarısız olur). Başka herhangi bir kaldırma hatası hala ortaya çıkıyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13745">#13745</a>, düzeltmeler <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11644">#11644</a>)</li>
+<li>Cihaz işlemleri, birleşik filo SDK (değerlendirme hücrelerinde <code>bunshin</code>) üzerinden gerçekleştirilir, artık dahili bir aktarım cümlesi yerine, iş parçacığı araçları gibi <code>{ code, message, next_action }</code> gibi bir yazım hatasıyla başarısız olur. Mesaj, işlemi ve cihazı adlandırır ve kod, çevrimdışı bir cihaz (<code>device_offline</code>), bir politika reddi (<code>scope_denied</code>) ve kayıp bir bağlantı (<code>transport_closed</code>) dışında yanlış bir argümanı (<code>invalid_arguments</code>) bildirir. Rölenin kendi işlem sonuç kodları değişmeden geçer ve cihaz işlemi çalıştırmış olabileceğinde <code>uncertain</code> taşır. &quot;Aktarım yok&quot; hatası ve başarısız bağlantı artık ne yapılacağını söylüyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13744">#13744</a>)</li>
+<li>X11'de bilgisayar kullanımı artık hedef uygulama sentetik girişi bıraktığında arka plan click, kaydırma, sürükleme, yazma veya tuş akorunu bildirmiyor (pencere sınıfı adı hiçbir araç seti olmayan GTK 3/4, Qt, LibreOffice, Chromium, Electron ve Firefox uygulamaları ve <code>allowSendEvents</code> ayarı başka hiçbir uygulamanın okuyamadığı xterm). Arka plan girişi artık yalnızca araç setinin bunu kabul ettiği bilinen uygulamalara gidiyor (xterm, Tk dışındaki Xt ve Motif uygulamaları); Bir sonraki adım olarak öğe eylemi ve ön plan teslimi teklif edilerek herhangi bir şey gönderilmeden önce diğer uygulamalar reddedilir. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13736">#13736</a>, adresler <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/9109">#9109</a>)</li>
+<li>Windows'ta, başka bir tuş kapandığında Ctrl, Alt, Shift veya Win'i tutan arka plan klavye girişi artık <code>BackgroundUnavailable</code> ile reddediliyor ve uygulama yalnızca çıplak anahtarı alırken teslim edildiği bildirilmek yerine hiçbir şey gönderilmiyor. Bu, <code>ctrl+k</code> gibi tuş akorlarını, bu tür tuşlarla sınırlı tuş ve fare tutma yerlerini ve Shift veya AltGr (örneğin <code>K</code> veya Almanca düzende <code>@</code>) ile klavye düzeni türlerindeki tek karakteri kapsar. <code>delivery: &quot;foreground&quot;</code> ile gönderin veya erişilebilirlik eylemlerini kullanın. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13734">#13734</a>, düzeltmeler <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13297">#13297</a>)</li>
+<li>Linux'ta, bilgisayar aracının <code>desktop.elementAt(x, y)</code>'si artık her noktada pencerenin başlıksız kökü <code>filler</code> yerine, GTK penceresinin Bas düğmesi gibi noktanın altındaki öğeyi döndürüyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>, düzeltmeler <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13296">#13296</a>)</li>
+<li>Gerçek isabet testi yanıtlarıyla, bir erişilebilirlik eyleminden önce bir öğenin kapsanmadığının kontrolü artık Linux'ta da çalışıyor: aynı pencerenin hedefin merkezindeki başka bir öğesi, macOS'ta olduğu gibi <code>occluded</code> ile eylemi reddediyor. Listenin görünüm alanından daha geniş bir liste satırı gibi hedefin kendi alt öğeleri, arka ucun öğeleri karşılaştırabildiği herhangi bir platformda asla onu kapsıyor olarak sayılmaz. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>)</li>
+<li>Her hafızanın başladığı varsayılan dosyalar gibi, iki cihazın zaten aynı metin olarak tuttuğu hafıza, cihazlar bir alanı senkronize etmeye başladıktan sonra artık iki kez görünmüyor. Bir alana katılan bir cihaz artık bir dosyanın kendi kopyasını paylaşılan satır satır birleştirerek hem her satırı hem de paylaştıkları satırları bir kez saklar. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13730">#13730</a>, düzeltmeler <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13725">#13725</a>)</li>
+<li>Hiçbir uzantıyı listelemeyen bir lansman spesifikasyonu artık ana bilgisayarına <code>omo host ensure</code>'nin tahmin ettiği aynı çalışma zamanı yapı kimliğini veriyor. Derlenmiş ikili dosya yine de ana bilgisayarın komut satırına kendi eklenti klasörünü ekledi, bu nedenle iki kimlik böyle bir spesifikasyon konusunda anlaşamadı. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13729">#13729</a>)</li>
+<li>Git uzaktan kumandası olmayan bir klasördeki bellek ve herhangi bir proje dışındaki bir oturuma ait bellek, artık onu yazan cihazda kalmak yerine, oturum açtığınız cihazlar arasında tek bir varsayılan hesap alanı aracılığıyla senkronize edilir. Cihaz başına kendi alanı olan bir depo, hesap alanına bir kez taşınır ve hafızasını oraya gönderir. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13726">#13726</a>, düzeltmeler <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13720">#13720</a>)</li>
+<li>Derlenmiş <code>omo</code> ikili dosyasının başlatıldığı bir ana bilgisayar artık kendisini başlatan <code>omo host ensure</code> ile aynı çalışma zamanı yapı kimliğini rapor ediyor. İkili sistem, başlatma spesifikasyonunun üstüne ana bilgisayarın komut satırına kendi eklenti klasörünü ekledi, bu nedenle hiçbir spesifikasyon olmadan veya spesifikasyonun bir kopyasıyla, ana bilgisayar ve CLI aynı fikirde değildi: masaüstü uygulaması kendi motorunun bir yapı uyumsuzluğu olduğuna karar verdi ve her devir teslimin yedek ana bilgisayarından çıkıldı. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13700">#13700</a>)</li>
+<li>Om-yerel trust test paketleri, test çalıştırıcısının <code>TMPDIR</code>'si grup olarak yazılabilir olduğunda artık başarısız olmuyor: her paket artık trust aşamasının kabul ettiği (#13697) özel bir geçici dizinle çalışıyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13698">#13698</a>)</li>
+<li><code>omo remote open --model</code> artık modeli, dayanıklı kimliği geçiş listeleme anahtarından farklı olsa bile yeni oluşturduğu oturuma göre ayarlıyor. Gönderme, modelleme, kesme, kapatma ve ekleme, hem <code>open --json</code> hem de <code>&lt;device&gt;/&lt;session&gt;</code> tarafından döndürülen dayanıklı kimliği kabul eder; dayanıklı kimlik belgelenmiş kanonik kimliktir. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13666">#13666</a>)</li>
+<li><code>omo remote</code> artık oturum açma işleminizi okuyamadığı zaman kimlik bilgisi deposunun kendi mesajını yazdırıyor; örneğin, yalnızca genel bildirim yerine geçersiz bir depolanan oturum açma işlemine ilişkin <code>omo account forget</code> ipucu veya işletim sistemi kimlik bilgisi deposunun kilitli veya erişilemez olduğuna dair not gibi. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13644">#13644</a>, düzeltmeler <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13638">#13638</a>)</li>
+<li><code>omo remote wake --help</code> artık anahtarın gerçek varsayılan değerini veriyor: siz kapatmadığınız sürece uyanma açıktır. Cihaz hizmetiyle hiçbir zaman eşleşmeyen &quot;Açılmadıkça kapalı&quot; yazıyordu. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13637">#13637</a>)</li>
+<li>Bir oturum ana bilgisayarının başlatılması, amirinin veya ana bilgisayar çocuğunun trust motorunu yeniden çalıştırması gerektiğinde artık zaman aşımına uğramaz: yeniden çalıştırma, başlatıcının okuduğu başlangıç kanalını kaybetmek ve sağlıklı bir ana bilgisayar için <code>supervisor_bootstrap</code> / <code>host_bootstrap</code> zaman aşımlarını bildirmek yerine (#13622) korur. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13632">#13632</a>)</li>
+<li>İş parçacığı ağ geçidi: omo arka plan programı, senpi uç nokta kaydını göreceli veya normalleştirilmemiş bir yol olarak bildirdiğinde bile başlangıçta bu cihazın aracı dizinini kaydeder. Hiçbir şey kaydetmemek yerine (#13604) tek bir uyarıyla başlatıcının aracı dizinine geri döner. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13609">#13609</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Bellek, örneğin izlenen bir <code>SKILL.md</code> değiştiğinde (#13098) bir uzatma çalışırken yeniden yüklendikten sonra çalışmaya devam eder. Yeniden yüklenen uzantı artık belleği <code>session worker data &quot;omo.memory-sync.v1&quot; is already provided</code>'ye kaydetmede başarısız olmuyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13101">#13101</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>omob dev yine bir senpi motoru paketi oluşturur: yapı, kaynak yapımı motoru yalnızca kökte bağlarken omo-native, omo-senpi, senpi-task ve omo-opencode kayıt defteri kopyasını tutar, böylece trust aktarımı kaybedildi ve her koordineli oturum ana bilgisayarı başlangıcı <code>supervisor_bootstrap</code>'de (#13620) zaman aşımına uğradı. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13621">#13621</a>)</li>
+<li><code>thread_set_model</code>, <code>omo remote model</code> ve <code>omo remote open --model</code>, oturumun yanı sıra hedef cihazın varsayılan modelini de değiştirdi. Motor kaydı artık <code>scope: &quot;session&quot;</code> taşıyor, dolayısıyla yalnızca adreslenen oturum modelleri değiştiriyor. <code>thread_set_reasoning</code> de artık cihazın model için hatırladığı seviyeyi yeniden yazmıyor; yalnızca o oturumun düzeyini değiştirir. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13494">#13494</a>)</li>
+<li>Bekleyen bir <code>omo remote send</code>, aynı oturumdaki daha önceki bir çalıştırmanın kesintiye uğraması nedeniyle artık dönüşünün kesintiye uğradığını bildirmiyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Bekleyen bir <code>omo remote send</code>, yanıt hem akış halindeyken hem de transkripsiyonda zaten depolandığında artık dönüşün cevabını iki kez yazdırmıyor: akış bu dönüşün metnini yazdırdıktan sonra okunan transkript yazdırılmıyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Bekleyen bir <code>omo remote send</code>, gönderme yanıtlanmadan hemen önce daha önceki çalıştırma tamamlandığında artık daha önceki aynı mesajın yanıtını kendisininki gibi yazdırmıyor: yalnızca bu gönderimin kendi istemini takip eden bir bitiş, beklemeyi sonlandırır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Bekleyen bir <code>omo remote send</code>, daha önceki mesaj client mesaj kimliği taşımadığında (<code>--wait</code> olmadan bir gönderme, TUI'de yazılan metin) artık daha önceki aynı mesajın cevabını yazdırmıyor ve kesintiye uğrayan dönüşünü daha sonraki bir mesaj takip eden bir gönderim, sonraki dönüşün metninden sonra hala kısmi cevabını yazdırıyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Hiçbir client mesaj kimliğini saklamayan bir motora gönderilen bekleyen bir <code>omo remote send</code>, oturum kapanana kadar beklemek yerine, gönderme yanıtlanmadan önce biten bir dönüşü yazdırır ve çıkış yapar; kısmi yanıtı yalnızca kısmen aktarılan kesintiye uğramış bir dönüş, geri kalanını yazdırır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Daha önce aynı mesajı TUI'ye yazılan veya <code>--wait</code> olmadan gönderilen bir oturumda ilk bekleyen <code>omo remote send</code>, motor client mesaj kimliğini saklamadığında artık önceki mesajın cevabını yazdırmıyor: göndermeden önce oturumda zaten bulunan bir mesaj hiçbir zaman gönderimin kendisininki olarak alınmaz (gönderimin başlatılması ile istem inişi arasında saklanan özdeş bir mesaj hala ayırt edilemez, oh-my-openagent#13580). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>OmO hesapları kapalıyken <code>omo logout --help</code> ve <code>omo whoami --help</code>, oturum açmayı reddetmek yerine <code>omo login --help</code>'nin yaptığı gibi kendi yardımlarını yazdırır ve 0'dan çıkar; başka herhangi bir argüman hala reddedilmektedir. (#13466, #13461 düzeltmeleri) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13466">#13466</a>)</li>
+<li>Bağımsız omo ikili dosyasında, öldürme korumasının kontrolü (<code>omo __kill-guard check ...</code>, bir <code>kill</code>, <code>pkill</code> veya <code>killall</code>'den önce koruma tarafından çalıştırılır) artık bir sohbet istemi olarak okunmak yerine motorun yargıcına ulaşır, böylece koruma, npm kurulumunda olduğu gibi sinyale izin verir veya reddeder. (#13460, düzeltmeler #13449) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13460">#13460</a>)</li>
+<li><code>thread_list</code> ve <code>omo thread list</code> artık yalnızca <code>all_scope</code>'de değil, her çağrıda hesabın tüm cihazlarındaki konuları listeliyor. Başka bir cihazda sona eren bir iş parçacığı, canlı yerine devam ettirilebilir olarak görünüyor. Sonuç, hesabın cihazlarını içerir: ad, platform, tür, çevrimiçi durum, son görülme, ileti dizisi sayısı ve bu listenin onlara ulaşıp ulaşmadığı; böylece yanıt vermeyen cihazın sessizce kaybolması yerine adı verilir. <code>omo thread list --json</code> artık tüm sonucu, çıplak bir iş parçacığı dizisi yerine tek bir nesne (<code>threads</code>, <code>devices</code>, <code>remote_unavailable</code>) olarak yazdırıyor ve düz liste, her bir aygıtın iş parçacığının aygıtını adlandırıyor ve aygıt başına bir satır yazdırıyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13394">#13394</a>, düzeltmeler <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13392">#13392</a>)</li>
+<li>Bilgisayar v3 kullanımı (sahte arka uç): <code>inject()</code> artık kodu ve nedeni hata tablosunda satır bulunmayan komut dosyasıyla yazılmış bir hatayı reddediyor; daha sonra başarısız olmak yerine senaryo yükleyicinin uyguladığı aynı kontrol. Kapsamı bir tam pikselin (boş bir boyut veya bölge veya 1 pikselden daha küçük ölçeklenen herhangi bir uzunluk) altında olan veya ölçeği sıfır veya negatif olan ya da boyutu veya bölgesi negatif olan bir yakalama, artık 0x0 kare veya negatif boyut çarpı negatif ölçek için pozitif bir kare döndürmek yerine ayırmadan önce <code>CaptureFailed</code>'yi reddediyor. Sahte kaynak koruması artık modülün gruplandırılmış <code>use std::{...}</code> içe aktarımı (tek satırda veya satırlara bölünmüş) ve ona giden herhangi bir yol da dahil olmak üzere ortam okumalarını da yasaklıyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13133">#13133</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>cu-eval canlı çalıştırmaları artık her çıkış yolundaki her görevi geri yükleyip yıkıyor, karalama dosyalarını silmeden önce uygulamaları kapatıyor ve satırın <code>restoreErrors</code>'sinde başarısız olan tüm geri yükleme adımlarını listeliyor. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+</ul>
+<h3>Eklendi</h3>
+<ul>
+<li>#13744'te yeniden satılan aktarma aktarımı aynı zamanda yeni bir genel yüzey de getirdi: <code>createRelayTransport</code>, <code>retryUnreachableMs</code>'yi alır (açıklaması başarısız olan bir cihazın tekrar sorulmadan önce desteklenmeyen olarak listelendiği süre, varsayılan 30 saniye) ve geri döndürdüğü aktarım, röle üzerinde <code>pushTree</code> / <code>pullTree</code> arşivlerini taşıyan <code>uploadArtifact(bytes)</code> ve <code>fetchArtifact</code>'ye sahiptir. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>Bu cihazda veya başka bir cihazınızda tek adımda modeli, düşünme seviyesi, onay modu ve ilk mesajıyla yeni bir konu başlatılabilir: <code>thread_create</code>, <code>model</code>, <code>reasoning</code>, <code>permission_preset</code>, <code>prompt</code> ve <code>delivery</code>'yi alır ve <code>omo remote open</code>, <code>--model</code>, <code>--thinking</code>, <code>--worktree</code>'yi alır (ile <code>--branch</code> ve <code>--base</code>) ve <code>--prompt</code>. Cihazın çalıştıramadığı bir model artık oluşturmayı reddediyor ve varsayılan modelde bir oturum açmak yerine hiçbir oturumu geride bırakmıyor; Bir aracı, oluşturduğu iş parçacığı için kendi onay modunu koruyabilir veya daraltabilir, asla genişletemez. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li><code>omo remote open</code> oturum kimliği baskıları artık diğer tüm <code>omo remote</code> fiilleriyle hemen çalışıyor. <code>send</code>, <code>model</code>, <code>interrupt</code>, <code>close</code> ve <code>attach</code>, dayanıklı <code>thread_id</code>'yi tek başına (cihazı hesap listesinde bulunur) veya <code>&lt;device&gt;/&lt;session&gt;</code> olarak kabul eder ve bir dakika önce açılan bir oturuma artık &quot;oturum yok&quot; yanıtı verilmez. İlk mesajla oluşturulan bir iş parçacığı, bu mesajı, cihazı yeni oturumu listelemeden önce bile alır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>Bir temsilci, hesabınızın başka bir cihazındaki bir oturum tarafından uyandırılabilir: <code>monitor({ type: &quot;rpc&quot;, target: &quot;&lt;device&gt;/&lt;session&gt;&quot; })</code>, durum değişikliklerini ve dönüş bitişlerini gerçekleştiği anda bildirir ve bir röle kesintisi, cihaz hizmetinin yeniden başlatılması veya motorun yeniden başlatılmasından sonra, bu arada ne değiştiğini bir kez bildirir. <code>&lt;session&gt;</code>, <code>thread_list</code>'nin gösterdiği iş parçacığı kimliği, bir takma ad veya oturumun anahtarı olabilir; <code>&lt;device&gt;/*</code> bu cihazdaki her oturumu takip eder. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12719">#12719</a>)</li>
+<li><code>thread_read</code>, <code>wait_ms</code>'yi alır: başka bir cihazdaki bir iş parçacığı için, önce iş parçacığının dönüş sonunu görene kadar (anlık bir boşta değil) o sınıra kadar bekler, ardından beklemenin nasıl sona erdiğini gösteren transkripti döndürür (<code>turn_id</code> ile <code>settled</code>, sonu gördü, <code>timeout</code>, <code>cancelled</code> veya <code>ended</code>). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13417">#13417</a>)</li>
+<li>TUI içinde <code>/remote</code>: Bu hesabın cihazlarını ve oturumlarını listeleyin, başka bir cihazda bir oturum açın, ona bir mesaj gönderin ve yanıtı görün, kesintiye uğratın veya kapatın, modelini değiştirin ve OmO'dan ayrılmadan uzaktan kumandayı açın veya kapatın. Çıplak bir <code>/remote</code>, sizi bir cihazdan bir oturuma ve onunla ne yapacağınıza kadar yönlendirir. <code>/remote attach</code>, yeni bir terminalde çalıştırılacak komutu adlandırır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13741">#13741</a>)</li>
+<li>Bellek senkronizasyonu artık kurtarma cümlesi anahtarlarını ayrıştırabilir, türetebilir ve düzeltebilir: 32 rastgele baytlık 24 kelimelik BIP39 İngilizce kodlaması, hesaba bağlı HKDF-SHA-256 ile türetilmiş anahtarlar ve sabit test vektörleri. Henüz hiçbir şey bir ifade anahtarı oluşturmuyor; Bir kurtarma ifadesi ile senkronizasyonun açılması daha sonraki bir değişiklikle sonuçlanır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13330">#13330</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Bellek senkronizasyonu ilk cihazda bir kurtarma cümlesi oluşturabilir: senkronizasyonu açmak bir yöntem gerektirir (şifre veya kurtarma cümlesi), gösterilen bir cümle kaydedilmediğinde çökmelerden kurtulan bir geçersiz bildirim gösterir ve bir senkronizasyon özelliği başlığı gönderir. Bir ifade oluşturmak, servis tarafı hazır olana kadar client bayrağının ve servis katı kontrolünün arkasında kalır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13335">#13335</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Bellek senkronizasyonu, bir kurtarma cümlesiyle kurtarılabilir ve bir üye cihazdaki cümle anahtarlarını kaydedebilir, döndürebilir veya kaldırabilir; bir cümle oluşturmak client bayrağının ve servis katı kontrolünün arkasında kalır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13336">#13336</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>macOS canlı QA: Chrome'un iki pencereli yazma senaryosu, arka planda yazmanın ikinci pencereye gelip gelmediğini kontrol eder ve ilkine dokunulmadan ve anahtar olarak bırakılır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>macOS canlı QA: yoğun pencere gözlem senaryosu, 5.000'den fazla erişilebilirlik düğümüne sahip bir sayfanın son tarihte kısmi bir anlık görüntü döndürüp döndürmediğini, bir kesime detaya indiğini ve varsayılan iskeleti belirteç bütçesi dahilinde tuttuğunu kontrol eder. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Canlı macOS QA sürücüsünün <code>--list</code> bayrağı, herhangi bir ana makinedeki her senaryo adını yazdırır. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Canlı macOS QA sürücüsünün <code>--dense-rows &lt;n&gt;</code> bayrağı, yoğun pencere sayfasının kaç satır oluşturacağını belirler (varsayılan 2.000). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Masaüstü motoru: istek boyutu sınırı, çerçeve sınırı ve boşta boşaltma, uzun oturumları sınırlı tutar (P12b). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12807">#12807</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Bilgisayar kullanımı v3: spike SP-B, on bunshin barındırma açığını kapalı, bir plan satırıyla açık veya yükleyici değişikliği gerektiren olarak sınıflandıran bir araştırma defteri gönderir ve ölçemediği her koşulda hangi ana bilgisayarın borçlu olduğunu kaydeder. Motor kodu değişikliği yok ve kullanıcının görebileceği hiçbir değişiklik yok. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13156">#13156</a>)</li>
+<li>Bilgisayar v3 kullanımı: macOS için SP-T spike probu <code>crates/omo-computer-backend-macos/probes/</code> kapsamına girer. Bu, kabuk yardımcıları ve bir defter içeren bir Bun araştırmasıdır ve TCC'nin bilgisayar kullanımı başlatıcısı için hangi süreci ücretlendirdiğini, hangi <code>client_type</code> bağışının kaydedildiğini, bir bağışın nesil takasından ve yeniden inşadan sağ çıkıp çıkmadığını ve başlatıcının hangi başlatma oturumuna girdiğini sorar. Her defter satırı hala ölçülmemiştir ve QA hesabı olan bir macOS 26 ana bilgisayarını ve oturumunda bir kişiyi beklemektedir. Motor kodu yok ve kullanıcının görebileceği hiçbir değişiklik yok. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13143">#13143</a>)</li>
+<li>Bilgisayar v3 kullanımı: komut dosyası oluşturulabilir sahte arka uç <code>omo-computer-backend-fake</code>'ye ulaşır. Bilinmeyen bir anahtar, nesne olmayan bir kök, sarkan bir pencere ve tabloda bulunmayan bir hata kodu çifti için yazılan, JSON işaretçisi reddi içeren bir senaryo formatı sağlar; işletim sistemi düzeyindeki her yan etkiyi tek satır olarak yazan bir kayıt havuzu; yalnızca <code>OMO_COMPUTER_FAKE_CLOCK</code> tarafından çalıştırılan sahte bir saat; göstergelerin, gözlemci olaylarının ve kullanıcı girdilerinin yüklenmesine ilişkin zaman çizelgeleri; retleri <code>COMPUTER_*</code> tablosu aracılığıyla çözülen bir hata FIFO'su; ve <code>macos</code>, <code>x11</code>, <code>wayland</code> ve <code>win32</code> kişileri. Her senaryo alanında bir fikstür ve bir null kontrolü bulunur. Henüz kullanıcıların görebileceği hiçbir değişiklik yok; mevcut masaüstü motoruna dokunulmaz. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>Bilgisayar kullanımı v2 (P13b) için bir gecikme tezgahı ve 7 görev ipucu değerlendirmesi. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+<li>7fcf9db82c ci(yayınlama): geçit yeniden kullanımı, hazırlanan sürüm başlığı (#13886) için bakımcı CI bazlı bir makbuzu kabul eder</li>
+<li>402ffaaa31 Code-yeongyu/fix/12643-secret-service-none-bus'tan 13800 numaralı çekme isteğini birleştirme</li>
+<li>aca6ed8280 Code-yeongyu/docs/13842-mass-ulw-listing-description'dan #13848 numaralı çekme isteğini birleştir</li>
+<li>10a7e3692e Code-yeongyu/rt-u4/s3-on-dev'den #13832 numaralı çekme isteğini birleştir</li>
+<li>8b7fc88cd8 Code-yeongyu/fix/13406-review-lows'tan 13813 numaralı çekme isteğini birleştirme</li>
+<li>7b81414589 Code-yeongyu/fix/13484-parity-pair-test-code-only'den #13826 numaralı çekme isteğini birleştirme</li>
+<li>7bc6f43333 Code-yeongyu/fix/memory-sync-adopt-history-less-13725'ten #13730 numaralı çekme isteğini birleştir</li>
+<li>96ecdd62ae Code-yeongyu/rt-u4/13771-lows'tan birleştirme çekme isteği #13791</li>
+<li>9ed7fbc7a8 testi(remote): S3, geliştiricinin U5 için iki yeni iş parçacığı yüzeyini (attach-pool.ts, Remote-watch.ts) listeler.</li>
+<li>ab6d027725 Uzaktan izleme şubesi 'Origin/dev'i rt-u4/s3-on-dev ile birleştir</li>
+<li>7e0c6da7a0 Code-yeongyu/feat/remote-session-wait'ten #13743 numaralı birleştirme çekme isteği</li>
+<li>b24d16770b testi(uzak): S3, TUI'nin /remote'unu (bileşenler/uzak/tui) bir yüzey olarak tutar; yüzey dosyaları arasındaki içe aktarmalar katman değildir; kural kapsamını belirtir (#13832 inceleme M1, L1, L2)</li>
+<li>7e14985d44 'dev' dalını fix/13484-parity-pair-test-code-only ile birleştir</li>
+<li>085b855736 Code-yeongyu/ci/pr-bots-review-lows'tan 13852 numaralı çekme isteğini birleştirme</li>
+<li>db18c69ac3 Code-yeongyu/fix/13801-review-lows'tan #13843 numaralı çekme isteğini birleştirme</li>
+<li>b0825e9929 test(eq): mass-ulw listeleme cümlesini darwin-arm64 EQ.omo altınlarına taşıyın</li>
+<li>fa6c467e67 test(eq): darwin-arm64 EQ.omo altınlarını dev 9af8d30ba8'de fiziksel bir geçici dizinle yeniden kaydedin</li>
+<li>871a80863d Code-yeongyu/feat/cu-v3-row14-fake-backend'den #13120 numaralı çekme isteğini birleştir</li>
+<li>5a7c887ab3 Code-yeongyu/ci/platform-red-writer-no-drop'tan 13833 numaralı çekme isteğini birleştirme</li>
+<li>97c5194a96 testi(eq): darwin-arm64 EQ.omo altınlarını birleştirilmiş Computer.md beceri özetine taşıyın</li>
+<li>d6a7e0deb7 testi(eq): mass-ulw listeleme açıklaması için linux-x64 EQ.omo altınlarını kaydedin</li>
+<li>b69f5a2bd3 Uzaktan izleme şubesi 'Origin/dev'i docs/13842-mass-ulw-listing-description ile birleştirin</li>
+<li>18e650b3f8 Uzaktan izleme şubesi 'Origin/dev'i ci/platform-red-writer-no-drop ile birleştirin</li>
+<li>90a79b7694 chore(fmt): dört created-assets.ts çıkışını bun fmt'nin dışında tutun (fmt:dev b9be6e581e'deki kırmızıyı işaretleyin)</li>
+<li>9af8d30ba8 Code-yeongyu/docs/13846-wave-size-floors'tan #13851 numaralı çekme isteğini birleştirme</li>
+<li>d1f028ea87 ci(pr-bots): #13841 ve #13845 (#13840) arasındaki inceleme DÜŞÜKlerini katlayın</li>
+<li>1cf026a09a testi(device-service-core): geliştirici birleştirme yoluyla bu PR'nin gönderme modellerini koruyun (birleştirme geliştiricinin eski sent-request-types.ts'sini aldı)</li>
+<li>0160ca651a testi(eq): mass-ulw listeleme açıklaması için darwin-arm64 EQ.omo altınlarını kaydedin</li>
+<li>b747ebbc32 Uzaktan izleme şubesi 'Origin/dev'i local/13791-dev ile birleştirin</li>
+<li>e96f0c2465 Code-yeongyu/ci/fold-pr-bots'tan #13845 numaralı çekme isteğini birleştir</li>
+<li>577f3a478c Code-yeongyu/ci/bot-runs-per-pr-concurrency'den #13841 çekme isteğini birleştirme</li>
+<li>0533b3786a Code-yeongyu/rt-u4/13491-lows'tan birleştirme çekme isteği #13771</li>
+<li>b775c1e985 test(eq): darwin-arm64 EQ.omo altınlarını dev 0543add10f'de yeniden kaydedin</li>
+<li>8b7d29c926 docs(mass-ulw): çalışmadaki düğümün indeksine göre hasat dosyalarının sayısı</li>
+<li>214e0d3764 Uzaktan izleme şubesi 'origin/dev'i docs/13846-wave-size-floors ile birleştirin</li>
+<li>5622d72c30 Code-yeongyu/docs/13834-review-lows'tan 13847 numaralı birleştirme çekme isteği</li>
+<li>46bcd4eeba docs(değişiklikler): changelog parçasını #13851'den sonra adlandırın</li>
+<li>b8208c1e26 docs(değişiklikler): #13850 için changelog parçasını ekleyin</li>
+<li>5901f88a71 Origin/dev'i fix/13801-review-lows ile birleştir</li>
+<li>88f0eac9f0 Origin/dev'i (b9be6e581e, 5.1.73 #13627) feat/remote-session-wait ile birleştir</li>
+<li>b82f67d480 docs(beceriler): ulw-plan, ulw-execute ve Codex ulw-loop'taki çalışmaya yönelik boyut planı dalgaları</li>
+<li>a9b332f3ba chore(memory-sync): bu PR'nin kendi deltası için omo-memory-sync paketini yeniden oluşturun</li>
+<li>6430114195 test(aygıt-hizmet-çekirdek): gönderilen istek taraması, taranmamış listeyi sıralar, böylece sonuç, okuma dizini sırasına bağlı değildir</li>
+<li>22fa153e18 Origin/dev'i fix/memory-sync-adopt-history-less-13725 ile birleştir</li>
+<li>885c2769a2 Uzaktan izleme şubesi 'Origin/dev'i fix/13406-review-lows ile birleştirin</li>
+<li>b9be6e581e Code-yeongyu/chore/omo-5173-train'den #13627 numaralı çekme isteğini birleştir</li>
+<li>24cb52cd2d docs(değişiklikler): #13848 için changelog parçasını ekleyin</li>
+<li>9decf4ffaa docs(mass-ulw): beceri listesi açıklamasını istek boyutlu grafiklerle eşleştirin</li>
+<li>30283b84ec docs(değişiklikler): #13847 için changelog parçasını ekleyin</li>
+<li>160f150826 dokümanlar(beceriler): #13834 inceleme bulgularını mass-ulw, ulw-loop, ulw-research ve ön uç olarak katlayın</li>
+<li>bf84999324 Dev 0543add10f'yi (5775869b93, #13801 G1 uzaktan içe aktarma koruması düzeltmesini içerir) 14. satırda birleştirin (yalnızca birleştirme)</li>
+<li>0543add10f Code-yeongyu/docs/mass-ulw-request-size-graphs'tan çekme isteği #13834'ü birleştir</li>
+<li>afb4c34121 revert(remote): bu takipteki Remote-session-verbs.ts yorum düzenlemesini bırakın (#13843 inceleme M1)</li>
+<li>ea718d2acc Çalışma zamanı-bağımlılık-çözünürlük.test.ts biçimi düzeltmesini geri alın; #13843 sahibi</li>
+<li>def196b1ed chore(bellek senkronizasyonu): 7b073ca6'daki DÜŞÜK'leri gözden geçirin</li>
+<li>23b700c65f Uzaktan izleme şubesi 'Origin/dev'i w135/omo-5173-train ile birleştirin</li>
+<li>d579ab1835 chore(release): 5.1.73 için dev d9ccd6420d'de paketleri yeniden oluşturun</li>
+<li>bddac67a2f Uzaktan izleme şubesi 'Origin/dev'i local/13771-dev ile birleştirin</li>
+<li>fd4b11be6a Dev d9ccd6420d'yi (dalga 2: #13810, geliştirmeyi temiz bir şekilde oluşturur) 14. satırda birleştirir (yalnızca birleştirme)</li>
+<li>e6249a4990 'dev' dalını fix/13484-parity-pair-test-code-only ile birleştir</li>
+<li>ad6d439ef7 Uzaktan izleme şubesi 'Origin/dev'i local/13832-dev ile birleştirin</li>
+<li>8d31716821 Uzaktan izleme şubesi 'Origin/dev'i feat/remote-session-wait ile birleştir</li>
+<li>b321aa9e5c Origin/dev'i (d9ccd6420d, wave 2 #13810) feat/remote-session-wait ile birleştir</li>
+<li>2bd6f4bddc görevi (uzaktan): #13801 ve #13761'in DÜŞÜK değerlerini gözden geçirin (yinelenen ekleme testi, yorum, ölü const)</li>
+<li>b8a3e630b3 Code-yeongyu/fix/13761-remote-cli-dial'dan #13801 çekme isteğini birleştirme</li>
+<li>63c6babbf8 Uzaktan izleme şubesi 'Origin/dev'i fix/13406-review-lows ile birleştirin</li>
+<li>1a7c81ecaf Origin/dev'i chore/omo-5173-train ile birleştir</li>
+<li>d9ccd6420d Code-yeongyu/chore/regen-bundles-wave2'den #13810 numaralı çekme isteğini birleştir</li>
+<li>2ecce78060 docs(mass-ulw): hangilerinin mevcut olduğunu belirtmeden başlangıç uyarılarını açıklayın</li>
+<li>cf0deedbf1 docs(değişiklikler): #13834 parçasını kendi çekme isteğine yönlendirin</li>
+<li>92d48de825 Uzaktan izleme şubesi 'Origin/dev'i docs/mass-ulw-request-size-graphs ile birleştirin</li>
+<li>e0fe89ec61 docs(değişiklikler): changelog parçasını #13834'ten sonra adlandırın</li>
+<li>7d4d078c43 chore(bundle): omo.js bütçesini yeniden birleştirilen tren üstü yenilemesinden ayarlayın (1.497.747 B + 4 KiB)</li>
+<li>ea791d561f ci(platform-red-tracker): hiçbir eşzamanlılık grubu kırmızı çalıştırmanın ayrıntılarını bırakamaz (#13802)</li>
+<li>70bb6cbbe4 angarya(sürüm): 5.1.73 için dev 050c1879cb'de paketleri yeniden oluşturun</li>
+<li>d84da7a654 docs(değişiklikler): #13833 için changelog parçasını ekleyin</li>
+<li>7b073ca6ce düzeltmesi (bellek senkronizasyonu): anahtarı birleştiğinde hiç gönderilmemiş bir ilk partiyi bırakın</li>
+<li>2a3b6ca797 dokümanlar(beceriler): ulw-execute, ulw-loop ve ulw-research'ü istek boyutlu kütle-ulw grafikleriyle hizalayın</li>
+<li>6cbf0c6066 docs(mass-ulw): iş akışı grafiğini isteğe göre boyutlandırın ve doğrulamayı bir düğüm değil kontrol yapın</li>
+<li>d5cb453479 Code-yeongyu/ci/pr-linux-only-13802'den #13811 çekme isteğini birleştirme</li>
+<li>038c469558 Origin/dev'i chore/omo-5173-train ile birleştir</li>
+<li>c731edd619 test(uzak): S3 satırları ve S2 geliştiricideki gibi: iş parçacığı düzeni henüz taşınmadı, bu nedenle S2 satırlarını korur ve S3 geliştiricinin 15 yüzeyini listeler (U5/U6 bunları kaldırır)</li>
+<li>7862411a3a Code-yeongyu/fix/localpath-test-isolation'dan 13809 numaralı birleştirme çekme isteği</li>
+<li>89df41d1bf düzeltmesi(rpc): parite çifti testlerini taranan metinde değil, ayrıştırılmış TypeScript AST üzerinde eşleştirin (#13826 inceleme L1-L3)</li>
+<li>36667ee2d3 test(uzak): G1 kuralı S3, #13414'ün içe aktarma sınırı: yüzeyler uzak katmana yalnızca bileşenler/uzak/index.ts aracılığıyla ulaşır</li>
+<li>f8a6b6cef8 '4ebb1a250a44dd3a5b05617ea7f7d3d3177f3447^2' taahhüdünü rt-u4/13771-reworded ile birleştir</li>
+<li>050c1879cb Code-yeongyu/test/device-service-core-13475-lows'tan #13491 numaralı birleştirme çekme isteği</li>
+<li>5775869b93 testi(uzaktan): pin takma testi, uç noktasının kaldırılmasını bekler ve kanıtladığı şeyi adlandırır (#13801 inceleme M1, L1)</li>
+<li>c747b846e2 Code-yeongyu/cu-v2/task-38-on-e'den #12876 numaralı birleştirme çekme isteği</li>
+<li>e202a3fcd5 Code-yeongyu/fix/is6-x11-hit-test'ten #13732 numaralı çekme isteğini birleştirme</li>
+<li>c208512c15 düzeltmesi (serbest bırakma): yalnızca ölü yükseltici durum filtresini ve kopya #13482 release note'leri bırakın (L1, L2'yi inceleyin)</li>
+<li>e47b5d59c2 Origin/dev'i (2bc17a2830) feat/remote-session-wait ile birleştir</li>
+<li>0978963546 Uzaktan izleme şubesi 'Origin/dev'i chore/regen-bundles-wave2 ile birleştir</li>
+<li>94f3dcf04e fix(rpc): bir çift testi yalnızca kayıt türünün kodda göründüğü yerde sayılır; bir yorumun, dizenin içinde veya $type'ta asla (#13484 inceleme L1)</li>
+<li>216a9bf331 testi(uzaktan içe aktarma koruması): el tarayıcı yerleştirme fikstürünün içe aktarımını () kardeş fikstürü gibi dondurun</li>
+<li>e60b3a798d testi(device-service-core): knip dışa aktarma, gönderilen-istek-tipleri.ts'yi işaretlenmemiş olarak listelemek yerine açık bir giriş olarak kontrol eder (#13491 inceleme M1)</li>
+<li>2a028f70e8 Origin/dev'i fix/13761-remote-cli-dial ile birleştir</li>
+<li>6e1a29f13a Uzaktan izleme şubesi 'Origin/dev'i fix/13406-review-lows ile birleştir</li>
+<li>70e4e490c1 Code-yeongyu/docs/13478-rpc-relay-parity'den birleştirme çekme isteği #13484</li>
+<li>1c122fcf99 Code-yeongyu/fix/is6-win-bg-chord-truth'tan #13734 numaralı çekme isteğini birleştirme</li>
+<li>2bc17a2830 Code-yeongyu/fix/omob-provision-race'den #13807 numaralı birleştirme çekme isteği</li>
+<li>c3b41dff60 Code-yeongyu/rt/create-options-model-prompt'tan #13748 numaralı çekme isteğini birleştir</li>
+<li>ec3f9beec8 docs(değişiklikler): #13810'un parçasındaki başlatıcı oturum açma modülünü ve bunshin paketini adlandırın (DÜŞÜK inceleme)</li>
+<li>6577e6e84b Code-yeongyu/fix/11644-stale-owner-enoent'ten 13745 numaralı birleştirme çekme isteği</li>
+<li>b1a9f01449 görevi (paketler): dev 17c48ba996'yı birleştirdikten sonra bunshin-ts sdk'yi yeniden oluşturun</li>
+<li>8d4fba2892 Uzaktan izleme şubesi 'Origin/dev'i chore/regen-bundles-wave2 ile birleştirin</li>
+<li>17c48ba996 Code-yeongyu/fix/is6-x11-bg-input-truth'tan 13736 numaralı çekme isteğini birleştirme</li>
+<li>bbbc6edb9c Code-yeongyu/fix/thread-list-qa-message-on-dev'den #13806 numaralı çekme isteğini birleştir</li>
+<li>7972966fed düzeltmesi (bellek senkronizasyonu): birleştirilen dosyanın benimsenmesi aynı döngüde sona eriyor</li>
+<li>7c87052797 görevi (yayın): 5.1.73 için geliştirici e478744796'daki paketleri yeniden oluşturun</li>
+<li>535173a7ae Uzaktan izleme şubesi 'Origin/dev'i fix/13406-review-lows ile birleştir</li>
+<li>08419497ee düzeltme(guard): G1, Remote-cli.ts'nin createDeviceServiceSessions'ını listeler; cu-eval, masaüstü SDK'yi gerçek bir yolla içe aktarır</li>
+<li>46706254d7 Code-yeongyu/fix/13406-typed-device-errors'tan 13744 numaralı çekme isteğini birleştirme</li>
+<li>c4d13054bf testi(aygıt-hizmet-çekirdek): giriş-dışa aktarım denetimi, gerçek olmayan bir yoldan içe aktarılır, böylece knip, paket girişini dışa aktarma denetimini sürdürür</li>
+<li>6f6e94f847 chore(knip): REMOTE_COMMAND_USAGE dosya-yereldir (dev #13412 onu dışa aktarılmış ve kullanılmamış halde bırakmıştır; knip:dev 2e5a0215'te de kırmızıyı işaretleyin)</li>
+<li>11d84d87d5 dokümanları(değişiklikler): dev regen wave 2'nin parçası (#13810)</li>
+<li>8888fcf3c6 angarya(paketler): dev 2e5a0215a7'de oluşturulan her dosyayı yeniden oluşturun (yenileme dalgası 2)</li>
+<li>9a637cba7f Origin/dev'i rt/create-options-model-prompt (ikinci) ile birleştir</li>
+<li>1b7b429c0f angarya(yayın): geliştiricinin changelog parçalarını 5.1.73 treninde tut</li>
+<li>2e02d2c4dc Origin/dev'i (e478744796) chore/omo-5173-train ile birleştir</li>
+<li>291e0c3e26 Origin/dev'i feat/remote-session-wait ile birleştir</li>
+<li>2e5a0215a7 Code-yeongyu/feat/13412-remote-tui'den #13741 numaralı birleştirme çekme isteği</li>
+<li>bd2f7250bb 'dev' dalını docs/13478-rpc-relay-parity ile birleştir</li>
+<li>ea7631e0ce testi(aygıt-hizmet-çekirdek): spesifikasyon protokolü dışa aktarma pini aynı zamanda bir ;'den sonra bir dışa aktarımı okur. aynı çizgide</li>
+<li>504d4fbb9c testi(aygıt-hizmet-çekirdek): gönderme taraması, gerçek olmayan her ilk bağımsız değişkeni (M1) ve iç içe geçmiş türdeki bağımsız değişkenleri (L2) rapor eder; spec-proto pini bildirim ve dışa aktarma listesi formlarını (L1) görür</li>
+<li>f9b1a7f324 düzeltmesi(qa): Tuttuktan sonra çıkış hatası mesajı, listedeki ileti dizilerini sayar (#13789 / #13394 inceleme DÜŞÜK)</li>
+<li>e478744796 Code-yeongyu/chore/regen-bundles-after-13494'ten #13786 numaralı çekme isteğini birleştir</li>
+<li>75f073a162 Code-yeongyu/fix/thread-list-merged-devices-on-dev'den #13789 numaralı çekme isteğini birleştir</li>
+<li>b8739edd73 Code-yeongyu/spike/cu-v3-row9-tcc'den #13143 numaralı çekme isteğini birleştir</li>
+<li>150cf33979 düzeltmesi(omo-yerel): eşzamanlı yürütülebilir provizyonu izole edin (#13795)</li>
+<li>193837882e Code-yeongyu/feat/remote-approvals'tan 12750 numaralı birleştirme çekme isteği</li>
+<li>c09a616319 düzeltmesi: geliştiricinin araştırma testi kayıtlarını tutun ve geliştirme birleştirme işleminden sonra düşünme düzeyini değişmez değerler olarak yazın</li>
+<li>a2f2868890 düzeltmesi(omo-yerel): uzak CLI eklentisi yeni DeviceServiceDial şeklini kullanıyor (#13761'den sonra geliştirme türü kontrolü kırmızı)</li>
+<li>0bf8752ef8 testi(uzaktan): dayanıklı kimlikle ekleme, CLI'nin bağlantısını ödünç alır ve açık bırakır (#13761)</li>
+<li>4cb21d9036 düzeltmesi (bilgisayar): xterm'i /proc exe bağlantısından da tanır, bu nedenle yeniden adlandırılan bir xterm arka planda reddedilir (c57bfd61a4'te LOW'u inceleyin)</li>
+<li>16b6d03d6b testi(bilgisayar): yalnızca exe bağlantısıyla bilinen bir xterm arka planda reddedilmelidir (c57bfd61a4'te LOW'u inceleyin)</li>
+<li>138d77a76b Code-yeongyu/feat/device-service-core-vendor-local-api'den #13475 numaralı çekme isteğini birleştirme</li>
+<li>034c5890be '43233d01a3d22ff92f83c3f66f98026a5ffaa8e6' komutunu rt-u4/13491'e birleştir</li>
+<li>9e7b4e15ab Code-yeongyu/fix/memory-sync-account-default-space-13720'den #13726 numaralı birleştirme çekme isteği</li>
+<li>80d5decdba testi(cihaz-hizmet-çekirdek): spec-proto ihracat pini her ihracat formunu kapsar; gönderme taraması yazılan isteği okur&lt;...&gt;() çağrılarını (#13771 LOW'lar) okur</li>
+<li>8505581a17 Uzaktan izleme şubesi 'Origin/dev'i chore/regen-bundles-after-13494 ile birleştirin</li>
+<li>5b1e88fed8 Origin/dev'i düzeltme/iş parçacığı listesi-birleştirilmiş cihazlarla birleştir</li>
+<li>e58ce21728 Code-yeongyu/adopt/12777-remote-view-double-delta'dan #13761 numaralı çekme isteğini birleştirme</li>
+<li>0b1843ad3b Origin/dev'i rt/create-options-model-prompt ile birleştir</li>
+<li>c799c37b0f Uzaktan izleme şubesi 'Origin/dev'i chore/regen-bundles-after-13494 ile birleştirin</li>
+<li>43233d01a3 chore(device-service-core): satıcının yerel-API client'ini omo-relay-daemon ana edd2ee49'a yeniden sabitleyin (relay-daemon#1354 bir kabak olarak birleştirildi; baytlar 04288f85 ile aynı)</li>
+<li>a7de4fcc8e Code-yeongyu/fix/13099-guards-lstat-parent'ten 13135 numaralı çekme isteğini birleştir</li>
+<li>7471c3da76 &quot;chore(bundles): service-auth.geneered.js'yi buraya taşıyın (#13766 ile kararlaştırıldı)&quot; ifadesini yeniden uygulayın</li>
+<li>90a9f781a3 Code-yeongyu/spike/cu-v3-row11-bunshin'den birleştirme çekme isteği #13156</li>
+<li>c8b075451f &quot;Görev(paketler): service-auth.geneered.js'yi buraya taşıyın (#13766 ile kararlaştırıldı)&quot;</li>
+<li>2c9de05152 chore(bundles): service-auth.generate.js'yi buraya taşıyın (#13766 ile kararlaştırıldı)</li>
+<li>3cc0c3a9eb düzeltmesi (bellek senkronizasyonu): yalnızca gerçek ilk yakalamayı geri alın ve çöken geri sarmayı kurtarın</li>
+<li>996064c945 chore(bundles): service-auth.geneated.js'yi #13766'ya bırakın</li>
+<li>c50ceb268a docs(değişiklikler): #13494 sonrası paket yenilenmesi (#13786) için parça</li>
+<li>41cdefb5d3 '8327954099b6c4969f5afe2b4420eeb8cfd342d8' taahhüdünü rt-u4/13491-lows ile birleştir</li>
+<li>43f443be65 '8327954099b6c4969f5afe2b4420eeb8cfd342d8' taahhüdünü rt-u4/13491-lows ile birleştir</li>
+<li>6bf353f78b Uzaktan izleme şubesi 'origin/fix/13406-typed-device-errors'ı fix/13406-review-lows ile birleştirin</li>
+<li>8327954099 düzeltmesi (device-service-core): omo-relay-daemon 04288f85'te local-api'yi yeniden satıcı (röle-daemon#1354): Bun global yok, dolayısıyla client, Düğüm altında çalışıyor</li>
+<li>be1ef0beb8 Code-yeongyu/fix/thread-set-model-session-scope'tan #13494 numaralı çekme isteğini birleştir</li>
+<li>f261b92c2d Code-yeongyu/fix/13700-lows'tan #13729 çekme isteğini birleştirme</li>
+<li>67c3f2ee1c Code-yeongyu/t1x/test-audit-omo-2'den #13385 numaralı çekme isteğini birleştirme</li>
+<li>c57bfd61a4 testi(bilgisayar): ön planda xterm yakalama-click senaryosu clicks (arka plan xterm için reddedildi)</li>
+<li>c6de204c6e düzeltme(uzaktan): yalnızca çalıştırma içeriği kayıtları bir çalıştırmayı gösterir; izleme reddetmelerini her iki yolda da ele alın (#13743 inceleme M1, L1)</li>
+<li>945ec25fd4 testi(uzaktan): KIRMIZI - boşta kalan oturum kayıtları bir çalıştırma değildir; geç izleme reddi ele alındı (#13743 incelemesi, 89c5463)</li>
+<li>0602e9ce93 Uzaktan izleme şubesi 'Origin/dev'i cf-13135 ile birleştir</li>
+<li>a32254ef2b chore(bundle): omo.js bütçesini birleştirme sonucu ölçümünden ayarlayın (/remote için +7,946 B)</li>
+<li>3dc66046e7 Code-yeongyu/fix/closed-auth-logout-whoami-help'ten 13466 numaralı birleştirme çekme isteği</li>
+<li>cbe1afb5c9 Code-yeongyu/fix/13449-compiled-kill-guard-dispatch'ten 13460 numaralı birleştirme çekme isteği</li>
+<li>4c03fcc568 Code-yeongyu/fix/remote-wake-default-wording'den #13637 numaralı çekme isteğini birleştir</li>
+<li>3af4577c78 Code-yeongyu/fix/trust-exec-keeps-startup-pipe'tan çekme isteği #13632'yi birleştirme</li>
+<li>8d6a1ac2b0 Code-yeongyu/fix/remote-open-model-session-id'den #13666 çekme isteğini birleştirme</li>
+<li>2c4c023090 düzeltme(bilgisayar): sahte arka uç, retlerini geliştirici #13137'nin sunduğu yazılı Sebepten oluşturur (Refusal::new bir Sebep alır; çağrı sitesinde .wire() yok; testler Some(Reason::...) ile karşılaştırılır); davranış değişikliği yok</li>
+<li>568ef3cc5e Code-yeongyu/test/11778-mid-cycle-rerun'dan #13656 çekme isteğini birleştirme</li>
+<li>b8c0ad6eb0 Code-yeongyu/fix/trust-tests-private-tmpdir'den #13698 numaralı çekme isteğini birleştir</li>
+<li>ce7e624ee7 Code-yeongyu/fix/13272-stale-stop-reason'dan 13481 numaralı çekme isteğini birleştirme</li>
+<li>c1a446a9ba Code-yeongyu/fix/13614-desktop-service-testing-export'tan 13712 numaralı çekme isteğini birleştirme</li>
+<li>ef9ec6cdb7 düzeltmesi (bilgisayar): client'in izinsizSendEvents'ini okuyamadığı xterm'e X11 arka plan girişini reddedin (1878d94bbd'de LOW'u inceleyin)</li>
+<li>df093732d8 Dev'i (a6901c2ebc, #13137 yazılı Reason ve #13259 ile) 14. satıra (W2 D1: satır 14'te bir geliştirme daha alma, yalnızca birleştirme) birleştir</li>
+<li>fc17de8cc4 testi(bilgisayar): görünür kaynaklar ne söylerse söylesin xterm arka plan girişi reddedildi (DÜŞÜK inceleme, 1878d94bbd)</li>
+<li>4a226a80f1 düzeltmesi (aygıt-hizmet-çekirdeği): satıcı tarafından sağlanan yerel-API client'i röle arka plan programı ana 42078b7c'ye yeniden sabitleyin; pin spec-proto.ts'in dışa aktarımları (#13475 LOW)</li>
+<li>228cb11305 düzeltmesi (aygıt-hizmet-çekirdeği): satıcının yerel-API client'ini omo-relay-daemon ana 42078b7c'ye yeniden sabitleyin; pin spec-proto.ts'in dışa aktarımları (#13475 LOW)</li>
+<li>a6901c2ebc Code-yeongyu/ci/computer-live-macos-tier'den 13259 numaralı birleştirme çekme isteği</li>
+<li>f1a6ccc888 düzeltmesi(masaüstü): okunamayan bir ebeveyn hiçbir zaman alttan gelen bir isabeti kapsama olarak saymaz (#13296)</li>
+<li>6446bbe8ee fix(remote): oturumunun eklendiği anahtarın adını taşıyan dayanıklı bir kimlikle adreslenen bir kayıt</li>
+<li>62235fe033 test(device-service-core): gönderilen istek taraması, çıplak request() çağrılarını da rapor eder; giriş kontrolü neyi kontrol ettiğini söylüyor (#13491 DÜŞÜK)</li>
+<li>3a91f3cbef düzeltmesi(uzaktan): herhangi bir orta çalışma kaydı bir çalışmayı gösterir; yalnızca durum olayları temel çizgiyi geçersiz kılar (#13743 inceleme M1, L1)</li>
+<li>24403f4933 test(uzaktan): KIRMIZI - bekleme eklenmeden önce başlayan bir çalıştırma, sessiz pencere tarafından sonlandırılmaz (#13743 inceleme M1)</li>
+<li>55d1b6eda0 docs(değişiklikler): #13734 parçasındaki ad tutmalar ve düzeni değiştirilmiş karakterler</li>
+<li>b4398314b0 düzeltmesi (bilgisayar): noktasını eşlemeden önce arka planda fare tutmanın değiştirici akorunu reddedin</li>
+<li>7ec816b4d3 testi(bilgisayar): ctrl+k ile arka planda fare tutma işlemi, değiştirici akor olarak reddedilir ve yalnızca değiştirici akorlar geçer</li>
+<li>e7457dde98 fix(remote): bulma işlemi başarısız olan dayanıklı bir kimlik, bu başarısızlığı korur, asla bilinmeyen_session (6ce7397'nin M1/L1 incelemesi)</li>
+<li>3b8aa0497c düzeltme (uzaktan): bekleme süresini başlatın ve eklemeden önce iptal edin; Geç açılan bir saati durdurun (#13743 inceleme M1, L1)</li>
+<li>71fe91a37b testi(uzaktan): KIRMIZI - beklemenin son tarihi ve saat ekini iptal edin (#13743 inceleme M1, L1)</li>
+<li>3fbbc17e1a Code-yeongyu/fix/cu-v3-13118-contract-hardening'den #13137 numaralı birleştirme çekme isteği</li>
+<li>b9ecc90511 düzeltmesi(service-auth): özel veri yolu araştırma testleri, hizmetleri etkinleştiremeyen bir veri yolu kullanıyor (#12643)</li>
+<li>6e56cb78ad testi(service-auth): hiçbir zaman yanıt vermeyen etkinleştirilebilir bir Gizli Servisin yanında özel veri yolu araştırmalarını çalıştırın (#12643)</li>
+<li>ff68e56aea angarya(paket): TUI'de /remote için omo.js bütçesini artırın (+6.8 KB, #13412)</li>
+<li>11ba0c9519 düzeltmesi(uzaktan): omo.js'nin bayt bütçesinin içinde kalması için wait_ms dizelerini kırpın (#13743)</li>
+<li>6ce7397be3 chore(bundle): thread_create'in başlatma seçenekleri için omo.js bütçesini artırın (+4.0 KB)</li>
+<li>b383ba6f11 düzeltmesi(uzak): session.attach'a asla kalıcı bir kimlik göndermeyin; önce onu bulun (relay-daemon#1350)</li>
+<li>25e22cb6e3 docs(changelog): #13075'i benimseyen #12777 parça adı #13761</li>
+<li>920c16f177 chore(omo-native): bekleme düzeltmesi için hizmet kimlik doğrulama paketini yeniden oluşturun (#13743)</li>
+<li>0b14d45bb7 '83d42fed42d148abc46550ce8ed71c547860fffa' taahhüdünü rt-u4/13491'e birleştir</li>
+<li>83d42fed42 testi(komut dosyası): satıcının yerel-API client'i sayan knip kapsama alanı zemin durakları (indirme gözden geçirildi)</li>
+<li>786bbd9f1b build(remote): ödünç alınan CLI bağlantısı ve open_session çevirici (#12777) için service-auth.geneered.js'yi yeniden oluşturun</li>
+<li>d4fae1b810 style(thread): birleştirilmiş arama cevapları testi sahtelerini biçimlendirin</li>
+<li>ddd7614f6a fix(thread): yalnızca open_session kendi kısa ömürlü bağlantısını sürdürür; diğer tüm uç nokta kayıtları paylaşılan olanı yeniden kullanır (#12777)</li>
+<li>6bd4dc05ac testi(komut dosyası): paylaşılan çekirdek koruması, omo'nun tam yola göre taşınan Windows tam DACL yazıcısına izin verir</li>
+<li>8ed7ba3306 service-auth.geneated.js yenilemesini geri alın; temel düzeltme kendi geliştirici PR'sine ulaşır (#13484)</li>
+<li>1a7cb5a7e7 düzeltme(uzaktan): thread_read wait_ms, gözlemlenen bir dönüş ucuna yerleşir; anlık görüntü boşta bir tane değil (#13417)</li>
+<li>69cd9c77b3 test(uzaktan): KIRMIZI - bir bekleme, gözlemlenen bir dönüş ucuna yerleşir, hiçbir zaman bir anlık görüntünün boşta kalma durumuna karar vermez (#13417)</li>
+<li>dbc45b415e chore(service-auth): service-auth.generate.js'yi yeniden oluşturun; dev 3975913beb bunu script/build-service-auth.ts'ye karşı bayatladı</li>
+<li>80a5e9b888 Dev'i cu-v2/task-38-on-e ile birleştir</li>
+<li>587f207165 Code-yeongyu/cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3'ten #12849 numaralı çekme isteğini birleştirme</li>
+<li>0571de8b25 fix(remote): her uzak fiil, açık yazdırılan oturum kimliğini kabul eder (dayanıklı veya listeleme, çıplak veya cihaz nitelikli)</li>
+<li>f4c3a5313f düzeltme (uzaktan): iletilen kayıtları monitör hedef etiketiyle (#13743 canlı kanıt) damgalayın</li>
+<li>73336b4587 test(uzaktan): KIRMIZI - izlenen uzaktan kayıt, motorun yönlendirme kimliğini değil, hedef etiketini taşır (#13743 canlı kanıt)</li>
+<li>ec675da6ed fix(thread): bir yaratımın ilk istemi, yeni uzak oturumu açık adlı geçiş anahtarıyla adresler</li>
+<li>aa9d674a40 #13475 kafa 3c38fd70'i (geliştirme + röle-arka plan programı eda08c78'deki yeniden satıcı) #13491 ile birleştir</li>
+<li>3c38fd709c Origin/dev'i feat/device-service-core-vendor-local-api ile birleştirin: omo-relay-daemon eda08c78'de (relay-daemon#1345) local-api'yi yeniden sağlayın</li>
+<li>68d6294781 chore(değişiklikler): parçayı PR'sine (#13748) göre adlandırın</li>
+<li>a6da1d8079 fix(omo-native): omo iş parçacığı listesi --json iş parçacıklarını, aygıtları ve Remote_unavailable'ı yazdırır; düz listede her cihaza ad verilir (#13392)</li>
+<li>8ab4ed76c8 testi(omo-native): omo iş parçacığı listesi, hesabın cihazlarıyla birlikte tüm listeyi yazdırır (#13392; KIRMIZI)</li>
+<li>30ff3e818e chore(omo-native): hizmet kimlik doğrulama paketini yeniden oluşturun (#13743)</li>
+<li>b152d6e2df düzeltmesi (bilgisayar): arka plandaki tuş tutma, akorla aynı değiştirici reddini alır</li>
+<li>36b2e4d880 testi(uzaktan): açık --model sahibi testleri tek açık sözleşmeyi takip eder (#13409)</li>
+<li>e9c9d28735 docs(değişiklikler): parçayı PR'nin gerçek numarasından (#13745) sonra adlandırın</li>
+<li>926b4eecc0 docs(değişiklikler): #13744 için parça</li>
+<li>7c52f52267 feat(thread): tek çağrıda modeli, mantığı, onay modu, çalışma ağacı ve ilk istemi ile bir iş parçacığı oluşturun</li>
+<li>57cc5c8ad1 belgeleri(değişiklikler): uzaktan uyandırma ve bekleme (#13743)</li>
+<li>d168af91cd test(thread): açık olmayan bir uç nokta komutu, paylaşılan bağlantıyı çalıştırır; yalnızca open_session kendi numarasını çevirir (#12777)</li>
+<li>3659b4eee4 Origin/dev'i fix/12777-remote-view-double-delta ile birleştir</li>
+<li>4dca6c02e9 docs(değişiklikler): TUI'de /remote (#13741)</li>
+<li>1878d94bbd düzeltmesi(bilgisayar): trust yalnızca sunucu bu motoru kendi pid'i altında gördüğünde bir X-Resource pid'i (L2'yi inceleyin)</li>
+<li>16429edf7e feat(remote): uyanın ve başka bir cihazda oturum bekleyin - v2'yi izleyin, rpc &lt;aygıt&gt;/&lt;oturum&gt;'u izleyin, thread_read wait_ms (#12719, #13417)</li>
+<li>34985e9931 test(uzaktan): KIRMIZI - v2'yi izle, rpc uzak hedeflerini izle, thread_read wait_ms (#12719, #13417)</li>
+<li>e317d298ba testi(bilgisayar): başka bir pid ad alanındaki bir X-Resource pid'i trust'lenmemelidir (L2'yi inceleyin)</li>
+<li>7e1ed14e3c düzeltmesi (bilgisayar): yalnızca üst seviyeyi değil, bir arka plan işaretçi olayının girdiği pencerenin client'ini kontrol edin (L3'ü inceleyin)</li>
+<li>678d313e10 düzeltme(uzaktan): eklemeden önce veya bir röle boşluğu boyunca bekleyen bir iletişim ekten yanıtlanabilir (düzeltmeler #13474)</li>
+<li>8700cf0892 düzeltmesi (uzaktan): tembel yüzey, oturum cihazı filtresinden geçer</li>
+<li>0de89fdddb testi(uzaktan): Tembel yüzey aracılığıyla tek cihaz listesi, tek cihaz olarak kalır (KIRMIZI)</li>
+<li>8754256eeb fix(thread): thread_list, bu cihazın kendi kimlik okuması başarısız olduğunda veya boş olduğunda yerel iş parçacıklarına dönüşür (#13610)</li>
+<li>d4b7e785de düzeltmesi(bellek senkronizasyonu): alanın kopyasını karşılayan gönderilmemiş ilk yakalamayı geri sarma</li>
+<li>61ef113018 düzeltme (bilgisayar): client hedefi için Xrm başına xterm AllowSendEvents çözümünü çözün, yalnızca eşleşen her giriş doğru olduğunda kabul edin (L1'i inceleyin)</li>
+<li>f571da390c docs(rpc): --check bozuk bir çift testi satırında başarısız oluyor; bir çift testi, yöntemini bir kayıt türü olarak kullanmalıdır (#13484 inceleme L1, L2)</li>
+<li>1c9fa67c72 Uzaktan izleme şubesi 'Origin/dev'i başarı/uzaktan onaylarla birleştirin</li>
+<li>32ef1612ea testi(thread): bu cihazın kendi kimlik okuması başarısız olduğunda veya boş olduğunda thread_list (#13394 inceleme L1, L2; KIRMIZI)</li>
+<li>b572386986 Origin/dev'i fix/thread-list-merged-devices ile birleştir</li>
+<li>cd8c1caef4 testi(bilgisayar): xterm AllowSendEvents, client hedefi için Xrm'yi takip etmelidir (L1'i inceleyin)</li>
+<li>2ea5aa7e6f düzeltmesi(masaüstü): hedefin kendi soyundan gelenler onu asla tıkanma kontrolünde kapsamaz (#13296)</li>
+<li>cd01ad202b 'dev' dalını docs/13478-rpc-relay-parity ile birleştir</li>
+<li>69361aa445 Uzaktan izleme şubesi 'Origin/dev'i fix/thread-set-model-session-scope ile birleştirin</li>
+<li>307bafaa0a testi(service-auth): verilen kapalı cihaz oturum açma işlemleri, oturum açma sonrası uzaktan kurulumu atlar (test HOME'a gerçek bir cihaz hizmeti yüklendi ve macOS CI'da kaldırıldıktan sonra yeniden oluşturuldu)</li>
+<li>fc47a5f681 testi(masaüstü): canlı vuruşu hedefin kendi bildirilen rolüyle karşılaştırın</li>
+<li>edbc6406f5 düzeltmesi(bellek çekirdeği): Ölü bir sahibin kilidinin çitlerle çevrili bağlantısının kaldırılmasında ENOENT'i geri kazanıldığı gibi tedavi edin (#11644)</li>
+<li>448a66cbeb testi(bellek çekirdeği): çitle çevrili bağlantının kaldırılması hala geri alınmadan önce kaybolan ölü bir sahibin kilidi (#11644)</li>
+<li>32fe58b8c1 dev 3975913beb'yi feat/cu-v3-row14-fake-backend ile birleştir (dev'i bir kez al)</li>
+<li>18d623db45 test(bilgisayar): her araç seti ailesini kitaplığına göre adlandırın; #13736 için changelog parçası</li>
+<li>83acd27aec düzeltmesi(bilgisayar): arkadan son izin verSendEvents ayarını okuyun (clippy)</li>
+<li>c2aa14a7bd dokümanları(değişiklikler): #13734 için parça</li>
+<li>e4d6fbf046 düzeltmesi (bilgisayar): X11 arka plan girişi yalnızca sentetik olayları kabul ettiği bilinen client'lere gönderilir (#9109)</li>
+<li>cf6b72e455 refactor(bilgisayar): odak penceresini çözümlemeden önce değiştirici-akor reddini döndürür</li>
+<li>5c7ec7b830 dokümanları(değişiklikler): #13732 için parça</li>
+<li>ca7df9c9b3 düzeltmesi(bilgisayar): değiştiriciyi içeren Windows arka plan akorunu reddet</li>
+<li>fe9f1f982a fix(masaüstü): X11 elementAt, noktanın (#13296) altındaki en derin öğeye iner</li>
+<li>2d2871c553 test(masaüstü): X11 elementAt, noktanın altındaki en derin öğeyi (#13296) adlandırmalıdır</li>
+<li>d7d15c1aed testi(bilgisayar): Windows'ta bir arka plan değiştirici akoru herhangi bir şey gönderilmeden önce reddedilmelidir</li>
+<li>8f709e2cd0 testi(bilgisayar): Bilinmeyen bir makbuz içeren X11 arka plan girişinin teslim edildiğine dair rapor verilmemelidir (#9109)</li>
+<li>ae9a9a7e8b dev 3975913beb'yi ci/computer-live-macos-tier ile birleştirin</li>
+<li>c047f62138 Uzaktan izleme şubesi 'Origin/dev'i cf-13137 ile birleştir</li>
+<li>46bda809d6 Uzaktan izleme şubesi 'Origin/dev'i cf-13135 ile birleştir</li>
+<li>0846fd8bbd dokümanlar(değişiklikler): #13730 için parça</li>
+<li>a7472f496c düzeltmesi (bellek senkronizasyonu): bir alana katılan bir cihaz, geçmişi olmayan dosyalarını yalnızca ekleme özelliğini benimser</li>
+<li>31d47d5650 angarya(değişiklikler): PR #13729 için adlandırılan parça</li>
+<li>421b8f440e stili(omo-native): yeni ana bilgisayar çalışma zamanı kimliği testlerini biçimlendirin</li>
+<li>5336d94402 angarya(değişiklikler): #13728 için parça</li>
+<li>08fdc0f56e Uzaktan izleme şubesi 'Origin/dev'i fix/13700-lows ile birleştir</li>
+<li>3975913beb Code-yeongyu/fix/7604-compiled-host-launch-profile'dan birleştirme çekme isteği #13700</li>
+<li>13bd127575 düzeltme(omo-native): hiçbir uzantıyı listelemeyen bir özellik, ana bilgisayarın kimliğini korur; sarmalayıcının spesifikasyon verdiği her ana bilgisayar komutunu kapsar (#13700 inceleme DÜŞÜK'leri)</li>
+<li>ccb92f9b4e docs(değişiklikler): #13726 için parça</li>
+<li>6f909940f2 düzeltmesi (bellek senkronizasyonu): her adsız uzaktan kumandasız bellek, bir hesabın varsayılan alanı üzerinden senkronize edilir</li>
+<li>07cca166cc düzeltmesi(service-auth): bir test omo girişi hiçbir zaman paketin ana bilgisayarına bir aygıt hizmetini yüklemez veya bağlamaz (cli-gidiş-dönüş, macOS CI'da gerçek bir başlatma hizmetini sızdırmıştır); service-auth.geneered.js'yi yeniden oluşturun</li>
+<li>52fdce2a9e Dev'i cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3 ile birleştir</li>
+<li>6047c76d36 düzeltmesi(uzaktan): 5.1.73 için Windows'ta oturum açma sonrası cihaz kurulumunu atlayın</li>
+<li>5a921fed57 görevi(knip): trust paketlerinin özel-TMPDIR yardımcısını (#13698 CI) dışa aktarın-kontrol edin</li>
+<li>bf2c5c0e57 chore(değişiklikler): parçayı PR #13712'den sonra adlandırın</li>
+<li>5ce3752b91 testi(masaüstü hizmeti): ./testing dışa aktarma yoluyla sahte motoru ve kablo demetini açığa çıkarın (Düzeltmeler #13614)</li>
+<li>818f408d55 testi(omo-native): iddia etmek yerine başlatma spesifikasyonu argümanını koruyun</li>
+<li>5359da06c8 testi(omo-native): özel TMPDIR yardımcısı, ürünün ad alanı görünümüyle ataları değerlendirir (#13698 inceleme L1)</li>
+<li>095bf459e3 testi(uzaktan): vazgeçme kaydının 0600 mod kontrolü yalnızca POSIX'te uygulanır (Windows'ta mod biti yoktur; Windows'ta #13602)</li>
+<li>951c683622 görev(değişiklikler): parçayı çekme isteğinden sonra adlandırın (#13700)</li>
+<li>f2cde592c1 düzeltmesi(omo-native): derlenmiş ikili programın başlattığı bir ana bilgisayar, CLI'nin çalışma zamanı kimliğini bildirir</li>
+<li>a44c5bd506 dokümanlar(değişiklikler): trust paketleri özel bir TMPDIR ile çalışır (#13698)</li>
+<li>6eb4bfadb1 testi(omo-native): trust paketleri özel bir TMPDIR ile çalıştırılır (#13697)</li>
+<li>e61752b04e Code-yeongyu/fix/13638-remote-account-error-lines'tan #13644 numaralı çekme isteğini birleştir</li>
+<li>22a629e45d chore(release): omo-5173 treninin tepesinde paketleri yeniden oluşturun (geliştirme d84b9c2411 + bütçe + sessiz bastırılmış kurulum)</li>
+<li>9d2a7c8043 düzeltmesi (uzaktan): bastırılmış bir cihaz hizmeti kurulumu, omo girişini sessiz bırakıyor (#13602 takibi)</li>
+<li>f79a7c382b Uzaktan izleme şubesi 'Origin/dev'i chore/omo-5173-train ile birleştir</li>
+<li>0af4ef3c9c testi(bellek senkronizasyonu): #11778 durumunda başka bir beklemeden önce tekrar çalıştırmayı yapın (inceleme DÜŞÜK)</li>
+<li>d84b9c2411 Code-yeongyu/release/v5.1.72-source-state'den #13630 çekme isteğini birleştirme</li>
+<li>c342c71842 train(omo-5173): omo.js bütçesi -&gt; 1.489.433 (tren üstü yenilenme 1.485.337 B'yi ölçer; ölçülen + 4 KiB, öncü kural)</li>
+<li>9a492adb77 docs(changelog): uzaktan oturum kimliği sözleşme düzeltmesini kaydet (#13666)</li>
+<li>33783d3fab düzeltmesi(uzaktan): CLI fiilleri arasında kalıcı oturum kimliklerini kabul edin (#13010)</li>
+<li>45a05f5dff train(omo-5173): t3fn'den A3 knip satırlarını sıralayın, şu anda kullanılan FIXTURES satırını bırakın, eski görmezdenFiles girişini ve satır yorumlarını düzeltin (L1-L3'ü inceleyin)</li>
+<li>574112135b dokümanlar(değişiklikler): #13656 için parça</li>
+<li>d898650308 train(omo-5173): t3fn'den (#13336 sahibi) A3 cümle yığını için sıraları kesme (giriş olarak fikstür; yeni varil/dışa aktarmalar listelenmiştir)</li>
+<li>c9798e9495 dokümanlar(değişiklikler): #13644 için parça</li>
+<li>5e77f8c81b görevi (yayın): omo-5173 treninin tepesindeki paketleri yeniden oluştur (22 üye)</li>
+<li>c65eb8ea85 testi(bellek senkronizasyonu): bir döngü çalışırken reklamı yapılan bir kafanın tekrar çalışmasını sabitleyin (#11778)</li>
+<li>3b81111f60 düzeltmesi(omo-native): omo uzaktan kumandası, hesap deposunun hata satırlarını stderr'de (#13638) bildirir</li>
+<li>a630ef21c4 testi(omo-native): uzak hesap okuması, mağazanın hata satırlarını bildirir (#13638)</li>
+<li>e6c13ffddd düzeltmesi(omo-yerel): bekleyen başlatıcı röleleri SIGUSR1; özel fd'leri başlangıç kanalıyla test edin (#13632 inceleme L1, L2)</li>
+<li>8e29220e4a docs(değişiklikler): #13637 için parça</li>
+<li>849e2fdd0d düzeltmesi(omo-yerel): omo uzaktan uyandırma kullanımı, cihaz hizmetinin gerçek varsayılanını (açık) verir</li>
+<li>d722ec2f33 ci(masaüstü): hiçbir yayın etiketi çözülmediğinde eksik temel hatasını yazdırır</li>
+<li>8a7f8027be train(omo-5173): #13334'ün değişiklik günlüğü bloğunu CHANGELOG metninden sonra taşıyın ve eski yenileme cümlesini bırakın (H1, L1'i inceleyin)</li>
+<li>a1e1fda54f train(omo-5173): #12779'un satırlarını kattan düşürün (Q başına geri çekilir, QuickJS bilgisayar tarafından çalıştırılmaz)</li>
+<li>5b3d2898e9 docs(değişiklikler): trust re-exec başlangıç kanalını korur (#13632)</li>
+<li>d5da11a25c düzeltmesi (omo-native): koordineli bir motor çalıştırmanın trust yeniden yürütülmesi, başlatma kanalını (#13622) korur</li>
+<li>def19acebb Geri Döndür &quot;Uzaktan izleme şubesi 'origin/m-12779'u chore/omo-5173-train ile birleştir&quot;</li>
+<li>edfb0851ba ci(masaüstü): tezgahı her çekme isteğinde değil, her gece ve sevkıyat sırasında çalıştırın</li>
+<li>9b4c309100 train(omo-5173): üye parçalarını 13627.md'ye katlayın; #13609'un satırındaki eski yenileme cümlesini bırakın (L2, #13618'i inceleyin)</li>
+<li>b2cc84d1a2 Uzaktan izleme şubesi 'Origin/dev'i chore/omo-5173-train ile birleştirin</li>
+<li>84464fc8c4 Uzaktan izleme şubesi 'origin/m-12807'yi chore/omo-5173-train ile birleştir</li>
+<li>6abb0835b1 Uzaktan izleme şubesi 'origin/m-12823'ü chore/omo-5173-train ile birleştir</li>
+<li>4cbe4fe63b Uzaktan izleme şubesi 'origin/m-12849'u chore/omo-5173-train ile birleştirin</li>
+<li>8490d35c0f Uzaktan izleme şubesi 'origin/m-12779'u chore/omo-5173-train ile birleştir</li>
+<li>42022b1664 Uzaktan izleme şubesi 'origin/m-10519'u chore/omo-5173-train ile birleştir</li>
+<li>ad1f2816b6 Uzaktan izleme şubesi 'origin/m-12450'yi chore/omo-5173-train ile birleştir</li>
+<li>5a07569fbd Uzaktan izleme şubesi 'origin/m-12339'u chore/omo-5173-train ile birleştirin</li>
+<li>90e3194a66 Uzaktan izleme şubesi 'origin/m-12332'yi chore/omo-5173-train ile birleştir</li>
+<li>60a6fc3e2e Uzaktan izleme şubesi 'origin/m-12337'yi chore/omo-5173-train ile birleştir</li>
+<li>641a1dbcf3 Uzaktan izleme şubesi 'origin/m-12328'i chore/omo-5173-train ile birleştir</li>
+<li>e10e54fbb2 Uzaktan izleme şubesi 'origin/m-12329'u chore/omo-5173-train ile birleştirin</li>
+<li>e336118404 'Origin/m-13101' uzaktan izleme şubesini chore/omo-5173-train ile birleştir</li>
+<li>8e2ab5f7f9 Uzaktan izleme şubesi 'origin/m-13334'ü chore/omo-5173-train ile birleştir</li>
+<li>3e987f4ac7 Uzaktan izleme şubesi 'origin/m-13493'ü chore/omo-5173-train ile birleştir</li>
+<li>e23d79e696 Uzaktan izleme şubesi 'origin/m-13336'yı chore/omo-5173-train ile birleştir</li>
+<li>3e49d16bcb Uzaktan izleme şubesi 'origin/m-13335'i chore/omo-5173-train ile birleştir</li>
+<li>a517f21b04 Uzaktan izleme şubesi 'origin/m-13330'u chore/omo-5173-train ile birleştir</li>
+<li>ea9647659e 'Origin/m-13481' uzaktan izleme şubesini chore/omo-5173-train ile birleştir</li>
+<li>3be8e7d1cc Uzaktan izleme şubesi 'origin/m-13482'yi chore/omo-5173-train ile birleştirin</li>
+<li>3382e5a226 Uzaktan izleme şubesi 'origin/m-12750'yi chore/omo-5173-train ile birleştir</li>
+<li>945abeac4e Uzaktan izleme şubesi 'origin/m-13609'u chore/omo-5173-train ile birleştir</li>
+<li>38f318cf6f Uzaktan izleme şubesi 'origin/m-13602'yi chore/omo-5173-train ile birleştir</li>
+<li>1ecf6125f3 Uzaktan izleme şubesi 'origin/m-13621'i chore/omo-5173-train ile birleştirin</li>
+<li>c52e5ee3ec düzeltmesi(bellek senkronizasyonu): bellek deposunun ilk işlemini bekleyin ve beklerken hesabı yeniden okumayı bırakın (#13486)</li>
+<li>cac5ce192b Dev facd9fa7ea'yı cu-v2/task-33-p12b-resource-caps-and-idle-flush ile birleştirin</li>
+<li>c57d2495a0 dev facd9fa7ea'yı cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo ile birleştirin</li>
+<li>468351fc71 dev facd9fa7ea'yı fix/docs-chromium-background-input ile birleştirin</li>
+<li>e1c1a29b31 dev facd9fa7ea'yı cu-v2/task-32-p5b-ii-computer-assert-host-bridge-insid ile birleştirin</li>
+<li>12989c371f dev facd9fa7ea'yı cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3 ile birleştirin</li>
+<li>d41e5bc054 stili: O14 dosyalarını toplayın</li>
+<li>c7b9685f5d dev facd9fa7ea'yı feat/o1d-bilgisayarın arama başına kullanımı ekran görüntüsüyle birleştirin</li>
+<li>169919eaa2 düzeltmesi(cihaz hizmeti): #13609 incelemesinin DÜŞÜKLERİ</li>
+<li>3fb668f0c8 Uzaktan izleme şubesi 'Origin/dev'i fix/13098-memory-sync-provider-reload ile birleştirin</li>
+<li>4cf8cbafa3 testi(bellek): tek bir yardımcı aracılığıyla hesap-çalışma zamanı-yükleyici nesillerini yükleyin</li>
+<li>f19272fdef dev facd9fa7ea'yı feat/o14-döngüsüz-kompozisyonla birleştir</li>
+<li>742ee97e03 feat/a3-phrase-enable'ı (dev facd9fa7ea'da yeniden yığılmış) feat/a3-phrase-recovery ile birleştir</li>
+<li>28d748fc0c feat/a3-phrase-parse-derive'ı (7e801b9de0, dev facd9fa7ea) feat/a3-phrase-enable ile birleştir</li>
+<li>eb79fd0b8a stili: geliştiriciyi birleştirdikten sonra O1a dosyalarını toplayın</li>
+<li>3560a10202 dev facd9fa7ea'yı feat/o1a-computer-use-scope-revoke ile birleştir</li>
+<li>d921f312d7 stili: geliştiriciyi birleştirdikten sonra O12 dosyalarını toplayın</li>
+<li>a53fae5519 stili: geliştiriciyi birleştirdikten sonra O1c dosyalarını toplayın</li>
+<li>7af60652c9 stili: geliştiriciyi birleştirdikten sonra O1b dosyalarını toplayın</li>
+<li>033e19eb60 Uzaktan izleme şubesi 'Origin/dev'i fix/13325-rollover-lows ile birleştir</li>
+<li>ed7c5a624c stili(bellek senkronizasyonu): cihaz oturumu çözümleyicisini biçimlendirin (#13486)</li>
+<li>7e801b9de0 Origin/dev'i (facd9fa7ea) feat/a3-phrase-parse-derive ile birleştir</li>
+<li>1ab85efcff Origin/dev'i fix/memory-sync-first-session-repo ile birleştir</li>
+<li>7f36912aa4 dev facd9fa7ea'yı feat/o12-bilgisayar kullanımı-el-izni-raporuyla birleştirin</li>
+<li>8802e8dc65 Dev facd9fa7ea'yı feat/o1c-computer-use-foreground-lease ile birleştirin</li>
+<li>a3705528fe Dev facd9fa7ea'yı feat/o1b-computer-use-device-exec-policy ile birleştirin</li>
+<li>e1751c30df Uzaktan izleme şubesi 'Origin/dev'i başarı/uzaktan onaylarla birleştirin</li>
+<li>2fa57f61b8 docs(değişiklikler): #13609 için parça</li>
+<li>2509616fbd Uzaktan izleme şubesi 'Origin/dev'i fix/13604-review-lows ile birleştirin</li>
+<li>6d337d46a2 düzeltmesi (uzaktan kumanda): devre dışı bırakmanın kaydedilmemiş seçim bildirimi, uzaktan kumandanın yalnızca (#13594) olduğunda kapalı olduğunu söylüyor</li>
+<li>ea342c7ad6 düzeltmesi(uzaktan): devre dışı bırakma, kaydedemediği bir devre dışı bırakma durumunda hayatta kalır; Kullanıcı bağlantılı bir ~/.omo onurlandırılır (#13594)</li>
+<li>8cefe72f32 düzeltmesi(uzaktan): devre dışı bırakma kaydını sembolik bağlantıları takip etmeden yazın (#13594)</li>
+<li>9698c0cf02 düzeltmesi(uzaktan): omo oturum açma işlemi yalnızca yazdırmak yerine kayıtlı bir devre dışı bırakmayı zorunlu kılıyor (#13594)</li>
+<li>7fb3e20637 düzeltme (uzaktan): devre dışı bırakma, cihaz servisine ulaşılamadığında bile devre dışı bırakmayı kaydeder (#13594)</li>
+<li>005949332a feat(remote): uzak oturumlar varsayılan olarak açıktır; omo giriş onları açıyor ve öyle diyor (#13594)</li>
+<li>c1eb98c3d4 düzeltmesi(cihaz hizmeti,değişiklikler): #13599 inceleme DÜŞÜKLERİ (#13604)</li>
+<li>336d2ba60c belgeler(uzaktan): kimlik yok garantisinin gerçek kapsamını belirtin (#13481 inceleme DÜŞÜK)</li>
+<li>9ce5c6100a düzeltmesi (uzaktan): Bekleyen bir gönderim, kendisine ait olarak gönderilmeden önce saklanan bir istemi asla almaz (#13481 delta)</li>
+<li>81e33dc9ad düzeltmesi (uzaktan): kimlik taşıyan bir gönderim, hedeften önce tamamlanan kimlikleri olmayan bir motorda hala bir dönüş yazdırıyor (#13481 incelemesi)</li>
+<li>b0b9a912e2 düzeltmesi(uzaktan): kimliği olan bir gönderme yalnızca kendi istemine sahiptir ve kesintiye uğrayan, değiştirilen bir gönderme, yanıtını korur (#13481 incelemesi)</li>
+<li>26bf15f94e Geliştirmeyi başarı/uzaktan onaylarla birleştirin ve diyalog notunun gerçekte ne yaptığını söyleyin</li>
+<li>3105102079 test(ekleme): get_state aracılığıyla grantSelect ve pendingQuestions'ı kapsar (#13482 inceleme DÜŞÜK)</li>
+<li>93ac3e6832 düzeltmesi (ekleme): yalnızca yükseltici çerçevelerini TUI'nin okuduğu durumun dışında tutun (#13482 incelemesi)</li>
+<li>e948afe2bf düzeltmesi(uzaktan): daha önceki bir çalıştırmanın çözümü bu gönderimin beklemesini hiçbir zaman sona erdirmez (#13481 incelemesi)</li>
+<li>eb3ae5a9ae düzeltmesi(ekleme): anlık görüntünün bekleyen diyaloglarını ve sorularını yansıma kayıtları olarak sunar (#13482 incelemesi)</li>
+<li>98cfbc9f58 düzeltmesi(ekleme): bir ekleme başladığında zaten beklemede olan bir iletişim kutusunu göster (#13482)</li>
+<li>af079a7413 düzeltmesi (uzaktan): bekleyen bir gönderim artık dönüşün cevabını iki kez yazdırmıyor (#13481)</li>
+<li>ec841f3f4b docs(değişiklikler): cihaz-hizmet-çekirdeği gönderilen istek tipi kontrolleri için parça (#13491)</li>
+<li>01bbe97ee4 testi(omo-native): temsilcinin hala hayatta olduğunu kanıtlayın; gönderim yorumunu bu rotaya dahil edin (#13449)</li>
+<li>3cdfb839df docs(değişiklikler): parçayı PR #13494'ten sonra adlandırın</li>
+<li>dad35e24fe testi(device-service-core): gönderilen tür taramasını, alınan daha geniş türle (#13487) listeyle karşılaştırın</li>
+<li>b52aaca9e2 düzeltmesi(bellek senkronizasyonu): ilk oturumun senkronizasyonunu bellek deposu mevcut olana kadar ertele (#13486)</li>
+<li>709748e6d4 docs(değişiklikler): kapsam dahilindeki iş parçacığı set_modelinin parçası (#9999999)</li>
+<li>c86ee46963 düzeltme (iş parçacığı): oturum için set_model kapsamı ve yalnızca oturum için gerekçe</li>
+<li>ce1c21848a testi(cihaz-hizmet-çekirdek): omo'nun gönderdiği istek türlerine ilişkin ayrıntılı LA21 yanıt haritası; hizmet verilmeyen listeden ayrılma kontrolü</li>
+<li>76671b24ac docs(rpc): seçilmiş çift testlerini ve satır dosyası şeklini kontrol edin; Yereli ölçülmemiş olarak işaretleyin (#13484 incelemesi)</li>
+<li>2fd3986fc5 düzeltmesi (iş parçacığı): iş parçacığı_listesi başına bir aygıt. bilgisi okunur; test başlıkları eksik bir alanı adlandırıyor (#13394 inceleme DÜŞÜK'leri)</li>
+<li>6c9bb0fe14 docs(rpc): motor yöntemi tablosundan (#13478) yerel-röle-yerel eşlik tablosu oluşturun</li>
+<li>142bee6dd9 testi(uzaktan): eklemeden önce veya röle boşluğu sırasında ortaya çıkan bir iletişim kutusu gösterilir (KIRMIZI, #13474)</li>
+<li>d8f211d8da düzeltmesi(uzaktan): daha önceki bir çalıştırmanın durma nedeni bu gönderimin çalıştırmasını işaretlemiyor (#13272 incelemesi)</li>
+<li>8f9a36241a cihaz-hizmet çekirdeği: yerel-api'yi omo-relay-daemon ana 4ed58920'ye yeniden sabitleyin</li>
+<li>7d3686adce düzeltmesi(service-auth): bir kapalı yardım haritası; kullanıcıya yönelik parça ifadesi (#13466)</li>
+<li>952e4b66b1 Origin/dev'i feat/a3-phrase-parse-derive ile birleştir</li>
+<li>234b584dfe testi(cihaz-hizmet-çekirdek): LA21, satıcı client'in tanımlı yanıt alanlarıyla eşleşir</li>
+<li>52e5525ce4 docs(değişiklikler): satıcı tarafından sağlanan yerel api client ve guard G1 (#13475) için parça</li>
+<li>0e9c09f476 cihaz-hizmet-çekirdeği: yerel-api'yi röle-daemon ana + #1130'a yeniden sabitleyin; uzaktan içe aktarma koruması G1 ekleyin</li>
+<li>0d065ee012 testi(omo-native): Linux ve macOS'ta reddetme vakasını çalıştırın (#13449)</li>
+<li>c67256c82f docs(değişiklikler): kapalı oturum kapatma/whoami --help düzeltmesi (#13466) için parça</li>
+<li>aeca522926 düzeltmesi(service-auth): oturumu kapat ve whoami answer --hesaplar kapalıyken yardım (#13461)</li>
+<li>2ffe162d93 Dev 83373dcbb5'i feat/cu-v3-row14-fake-backend ile birleştirin</li>
+<li>58d2f5c2f0 docs(değişiklikler): derlenmiş kill-guard gönderme düzeltmesinin parçası (#13460)</li>
+<li>3179eaba3c düzeltmesi(omo-native): derlenmiş önyüklemeden önce kill guard'ın __kill-guard kontrolüne yanıt verin (#13449)</li>
+<li>3ba81e706b refactor (device-service-core): bayt için röle-arka plan programı local-api client baytını satar</li>
+<li>e38406bbe6 düzeltmesi(iş parçacığı): #13394 incelemesini katla DÜŞÜKLER; bu cihazı cihazlar arasında listele[]</li>
+<li>f60e254acc değişiklikleri: #13394 için parça</li>
+<li>0cabdf12ab fix(thread): diğer cihazları her thread_list'e birleştirin, sona eren satırları raporlayın, devam ettirilebilir, cihazları ve yanıtlanmayanları adlandırın</li>
+<li>726cab58d1 chore(knip): derive.ts#x25519PublicKey için önceden var olan eski kullanılmayan satırı bırakın</li>
+<li>901fc947d1 fix(script): --residue diğer bulgularının yanı sıra kontrol edemediği her kaldırma yolunu adlandırır ve kapatılamaz (#13135'in L1 incelemesi)</li>
+<li>453941aa2a test(script): KIRMIZI - --residue, diğer bulgularının yanı sıra her okunamayan kaldırma yolunu kendi sınıflandırmasına göre rapor eder (#13135'in L1 ve L2 incelemesi)</li>
+<li>5691c83b24 testi(omo-opencode): utils testlerinin kancaları/paylaşılan istem eşzamansız kapı tekrarlarını bırakma</li>
+<li>711960b17c '83373dcbb545ae2336e58abb46af028e9ad29a9e' taahhüdünü başarı/uzaktan onaylarla birleştirme</li>
+<li>13b1bd01ad 'a3-pr2a' dalını a3-pr2b ile birleştir</li>
+<li>638868aeba düzeltmesi (bellek çekirdeği): #13330 denetleyicisini katlayın (tuz girişlerini biçimlendirme, eşzamansız tek seferde reddetme, başarısız bir türetmede sıfır tuşlar)</li>
+<li>eef7bbde28 'a3-pr2a' dalını a3-pr2b ile birleştir</li>
+<li>30a426adb7 'a3-pr1' dalını a3-pr2a ile birleştir</li>
+<li>7f3471cd7f 'a3-pr2a' dalını a3-pr2b ile birleştir</li>
+<li>a0a21f1dd6 chore(memory-core): #1068 birleştirildikten sonra satıcı ifade vektörlerini omo-service main'e yeniden sabitleyin</li>
+<li>a3cb9cda78 'a3-pr2a' dalını a3-pr2b ile birleştir</li>
+<li>e52d8e7a96 testi(bellek çekirdeği): client bayrağı okunmadan önce teslim edilmeyen geçersiz bildirimin kaydı durdurduğunu belirten pin</li>
+<li>a5e0abab0f düzeltmesi(bellek çekirdeği): #13336'daki kat denetleyicisi bulguları (doğrulanamayan onay, fmt, tüysüz)</li>
+<li>96d8660c4a stili(komut dosyası): bilgisayar-v3 koruma testini yapın (fmt:#13135'i kontrol edin)</li>
+<li>080df28a6d Geliştirmeyi fix/cu-v3-13118-contract-hardening ile birleştir (geliştirmeyi al, yalnızca birleştirme)</li>
+<li>8ed322ccfd Geliştirmeyi fix/13099-guards-lstat-parent ile birleştir (geliştirmeyi al, yalnızca birleştirme)</li>
+<li>4fccde4fdd Dev 4a26ea1181'i ci/computer-live-macos-tier ile birleştirin</li>
+<li>dbf96deb44 düzeltmesi (bilgisayar): sahtenin kaynak koruması, satırlar arasında gruplandırılmış std içe aktarmalarını okur; ret yarımlarının yük taşıdığı yakalama yorum adları</li>
+<li>856b7329aa testi(bilgisayar): sahtenin kaynak korumasının satırlar arasında gruplandırılmış bir env içe aktarmayı yakalaması gerekir</li>
+<li>781dd7df0a Uzaktan izleme şubesi 'Origin/dev'i omo-13120-take-dev ile birleştir</li>
+<li>4b4b6eb4a7 düzeltmesi(bellek çekirdeği): hizmet reddi geçiş yolundaki DÜŞÜKLERİ katla (#13335 @ 9b1f3c9f, #13337 @ 6e726034)</li>
+<li>cb93057a80 'a3-pr2a' dalını a3-pr2b ile birleştir</li>
+<li>b9c13ac2d7 'a3-pr2a' dalını a3-pr2b ile birleştir</li>
+<li>9b1f3c9fba testi(bellek çekirdeği): kabul-ret satırını cümle köprüsünden geçirin</li>
+<li>4c886355f0 düzeltmesi (bellek çekirdeği): #13335 inceleme DÜŞÜK'leri katla (yalnızca boş bir zincirde hesap değiştirme, giriş reddi, test bekleniyor)</li>
+<li>91cabffeff 'a3-pr2a' dalını a3-pr2b ile birleştir</li>
+<li>9f9734a872 düzeltmesi (bellek çekirdeği): katlama #13336 incelemesi (kabul edilebilir kayıt/döndürme geçersiz, rotasyon kimliği kontrolü, iptal edilebilir köprü)</li>
+<li>0125449afd 'a3-pr2a' dalını a3-pr2b ile birleştir</li>
+<li>75f47e1145 'b4f98dadf7863e6ac62cbff028c7365ec3845baa' taahhüdünü a3-13336'ya birleştir</li>
+<li>b4f98dadf7 düzeltmesi(bellek çekirdeği): Accepts_phrase_keys'den hizmet katını okuyun (omo-service #1070 yeniden adlandırma)</li>
+<li>7aff56268e '364bbf7cced5d1b6494647b138158acf761a7a9d' taahhütünü a3-pr2a'ya birleştir</li>
+<li>364bbf7cce refactor (bellek çekirdeği): #13330 inceleme DÜŞÜK'lerini katla (tek rp_id, paylaşılan ayrılmış önek)</li>
+<li>9950492e93 dokümanlar(değişiklikler): #13336 için parça</li>
+<li>8027ad8f3b Uzaktan izleme şubesi 'origin/fix/13325-refusal-reads-signed-out' ile fix/13325-rollover-lows'u birleştir</li>
+<li>663531d97f Uzaktan izleme şubesi 'origin/fix/13325-account-rollover-live-channel' ile fix/13325-rollover-lows'u birleştir</li>
+<li>9e9325b2b9 feat(bellek çekirdeği): cümle kurtarma, kayıt, döndürme ve kaldırma (A3 bölüm 2b)</li>
+<li>3441e5de99 docs(changes): #13334 paket günlüğü girişini kendi parçasının değişiklik günlüğü bloğuna taşıyın</li>
+<li>c4f043e42c dokümanlar(değişiklikler): #13335 için parça</li>
+<li>e76fee4e13 dokümanları(değişiklikler): #13334 için parça</li>
+<li>1ae227f121 stili (bellek senkronizasyonu): rollover testini tamamlayın (#13327 inceleme DÜŞÜK'leri)</li>
+<li>71c0338cb5 Uzaktan izleme şubesi 'origin/feat/a3-phrase-parse-derive'ı feat/memsync-phrase-genesis-core ile birleştir</li>
+<li>6702c4c673 testi(bellek çekirdeği): sızıntı kanaryaları tam kelimelerle eşleşiyor; senkronizasyon zincirinde okunan eski üye reddi (A3 bölüm 2a)</li>
+<li>b3b06aac5c düzeltmesi(bellek senkronizasyonu): değiştirilen masaüstü hesabı sona eriyor; Emeklilik dönemini aşan bir İşçinin hiçbir şeyi yoktur (#13327 inceleme DÜŞÜKLER)</li>
+<li>75fa8dc994 testi(bellek senkronizasyonu): KIRMIZI - reddedilen açıklama her iki ileti dizisinde de boş, değiştirilen hesap sona eriyor, emeklilikten geçmeye başlayanların hiçbir şeyi yok (#13327 inceleme DÜŞÜKLERİ)</li>
+<li>ad2ee67d08 'Origin/fix/13325-refusal-reads-signed-out' uzaktan izleme şubesini fix/13325-rollover-lows ile birleştirin</li>
+<li>08ec33aa91 testi(bellek çekirdeği): ifade testi desteğinde standart PHRASE_RECOVERY_RP_ID'yi kullanın (knip)</li>
+<li>e4149fca23 feat(memory-core): dayanıklı bir void işaretleyiciyle etkinleştirmede kurtarma cümlesi oluşumu (A3 bölüm 2a)</li>
+<li>2cd0221b9f docs(değişiklikler): #13330 için parça</li>
+<li>5e648627d2 feat(bellek çekirdeği): kurtarma cümlesi anahtarlarını ayrıştırın, türetin ve düzeltin (A3 bölüm 1)</li>
+<li>2cf7e2d465 testi(uzaktan): hiç gösterilmeyen veya çözülen bir iletişim kutusunun yanıtı uiRequestId taşımaz (#12750 güvenlik incelemesi)</li>
+<li>bbafd8274e Uzaktan izleme şubesi 'Origin/dev'i t5-13101 ile birleştir</li>
+<li>51a4e1b268 Uzaktan izleme şubesi 'Origin/dev'i başarı/uzaktan onaylarla birleştirme</li>
+<li>7edae09f57 Dev'i ci/computer-live-macos-tier ile birleştir (take-dev, 97 geride; knip.jsonc her iki kardeş giriş satırını da korur)</li>
+<li>20c8781945 dokümanlar(bilgisayar): macOS canlı katmanının konuk etiketi işlerini şimdilik bir düşüş olarak kaydedin</li>
+<li>88db1cbdb3 ci(bilgisayar): canlı katman için sahip olunan macOS konuk havuzu (bölüm 1)</li>
+<li>58a7df355c Uzaktan izleme şubesi 'Origin/dev'i başarı/uzaktan onaylarla birleştirin</li>
+<li>4f85a441e3 testi(eq): dev 8b2916e152'yi birleştirdikten sonra linux-x64 E21-E24 taban çizgisini yeniden kaydedin (satır 33, #12807)</li>
+<li>ad767f4485 &quot;test(eq): dev 8b2916e152 (beceri özeti) birleştirildikten sonra linux-x64 E21-E24'ü yeniden kaydedin&quot;</li>
+<li>de4952a356 stili: geliştirme birleştirmesinin biçimlendirilmeden bırakıldığı dosyalara bun fmt uygulayın</li>
+<li>71590d02e2 stili: geliştirici birleştirmenin biçimlendirilmeden bırakıldığı dosyalara bun fmt uygulayın</li>
+<li>3f88fc35f5 satır 38: #12849 tabanını birleştir (fmt kat), böylece yığın başını taşır</li>
+<li>31eb4a8607 stili: geliştirici birleştirmenin biçimlendirilmeden bırakıldığı dosyalara bun fmt uygulayın</li>
+<li>99fd1963c2 stili: geliştirici birleştirmenin biçimlendirilmeden bırakıldığı dosyalara bun fmt uygulayın</li>
+<li>6843059b5b düzeltme(bilgisayar): SP-T her çıkış değeri EXIT'ten gelir, yapısal olarak kontrol edilir; README belgeleri --measure/--satır çıkış kodları</li>
+<li>8c790ee0f3 testi(bilgisayar): Her form için SP-T çıkış kodu mutantları ve README --measure/--row çıkış kodları (RED)</li>
+<li>e44cf6dd44 düzeltmesi(bilgisayar): SP-T kademe hatları JSON nesneleri olmalıdır; README --cleanup çıkış kodlarını belgeliyor, koda göre kontrol ediliyor</li>
+<li>4378bf09b5 testi(bilgisayar): Nesne dışı bağlantı hatları ve README çıkış kodları için SP-T sınıf düzeyinde otomatik test (RED)</li>
+<li>a3647cf375 testi(bilgisayar): SP-B dolu --yazma yeniden oluşturulur; bunshinSrc ve yardımcı zaman aşımı sertleştirildi</li>
+<li>bdb3103cab düzeltmesi (bilgisayar): SP-T, yalnızca tamamlandığında bir dokunma dosyasını okur ve başarısız bir alındı durumunda --cleanup 1'den çıkar</li>
+<li>1759ea2ae8 testi(bilgisayar): Eksik dokunma dosyaları ve --cleanup çıkış kodu (RED) için SP-T sınıf düzeyinde kendi kendine test</li>
+<li>b19c743af0 testi(bilgisayar): SP-B probu yalnızca döndürülen değerlerden elde edilen bulguları kanıtlar</li>
+<li>6cc55f9eba düzeltmesi(bilgisayar): SP-T okunmamış dokunma dosyaları, raporsuz izin kontrolleri ve başarısız temizleme okumaları hiçbir zaman olumsuz sonuç vermez</li>
+<li>b5735ecd9a test(bilgisayar): Okunmamış dokunma dosyaları, raporsuz izin kontrolleri ve erken durdurulan temizleme için SP-T kendi kendine test durumları (RED)</li>
+<li>bee80230f9 düzeltmesi(bilgisayar): SP-T okuyucuları başarısız bir komutu asla olumsuza çevirmez (tccLog, tccDb, pgrep, yardımcılar)</li>
+<li>f9152d792e test(bilgisayar): Yutulan tccLog, tccDb ve pgrep hataları (RED) için SP-T kendi kendine test durumları</li>
+<li>c7ef5296da testi(bilgisayar): SP-B probu hiçbir zaman hatayı bir karara dönüştürmez</li>
+<li>4b38bd5d52 düzeltmesi (bilgisayar): SP-T delta inceleme düzeltmeleri - bilgi istemi inceleme koşulları, ayrı doğrulama kanıtları, kontrol edilen tccutil sıfırlamaları, kişiden önce yönlendirme, QA'ya ait sonuçlar dizini, GUI ayağında değerlendirme yok, sınırlı istem anketi ve --kendi kendine test</li>
+<li>340ce84b8a testi(bilgisayar): SP-B probu, her bir ana bilgisayar ölüm saatini tek başına ölçer ve kararları depoda tutar</li>
+<li>a7cbf72c3d testi(bilgisayar): bilinmeyen/bilinmeyen makbuzları tarayın; parça tam kuralı belirtir (#13147)</li>
+<li>dbef14e26e docs(değişiklikler): #13156 için parça</li>
+<li>a16f1f8982 satır 38: birleştirme tabanı #12849 (araba 35) - geri yükleme/yıkma düzeltmesini koruyun ve run.mjs'yi satır 38'in eklemeleriyle bölün</li>
+<li>18fdac8295 chore(changelog): #12849 parçasını temel dalı (yığın kapısı) ile hizalayın</li>
+<li>4b6ddb98b0 satır 33: dev cabdb895e6'yı birleştir</li>
+<li>0a22fbd539 satır 32: dev cabdb895e6'yı birleştir</li>
+<li>9a3c81a54f satır 38: dev cabdb895e6'yı birleştir</li>
+<li>be5ade71cf testi(bilgisayar): SP-B probunu bir kesme girişi olarak çalıştırın</li>
+<li>7726943a00 satır 35: dev cabdb895e6'yı birleştir</li>
+<li>2d1295a494 düzeltmesi(bilgisayar): bilinmeyen/bilinmeyen altında bir makbuzu reddetme (LEAD kararı R13, #13147)</li>
+<li>6187dd9d7b testi(bilgisayar): bilinmeyen/bilinmeyen altındaki bir alındı reddedildi (KIRMIZI, LEAD kararı R13, #13147)</li>
+<li>93d305a6f9 testi(bilgisayar): #13137 delta inceleme sirkelerini katlayın; pin bilinmeyen/bilinmeyen makbuzlar beklemede #13147</li>
+<li>ff923f8205 düzeltmesi (bilgisayar): SP-T inceleme düzeltmeleri - musluğun kişi geçidi ve yan yol başlatılması, T3 anahtarlığının arama listesinin dışında tutulması, son olarak istem satırlarının sıfırlanması</li>
+<li>7ddad082f8 docs(tehdit modeli): çalışanın kilitlenme çalıştırma hatası nedeni kilitlendi ve kodla eşleşti (uçuş öncesi CI bulgusu)</li>
+<li>2fb19d192e düzeltme(bilgisayar): yakalama, çarpmadan önce pozitif olmayan bir ölçeği veya negatif boyutu reddeder; kaynak koruması gruplandırılmış env içe aktarmalarını yakalar</li>
+<li>21ab5ba9f1 testi(bilgisayar): KIRMIZI - alt piksel ve negatif ölçekli yakalama kapsamları, kaynak korumada gruplandırılmış env içe aktarmaları</li>
+<li>78398b67fc dokümanları(değişiklikler): #13133'ü #13120 parçasına katlayın</li>
+<li>a049b460ee angarya(değişiklikler): #13143 için parça</li>
+<li>cc95f96eeb testi(bilgisayar): SP-T defter satırları, QA hesabına sahip bir macOS 26 ana bilgisayarını bekliyor</li>
+<li>a3df36a9e0 Code-yeongyu/fix/cu-v3-13121-fake-followups'tan #13133 numaralı çekme isteğini birleştirme</li>
+<li>ce12ee0026 düzeltmesi(bellek): yerinde güncellemeyi adlandırın ve eski bir omo yapısı sağlayıcıyı tuttuğunda çözümü yeniden başlatın (#13101 inceleme DÜŞÜK)</li>
+<li>301b33f503 satır 34: geliştirici 29847d45c6'yı birleştir</li>
+<li>bf434f1435 Origin/dev'i fix/12777-remote-view-double-delta ile birleştir</li>
+<li>a48ab6873d test(bilgisayar): Bir kişinin WAITING-PERSON okumasını gerektiren SP-T satırları</li>
+<li>bb846f3550 testi(bilgisayar): SP-T için prob defteri</li>
+<li>474a2feb00 test(script): okunamayan bir kaldırma yolu (ELOOP), onu adlandıran bir bulgu olarak rapor edilir (#13135 inceleme LOW)</li>
+<li>07fe926e4d Uzaktan izleme şubesi 'Origin/dev'i feat/cu-v3-row14-fake-backend ile birleştirin</li>
+<li>c2b8990e8f testi(bilgisayar): SP-B için prob defteri</li>
+<li>4d99fae9dc satır 33: geliştirici 29847d45c6'yı birleştir</li>
+<li>9ff759e398 testi(bilgisayar): kara birimi makbuzları belirsiz bir kısmi rapor kapsamında kalıyor (LEAD kararı 2026-11-11, #13118)</li>
+<li>49ce61b7a3 docs(değişiklikler): #13137 için parça</li>
+<li>cfa102703c docs(değişiklikler): #13133 parçası boş kapsamlı reddi kapsıyor</li>
+<li>e09b1c0612 test(bilgisayar): iki yeni sahte testi portlu test modülünden çıkarın</li>
+<li>5bbc9b3628 düzeltme(bilgisayar): sahte yakalama, sonlu olmayan bir boyut gibi sıfır veya negatif bir boyutu reddediyor</li>
+<li>894fccc8fb testi(bilgisayar): sahte yakalama sıfır veya negatif kapsamı reddetmelidir</li>
+<li>17532e73ad düzeltmesi(script): --residue, bir dosya üst öğesi altındaki kaldırma yolunu yok olarak değerlendiriyor (#13099 takip)</li>
+<li>4923a763ec dokümanları(değişiklikler): #13133 için parça</li>
+<li>a9d7bceeda düzeltmesi(bilgisayar): kapalı Reason sözlüğüyle (#13118) Refusal.reason yazın</li>
+<li>a141eb5b37 Uzaktan izleme şubesi 'origin/feat/cu-v3-row14-fake-backend'i fix/cu-v3-13121-fake-followups ile birleştirin</li>
+<li>ceea65b550 testi(bilgisayar): kapalı sözlük dışında bir ret nedeni derlenmiyor (RED, #13118)</li>
+<li>f6cfcd0b94 düzeltmesi(bilgisayar): not_delivered veya teslim_unverified (#13118) altında bir makbuzu reddetme</li>
+<li>0848acd960 düzeltmesi(bilgisayar): sahtenin kaynak koruması ortam okumalarını yasaklıyor</li>
+<li>f0e0c4a757 testi(bilgisayar): sahtenin kaynak korumasının ortam okumalarını yakalaması gerekir</li>
+<li>8cef02f516 fix(computer): fake inject(), yükleyicinin yaptığı gibi, hata tablosu satırı olmayan başarısız bir çifti reddediyor</li>
+<li>13a3b37e0e test(bilgisayar): teslim edilmedi veya teslim edildi_unverified kapsamındaki bir makbuz reddedildi (RED, #13118)</li>
+<li>f0fb135141 test(bilgisayar): inject, hata tablosu satırı olmayan başarısız bir çifti reddetmelidir</li>
+<li>eda4c5fb73 satır 38: dev 04e22c0b6b'yi birleştir (bun-fmt sonrası)</li>
+<li>be48ad7d1c satır 35: dev 04e22c0b6b'yi birleştir (bun-fmt sonrası)</li>
+<li>832f58d7b7 satır 34: dev 04e22c0b6b'yi birleştir (bun-fmt sonrası; araba kaynakları yeniden biçimlendirildi)</li>
+<li>10e2c94dea satır 33: dev 04e22c0b6b'yi birleştir (bun-fmt sonrası; araba kaynakları yeniden biçimlendirildi)</li>
+<li>a8bc42ef03 testi(masaüstü hizmeti): köprülü çağrı sınırı durumu, 5 saniyelik çalışma saatiyle değil, sınırla sonlandırılır</li>
+<li>55b9054e37 satır 32: dev 04e22c0b6b'yi birleştir (bun-fmt sonrası; araba kaynakları yeniden biçimlendirildi)</li>
+<li>f6a7f12069 Uzaktan izleme şubesi 'Origin/dev'i başarı/uzaktan onaylarla birleştir</li>
+<li>fb4689a3db düzeltmesi (bilgisayar): sınırlı olmayan sahte yakalamayı reddedin ve odak kayıt kimliklerini saklayın</li>
+<li>e183279e43 düzeltme(ci): bağlantı test donanımının özelDir'ini dışa aktarılmamış halde tut</li>
+<li>86460083c5 Uzaktan izleme şubesi 'Origin/dev'i başarı/uzaktan onaylarla birleştirme</li>
+<li>81daf8160e düzeltme(ci): ekleme iletişim kutusu test donanımını dışa aktarma kontrolü yapın ve yerel sözleşme iş özetini yazın</li>
+<li>614b640865 test(bilgisayar): v2 değerleri kimlik 101'i ve tam efekt listesini kapsar; Odak okumalı kaydın yerini AC-70 aldı</li>
+<li>a577202f84 testi(bilgisayar): büyük boyutlu yakalama testi yalnızca çerçeve boyutunu bildirir</li>
+<li>3bc219ca91 düzeltmesi(bilgisayar): sahte yakalama, ayırmadan önce üst sınır kompozitini reddediyor</li>
+<li>6a2dfbbf9e testi(bilgisayar): taşınan eşlik satırları, eski davranış için başarısız olan testlerden bahsediyor</li>
+<li>6f66e5dbd3 docs(değişiklikler): 14. satır parçasını ekleyin</li>
+<li>868372c47f Uzaktan izleme şubesi 'Origin/dev'i feat/cu-v3-row14-fake-backend ile birleştirin</li>
+<li>5c21dcf160 satır 38: dev 8b2916e152'yi birleştir</li>
+<li>51dc257efb testi(eq): dev 8b2916e152'yi birleştirdikten sonra linux-x64 E21-E24'ü yeniden kaydedin (beceri özeti)</li>
+<li>7407de76b7 satır 33: dev 8b2916e152'yi birleştir</li>
+<li>ef0eb90784 satır 34: dev 8b2916e152'yi birleştir</li>
+<li>b4e72190b4 satır 34: dev ade9aa69f3'ü birleştir</li>
+<li>9e073b79fd satır 33: dev ade9aa69f3'ü birleştir</li>
+<li>308944e388 Uzaktan izleme şubesi 'Origin/dev'i feat/cu-v3-row14-fake-backend ile birleştirin</li>
+<li>d12cb4ed2f satır 35: dev ade9aa69f3'ü birleştir</li>
+<li>626e994a73 satır 35: dev c70f66f84a'yı birleştir</li>
+<li>fb767bb14f refactor(bilgisayar): sahte, Refusal::bare ve row() çekirdeğini kullanır; çıplak nedene dayalı geçici çözümü bırakın</li>
+<li>b7ae338a17 'feat/cu-v3-row13-core-contract' dalını feat/cu-v3-row14-fake-backend ile birleştir</li>
+<li>832b596c97 feat(bilgisayar): kapalı EngineCode tablosu aracılığıyla sahte retler; yanıtsız AX yazma işlemleri AxOnaylanmadı</li>
+<li>0aa2360599 Uzaktan izleme şubesi 'Origin/dev'i fix/10519-assets ile birleştir</li>
+<li>607b336676 'feat/cu-v3-row13-core-contract' dalını feat/cu-v3-row14-fake-backend ile birleştir</li>
+<li>65ef2b374f 'feat/cu-v3-row12-core-protocol' dalını feat/cu-v3-row14-fake-backend ile birleştir</li>
+<li>6fdbd8cd92 chore(omo-native): ekleme iletişim kutusu aynası için hizmet kimlik doğrulama paketini yeniden oluşturun</li>
+<li>3ee57c1e38 test(bilgisayar): eski sahte arka uç testlerini eşlik bildirimine taşıyın; pin referansı reddi</li>
+<li>628d018a9b 'feat/cu-v3-row12-core-protocol' dalını feat/cu-v3-row14-fake-backend ile birleştir</li>
+<li>c02049357c testi(eq): dev 89deb5358e'yi birleştirdikten sonra linux-x64 E21-E24'ü yeniden kaydedin (beceri özeti)</li>
+<li>39f016942b belgeler(değişiklikler): her ekleme için uzak diyaloglara dikkat edin (#12750)</li>
+<li>c4f1cb9d0c feat(remote): omo uzaktan bağlantı başka bir client'in oluşturduğu bir diyaloğu gösterir ve uiRequestId (#12749) tarafından yanıtlanır</li>
+<li>c58907b5fd testi(uzaktan): iletişim kutusu açmayan bir görüntüleyici bunu omo uzaktan eklemede (RED) görür ve yanıtlar</li>
+<li>f05f27c358 satır 32: dev 89deb5358e'yi birleştir</li>
+<li>af80df8e68 docs(changelog): yalnızca #13075 parçasındaki yinelenen delta düzeltmesini açıklar</li>
+<li>6d59090611 satır 32: geliştirici ff3097f21d'yi birleştir</li>
+<li>a1658f2d9c düzeltmesi(bilgisayar): sahte senaryo kökü bir nesne olmalıdır; uygunluk_replay'ini 28. satıra borçluyum</li>
+<li>71366a0dac angaryası(changelog): v5.1.69'de zaten gönderilen #12737 parçasını bırakın (F treni)</li>
+<li>ebb6bc95dd belgeleri(değişiklikler): belleğin çalışırken yeniden yükleme kaydı düzeltmesine dikkat edin (#13101)</li>
+<li>c41cad1b96 satır 34: dev 6dca74badd'ı birleştir</li>
+<li>a393fd921d düzeltmesi (bellek): bellek senkronizasyonu sağlayıcısının, çalışırken yeniden yüklemelerde işlem genelinde korunmasını sağlayın (#13098)</li>
+<li>464782021f görev (bilgisayar): yeniden ertelenen C1 bacak çizgisini bırakın (satır 12'ye sahiptir)</li>
+<li>8456d3bcce satır 33: dev 6dca74badd'ı birleştir</li>
+<li>558ee0479f feat(bilgisayar): v3 komut dosyası oluşturulabilir sahte arka uç</li>
+<li>e0d44dd56f satır 35: dev 6dca74badd'ı birleştir</li>
+<li>a49f693894 testi(bilgisayar): KIRMIZI - v3 sahte arka uç testleri (yalnızca imza taslakları)</li>
+<li>aca0e27b63 düzeltmesi(cu-eval): her çıkış yolundaki canlı görevleri geri yükleyin ve kaldırın (#12849 incelemesi)</li>
+<li>1f25d28042 satır 32: dev 6dca74badd'ı birleştir</li>
+<li>90703680b0 düzeltme (masaüstü hizmeti): sandbox sınırında sondaki tanımsız argümanları bırakarak quickjs'nin vm ile eşleşmesini sağlayın (#12779 incelemesi)</li>
+<li>60262c8e07 düzeltmesi (uzaktan): CLI'nin paylaşılan cihaz hizmeti bağlantısını open_session genelinde açık tutun</li>
+<li>23085ff0cc satır 35: dev c40c98690d'yi birleştir</li>
+<li>dae30bf94c satır 32: dev 17f633cb43'ü birleştir</li>
+<li>fede5bea23 satır 32: dev a68fc1b0dd'yi birleştir</li>
+<li>b65429ca71 satır 33: dev a68fc1b0dd'yi birleştir</li>
+<li>b530e2b446 docs(changelog): #13075 için parça</li>
+<li>c5503548ea düzeltmesi(iş parçacığı): kısa ömürlü bir bağlantıda uzaktan open_session gönder (#12777)</li>
+<li>992c5e739d satır 35: geliştirici f177a773b1'i birleştir</li>
+<li>28629ed003 satır 33: dev e0fc0ff4f3'ü birleştir</li>
+<li>c3490e68a8 satır 38: dev e0fc0ff4f3'ü birleştir</li>
+<li>6edcd23bae satır 38: dev def0749b63'ü birleştir</li>
+<li>b28779965e satır 34: dev def0749b63'ü birleştir</li>
+<li>f318539887 satır 32: dev def0749b63'ü birleştir</li>
+<li>7c37d1476c satır 33: dev def0749b63'ü birleştir</li>
+<li>0b4887cbcc satır 35: dev def0749b63'ü birleştir</li>
+<li>10afe96d1e chore(değişiklikler): geliştirmede zaten tüketilen v5.1.66 sürümünün 4 parçasını bırakın</li>
+<li>51ca5a1574 satır 35: 4 yolu incelenen kafa 1e4cf94e56 (oluşturulan + altınlar + parça) ile hizalayın</li>
+<li>686a4e2684 satır 35: paketleri orijinal geliştirici tabanında yeniden oluşturun</li>
+<li>e8efe1005f testi(eq): dev a96a51d8fc'yi birleştirdikten sonra linux-x64 E21-E24'ü yeniden kaydedin (beceri özeti)</li>
+<li>97a4fafa65 fix(cu-eval): realStateUntouched'ı uzunlukla değil sha256 özetiyle kanıtlayın (satır 35)</li>
+<li>f9b30a000b fix(cu-eval): sökme işlemi yüzeyi geri yüklemeden önce kehanet durumunu gözlemleyin (satır 35)</li>
+<li>8d7db3c534 docs(değişiklikler): #12849 için parçayı adlandırın</li>
+<li>b8eb5160d0 fix(qa): cu-eval başlatıcısını ve motor ortaya çıkışlarını withTelemetryOptOut aracılığıyla yönlendirin</li>
+<li>3ff545d3d7 docs(değişiklikler): plan satırı 35 için parça (yer tutucu numarası; mevcut olduğunda PR numarası olarak yeniden adlandırıldı)</li>
+<li>00e5057d8e satır 38: dev 5a582a49e1'i birleştir</li>
+<li>01f4c8facc satır 34: dev 5a582a49e1'i birleştir</li>
+<li>9833415b9e test(eq): dev a96a51d8fc'yi birleştirdikten sonra linux-x64 E21-E24'ü yeniden kaydedin (beceri özeti)</li>
+<li>0e5a6e85ee satır 32: dev a96a51d8fc'yi birleştir</li>
+<li>cd7b7715ac satır 33: dev a96a51d8fc'yi birleştir</li>
+<li>1dbaf6c56e Uzaktan izleme şubesi 'Origin/dev'i HEAD ile birleştir</li>
+<li>e131e1fb96 docs(değişiklikler): #12876 için parçayı adlandırın</li>
+<li>72c60057f4 satır 38: satır 35'i birleştir 80668d320c (katla + eğit E)</li>
+<li>4da93248f8 satır 38: birleştirme dizisi E 7461ea5f23 (GNOME uzatma hareketi, yerleştirme düzeltmesi, fikstür yer tutucuları)</li>
+<li>d8226b55af satır 33: E dizisi birleştirme sonrasında oluşturulan paketlerin yenilenmesi</li>
+<li>95cb26521c satır 33: birleştirme dizisi E 7461ea5f23 (GNOME uzatma hareketi, yerleştirme düzeltmesi, fikstür yer tutucuları)</li>
+<li>4716a95884 satır 32: birleştirme dizisi E 7461ea5f23 (GNOME uzatma hareketi, yerleştirme düzeltmesi, fikstür yer tutucuları)</li>
+<li>62a570efd9 satır 34: birleştirme dizisi E 7461ea5f23 (GNOME uzatma hareketi, yerleştirme düzeltmesi, fikstür yer tutucuları)</li>
+<li>6de9a53a15 satır 35: birleştirme dizisi E 7461ea5f23 (GNOME uzatma hareketi, yerleştirme düzeltmesi, fikstür yer tutucuları)</li>
+<li>0b406607d9 chore(regen): satır-32 inceleme katı için oluşturulan paketleri yeniden oluşturun</li>
+<li>e337d08388 testi(masaüstü hizmeti): kalan satır-32 köprü kasalarını kapsar (satır 32)</li>
+<li>87e2400bc2 düzeltmesi (masaüstü hizmeti): köprülü hatalar kod, motorRestarted ve yöntemi quickjs gövdesine taşır (satır 32)</li>
+<li>c48e801abc docs(sandbox): tehdit modeli, resultSize ve çalıştırma başına tanıtıcı tablosunu adlandırır (satır 32)</li>
+<li>bcfdf3eafa fix(desktop-service): tanımsız döndüren köprülü bir çağrı, quickjs gövdesine tanımsız olarak ulaşır (satır 32)</li>
+<li>a7b3c2669d düzeltmesi(masaüstü oturumu): boşta temizlemenin yaptığı gibi v1 oturumlarını çerçeve sınırından muaf tutun (satır 33)</li>
+<li>66e50ebe43 fix(desktop-engine): request_too_large'ı isteğin kimliğiyle yanıtlayın, böylece clientler bunu görsün (satır 33)</li>
+<li>818e86dd15 fix(cu-eval): realStateUntouched'ı uzunlukla değil sha256 özetiyle kanıtlayın (satır 35)</li>
+<li>f27a4e67be fix(cu-eval): sökme işlemi yüzeyi geri yüklemeden önce kehanet durumunu gözlemleyin (satır 35)</li>
+<li>224a8f217e docs(değişiklikler): #12807 için parçayı adlandırın</li>
+<li>c1f39a495d docs(değişiklikler): #12779 için parçayı adlandırın</li>
+<li>f353203501 docs(değişiklikler): 38. satır parçasını ekleyin (yeni PR yer tutucusu)</li>
+<li>efc076c054 ci(masaüstü): bilgisayar kullanımıyla tezgah regresyon iş akışı (yol geçişli, taban vs kafa)</li>
+<li>4886b06250 docs(değişiklikler): #12849 için parçayı adlandırın</li>
+<li>30e38b3738 docs(değişiklikler): P12b kaynak sınırları ve boşta boşaltma için parça</li>
+<li>64ea701c7d feat(masaüstü motoru): boşta yıkamalı istek, çerçeve ve ref kapakları</li>
+<li>7d180ea9fc chore(regen): P5b-ii için E treninde oluşturulan paketleri yeniden oluşturun</li>
+<li>3749333b92 dokümanlar(değişiklikler): P5b-ii bilgisayar/ana bilgisayar köprüsü iddiası için parça</li>
+<li>aae2e9c5f2 düzeltmesi (masaüstü hizmeti): SANDBOX_MAX_HANDLES modüle özel kalıyor</li>
+<li>02b378c5bd feat(masaüstü hizmeti): bilgisayar arasında köprü kurun ve QuickJS çalıştırma hücresine giriş yapın</li>
+<li>7e43522b3e docs(değişiklikler): 35. satır parçasını yeni PR yer tutucusuyla adlandırın</li>
+<li>477675a756 satır 35: E trenine binin, cbd44b9736 olarak yeniden adlandırın</li>
+<li>40fb3e8be9 düzeltmesi(qa): kardeş masaüstü paketlerinin yanında masaüstü sdk'yi bildirin (satır 34)</li>
+<li>1d5bc73694 Uzaktan izleme şubesi 'Origin/dev' 8af3fae188'i 35. satır yığınıyla birleştirin</li>
+<li>8c8c28293b satır 35: trende istif E 7314d7fc6f</li>
+<li>a50a256a67 Uzaktan izleme şubesi 'Origin/dev' 8af3fae188'i 34. satır yığınıyla birleştirin</li>
+<li>b99fe53692 'Origin/dev' 1954eabe87 uzaktan izleme dalını 34. satır yığınıyla birleştirin</li>
+<li>a0b97833c0 düzeltme(qa): macOS canlı senaryolarındaki inceleme nit'lerini katlayın (satır 34)</li>
+<li>a63241e782 satır 34: #12737 c453e40928 üzerinde yığın</li>
+<li>c54219ee05 satır 34: trende istif E 7314d7fc6f</li>
+<li>29157a555f Uzaktan izleme şubesi 'Origin/dev'i cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3 ile birleştirin</li>
+<li>f865f21be1 docs(değişiklikler): #12823 için parçayı adlandırın</li>
+<li>9801654657 chore(knip): artık bu araba tarafından kullanılan bilgisayar kontrolü-canlı-macos-senaryoları satırlarını bırakın</li>
+<li>712d113540 Uzaktan izleme şubesi 'Origin/dev'i cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo ile birleştir</li>
+<li>bea1bb798c Uzaktan izleme şubesi 'Origin/dev'i cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo ile birleştirin</li>
+<li>bd69caea43 docs(bilgisayar kullanımı): doğru X11 ret imzası ve macOS right-click zorlaması</li>
+<li>49f6b88709 test(eq): taşınan beceri özeti için darwin-arm64 E21-E24 altınlarını yeniden kaydedin</li>
+<li>95371e8682 düzeltme (masaüstü-macos): hazırlamanın odak okumalarını bağladı ve sınıflandırdı, günlük katmanı 1</li>
+<li>974ba0e51b testi(eq): bilgisayar kullanımı beceri karması için EQ.omo linux altınlarını yeniden kaydedin</li>
+<li>005d9018d9 docs(değişiklikler): #12737 için parçayı adlandırın</li>
+<li>318f73ebd6 Uzaktan izleme şubesi 'Origin/dev'i cu-v2/task-16-p7b-exact-window-key-priming-steps-1-6-8 ile birleştirin</li>
+<li>797769c533 düzeltme(qa): cu-eval başlatıcısını ve motor ortaya çıkışlarını TelelemetryOptOut ile yönlendir</li>
+<li>0abc2cf237 fix(qa): yakalama onayı araştırmasını ve uzay dışı senaryo ortamını withTelemetryOptOut aracılığıyla yönlendirin</li>
+<li>40af05deae düzeltmesi(qa): yakalama onayı araştırmasını ve Uzay dışı senaryo ortamını withTelemetryOptOut aracılığıyla yönlendirin</li>
+<li>83cc52e2a4 düzeltme(qa): yakalama-onay araştırmasını ve Uzay dışı senaryo ortamını withTelemetryOptOut aracılığıyla yönlendirin</li>
+<li>0485d70601 docs(değişiklikler): plan satırı 35 için parça (yer tutucu numarası; mevcut olduğunda PR numarası olarak yeniden adlandırıldı)</li>
+<li>fb142084d8 docs(değişiklikler): plan satırı 34 için parça (yer tutucu numarası; mevcut olduğunda PR numarası olarak yeniden adlandırıldı)</li>
+<li>7d0dcfa434 docs(değişiklikler): plan satırı 16 için parça (yer tutucu numarası; mevcut olduğunda PR numarası olarak yeniden adlandırıldı)</li>
+<li>5945057d9a belgeler (bilgisayar kullanımı): Windows/X11 platform kapsamını ekleyin, macOS sağ click reddini not edin ve varlıkları yeniden oluşturun</li>
+<li>0aee1df3a7 testi(bilgisayar kullanımı): #10410 için COMPUTER_DOCUMENTATION sha256 fikstürünü güncelleyin</li>
+<li>be3d2a91be build(bilgisayar kullanımı): aşamalı eklenti varlıklarını senkronize edin ve yinelenen paylaşılan becerileri kaldırın</li>
+<li>c846a314ab belgeleri(bilgisayar kullanımı): Chromium arka plan girişi reddi belgesi (#10410)</li>
+<li>c732f00319 chore(bundle): geliştirme senkronizasyonundan sonra O12 uzantısını yeniden oluştur</li>
+<li>eff2db93d6 dev senkronizasyonu: dev f2a520fff5'i feat/o12-computer-use-hand-permission-report ile birleştirin</li>
+<li>0d0a023ebf görevi(paket): #12598 dev senkronizasyonundan sonra O12 uzantısını yeniden oluşturun</li>
+<li>5e2fcd4bfa dev senkronizasyonu: dev efd4734e48'i feat/o12-computer-use-hand-permission-report ile birleştirin</li>
+<li>65ee58164d görev (paket): geliştirme senkronizasyonundan sonra O12 uzantısını yeniden oluştur</li>
+<li>061ea8dac6 dev senkronizasyonu: dev b4e373cd0a'yı feat/o12-computer-use-hand-permission-report ile birleştirin</li>
+<li>29576a3980 Origin/dev'i feat/o14-loopless-composition ile birleştir</li>
+<li>8e85cfe874 Origin/dev'i feat/o14-döngüsüz-kompozisyonla birleştir</li>
+<li>9f9294692d test(denetim): el tarayıcı yerleştirme alt süreç fikstürünü izin verilenler listesine ekleyin (#12329)</li>
+<li>16c00f3d44 Origin/dev'i feat/o14-döngüsüz-kompozisyonla birleştir</li>
+<li>366b1e9256 görev(paket): geliştirme senkronizasyonundan sonra O12 uzantısını yeniden oluştur</li>
+<li>e8cbee7ad2 Uzaktan izleme şubesi 'Origin/dev'i feat/o12-computer-use-hand-permission-report ile birleştirin</li>
+<li>1b169b9402 angarya(değişiklikler): #12450 için parça</li>
+<li>1fd4562fd0 feat(bilgisayar kullanımı): bir elin yürütme kapsamından işletim sistemi izin reddini bildirme (O12)</li>
+<li>2dd0429c8c testi(bilgisayar kullanımı): Bir elin yürütme kapsamından bildirilen işletim sistemi izin reddi (O12, RED)</li>
+<li>83d12fdfd5 angarya(değişiklikler): #12339 için parça</li>
+<li>4b2b8ce568 angarya(değişiklikler): #12337 için parça</li>
+<li>91c3e2f9d9 testi(masaüstü hizmeti): yakalamalar arasında değişen sahte motor ekran işaretçisi (O1d, W3)</li>
+<li>0253d5adfa testi(bilgisayar kullanımı): günümüzün sınırları altında (O1d, RED) çağrı başına bir ekran görüntüsü el telinden sağ çıkar</li>
+<li>85e620ba97 angarya(değişiklikler): #12332 için parça</li>
+<li>944d66c047 görev(değişiklikler): #12329 için parça</li>
+<li>8007c7968a angarya(değişiklikler): #12328 için parça</li>
+<li>7bf1f3ab2b feat(bilgisayar kullanımı): elle yerleştirilen oturumlar (O1c) için (verici, kapsam) tarafından anahtarlanan ön plan kiralama</li>
+<li>93b6d5f58a testi (bilgisayar kullanımı): bir cihazdaki oturumlar arasında bir ön plan kiralama (O1c, RED)</li>
+<li>816b21eeab feat(bilgisayar kullanımı): cihaz yürütme politikası bir eldeki ön plan kontrolüne karar verir (O1b, C3(b))</li>
+<li>9267973a37 testi (bilgisayar kullanımı): bir elin ön plan kontrolü cihazın yürütme ayarını takip eder (O1b, KIRMIZI)</li>
+<li>5601b71001 feat(bilgisayar kullanımı): tutma oturumunun yaşam döngüsü kaynağını (O1a) iptal edin ve kapatın</li>
+<li>323ffbde1b testi(bilgisayar kullanımı): hibe iptali, tutma oturumunun yaşam döngüsünü takip eder, el kapsamları dahildir (O1a, RED)</li>
+</ul>
+<pre><code class="language-bash">bun add -g omo-ai
+</code></pre>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/code-yeongyu/oh-my-openagent">code-yeongyu/oh-my-openagent</a> · <code>v5.1.73</code> · 2026-11-16 · <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-openagent/5.1.74"> <span class="k">← Sonraki</span> <span class="t">v5.1.74</span> </a> <a href="/releases/oh-my-openagent/5.1.72"> <span class="k">Öncesi →</span> <span class="t">v5.1.72</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span>code-yeongyu/oh-my-openagent</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class="lv3">Değiştirildi</a><a href="#" class="lv3">Sabit</a><a href="#" class="lv3">Eklendi</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-openagent/5.1.83"> <span class="v">v5.1.83</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.82"> <span class="v">v5.1.82</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.81"> <span class="v">v5.1.81</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.79"> <span class="v">v5.1.79</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.78"> <span class="v">v5.1.78</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.77"> <span class="v">v5.1.77</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.75"> <span class="v">v5.1.75</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.74"> <span class="v">v5.1.74</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/tr/releases/oh-my-openagent" class="mono rail-all"> View all 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

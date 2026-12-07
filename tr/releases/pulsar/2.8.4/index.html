@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v2.8.4 — STAGS NextStack</title><meta name="description" content="[improve][broker] Do not print the log that the topic does not exist #13535 · [fix][broker] Fix NPE when nextValidLedger is null #13975"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/pulsar/2.8.4/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v2.8.4 — STAGS NextStack"><meta property="og:description" content="[improve][broker] Do not print the log that the topic does not exist #13535 · [fix][broker] Fix NPE when nextValidLedger is null #13975"><meta property="og:url" content="https://www.stags.cn/tr/releases/pulsar/2.8.4/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/pulsar/2.8.4/#article","headline":"pulsar v2.8.4 release notes","datePublished":"2022-10-04","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/pulsar/2.8.4/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v2.8.4" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pulsar/2.8.4/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pulsar/2.8.4/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pulsar/2.8.4/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pulsar/2.8.4/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pulsar/2.8.4/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pulsar/2.8.4/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pulsar/2.8.4/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pulsar/2.8.4/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pulsar/2.8.4/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pulsar/2.8.4/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pulsar/2.8.4/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pulsar/2.8.4/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pulsar/2.8.4/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pulsar/2.8.4/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pulsar/2.8.4/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pulsar/2.8.4/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pulsar/2.8.4/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pulsar/2.8.4/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pulsar/2.8.4/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pulsar/2.8.4/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pulsar/2.8.4/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pulsar/2.8.4/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pulsar/2.8.4/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pulsar/2.8.4/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pulsar/2.8.4/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pulsar/2.8.4/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pulsar/2.8.4/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pulsar/2.8.4/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pulsar/2.8.4/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pulsar/2.8.4/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pulsar/2.8.4/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pulsar/2.8.4/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pulsar/2.8.4/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/pulsar">pulsar</a> </nav> <h1 class="detail-title"> <span class="p">pulsar</span> v2.8.4 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>1836 kelimeler · 9 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--patch">yama</span> <span><span class="k">Yayınlandı</span>4 Eki 2022</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span class="k">Kaynak</span>apache/pulsar </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pulsar/2.8.4/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/pulsar/2.8.4/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>pulsar v2.8.4</h1>
+<h4>Komisyoncu</h4>
+<ul>
+<li>[iyileştirme][broker] Konunun mevcut olmadığı günlüğü yazdırmayın <a href="https://github.com/apache/pulsar/pull/13535">#13535</a></li>
+<li>[düzeltme][broker] nextValidLedger boş olduğunda NPE'yi düzeltin <a href="https://github.com/apache/pulsar/pull/13975">#13975</a></li>
+<li>[düzeltme][broker] <code>ReplicatedSubscriptionsController</code> veri tekilleştirme etkinken işaretçi mesajı gönderdiğinde NPE'yi düzeltin <a href="https://github.com/apache/pulsar/pull/14017">#14017</a></li>
+<li>[fix][broker] Tüketici için avg-messagePerEntry ölçümlerini düzeltin <a href="https://github.com/apache/pulsar/pull/14330">#14330</a></li>
+<li>[geliştirme][broker] Bahisçi raf bilgilerini ayarlarken raf adını doğrulayın <a href="https://github.com/apache/pulsar/pull/14336">#14336</a></li>
+<li>[geliştir] [komisyoncu] Nics bulma sürecini optimize edin. <a href="https://github.com/apache/pulsar/pull/14340">#14340</a></li>
+<li>[düzeltme][broker] Abonelik zaten kaldırıldığında NPE'yi düzeltin <a href="https://github.com/apache/pulsar/pull/14363">#14363</a></li>
+<li>[düzeltme][broker] Broker HealthCheck Uç Noktasının Yarış Koşullarını Ortaya Çıkarmasını Düzeltme <a href="https://github.com/apache/pulsar/pull/14367">#14367</a></li>
+<li>[improve][broker] Sıkıştırıcıyı kullanırken RawReader#create'ı optimize edin <a href="https://github.com/apache/pulsar/pull/14447">#14447</a></li>
+<li>[fix][broker] Sıkıştırılmış konunun en son mesajının okunamaması sorununu düzeltin <a href="https://github.com/apache/pulsar/pull/14449">#14449</a></li>
+<li>[düzeltme][broker] MakerFuture'ın ServerCnx#handleProducer'da tamamlanmamasını düzeltin <a href="https://github.com/apache/pulsar/pull/14467">#14467</a></li>
+<li>[düzeltme][broker] ManagedLedgerImpl'deki NPW'yi düzeltin <a href="https://github.com/apache/pulsar/pull/14481">#14481</a></li>
+<li>[improve][broker] ConcurrentLongHashMap'te destek daralması <a href="https://github.com/apache/pulsar/pull/14497">#14497</a></li>
+<li>[düzeltme] komisyoncu] Konu politikası hizmet durumunun temizlenmemesinden kaynaklanan yanlış davranış düzeltildi. <a href="https://github.com/apache/pulsar/pull/14503">#14503</a></li>
+<li>[improve][broker] Bellek kullanımını optimize edin: bekleyen Acks haritası için küçültme desteği <a href="https://github.com/apache/pulsar/pull/14515">#14515</a></li>
+<li>[düzeltme][broker] Yönetilen defter kapatıldığında yük boşaltma görevlerini iptal et <a href="https://github.com/apache/pulsar/pull/14744">#14744</a></li>
+<li>[iyileştirme][broker] ConcurrentLong haritası için gereksiz genişletmeleri azaltın ve <a href="https://github.com/apache/pulsar/pull/14562">#14562</a> ayarını yapın</li>
+<li>[düzeltme][broker] BacklogQuota'yı kontrol ederken meta veri deposu kilitlenmesini düzeltin <a href="https://github.com/apache/pulsar/pull/14634">#14634</a></li>
+<li>[iyileştirme][broker] Harita veya set için küçültme desteği <a href="https://github.com/apache/pulsar/pull/14663">#14663</a></li>
+<li>[düzeltme][broker] Genel muhasebenin devredilmesi nedeniyle kaybedilen mesaj sorununu düzeltin <a href="https://github.com/apache/pulsar/pull/14664">#14664</a></li>
+<li>[düzeltme][broker] splitNamespaceBundle'ı <code>readonly=false</code> <a href="https://github.com/apache/pulsar/pull/14680">#14680</a> ile ayarlayın</li>
+<li>[düzeltme][broker] Tüm tüketicilerin bağlantısı kesildiğinde yinelenen gecikmeli mesajlar düzeltildi <a href="https://github.com/apache/pulsar/pull/14740">#14740</a></li>
+<li>[düzeltme][broker] Dayanıklı olmayan imleç için yanlış durumu düzeltin <a href="https://github.com/apache/pulsar/pull/14869">#14869</a></li>
+<li>[düzeltme][broker] Bulunamayan konu için hata günlüğünü iyileştirin <a href="https://github.com/apache/pulsar/pull/14892">#14892</a></li>
+<li>[düzeltme][broker] Konu politikası okuyucusu kapatma hatasını düzeltin <a href="https://github.com/apache/pulsar/pull/14897">#14897</a></li>
+<li>[düzeltme][broker] Sıfırlama devam ediyorsa geri dön <a href="https://github.com/apache/pulsar/pull/14978">#14978</a></li>
+<li>[düzeltme][broker] Çoğaltıcıdaki potansiyel NPE'yi düzeltin <a href="https://github.com/apache/pulsar/pull/15003">#15003</a></li>
+<li>[düzeltme][broker] LastMarkDeleteEntry alanının güncellenmesinde yarış durumu düzeltildi <a href="https://github.com/apache/pulsar/pull/15031">#15031</a></li>
+<li>[düzeltme][broker] Yinelenen tüketici ekleme potansiyelini düzeltin <a href="https://github.com/apache/pulsar/pull/16826">#16826</a></li>
+<li>[düzeltme][broker] ManagedCursorImpl #15031 <a href="https://github.com/apache/pulsar/pull/15067">#15067</a>'deki yarış durumu düzeltmelerinin takibi</li>
+<li>[temizleme] [broker] OpReadEntry#checkReadCompletion'da karışıklığı önlemek için gereksiz kodu kaldırın <a href="https://github.com/apache/pulsar/pull/15104">#15104</a></li>
+<li>[düzeltme][broker] Konu normal şekilde kapatıldığında <code>fencedTopicMonitoringTask</code>'yi iptal edin. <a href="https://github.com/apache/pulsar/pull/15202">#15202</a></li>
+<li>[düzeltme][broker] MesajDeduplication#inactiveProducers'ın kalıcılığı doğru şekilde sağlanamayabilir sorununu düzeltin <a href="https://github.com/apache/pulsar/pull/15206">#15206</a></li>
+<li>[düzeltme][broker] <code>OpAddEntry</code>'de zaman aşımı ile tamamlanma arasındaki yarış durumunu düzeltin <a href="https://github.com/apache/pulsar/pull/15233">#15233</a></li>
+<li>[düzeltme][broker] RateLimiter#tryAcquire'daki sorunu düzeltin <a href="https://github.com/apache/pulsar/pull/15306">#15306</a></li>
+<li>[iyileştirme][broker] Mesajın yeniden teslimi için küçültme haritasını kullanın. <a href="https://github.com/apache/pulsar/pull/15342">#15342</a></li>
+<li>[improve][broker] ConcurrentSortedLongPairSet <a href="https://github.com/apache/pulsar/pull/15354">#15354</a> için destek daraltma</li>
+<li>[iyileştirme][broker] Bir ping veya pong mesajı gönderilemiyorsa bağlantıyı kapatın <a href="https://github.com/apache/pulsar/pull/15382">#15382</a></li>
+<li>[temizleme][broker] Enum adındaki yazım hatasını düzeltin ve writeAndFlush eşzamansız olduğundan kanalın kapatılmasını düzgün şekilde gerçekleştirin <a href="https://github.com/apache/pulsar/pull/15384">#15384</a></li>
+<li>[düzeltme][broker] Kalp atışı konusunu boşaltmaktan kaçının. <a href="https://github.com/apache/pulsar/pull/15393">#15393</a></li>
+<li>[düzeltme][broker] Konu oluşturma hatasında yarış durumundan sonra aracıdaki kilitlenme düzeltildi <a href="https://github.com/apache/pulsar/pull/15570">#15570</a></li>
+<li>[fix][broker] getNumberOfEntriesInStorage'da hesaplamayı düzeltti <a href="https://github.com/apache/pulsar/pull/15627">#15627</a></li>
+<li>[düzeltme][broker] <code>AutoTopicCreationOverride</code> <a href="https://github.com/apache/pulsar/pull/15653">#15653</a> ayarlandığında NPE'yi düzeltin</li>
+<li>[düzeltme][broker] Biriktirme listesi kotası ayarlandığında üretici hatası oluşması düzeltildi <a href="https://github.com/apache/pulsar/pull/15663">#15663</a></li>
+<li>[düzeltme][broker] Değeri <code>RangeCache</code> <a href="https://github.com/apache/pulsar/pull/15707">#15707</a> olarak ayarlandığında NPE'yi düzeltin</li>
+<li>[düzeltme][broker] <code>AutoUpdateSchemaEnabled=false</code> <a href="https://github.com/apache/pulsar/pull/15759">#15759</a> durumunda düzeltme sistem konusunu etkinleştiremez</li>
+<li>[düzeltme][broker] Linux'ta yanlış NIC hızı birimini düzeltin <a href="https://github.com/apache/pulsar/pull/15770">#15770</a></li>
+<li>[düzeltme][broker]MessageDeduplication'da NPE'yi düzeltin <a href="https://github.com/apache/pulsar/pull/15820">#15820</a></li>
+<li>[düzeltme][broker] <code>OpReadEntry</code>'de defter kimliği bulunamadığında NPE'yi düzeltin <a href="https://github.com/apache/pulsar/pull/15837">#15837</a></li>
+<li>[düzeltme][broker] Güncelleme işareti silme konumunu atlarken, kilitlenmeyi önlemek için yürütücü ile geri aramayı yürütün <a href="https://github.com/apache/pulsar/pull/15971">#15971</a></li>
+<li>[düzeltme] komisyoncu] Zaman sınırı nedeniyle biriktirme listesi bırakıldığında NPE düzeltildi. <a href="https://github.com/apache/pulsar/pull/16235">#16235</a></li>
+<li>[fix][broker]getInternalStats'ta ara sıra ortaya çıkan LeaderInfo eksikliğini yeniden düzeltin <a href="https://github.com/apache/pulsar/pull/16238">#16238</a></li>
+<li>[düzeltme][broker] RawReader'ı arızalı hale getirin <a href="https://github.com/apache/pulsar/pull/16390">#16390</a></li>
+<li>[düzeltme][broker] Daha fazla giriş olmadan bekleyen bir okuma için daha fazla giriş okumayı atla <a href="https://github.com/apache/pulsar/pull/16400">#16400</a></li>
+<li>[düzeltme][broker] Düzeltme Böyle bir defter istisnası yok <a href="https://github.com/apache/pulsar/pull/16420">#16420</a></li>
+<li>[düzeltme][broker] RawReader hasMessageAvailable'ın herhangi bir ileti olmadığında doğru döndürmesini düzeltin <a href="https://github.com/apache/pulsar/pull/16443">#16443</a></li>
+<li>[düzeltme][broker] -m seçeneğiyle dahili istatistikleri düzeltin, etkin defterin kurtarılmasına neden olun ve ardından kapatın <a href="https://github.com/apache/pulsar/pull/16662">#16662</a></li>
+<li>[düzeltme][broker] Yanlış kimlik doğrulama verilerinin iletilmesi düzeltildi <a href="https://github.com/apache/pulsar/pull/16840">#16840</a></li>
+<li>[düzeltme][broker] ManagedCursor: meta-ledger oluşturma işlemi başarısız olduğunda geri arama yapılmayacağını işaretleyin <a href="https://github.com/apache/pulsar/pull/16841">#16841</a></li>
+<li>[iyileştirme][broker] Bölümlenmiş bir konu eş zamanlı olarak oluşturulduğunda yeniden bağlanmaktan kaçının <a href="https://github.com/apache/pulsar/pull/16867">#16867</a></li>
+<li>[improve][broker] OpReadEntry'yi bazı köşe durumlarda geri dönüştürün <a href="https://github.com/apache/pulsar/pull/16869">#16869</a></li>
+<li>[düzelt] [broker] Sıkıştırma aboneliğini düzeltin, İşaretleyici msj sorununu onaylayın. <a href="https://github.com/apache/pulsar/pull/16918">#16918</a></li>
+</ul>
+<h4>Güvenlik</h4>
+<ul>
+<li>[fix][sec] AuthorizationService için sağlayıcının canLookupAsync yöntemini kullanın <a href="https://github.com/apache/pulsar/pull/11777">#11777</a></li>
+<li>[improve][sec] Ad alanı işlemine izin verme mantığını optimize edin <a href="https://github.com/apache/pulsar/pull/13090">#13090</a></li>
+<li>[improve][sec] Tam destek seti SSL sağlayıcısı, şifreleri ve protokolleri <a href="https://github.com/apache/pulsar/pull/13740">#13740</a></li>
+<li>[fix][sec] Ad alanı üreten rol, kimlik doğrulaması da konuları alabilir <a href="https://github.com/apache/pulsar/pull/13773">#13773</a></li>
+<li>[improve][sec] Broker hizmeti ve proxy hizmeti için tam destekli SSL sağlayıcısı, şifreleri ve protokolleri <a href="https://github.com/apache/pulsar/pull/15034">#15034</a></li>
+<li>[improve][sec] Birden fazla sertifika yükleme desteği ekleme <a href="https://github.com/apache/pulsar/pull/14798">#14798</a></li>
+<li>[fix][sec] MultiRolesTokenAuthorizationProvider'da tek rolün ve jwt olmayan jetonların işlenmesi düzeltildi <a href="https://github.com/apache/pulsar/pull/14857">#14857</a></li>
+<li>[fix][sec] Yenileme değeri için 0 yerine tlsCertRefreshCheckDurationSec kullanın <a href="https://github.com/apache/pulsar/pull/15075">#15075</a></li>
+<li>[improve][sec] AuthenticationDataHttp örneği oluştururken gereksiz DNS çözümlemesini atlayın <a href="https://github.com/apache/pulsar/pull/15221">#15221</a></li>
+<li>[improve][sec] AuthenticationDataHttp örneği oluştururken DNS çözümlemesinin atlanması iyileştirildi <a href="https://github.com/apache/pulsar/pull/15228">#15228</a></li>
+<li>[fix][sec] MultiRolesTokenAuthorizationProvider <code>authorize</code> sorununu düzeltin <a href="https://github.com/apache/pulsar/pull/15454">#15454</a></li>
+<li>[fix][sec] Tüm izinlerin verilmesini ancak konunun listelenememesini düzeltin <a href="https://github.com/apache/pulsar/pull/15501">#15501</a></li>
+<li>[iyileştirme][san] Ana Bilgisayar Adı Doğrulaması için Netty'ye güvenecek geçiş <a href="https://github.com/apache/pulsar/pull/15824">#15824</a></li>
+<li>[düzeltme][sn] TLS yapılandırmasıyla client oluşturma sorunu düzeltildi <a href="https://github.com/apache/pulsar/pull/16014">#16014</a></li>
+<li>[fix][sec] Abonelik adı için AuthenticationDataSource değişiminden kaçının <a href="https://github.com/apache/pulsar/pull/16065">#16065</a></li>
+<li>[improve][sn] Temel kimlik doğrulama yapılandırmasını alma iyileştirmesi <a href="https://github.com/apache/pulsar/pull/16526">#16526</a></li>
+<li>[fix][sec] Birden fazla rol yetkilendirmesini düzeltin <a href="https://github.com/apache/pulsar/pull/16645">#16645</a></li>
+<li>[düzeltme][sn] AuthoriationService (#15694) <a href="https://github.com/apache/pulsar/pull/16831">#16831</a> için senkronizasyon yöntemlerine zaman aşımı ekleyin ve çağrı senkronizasyon yönteminden kaçının</li>
+<li>[iyileştirme][sn] HTTP parametrelerinden belirteç alma desteği <a href="https://github.com/apache/pulsar/pull/16871">#16871</a></li>
+<li>[improve][sec] Temel kimlik doğrulama yapılandırmasını <a href="https://github.com/apache/pulsar/pull/16935">#16935</a> önekiyle uyarlayın</li>
+</ul>
+<h4>Yönetici</h4>
+<ul>
+<li>[geliştirme][yönetici] Ad alanı için karşılık gelen get komutunu ekleyin <a href="https://github.com/apache/pulsar/pull/12322">#12322</a></li>
+<li>[düzeltme][admin] Sistem konuları mevcut olduğunda ad alanının silinmesinin başarısız olması düzeltildi <a href="https://github.com/apache/pulsar/pull/15040">#15040</a></li>
+<li>[düzeltme] admin] validateGlobalNamespaceOwnership sarma istisnası sorununu düzeltin <a href="https://github.com/apache/pulsar/pull/14612">#14612</a></li>
+<li>[düzeltme][admin] GET_BUDNLE izni olmadan kalıcı olmayan konu listesini alırken yanlış bilgi istemi istisnasını düzeltin <a href="https://github.com/apache/pulsar/pull/14638">#14638</a></li>
+<li>[düzeltme][admin] http araması kullanılarak doğru şekilde döndürülmeyen 404 hata mesajı düzeltildi <a href="https://github.com/apache/pulsar/pull/14677">#14677</a></li>
+<li>[geliştirme][yönetici] <code>autoTopicCreation</code> <a href="https://github.com/apache/pulsar/pull/14684">#14684</a> ayarlandığında doğru bir hata mesajı sağlayın</li>
+<li>[düzeltme][admin] Düzeltme, <a href="https://github.com/apache/pulsar/pull/14730">#14730</a> sistem konusuna sahip ad alanını silemez</li>
+<li>[düzeltme][admin] Hizmet ayarlanmadığında PulsarAdminBuilder'da NPE'yi düzeltin <a href="https://github.com/apache/pulsar/pull/14769">#14769</a></li>
+<li>[fix][admin] Havalı tanımlarda eksik yanıt türünü düzeltin <a href="https://github.com/apache/pulsar/pull/16022">#16022</a></li>
+</ul>
+<h4>İşlev</h4>
+<ul>
+<li>[fix][fn] Çıkış konusu ve serde sınıf adı için alma işlevleri düzeltiliyor <a href="https://github.com/apache/pulsar/pull/14103">#14103</a></li>
+<li>[improve][fn] Yapılandırılmış metricsPort'u k8s çalışma zamanına aktarın <a href="https://github.com/apache/pulsar/pull/14502">#14502</a></li>
+<li>[fix][fn] paket URL'sinden işlevler oluşturulurken bazı IOException'ları düzeltin <a href="https://github.com/apache/pulsar/pull/14553">#14553</a></li>
+<li>[fix][fn], <code>getLeader</code> null değerini döndürdüğünde NPE'yi işler <a href="https://github.com/apache/pulsar/pull/15058">#15058</a></li>
+<li>[improve][fn] WebSocket, Function Worker HTTPS Sunucularına KeyStore desteği ekleyin <a href="https://github.com/apache/pulsar/pull/15084">#15084</a></li>
+<li>[düzeltme][işlev] FileSource'u kapattığınızda yürütücünün null değerini kontrol edin <a href="https://github.com/apache/pulsar/pull/15247">#15247</a></li>
+<li>[improve][fn] İşlev günlüğü ekleyici için varsayılan hata işleyicisini sağlayın <a href="https://github.com/apache/pulsar/pull/15728">#15728</a></li>
+<li>[düzeltme][işlev] Kullanıcı pulsar işlevleri yerel çalıştırıcısıyla başladığında oluşan hatayı düzeltin <a href="https://github.com/apache/pulsar/pull/16565">#16565</a></li>
+<li>[düzeltme][işlev] python örneğinin zip dosyasını doğru şekilde işlememesini düzeltin <a href="https://github.com/apache/pulsar/pull/16697">#16697</a></li>
+</ul>
+<h4>GÇ</h4>
+<ul>
+<li>[fix][io] Kafka ofset yedekleme deposu başlatılamadığında istisnalar oluşturur <a href="https://github.com/apache/pulsar/pull/14491">#14491</a></li>
+<li>[fix][io] Değişmez haritaları yapılandırmalar olarak döndüren Kafka havuzlarını işleme <a href="https://github.com/apache/pulsar/pull/14780">#14780</a></li>
+</ul>
+<h4>SQL</h4>
+<ul>
+<li>[fix][sql] PulsarRecordCursor'un seri durumdan çıkarma sorununu düzeltin. <a href="https://github.com/apache/pulsar/pull/14615">#14615</a></li>
+<li>[fix][sql] <code>messageQueue</code> sürüm mesajı sorununu düzeltin. <a href="https://github.com/apache/pulsar/pull/16155">#16155</a></li>
+</ul>
+<h4>Boşaltıcı</h4>
+<ul>
+<li>[düzeltme][boşaltıcı] Katmanlı depolamadan giriş okunurken uyarı günlüğündeki hatalı giriş kimliğini düzeltin <a href="https://github.com/apache/pulsar/pull/14685">#14685</a></li>
+<li>[geliştirin] TieredStorage: hata ayıklama bilgilerini ekleyin <a href="https://github.com/apache/pulsar/pull/14907">#14907</a></li>
+<li>[feat][offloader] Boşaltıcı için saf S3 sağlayıcısı ekleyin <a href="https://github.com/apache/pulsar/pull/15710">#15710</a></li>
+<li>[düzeltme][offloader] setManagedLedgerOffloadedReadPriority'nin çalışmamasını düzeltin. <a href="https://github.com/apache/pulsar/pull/16436">#16436</a></li>
+</ul>
+<h4>Vekil</h4>
+<ul>
+<li>[improve][proxy] Aracıya bağlantı açma işlemi başarısız olduğunda günlük uyarısı <a href="https://github.com/apache/pulsar/pull/14710">#14710</a></li>
+<li>[refactor][proxy] Proxy kodunu yeniden düzenleyin ve otomatik okuma moduna geçerek bağlantının durmasını düzeltin <a href="https://github.com/apache/pulsar/pull/14713">#14713</a></li>
+<li>[improve][proxy] Netty DNS çözümleyicisini JDK DNS önbelleğe alma ayarıyla eşleşecek şekilde yapılandırın, DNS çözümleyici örneğini Proxy'de paylaşın <a href="https://github.com/apache/pulsar/pull/15219">#15219</a></li>
+<li>[fix][proxy] Bağlantı devam ederken gelen bağlantı kapandığında proxy bağlantı sızıntısını düzeltin <a href="https://github.com/apache/pulsar/pull/15366">#15366</a></li>
+<li>[düzeltme][proxy] DNS girişinin süresi dolduğunda DNS sunucusu hizmet reddi sorununu düzeltin <a href="https://github.com/apache/pulsar/pull/15403">#15403</a></li>
+<li>[improve][proxy] LookupProxyHandler'da gereksiz engelleme DNS aramasını kaldırın <a href="https://github.com/apache/pulsar/pull/15415">#15415</a></li>
+<li>[düzeltme][proxy] Yönetici isteklerini iletirken ana bilgisayarı koruma. <a href="https://github.com/apache/pulsar/pull/16342">#16342</a></li>
+<li>[düzeltme][proxy] client hizmeti URL'sini düzeltin <a href="https://github.com/apache/pulsar/pull/16834">#16834</a></li>
+</ul>
+<h4>Monitör</h4>
+<ul>
+<li>[iyileştirme][monitör]: pulsar web hizmeti iş parçacığı havuzu için ölçümler ekleyin <a href="https://github.com/apache/pulsar/pull/14742">#14742</a></li>
+<li>[iyileştirme][monitör] tüketici için mesaj onay oranı metriğini ekleyin <a href="https://github.com/apache/pulsar/pull/15674">#15674</a></li>
+<li>[düzeltme][monitör] Hata düzeltme: muhasebeciClientExposeStatsToPrometheus doğruysa yönetilen defter client istatistiklerini prometheus'ye gösterme başarısızlığı <a href="https://github.com/apache/pulsar/pull/16343">#16343</a></li>
+<li>[iyileştirme][monitör] Konu düzeyinde depolama yazma ve okuma hızı metriklerini açığa çıkarın <a href="https://github.com/apache/pulsar/pull/16855">#16855</a></li>
+</ul>
+<h4>CLI</h4>
+<ul>
+<li>[düzeltme][cli] trust sertifika kontrolünü kaldırın <a href="https://github.com/apache/pulsar/pull/14764">#14764</a></li>
+</ul>
+<h4>Test ve Diğer</h4>
+<ul>
+<li>[improve][test] pulsar-zookeeper-utils modülü için Thread.sleep'i değiştirmek üzere Awaitility'yi kullanın. <a href="https://github.com/apache/pulsar/pull/11017">#11017</a></li>
+<li>[fix][test] PersistentStreamingDispatcherBlockConsumerTest'teki kesintili testi düzeltin <a href="https://github.com/apache/pulsar/pull/12943">#12943</a></li>
+<li>[fix][build] pulsar-io/batch-data-generator ve Jcloud boşaltıcısında NoClassDefFoundError sorununu düzeltin: com/google/inject/AbstractModule <a href="https://github.com/apache/pulsar/pull/14150">#14150</a></li>
+<li>[düzeltme][test] Sorunlu AdminApiSchemaTest#testSchemaInfoApi <a href="https://github.com/apache/pulsar/pull/14508">#14508</a> sorununu düzeltin</li>
+<li>[fix][test] Ad Alanlarını DüzeltinTest yürütme sırası <a href="https://github.com/apache/pulsar/pull/14552">#14552</a></li>
+<li>[fix][test] AdminApiTest.testNamespaceSplitBundleConcurrent'ı düzeltin <a href="https://github.com/apache/pulsar/pull/14565">#14565</a></li>
+<li>[fix][test] Sorunlu testi düzeltin MemoryLimitTest#testRejectMessages (#14220) <a href="https://github.com/apache/pulsar/pull/14628">#14628</a></li>
+<li>[düzeltme][ci] Zlib sürümünü 1.2.12'ye yükseltin <a href="https://github.com/apache/pulsar/pull/14964">#14964</a></li>
+<li>[improve][build] Yapılandırma komut dosyalarındaki şifreleri gizlerken büyük/küçük harf göz ardı edilir <a href="https://github.com/apache/pulsar/pull/15077">#15077</a></li>
+<li>[düzeltme][derleme] 2.8 şubesi için LİSANS dosyalarını düzeltin <a href="https://github.com/apache/pulsar/pull/15261">#15261</a></li>
+<li>[Geliştir][doc] Proxy'deki GÇ ve alıcı iş parçacıklarının yapılandırmasını ekleyin <a href="https://github.com/apache/pulsar/pull/15340">#15340</a></li>
+<li>[geliştirme][derleme] DLog Bookie, Pulsar ve Admin client'leri doğrudan geçiş yapılandırması aracılığıyla yapılandırın <a href="https://github.com/apache/pulsar/pull/15818">#15818</a></li>
+<li>[improve][build] pulsar_tool_env.sh PULSAR_MEM'nin Geçersiz Kılmasına İzin Ver <a href="https://github.com/apache/pulsar/pull/15868">#15868</a></li>
+<li>[fix][test] TieredStorageConfigurationTests - sistem özelliklerini temizle <a href="https://github.com/apache/pulsar/pull/15957">#15957</a></li>
+<li>[düzeltme][belge] Param için Swagger Ek Açıklamasını güncelleyin/düzeltin: yetkili <a href="https://github.com/apache/pulsar/pull/16222">#16222</a></li>
+<li>[improve][test] Yetkilendirme sağlayıcısındaki kimlik doğrulama verilerini doğrulayın <a href="https://github.com/apache/pulsar/pull/16900">#16900</a></li>
+</ul>
+<h4>Bağımlılık Güncellemeleri</h4>
+<ul>
+<li>[geliştirme][derleme] Snakeyaml sürümünü 1.30 <a href="https://github.com/apache/pulsar/pull/13722">#13722</a> sürümüne yükseltin</li>
+<li>[düzeltme][derleme] Google Guice'den kaynaklanan --illegal-access hatalarını kaldırın (5.0.1'ye ve JClouds'u 2.4.0'ye yükseltin) <a href="https://github.com/apache/pulsar/pull/13810">#13810</a></li>
+<li>[düzeltme][derleme] Google Guice - Pulsar IO, Offloaders ve Pulsar SQL'den kaynaklanan --illegal-access hatalarını kaldırın - Guice'yi 5.1.0'ye Bump <a href="https://github.com/apache/pulsar/pull/14300">#14300</a></li>
+<li>[düzeltme][derleme] CVE-2020-36518 <a href="https://github.com/apache/pulsar/pull/14871">#14871</a>'den kurtulmak için jackson ve jackson-databind'i (2.13.2.1) yükseltin</li>
+<li>[geliştirme][derleme] CVE-2022-23307 <a href="https://github.com/apache/pulsar/pull/15109">#15109</a> için log4j'yi kaldırın</li>
+<li>[geliştirme] Netty'yi 4.1.76.Final, Netty Tcnative, grpc ve protobuf <a href="https://github.com/apache/pulsar/pull/15212">#15212</a>'ye yükseltin</li>
+<li>[geliştirme][derleme] grpc kitaplık sürümlerini hizalamak için grpc-bom'u kullanın <a href="https://github.com/apache/pulsar/pull/15234">#15234</a></li>
+<li>[geliştirme][derleme] BookKeeper'ı 4.14.5'ye <a href="https://github.com/apache/pulsar/pull/15581">#15581</a> yükseltin</li>
+<li>[geliştirme][derleme] Netty'yi 4.1.77.Final'ye ve netty-tcnative'i 2.0.52.Final'ye <a href="https://github.com/apache/pulsar/pull/15646">#15646</a> yükseltin</li>
+<li>[geliştirme][derleme] JCloud'ları 2.5.0'ye <a href="https://github.com/apache/pulsar/pull/15649">#15649</a> yükseltin</li>
+<li>[düzeltme][derleme] Katmanlı depolama: CVE-2022-26612 <a href="https://github.com/apache/pulsar/pull/15660">#15660</a>'den kurtulmak için Hadoop'u 3.3.3'ye yükseltin</li>
+<li>[düzeltme][derleme] CVE-2022-2047 <a href="https://github.com/apache/pulsar/pull/16520">#16520</a>'den kurtulmak için Jetty'yi 9.4.48.v20220622'ye yükseltin</li>
+<li>[iyileştirme][broker] Log4j2 sürümünü 2.18.0'ye (#16884) yükseltin <a href="https://github.com/apache/pulsar/pull/16914">#16914</a></li>
+</ul>
+<h4>Java Client</h4>
+<ul>
+<li>[improve][java] Tüketici dinleyici mantığını iyileştirin <a href="https://github.com/apache/pulsar/pull/13273">#13273</a></li>
+<li>[fix][java] ConsumerBuilderImpl#subscribeAsync iş parçacığını çağıran blokları düzeltin <a href="https://github.com/apache/pulsar/pull/14614">#14614</a></li>
+<li>[fix][java] AutoUpdateFuture hiçbir zaman tamamlanmayan bölümleri düzeltin <a href="https://github.com/apache/pulsar/pull/14625">#14625</a></li>
+<li>[fix][java] Tüketiciye yeniden dağıtımda yarış durumunu düzeltin <a href="https://github.com/apache/pulsar/pull/14687">#14687</a></li>
+<li>[improve][java] Proses maxRedeliverCount, DeadLetterPolicy'nin 0'ıdır <a href="https://github.com/apache/pulsar/pull/14706">#14706</a></li>
+<li>[improve][java] Önceki abone olma işlemi tamamlanmadan önce zamanlayıcı görevinin çalıştırılmasından kaçının <a href="https://github.com/apache/pulsar/pull/14818">#14818</a></li>
+<li>[fix][java] doReconsumeLater'da tamamlanmamış olması muhtemel CompletableFuture'ı düzeltin <a href="https://github.com/apache/pulsar/pull/14947">#14947</a></li>
+<li>[düzeltme][Java] ConsumerBuilderImpl, deadLetterPolicy'ye null değeri ayarlayamıyor. <a href="https://github.com/apache/pulsar/pull/14980">#14980</a></li>
+<li>[improve][java] Dinleyici geri aramalarında mesaj sırasını sağlamak için test ekleyin <a href="https://github.com/apache/pulsar/pull/15049">#15049</a></li>
+<li>[fix][java] Mesaj dinleyicisiyle performans gerilemesini düzeltin <a href="https://github.com/apache/pulsar/pull/15162">#15162</a></li>
+<li>[düzeltme][Java] Anahtar tabanlı toplu işlem için yanlış veri tekilleştirme davranışını düzeltin <a href="https://github.com/apache/pulsar/pull/15413">#15413</a></li>
+<li>[improve][java] ACK gruplama izleyicisi yinelenen mesaj kimliğini <a href="https://github.com/apache/pulsar/pull/15465">#15465</a> kontrol ettiğinde mantığı iyileştirin</li>
+<li>[fix][java] Tüketiciyi kapat komutu alındığında tüketiciyi kaldır <a href="https://github.com/apache/pulsar/pull/15761">#15761</a></li>
+<li>[fix][java] Jsr310Conversion etkinleştirildiğinde <code>TimestampMillisConversion</code> dönüşümünü düzeltmenin hiçbir etkisi yoktur <a href="https://github.com/apache/pulsar/pull/15863">#15863</a></li>
+<li>[fix][java] Yapımcıyı kapat komutu alındığında yapımcıyı kaldır <a href="https://github.com/apache/pulsar/pull/16028">#16028</a></li>
+<li>[fix][java] <code>LastCumulativeAck</code> <a href="https://github.com/apache/pulsar/pull/16072">#16072</a>'nin iş parçacığı güvenliği sorununu düzeltin</li>
+<li>[geliştirme][java] CloseConsumer'ı client zaman aşımına göre gönder <a href="https://github.com/apache/pulsar/pull/16616">#16616</a></li>
+<li>[fix][java] Fix ReconsumeLater, retryLetterProducer istisnası durumunda telefonu kapatacaktır <a href="https://github.com/apache/pulsar/pull/16655">#16655</a></li>
+<li>[düzeltme][java] trust sertifikasının yüklenmesini düzeltin <a href="https://github.com/apache/pulsar/pull/16789">#16789</a></li>
+<li>[düzeltme][Java] ConsumerImpl'de parçalanmış TotalChunkMsgSize mesajı için gereksiz kontrolü kaldırın <a href="https://github.com/apache/pulsar/pull/16797">#16797</a></li>
+<li>[düzeltme][java] İleti geçersiz olduğunda bellek kullanımını güncellemeyi unut <a href="https://github.com/apache/pulsar/pull/16835">#16835</a></li>
+<li>[fix][java] Konu kaldırıldığında PatternTopicsChangedListener'ın engellenmesini düzeltin <a href="https://github.com/apache/pulsar/pull/16842">#16842</a></li>
+<li>[düzeltme][Java] createOpSendMsg <a href="https://github.com/apache/pulsar/pull/16915">#16915</a>'deki MaxQueueSize semafor sürümü sızıntısını düzeltin</li>
+</ul>
+<h4>C++ Client</h4>
+<ul>
+<li>[improve][cpp] Okuyucu API <a href="https://github.com/apache/pulsar/pull/11723">#11723</a>'de getLastMessageId'yi açığa çıkarın</li>
+<li>[fix][cpp] hasMessageAvailable'ın son mesaj için yanlış değeri döndürmesini düzeltin <a href="https://github.com/apache/pulsar/pull/13883">#13883</a></li>
+<li>[fix][cpp] Çoklu konu tüketicisi için iş parçacığı güvenliği sorununu düzeltin <a href="https://github.com/apache/pulsar/pull/14380">#14380</a></li>
+<li>[fix][cpp] Erişim Belirteci Yanıtının <code>expires_in</code> alanının <a href="https://github.com/apache/pulsar/pull/14554">#14554</a> yanlış birimini düzeltin</li>
+<li>[fix][cpp] Fd sınırına ulaşıldığında soket oluşturmada istisnayı işleme <a href="https://github.com/apache/pulsar/pull/14587">#14587</a></li>
+<li>[cleanup][cpp] Alt nesnenin başlatılmasının çevresine parantez ekleyin <a href="https://github.com/apache/pulsar/pull/14735">#14735</a></li>
+<li>[fix][cpp] Düzeltme üreticisi client kapatılıncaya kadar asla yok edilmez <a href="https://github.com/apache/pulsar/pull/14797">#14797</a></li>
+<li>[fix][cpp] Referans sayısıyla ilgili hatalı testleri düzeltin <a href="https://github.com/apache/pulsar/pull/14854">#14854</a></li>
+<li>[fix][cpp] Soket oluşturma başarısız olduğunda segmentasyon hatasını düzeltin <a href="https://github.com/apache/pulsar/pull/14834">#14834</a></li>
+<li>[fix][cpp] Bağlantı zaman aşımı görevinin yarış durumunu düzeltin <a href="https://github.com/apache/pulsar/pull/14823">#14823</a></li>
+<li>[fix][cpp] Anahtar tabanlı toplu işlemde geri arama gönderme işleminin başlatılamama sorununu düzeltin <a href="https://github.com/apache/pulsar/pull/14898">#14898</a></li>
+<li>[fix][cpp] Aracı proxy bağlantısını kapattığında bağlantının kapanmamasını düzeltin <a href="https://github.com/apache/pulsar/pull/15009">#15009</a></li>
+<li>[fix][cpp] Tek mesaj meta verilerinin doğru şekilde ayarlanmamasını düzeltin <a href="https://github.com/apache/pulsar/pull/15072">#15072</a></li>
+<li>[fix][cpp] Bölümlenmiş bir üretici için Bilinmeyen Hatayı düzeltin <a href="https://github.com/apache/pulsar/pull/15161">#15161</a></li>
+<li>[improve][cpp] Kesintili ve anlamsız testleri kaldırın <a href="https://github.com/apache/pulsar/pull/15271">#15271</a></li>
+<li>[improve][cpp] Client'i kapatırken olay döngüsü sona erene kadar bekleyin <a href="https://github.com/apache/pulsar/pull/15316">#15316</a></li>
+<li>[fix][cpp] Kapanışta çift geri aramaya neden olan yarış durumundan kaçının <a href="https://github.com/apache/pulsar/pull/15508">#15508</a></li>
+<li>[fix][cpp] Doğru bilinen OpenID yapılandırma URL'sini oluşturun <a href="https://github.com/apache/pulsar/pull/15928">#15928</a></li>
+<li>[fix][cpp] İşlev adını yeniden adlandırın: pulsar_producer_configuration_set_crypto_failure_action <a href="https://github.com/apache/pulsar/pull/16031">#16031</a></li>
+<li>[temizleme][cpp] C++ client kıvrılma yapılandırmasını temizleyin <a href="https://github.com/apache/pulsar/pull/16064">#16064</a></li>
+<li>[fix][cpp] Client kapanışının takılıp kalabileceği veya yanlış sonuç döndürebileceği sorunu düzeltildi <a href="https://github.com/apache/pulsar/pull/16285">#16285</a></li>
+<li>[improve][cpp] Sorunlu C++'ı düzeltin ClientTest.testWrongListener <a href="https://github.com/apache/pulsar/pull/16510">#16510</a></li>
+</ul>
+<h4>Python Client</h4>
+<ul>
+<li>[düzeltme][python] Oluşturulan Python protobuf kodunun en son protobuf paketiyle uyumlu olmaması düzeltildi <a href="https://github.com/apache/pulsar/pull/15846">#15846</a></li>
+</ul>
+<h4>WebSocket Client</h4>
+<ul>
+<li>[fix][ws] MultiTopicReader#getConsumer ClassCastException'ı düzeltin <a href="https://github.com/apache/pulsar/pull/15534">15534</a></li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/apache/pulsar">apache/pulsar</a> · <code>v2.8.4</code> · 2022-10-04 · <a href="https://github.com/apache/pulsar/releases/tag/v2.8.4">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pulsar/2.10.2"> <span class="k">← Sonraki</span> <span class="t">v2.10.2</span> </a> <a href="/releases/pulsar/2.7.5"> <span class="k">Öncesi →</span> <span class="t">v2.7.5</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/pulsar/releases/tag/v2.8.4" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span>apache/pulsar</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/pulsar/5.0.1"> <span class="v">v5.0.1</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/pulsar/5.0.0"> <span class="v">v5.0.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.2.5"> <span class="v">v4.2.5</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.0.14"> <span class="v">v4.0.14</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/5.0.0-m2"> <span class="v">v5.0.0-M2</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/pulsar/4.2.4"> <span class="v">v4.2.4</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.0.13"> <span class="v">v4.0.13</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.2.3"> <span class="v">v4.2.3</span> <span class="d">26-07-06</span> </a> </li> </ul> <a href="/tr/releases/pulsar" class="mono rail-all"> View all 100 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

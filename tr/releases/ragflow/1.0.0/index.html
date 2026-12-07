@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ragflow v1.0.0 — STAGS NextStack</title><meta name="description" content="After three release candidates, we are pleased to announce the official release of RAGFlow 1.0, now ready for production. Built on a complete rewrite in Go, this release significantly reduces deployment and runtime…"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/ragflow/1.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="ragflow v1.0.0 — STAGS NextStack"><meta property="og:description" content="After three release candidates, we are pleased to announce the official release of RAGFlow 1.0, now ready for production. Built on a complete rewrite in Go, this release significantly reduces deployment and runtime…"><meta property="og:url" content="https://www.stags.cn/tr/releases/ragflow/1.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/ragflow/1.0.0/#article","headline":"ragflow v1.0.0 release notes","datePublished":"2026-11-06","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/infiniflow/ragflow"},"opinion":"1.0 得升但须先备份且旧版需中间版本；数据迁移不可逆，不急可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/ragflow/1.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/ragflow/ragflow_1.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/ragflow/1.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/ragflow/1.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/ragflow/1.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/ragflow/1.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/ragflow/1.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/ragflow/1.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/ragflow/1.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/ragflow/1.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/ragflow/1.0.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/ragflow/1.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/ragflow/1.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/ragflow/1.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/ragflow/1.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/ragflow/1.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/ragflow/1.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/ragflow/1.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/ragflow/1.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/ragflow/1.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/ragflow/1.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/ragflow/1.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/ragflow/1.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/ragflow/1.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/ragflow/1.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/ragflow/1.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/ragflow/1.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/ragflow/1.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/ragflow/1.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/ragflow/1.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/ragflow/1.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/ragflow/1.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/ragflow/1.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/ragflow/1.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/ragflow/1.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/ragflow">ragflow</a> </nav> <h1 class="detail-title"> <span class="p">ragflow</span> v1.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>3037 kelimeler · 14 dk okuma</span>  <span class="by-mode mode-analysis">STAG analizi</span> </div> <div class="detail-meta"> <span class="chip chip--major">ae</span> <span><span class="k">Yayınlandı</span>6 Kas 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener"> <span class="k">Kaynak</span>infiniflow/ragflow </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/ragflow/1.0.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/ragflow/1.0.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAG ANALİZİ</p> <div class="verdict-hd"> <h2 id="verdict-h">Upgrade verdict</h2> <span class="verdict-level level-upgrade">Önerilen yükseltme</span> </div> <p class="verdict-text">1.0 得升但须先备份且旧版需中间版本；数据迁移不可逆，不急可等</p> <div class="verdict-row"> <span class="verdict-k">Kim umursamalı</span> <span class="verdict-tags"> <span class="tag">Go重写</span><span class="tag">Agentic Chat</span><span class="tag">数据迁移</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk notu</span> <span>v0.27.2 前升级需要中间版本且迁移不可逆，必须备份</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Kanıt</span> <span class="verdict-links"> <a href="https://github.com/infiniflow/ragflow/pull/21768" target="_blank" rel="noopener">Kanıt 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>düzensiz akış v1.0.0</h1>
+<p>Üç sürüm adayının ardından, artık üretime hazır olan RAGFlow 1.0'nin resmi sürümünü duyurmaktan mutluluk duyuyoruz. Go'da tamamen yeniden yazılan bu sürüm, dağıtım ve çalışma zamanı yükünü önemli ölçüde azaltır ve tamamen yeni bir Agentic Chat deneyimi sunar. Daha iyi kararlılık, performans ve soru yanıtlama için tüm kullanıcıların yükseltme yapmasını öneririz.</p>
+<h3>Öne Çıkanlar</h3>
+<ul>
+<li>Daha hafif dağıtım için Go'da yeniden yazıldı: Docker görüntüleri yaklaşık 10 kat daha küçüktür ve başlatma yaklaşık 10 kat daha hızlıdır.</li>
+<li>Sorgu gecikmesi, bellek kullanımı ve belge ayrıştırma hızında önemli iyileştirmelerle birlikte yaklaşık 100 kat daha fazla eşzamanlılık.</li>
+<li>Tamamen yeni Ajansal Sohbet: Tekrarlı erişim, araç çağrıları ve kanıt yeterliliği değerlendirmesi yoluyla çok adımlı akıl yürütmeye ve karmaşık sorulara yanıt vermeye olanak tanır.</li>
+</ul>
+<h3>Sohbet ve Temsilciler</h3>
+<ul>
+<li>Önceki Düşük, Orta, Yüksek ve Ultra düşünme seviyelerinin yerine Ajans Sohbet modu eklendi.</li>
+<li>Mevcut kanıtların bir soruyu yanıtlamak için yeterli olup olmadığını belirlemek amacıyla temsilci araç çağırma döngüsüne Jev karar modeli eklendi.</li>
+<li>Aracıyı Kategorize Et bileşenine Jev karar modeli için destek eklendi.</li>
+<li>Sohbet geçmişine bilgi istemlerinin, belirteç kullanımının ve yürütme süresinin depolanması ve görüntülenmesi eklendi.</li>
+</ul>
+<h3>Belge Alma ve Alma</h3>
+<ul>
+<li>12 yerleşik belge ayrıştırıcıyı boru hattı ayrıştırıcılarıyla birleştirdi.</li>
+<li>Çoklu besleme ardışık düzeni DSL sürümleri için destek eklendi.</li>
+</ul>
+<h3>Mimari ve Dağıtım</h3>
+<ul>
+<li>Mesaj kuyruğu Redis'den NATS'a taşındı.</li>
+<li>Önbellek ve kontrol noktası depolaması için Kvrocks benimsendi.</li>
+<li>Arm64 mimarisi için Docker görselleri eklendi.</li>
+<li>Go'da RAGFlow CLI yeniden uygulandı.</li>
+</ul>
+<h3>Kararlılık</h3>
+<ul>
+<li>Topluluk tarafından bildirilen çok sayıda kritik hata ve sürüm adayı aşamasında tespit edilen sorunlar düzeltilerek çalışma zamanı kararlılığı daha da artırıldı.</li>
+</ul>
+<h3>Karşılaştırmalar</h3>
+<ul>
+<li>MiniMax M3 ile RAGFlow Agentic Chat kullanılarak FRAMES çok atlamalı soru yanıtlama testinde %91 doğruluk elde edildi.</li>
+</ul>
+<h3>Yükseltiliyor</h3>
+<ul>
+<li>v1.0.0-rc1, rc2 veya rc3'ten: Mevcut veriler tamamen uyumludur. Doğrudan yükseltme yapabilirsiniz.</li>
+<li>v0.27.2'den: Doğrudan v1.0.0'ye yükseltebilirsiniz. RAGFlow Docker kapsayıcısı başlatıldığında veri geçişi otomatik olarak çalışır.</li>
+<li>v0.27.2'den önceki sürümlerden: v1.0.0'ye yükseltmeden önce gerekli ara yükseltmeleri tamamlamak için geçiş kılavuzunu izleyin.</li>
+<li>Yükseltmeden önce tüm verileri yedekleyin. v0.27.2'den v1.0.0'ye veri geçişi geri alınamaz. Geçiş başarısız olursa, yeniden denemeden önce yükseltme öncesi yedeklemenin tamamını geri yükleyin.</li>
+</ul>
+<h3>Uyumluluk ve Sınırlamalar</h3>
+<ul>
+<li>Kullanımdan kaldırılan API takma adları artık desteklenmemektedir.</li>
+<li>Python SDK etkilenmez.</li>
+<li>DeepDoc şu anda yalnızca CPU ortamlarını desteklemektedir.</li>
+</ul>
+<h3>Göreli referanslar</h3>
+<ul>
+<li>Yedekleme ve yükseltme kılavuzu: https://ragflow.io/docs/migration_overview</li>
+<li>API'ler kaldırıldı: https://ragflow.io/docs/http_api_reference#removed-api-aliases</li>
+</ul>
+<h3>Neler Değişti</h3>
+<ul>
+<li>düzeltme (ayrıştırıcı): https://github.com/infiniflow/ragflow/pull/21768'de @jay77721 tarafından kurtarılan PDF TOC lider çizgilerini korumanın dışında tutun</li>
+<li>CI: https://github.com/infiniflow/ragflow/pull/21791'de @myf-bee tarafından yapılan günlük te hatası düzeltildi</li>
+<li>1.0.0.rc3'nin release note'lerini https://github.com/infiniflow/ragflow/pull/21793'de @yingfeng tarafından güncelleyin</li>
+<li>beceri: https://github.com/infiniflow/ragflow/pull/21719'de @adityabatra072 tarafından Wally'yi model sağlayıcı olarak ekleyin</li>
+<li>https://github.com/infiniflow/ragflow/pull/21807'de @JinHai-CN tarafından hazırlanan API dosyalarına denetim kancaları ekleyin</li>
+<li>https://github.com/infiniflow/ragflow/pull/21822'de @JinHai-CN tarafından günlük kancaları eklendi</li>
+<li>i18n: https://github.com/infiniflow/ragflow/pull/21819'de @bakiburakogun tarafından tr-TR'deki işlem hattı sürümünü ve ayrıştırıcı ayarları dizelerini çevirin</li>
+<li>düzeltme (modeller): https://github.com/infiniflow/ragflow/pull/21643'de @ccclucky tarafından yapılan sürücü HTTP isteklerinde içerik iptaline saygı gösterilmesi</li>
+<li>feat(vastbase): https://github.com/infiniflow/ragflow/pull/20913'de @FengYikai710 tarafından Go'da meta veri veritabanı olarak Vastbase G100'ü destekler</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/21828'de @eridan-ltu tarafından yazılan README.md</li>
+<li>düzeltme (yığınlama): https://github.com/infiniflow/ragflow/pull/21773'de @jay77721 tarafından PDF alt parçalarının birbirinin üzerine yazılmasını önleyin</li>
+<li>test(sdk): https://github.com/infiniflow/ragflow/pull/21783'de @6ba3i tarafından yapılan açık Python SDK test atlamalarını kaldırın</li>
+<li>düzeltme (senkronizasyon): https://github.com/infiniflow/ragflow/pull/21809'de @Zhi-Xiang-Guo tarafından yapılan indirme hatasında Dropbox kontrol noktalarını koru</li>
+<li>düzeltme(api): https://github.com/infiniflow/ragflow/pull/21831'de @simpleqt tarafından yazılan API hata yanıtı gövde şeklini veri kümelerini koruyun</li>
+<li>perf(web): https://github.com/infiniflow/ragflow/pull/21790'de @dcc123456 tarafından yazılan sohbet mesajı listelerini sanallaştırın</li>
+<li>CI: ASCII kontrolü ekleyin, https://github.com/infiniflow/ragflow/pull/21784'de @wangq8 tarafından hiçbir ASCII kodu girişine izin vermeyin</li>
+<li>düzeltme (antropik): https://github.com/infiniflow/ragflow/pull/21638'de @Sanderhoff-alt tarafından yazılan takım parametrelerinde struct json şemasını destekler</li>
+<li>feat(parser): https://github.com/infiniflow/ragflow/pull/21764'de @jay77721 tarafından medya referansları olarak Markdown ve HTML uzaktan görüntülerini dağıtın</li>
+<li>düzeltme(paddleocr): https://github.com/infiniflow/ragflow/pull/21839'de @QAQadws tarafından gönderilen istek oluşturma hatalarını işleme</li>
+<li>fix(deepdoc): https://github.com/infiniflow/ragflow/pull/21837'de @QAQadws tarafından yapılan yerel yapılandırma testlerine cgo kısıtlamaları ekleyin</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/21710'de @fenglingxiansheng tarafından SoMark web sayfası eksik</li>
+<li>düzeltme (aracı): https://github.com/infiniflow/ragflow/pull/21755'de @flyingwhit tarafından veri kümesi gezinme max_docs'unu varsayılan bütçeye sıkıştırın</li>
+<li>beceri (yönetici): https://github.com/infiniflow/ragflow/pull/21729'de @QAQadws tarafından kullanıcı arama, durum filtreleme, sıralama ve CLI sayfalandırma ekleme</li>
+<li>feat(sohbet): @GunaPalanivel tarafından https://github.com/infiniflow/ragflow/pull/20633'ye AnySearch web arama sağlayıcısı ekleyin</li>
+<li>refa: https://github.com/infiniflow/ragflow/pull/21740'de @buua436 tarafından model erişimini ve kiracı varsayılanlarını birleştirin</li>
+<li>düzeltme (alma): MinerU JSON yolunun, https://github.com/infiniflow/ragflow/pull/21803'de @Souravrajvi0 tarafından zip rakamı baytlarını satır içine almasını durdurun</li>
+<li>düzeltme (araç): https://github.com/infiniflow/ragflow/pull/21769'de @flyingwhit tarafından arxiv, querit, duckduckgo ve yahoo_finance'da 4 MiB'de başlık aracı HTTP yanıt gövdeleri</li>
+<li>düzeltme (modeller): sağlayıcı kataloğunu atomik bir işaretçi aracılığıyla yayınlayın ve dao tarafı önbelleğini bırakın, böylece eşzamanlı okuyucular ve yayıncılar artık https://github.com/infiniflow/ragflow/pull/21749'de @flyingwhit ile yarışmaz</li>
+<li>düzeltme (aracı): DeepL ve QWeather kimlik bilgilerini https://github.com/infiniflow/ragflow/pull/21735'de @flyingwhit tarafından model görünür parametreler yerine düğüm yapılandırmasından veya DEEPL_API_KEY/QWEATHER_API_KEY'den çözümleyin</li>
+<li>düzeltme (dify): https://github.com/infiniflow/ragflow/pull/21766'de @MoonPointer-Byte tarafından meta veri koşulları boş bırakıldığında alımı kapsam dışı tutun</li>
+<li>test(geri alma): https://github.com/infiniflow/ragflow/pull/21611'de @zzy1017-crypto tarafından geri alma ve yeniden sıralama için birim testleri ekleyin</li>
+<li>düzeltme (aracı): https://github.com/infiniflow/ragflow/pull/21854'de @6ba3i tarafından kontrol noktası çökmelerini önleyin ve bileşen hatalarını yayar</li>
+<li>düzeltme (aracı): web kancasını algılama https://github.com/infiniflow/ragflow/pull/21849'de @6ba3i tarafından kaydedilen tuvallerde başla</li>
+<li>düzeltme (dosya): https://github.com/infiniflow/ragflow/pull/21796'de @ccclucky tarafından eksik durum sütunu olmadan kayıt silme işlemleri</li>
+<li>fix(tokenizer): https://github.com/infiniflow/ragflow/pull/21799'de @ccclucky eklemek yerine varsayılan alanları değiştirin</li>
+<li>test(mediacache): https://github.com/infiniflow/ragflow/pull/21851'de @jay77721 tarafından yazılan gerçek Kvrocks yaşam döngüsünü ve dizin sınırını kapsar</li>
+<li>düzeltme(kullanıcı): DAO'da kullanıcı kimliği için dizeyi ve https://github.com/infiniflow/ragflow/pull/21792'de @xugangqiang tarafından yapılan işleyici aramalarını kullanın</li>
+<li>düzeltme (derleme): Darwin arm64'teki onnxruntime statik bağlantı bayraklarını https://github.com/infiniflow/ragflow/pull/21162'de @Sanderhoff-alt tarafından ayarlayın</li>
+<li>dockerhub görüntüsünü yayınlayın https://github.com/infiniflow/ragflow/pull/21860'de @myf-bee tarafından yazılan gereksiz etiketi kaldırın</li>
+<li>düzeltme(yığın): https://github.com/infiniflow/ragflow/pull/21823'de @Steve-20-ai tarafından paragraf parçalarını konumlarına göre numaralandırma</li>
+<li>perf(chunker): @jay77721 tarafından https://github.com/infiniflow/ragflow/pull/21850'de PDF oluşturmaları birleştirin ve mahsul işçilerini paylaşın</li>
+<li>düzeltme (web): https://github.com/infiniflow/ragflow/pull/21443'de @okht tarafından bilgi grafiklerindeki varlık türü renklerini geri yükleme</li>
+<li>düzeltme (yığınlama): PDF alt önizlemelerini https://github.com/infiniflow/ragflow/pull/21853'de @jay77721 tarafından kaynak konumlarıyla hizalama</li>
+<li>düzeltme(cli): https://github.com/infiniflow/ragflow/pull/21503'de @mmporong tarafından \help'te yalnızca kabul edilen komutları listele</li>
+<li>düzeltme (kanallar): https://github.com/infiniflow/ragflow/pull/21863'de @flyingwhit tarafından yeniden bağlanan WhatsApp etkinlikleri başına goroutine sızıntısını durdurma</li>
+<li>düzeltme (kanal): https://github.com/infiniflow/ragflow/pull/21859'de @flyingwhit'in qqbot yanıtına sınır kontrolü ekleyin</li>
+<li>refactor(kvrocks): https://github.com/infiniflow/ragflow/pull/21298'de @Sanderhoff-alt tarafından kullanılmayan Client.GetOrCreateKey'i kaldırın</li>
+<li>refa: https://github.com/infiniflow/ragflow/pull/21856'de @buua436 tarafından izin hizmeti sarmalayıcılarını kaldırın</li>
+<li>düzeltme (alma): https://github.com/infiniflow/ragflow/pull/21798'de @ccclucky tarafından silinmeden önce bir terminal görevinin açık çalışmasını halledin</li>
+<li>fix(agent): tekli ayraçlı değişken referanslarını https://github.com/infiniflow/ragflow/pull/21865'de @6ba3i ile çözümle</li>
+<li>https://github.com/infiniflow/ragflow/pull/21873'de @wangq8 tarafından yazılan &quot;CI: ASCII kontrolü ekle, hiçbir ASCII kodu girişine izin verme&quot; ifadesini geri alın</li>
+<li>test: https://github.com/infiniflow/ragflow/pull/21874'de @buua436 tarafından EE'den yalnızca Gate topluluğuna yönelik kiracı vakaları</li>
+<li>Dokümanları https://github.com/infiniflow/ragflow/pull/21876'de @yingfeng tarafından güncelleyin</li>
+<li>feat(ingestion): https://github.com/infiniflow/ragflow/pull/21711'de @xugangqiang tarafından belge ayrıştırma görevleri için yapılandırılmış yaşam döngüsü olaylarını yayınlar</li>
+<li>@JinHai-CN tarafından https://github.com/infiniflow/ragflow/pull/21875'de yeniden düzenleme</li>
+<li>fix(agent): HTTP alanlarını serileştirin ve hataları https://github.com/infiniflow/ragflow/pull/21857'de @6ba3i ile koruyun</li>
+<li>düzeltme(aracı): https://github.com/infiniflow/ragflow/pull/21872'de iç içe alt aracı bileşenlerini @6ba3i ile çöz</li>
+<li>düzeltme (aracı): https://github.com/infiniflow/ragflow/pull/21855'de @QAQadws ile proxy URL'lerini çağırmayı normalleştirin ve panikleri önleyin</li>
+<li>fix(deepseek): https://github.com/infiniflow/ragflow/pull/21852'de @QAQadws'un düşünme çabasını doğrulayın ve normalleştirin</li>
+<li>düzeltme(test): https://github.com/infiniflow/ragflow/pull/21716'de @ccclucky tarafından besleme paketlerini kırmızılaştıran iki yarışı kaldırın</li>
+<li>düzeltme (gmail): https://github.com/infiniflow/ragflow/pull/21811'de @Zhi-Xiang-Guo tarafından ileti dizileri yüklenirken MIME yükünün tamamı korunur</li>
+<li>beceri: https://github.com/infiniflow/ragflow/pull/21818'de @jimmyplup tarafından Synap'i model sağlayıcı olarak ekleyin</li>
+<li>düzeltme (agentic-rag): kesinleştirme ve talep bütçelerini https://github.com/infiniflow/ragflow/pull/21879'de @ccclucky tarafından yapılandırılabilir hale getirin</li>
+<li>test(hizmet): https://github.com/infiniflow/ragflow/pull/21885'de @xugangqiang tarafından yapılan EE yapılarından kapı API-belirteç kimlik testi</li>
+<li>feat(document): one-click, https://github.com/infiniflow/ragflow/pull/21861'de @xugangqiang tarafından ayrıştırma sırasındaki tüm belgeleri iptal eder</li>
+<li>düzeltme(docker): https://github.com/infiniflow/ragflow/pull/21878'de @ccclucky tarafından SPA'nın eski hash edilmiş varlıklarını maskelemesinin durdurulması</li>
+<li>https://github.com/infiniflow/ragflow/pull/21894'de @JinHai-CN tarafından benioku güncellemesi</li>
+<li>feat(go): https://github.com/infiniflow/ragflow/pull/20469'de @Souravrajvi0 tarafından Go besleme yolunda MonkeyOCR PDF gönderimi</li>
+<li>düzeltme (alma): proses_end_at sütununu ekleyin ve OSS alma günlüğünü https://github.com/infiniflow/ragflow/pull/21888'de @xugangqiang tarafından yapılan bir işlem dışı durumda tutun</li>
+<li>Düzeltme: PDF ve tablo ayrıştırıcılar için etiketler ile açılır menüler arasındaki boşluğu artırın. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/21882'de</li>
+<li>refa: https://github.com/infiniflow/ragflow/pull/21892'de @buua436 tarafından bağlamdan izin kimliğini türet</li>
+<li>Yeniden düzenleme: https://github.com/infiniflow/ragflow/pull/21858'de @wangq8 tarafından verilen yanıt verilerini hassaslaştırın</li>
+<li>https://github.com/infiniflow/ragflow/pull/21897'de @JinHai-CN tarafından yazılan &quot;düzeltme (alma): proses_end_at sütununu ekleyin ve OSS alma günlüğünü işlem yapılmadan tutun&quot; ifadesini geri alın</li>
+<li>düzeltme(aracı): tablolarda depolanan günlük başlıklarını kullanın ve https://github.com/infiniflow/ragflow/pull/21890'de @6ba3i tarafından dışa aktarın</li>
+<li>düzeltme (aracı): https://github.com/infiniflow/ragflow/pull/21889'de @6ba3i tarafından hafıza alımına skaler eşiklerin aktarılması</li>
+<li>https://github.com/infiniflow/ragflow/pull/21901'de @JinHai-CN tarafından senkronizasyon denetim kancası eklendi</li>
+<li>Düzeltme: Bir aracının &quot;Giriş İçin Bekle&quot; ve &quot;Başlat&quot; bileşenlerindeki değişkenlere kayan pencerede erişilemiyor. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/21900'de</li>
+<li>https://github.com/infiniflow/ragflow/pull/21902'de @JinHai-CN tarafından codecov yüklemesini kaldırın</li>
+<li>refactor(ortak): https://github.com/infiniflow/ragflow/pull/21893'de @xugangqiang tarafından #21711'den (yalnızca enstrümantasyonu koru) OSS alma günlüğü koleksiyonunu geri alın</li>
+<li>Düzeltme: https://github.com/infiniflow/ragflow/pull/21910'de @cike8899 tarafından yazılan temsilci günlüğü girişini silin</li>
+<li>Devam eden proses_end_at'ı durdurun; https://github.com/infiniflow/ragflow/pull/21906'de @xugangqiang tarafından başlangıç + süreden bitiş zamanını kurtar</li>
+<li>beceri: https://github.com/infiniflow/ragflow/pull/21914'de @buua436 tarafından kaynaklara kullanıcı sahipliği eklenmesi</li>
+<li>Özellik: Şu anda çalışan veya sıraya alınmış görevleri duraklatmak için bir iptal düğmesi ekleyin. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/21917'de</li>
+<li>Düzeltme: Sohbet ve temsilci mesajlarında başvurulan içerik gizleniyor. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/21918'de</li>
+<li>Düzeltme: https://github.com/infiniflow/ragflow/pull/21913'de @wangq8 tarafından temsilci sohbetinde çalışmayan alıntıyı devre dışı bırakma</li>
+<li>düzeltme (ayrıştırıcı): https://github.com/infiniflow/ragflow/pull/21909'de @jay77721 tarafından Go ayrıştırıcıları seçmeden önce Office içeriğini algıla</li>
+<li>feat(web): https://github.com/infiniflow/ragflow/pull/21908'de @dcc123456 tarafından yapım zamanı katmanları için kurumsal (ee) dikiş katmanı ekleyin</li>
+<li>refa: hizmet kimliğini https://github.com/infiniflow/ragflow/pull/21904'de @buua436 tarafından bağlamdan türetin</li>
+<li>düzeltme (hizmet): https://github.com/infiniflow/ragflow/pull/20768'de @Harsh23Kashyap tarafından yazılan RemoveDocumentKeepFile (#20659) dosyasındaki motor verilerini temizle</li>
+<li>düzeltme (besleme): https://github.com/infiniflow/ragflow/pull/21891'de @jay77721 tarafından etiket çıkarımı boyunca çıkarıcı eşzamanlılığını paylaşın</li>
+<li>düzeltme(dao): https://github.com/infiniflow/ragflow/pull/21921'de @buua436 tarafından otomatik geçişe beceri alanlarını dahil edin</li>
+<li>düzeltme(ler): https://github.com/infiniflow/ragflow/pull/21842'de @zzy1017-crypto tarafından yapılan tek parça güncellemelerinde veri kümesini ve belge kapsamını koruyun</li>
+<li>düzeltme (whatsapp): https://github.com/infiniflow/ragflow/pull/21871'de @flyingwhit tarafından ağ geçidi olayları oturum anahtarından bir kez kaçış</li>
+<li>docs: Ekip belgelerini yeniden yapılandırın ve Veri Kümesi, Aracı ve Bellek genelinde paylaşım yapılandırmasını hizalayın. @Yannnnnnny tarafından https://github.com/infiniflow/ragflow/pull/21922'de</li>
+<li>düzeltme(dosya): https://github.com/infiniflow/ragflow/pull/21795'de @ccclucky tarafından hedef klasör ağacında yapılan kapsam değişiklikleri</li>
+<li>feat(ocr): MinerU ayrıştırıcı zaman aşımını https://github.com/infiniflow/ragflow/pull/21832'de @superwiboy tarafından ortam ve kurulum yoluyla yapılandırılabilir hale getirin</li>
+<li>Yeniden düzenleme: @wangq8'in https://github.com/infiniflow/ragflow/pull/21925'de böyle bir isim vermemesi daha iyi</li>
+<li>Düzeltme: https://github.com/infiniflow/ragflow/pull/21924'de @dcc123456 tarafından FilterPopover ve SearchInput'u koşullu olarak oluşturmak için DatasetFilter bileşeninin düzenini ayarlayın</li>
+<li>Düzeltme: Aracı – https://github.com/infiniflow/ragflow/pull/21919'de @cike8899 tarafından Derleyicide wiki şablonu oluşturulurken plan örneklerinin eksik görüntülenmesi</li>
+<li>fix(agent): yapılandırılmış çıktıyı doldur ve https://github.com/infiniflow/ragflow/pull/20679'de @huang-aoqin tarafından ertelenen @structured'ı çözümle</li>
+<li>feat(gpustack): https://github.com/infiniflow/ragflow/pull/21903'de @lemisky tarafından yeniden çalışma sağlayıcı kurulumu ve sürücü sorunlarının düzeltilmesi</li>
+<li>düzeltme(aracı): https://github.com/infiniflow/ragflow/pull/20558'de @techpreneur-a tarafından araç adlandırma, eski oturumlar, kiracı kapsamı ve MCP SSRF için çalışma zamanı düzeltmeleri</li>
+<li>düzeltme (alma): MinerU zaman aşımını https://github.com/infiniflow/ragflow/pull/21930'de @ccclucky tarafından yapılan MonkeyOCR dosya_parse yüklemesine aktarın</li>
+<li>refa: https://github.com/infiniflow/ragflow/pull/21923'de @buua436 tarafından istek bağlamından hizmet kimliğini türetin</li>
+<li>düzeltme (geri alma): https://github.com/infiniflow/ragflow/pull/21907'de @zzy1017-crypto tarafından bağlı yeniden sıralama ve KNN aday pencereleri</li>
+<li>feat(ingestion): @jay77721 tarafından https://github.com/infiniflow/ragflow/pull/21911'de DeepDoc sayfa hattı aracılığıyla görüntü tablolarını tanıyın</li>
+<li>belge: https://github.com/infiniflow/ragflow/pull/21947'de @JinHai-CN tarafından yazılan yazım hatalarını düzeltin</li>
+<li>Düzeltme: Kısayollar kullanılarak eklenen değişkenler mesaj düğümünde görüntülenemiyor. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/21946'de</li>
+<li>Düzeltme: Bir web sitesine yerleştirilmiş sohbet: bir soru yanıtlandığında otomatik olarak aşağı kaydırılır. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/21940'de</li>
+<li>refa: hizmet kimliğini https://github.com/infiniflow/ragflow/pull/21942'de @buua436 tarafından bağlamdan türetin</li>
+<li>Düzeltme: Kayan gömülü sayfalardaki uzun mesajların mesaj kutusunun taşması. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/21951'de</li>
+<li>Düzeltme: İşlem hattı adı çok uzun ve yayın iletişim kutusunun dışına taşıyor. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/21957'de</li>
+<li>düzeltme (aracı): https://github.com/infiniflow/ragflow/pull/21953'de @6ba3i tarafından String ve Object Invoke parametrelerini destekler</li>
+<li>feat(chunker): https://github.com/infiniflow/ragflow/pull/21111'de @ZXLyyds100 tarafından başlıkta ve manuel ardışık düzenlerde medya bağlamını destekler</li>
+<li>refa: bağlayıcıyı, MCP'yi ve bellek kimliğini https://github.com/infiniflow/ragflow/pull/21952'de @buua436 tarafından bağlamdan türetin</li>
+<li>https://github.com/infiniflow/ragflow/pull/21948'de @JinHai-CN tarafından model örneği adı olarak Çince kelimelere izin verilir</li>
+<li>Düzeltme: https://github.com/infiniflow/ragflow/pull/21955'de @Lynn-Inf tarafından system_settings ekme makinesinin eklenmesi</li>
+<li>perf(pdf): https://github.com/infiniflow/ragflow/pull/21950'de @jay77721 tarafından yazılan sayfa yönergelerini belge başına bir kez okuyun</li>
+<li>Düzeltme: https://github.com/infiniflow/ragflow/pull/21949'de @wangq8 tarafından ALLOW_ANY_HOST'un onurlandırılması</li>
+<li>Düzeltme: Dosya Yönetimi - Taşıma - Klasör adı çok uzun, https://github.com/infiniflow/ragflow/pull/21962'de @cike8899 tarafından görsel clipping'e (UI öğeleri arasında clipping) neden oluyor</li>
+<li>Filtre aracısı sürümü, https://github.com/infiniflow/ragflow/pull/21943'de @wangq8 takma adıyla filtreye izin verin</li>
+<li>refactor(extractor): https://github.com/infiniflow/ragflow/pull/21960'de @xugangqiang tarafından yapılan çalıştırma başına sohbet modeli yapılandırmasını bir kez çözer</li>
+<li>Düzeltme: Ayrıştırma işlemini iptal et düğmesine bir metin açıklaması ekleyin. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/21966'de</li>
+<li>Düzeltme: temsilci sohbeti başarısız olduğunda, gerçek hatayı https://github.com/infiniflow/ragflow/pull/21964'de @wangq8 ile gösterin</li>
+<li>refactor(deepdoc): https://github.com/infiniflow/ragflow/pull/21954'de @xugangqiang tarafından GroupCells yayılma enjeksiyonunda ölü örtülü dilim+sıralamayı bırakın</li>
+<li>yeniden düzenleme (alma): benzersiz* dize yinelenenleri kaldırma yardımcılarını https://github.com/infiniflow/ragflow/pull/21961'de @xugangqiang tarafından ortak olarak birleştirin</li>
+<li>Düzeltme: https://github.com/infiniflow/ragflow/pull/21969'de @wangq8 tarafından kök dizine taşınmaya izin verilmesi</li>
+<li>ci: web, https://github.com/infiniflow/ragflow/pull/21958'de @myf-bee tarafından yapılan go testini çalıştırmıyor</li>
+<li>Düzeltme: Gömülü sohbet arayüzündeki mesajların sağ kenara çok yakın konumlandırılması. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/21974'de</li>
+<li>beceri (gözlemlenebilirlik): kullanıcı_adı/kiracı_adı'nı https://github.com/infiniflow/ragflow/pull/21968'de @xugangqiang tarafından IngestionLog aracılığıyla taşıyın</li>
+<li>i18n: https://github.com/infiniflow/ragflow/pull/21963'de @bakiburakogun tarafından GPUStack sağlayıcı kurulumunu çevirin ve tr-TR'deki iptal dizelerini ayrıştırın</li>
+<li>feat(ingestion): https://github.com/infiniflow/ragflow/pull/21916'de @jay77721 tarafından işlem günlüklerine ardışık düzen versiyonunu kaydedin</li>
+<li>fix(agentic_rag): https://github.com/infiniflow/ragflow/pull/21932'de @ccclucky tarafından karar kafası paketinin cgo olmadan derlenmesini sağlayın</li>
+<li>düzeltme(deepdoc): https://github.com/infiniflow/ragflow/pull/21979'de @jay77721 tarafından yazılan DLA etiketli gövde metnini tablo başlıklarından uzak tutun</li>
+<li>deepdoc/pdf: https://github.com/infiniflow/ragflow/pull/21980'de @xugangqiang tarafından yazılan FinalizeGrid ve InsertSpanInfo ile TableBuilder'ı genişletin</li>
+<li>Düzeltme: varsayılan olarak temsilci oturumu https://github.com/infiniflow/ragflow/pull/21989'de @wangq8 tarafından dsl döndürmemelidir</li>
+<li>Düzeltme: Bir veri kümesine bağlı bir ardışık düzeni silmek, farklı bir veri kümesinin dosya listesi sayfasına giderken bir hatayı tetiklememelidir. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/21985'de</li>
+<li>düzeltme(sdk): https://github.com/infiniflow/ragflow/pull/21933'de @sandiyochristan'ın akış dışı aracı yanıtlarında KeyError'a karşı Session._structure_answer'ı koruyun</li>
+<li>düzeltme (depolama): https://github.com/infiniflow/ragflow/pull/21877'de @liuzelei tarafından yapılan S3 toplu silme isteklerine Content-MD5 ekleme</li>
+<li>düzelt(git): Antropik modeller listesini https://github.com/infiniflow/ragflow/pull/21899'de @pcbeingused333 tarafından sayfalandır</li>
+<li>düzeltme (yığınlama): https://github.com/infiniflow/ragflow/pull/21880'de @Xavierando tarafından bir kırpma görevi paniklediğinde, kırpma sayfası önbelleğini baytlarla sınırladı ve sayfaları serbest bıraktı</li>
+<li>yeniden faktör (yapı): https://github.com/infiniflow/ragflow/pull/21984'de @xugangqiang tarafından common.GetEnvInt aracılığıyla STRUCT_MAX_CHUNKS_PER_BATCH'ı okuyun</li>
+<li>dokümanlar: https://github.com/infiniflow/ragflow/pull/21986'de @Yannnnnnny tarafından yapılan Dokümantasyon Güncellemeleri ve Kullanıcı Arayüzü Hizalaması</li>
+<li>fix(nlp): https://github.com/infiniflow/ragflow/pull/21627'de @zzy1017-crypto tarafından yapılan alım budama mantığını ve testleri ekleyin</li>
+<li>düzeltme: sürüm kataloğu testini https://github.com/infiniflow/ragflow/pull/22011'de @buua436 tarafından yapılan EE izinleriyle hizalama</li>
+<li>Düzeltme: Veri kümesi dosya yapılandırması: &quot;boru hattı&quot;ndan &quot;yerleşik&quot;e geçiş aynı zamanda bir ünlem işareti uyarısını da tetikler. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/22010'de</li>
+<li>Düzeltme: Temsilci operatörünün unvanı çok uzunsa sayfa sınırlarını aşıyor. @cike8899 tarafından https://github.com/infiniflow/ragflow/pull/22013'de</li>
+<li>düzeltme (web): https://github.com/infiniflow/ragflow/pull/22015'de @dcc123456 tarafından yazılan sohbet kanalı bağlantı iletişim kutusundaki Ajan ile ilgili içeriği gizle</li>
+<li>Düzeltme: Temsilci paylaşım sayfasında sağ kenar boşluğunu artırın. Yazan: @cike8899, https://github.com/infiniflow/ragflow/pull/22016</li>
+<li>Düzeltme: https://github.com/infiniflow/ragflow/pull/22004'de @Lynn-Inf'in hafıza mesajları için ikinci sıralama anahtarı</li>
+<li>Office_oxide'i v0.1.16'ye yükseltin ve https://github.com/infiniflow/ragflow/pull/21978'de @xugangqiang tarafından yapılan geçici altyazı/tablo düzeltmelerini kaldırın</li>
+<li>refa: https://github.com/infiniflow/ragflow/pull/22005'de @buua436 tarafından kalan kimlik argümanlarını kaldırın</li>
+<li>düzeltme(ler): https://github.com/infiniflow/ragflow/pull/21956'de @zzy1017-crypto tarafından yapılan meta veri toplu yazma işleminde öğe düzeyindeki hatalarda dönüş hatası</li>
+<li>düzeltme (besleme): https://github.com/infiniflow/ragflow/pull/21982'de @jay77721 tarafından PDF cümlelerini sayfa sınırları boyunca koruyun</li>
+<li>yeniden düzenleme (alma): yinelenen meta okuyucu yardımcılarını https://github.com/infiniflow/ragflow/pull/21983'de @xugangqiang tarafından kccommon'da birleştirin</li>
+<li>https://github.com/infiniflow/ragflow/pull/21927'de @fenglingxiansheng tarafından Somark VerifyOCRConnection'ı ekleyin</li>
+<li>düzeltme (bilgi derleyicisi): https://github.com/infiniflow/ragflow/pull/22026'de @buua436 tarafından düğüm ayarlarını onurlandırın ve eksik vektör eşlemesini düşürün</li>
+<li>düzeltme (web): https://github.com/infiniflow/ragflow/pull/22024'de @dcc123456 tarafından yapılan yinelenen hata tostu olmadan 413/504 yanıtları geç</li>
+<li>düzeltme (çekirdek): https://github.com/infiniflow/ragflow/pull/22020'de @jay77721 tarafından tutarlı ad ve takma ad uzunluğu sınırlarının uygulanması</li>
+<li>düzeltme (ayrıştırıcı): Office tablosu hücre aralıklarını https://github.com/infiniflow/ragflow/pull/22012'de @jay77721 tarafından koruyun</li>
+<li>Düzeltme: Model kategorisi filtresi sistem diline göre değişmiyor ve o anda hangi öğenin seçildiğini gösteren net bir görsel gösterge yok. Yazan: @cike8899, https://github.com/infiniflow/ragflow/pull/22038</li>
+<li>düzeltme (kanallar): https://github.com/infiniflow/ragflow/pull/22033'de @6ba3i tarafından kimlik bilgilerini açığa çıkarmadan teslimat hatalarını yayma</li>
+<li>düzeltme (ayrıştırıcı): Markdown blok alıntısının paragraflarını https://github.com/infiniflow/ragflow/pull/21347'de @L4XB ile ayrı tutun</li>
+<li>Düzeltme: Temsilci operatör adının çok uzun olması, simgenin sıkıştırılmasına neden oluyor. Yazan: @cike8899, https://github.com/infiniflow/ragflow/pull/22042</li>
+<li>feat(doc-generator): @6ba3i tarafından https://github.com/infiniflow/ragflow/pull/22040'de işaretleme oluşturma ve html dekorasyonlarını gösterme</li>
+<li>düzeltme (kanallar): https://github.com/infiniflow/ragflow/pull/22032'de @6ba3i tarafından Docker aracılığıyla WhatsApp ağ geçitlerini destekleyin</li>
+<li>Yeniden düzenleme: page_size maksimum değeri 100'ü https://github.com/infiniflow/ragflow/pull/22036'de @wangq8 ile kısıtlayın</li>
+<li>belgeler: https://github.com/infiniflow/ragflow/pull/22030'de @jay77721 tarafından veritabanı değişiklik günlüğünde genişletilen kayıt adı sütunu</li>
+<li>Özellik: Görüntü ayrıştırma: DeepDoc diğer OCR modellerinden ayrılır ve ayrı bir seçenek olarak sunulur. Yazan: @cike8899, https://github.com/infiniflow/ragflow/pull/22047</li>
+<li>https://github.com/infiniflow/ragflow/pull/22022'de @qinling0210 tarafından Sonsuzluğu v0.7.5'ye çarpın</li>
+<li>düzeltme (yönetici): https://github.com/infiniflow/ragflow/pull/21723'de liste @ccclucky tarafından sayfadan çıkarıldığında her kullanıcıyı döndürür</li>
+<li>dokümanlar: https://github.com/infiniflow/ragflow/pull/22027'de @Yannnnnnny tarafından hazırlanan hızlı başlangıçta eğitim ekleyin</li>
+<li>belgeler:https://github.com/infiniflow/ragflow/pull/22054'de @Yannnnnnny tarafından ortak senaryolar için kullanım örnekleri ekleyin</li>
+<li>düzeltme (modeller): https://github.com/infiniflow/ragflow/pull/21995'de @ccclucky tarafından ParseMinerUV1'de MinerU 4.1 Görevleri API'yi destekler</li>
+<li>Düzeltme: Temsilci operatör başlığının sola hizalanması. Yazan: @cike8899, https://github.com/infiniflow/ragflow/pull/22051</li>
+<li>düzeltme (pregel): https://github.com/infiniflow/ragflow/pull/22014'de @6ba3i ile durum azaltma sırasında dilim türlerini koruyun</li>
+<li>https://github.com/infiniflow/ragflow/pull/22055'de @xugangqiang tarafından EE V/H tabloları için ConstructTable'a RenderVH gönderme kancası eklendi</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/22060'de @buua436 tarafından yapılan kiracı hizmet testlerinde çekirdek kullanıcı satırları</li>
+<li>https://github.com/infiniflow/ragflow/pull/22059'de @wangq8'in yorumlarını çözümleyin</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/22050'de @buua436 tarafından kablo demeti kesintisi özgeçmişini ve olaylarını geri yükleme</li>
+<li>refactor(common): https://github.com/infiniflow/ragflow/pull/22006'de @xugangqiang tarafından yazılan IngestionLog ve ingest-log havuzunu stub.go'nun dışına taşıyın</li>
+<li>fix(chat): her zaman yetkili kb_id filtresini https://github.com/infiniflow/ragflow/pull/21866'de @zzy1017-crypto tarafından yapılan SQL alımına birleştirin</li>
+<li>düzeltme (web): https://github.com/infiniflow/ragflow/pull/22068'de @dcc123456 tarafından akışları ve iletişim UX'ini yeniden adlandırmayı sertleştirin</li>
+<li>feat(channels): https://github.com/infiniflow/ragflow/pull/22031'de @6ba3i ile temsilci iş akışlarını destekleyin ve başlatma hatalarını yalıtın</li>
+<li>https://github.com/infiniflow/ragflow/pull/22069'de @wangq8 tarafından yazılan &quot;düzeltme(web): sohbet kanalı bağlantı iletişim kutusunda Ajanla ilgili içeriği gizle&quot; ifadesini geri alın</li>
+<li>düzeltme (depolama): https://github.com/infiniflow/ragflow/pull/21945'de @liuzelei tarafından sunulan sınırlı senkronize MinIO sağlık problarını kullanın</li>
+<li>refactor(besleme): https://github.com/infiniflow/ragflow/pull/22008'deki @xugangqiang tarafından yazılan ağaç alt paketinden Python/migration-history yorumlarını bırakın</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/22070'de @buua436 tarafından yerel analizör dönüşümlerinin ve JSON çıktısının sertleştirilmesi</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/22037'de @buua436 tarafından yapılan aracı dışa aktarımı, zaman aşımı ve yapı işlemeyi sertleştirme</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/22048'de @buua436 tarafından gönderilen aracı alt grafiklerini temizleyin ve ön uç isteklerini onarın</li>
+<li>fix(pregel): https://github.com/infiniflow/ragflow/pull/22074'de @6ba3i tarafından koşullu kenar ve dal hatalarını yaymak</li>
+<li>düzeltme(web): https://github.com/infiniflow/ragflow/pull/22079'de @dcc123456 tarafından kiracı tablosu eylemleri için ikincil düğmeleri kullanın</li>
+<li>düzeltme (aracı): https://github.com/infiniflow/ragflow/pull/22078'de @6ba3i tarafından DOCX'teki Markdown başlıklarını ve listelerini koruyun</li>
+<li>Dokümanlar: https://github.com/infiniflow/ragflow/pull/22085'de @wangq8 tarafından (isteğe bağlı) kurtulun</li>
+<li>feat(parser): https://github.com/infiniflow/ragflow/pull/21785'de @Caldalis tarafından MiniCPM-OCR'yi PDF ayrıştırıcı olarak ekleyin</li>
+<li>https://github.com/infiniflow/ragflow/pull/22087'ye @JinHai-CN tarafından hazırlanan daha fazla glm modeli ekleyin</li>
+<li>https://github.com/infiniflow/ragflow/pull/22023'de @xugangqiang tarafından sürümlendirilmiş kullanıcı önbelleğinden (çevrimdışı CI, bırak/opt ön pişirme) yerel kitaplıkları sağlayın</li>
+<li>Düzeltme: https://github.com/infiniflow/ragflow/pull/22086'de @cike8899 tarafından yapılan otomatik yeniden yüklemeyle Vite önyükleme hatalarını ele alma</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/22083'de @buua436 tarafından şablon, yeniden sıralama ve geçiş regresyonlarının çözümlenmesi</li>
+<li>düzeltme (aracı): https://github.com/infiniflow/ragflow/pull/22084'de @6ba3i tarafından PDF dışa aktarmalarında iç içe Markdown listelerini koru</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/22076'de @buua436 tarafından yükleme kotalarının kapsamı ve WeCom dinleyici bağlamasının kilitlenmesi</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/22072'de @buua436 tarafından OAuth, ağ geçidi kimlik doğrulaması ve sağlayıcı ayrıştırmasının sertleştirilmesi</li>
+<li>Düzeltme: https://github.com/infiniflow/ragflow/pull/22088'de @wangq8 tarafından yapılan uzun ad hatası</li>
+<li>düzeltmeler: session_id'de Lucene enjeksiyonunu önleyin ve https://github.com/infiniflow/ragflow/pull/21981'de @zzy1017-crypto tarafından SilChunks'ta veri kümesi kapsamını zorunlu kılın</li>
+<li>düzeltme (web): https://github.com/infiniflow/ragflow/pull/22091'de @dcc123456 tarafından yazılan yerleşik sohbet başlıklarındaki taşan başlıkların kesilmesi</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/22090'de temsilci kanalı oturumlarına @flyingwhit tarafından verilen sohbet kanalı adının öneki</li>
+<li>feat(sohbet kanalı): https://github.com/infiniflow/ragflow/pull/22041'de @flyingwhit'in Feishu, WeCom ve DingTalk yanıtlarını yayınlayın</li>
+<li>düzeltme (kanallar): https://github.com/infiniflow/ragflow/pull/22075'de @flyingwhit tarafından Telegram ve Discord yukarı akış hata gövdelerinin 200 bayta kısaltılması</li>
+<li>düzeltme(kanallar): https://github.com/infiniflow/ragflow/pull/22093'de @6ba3i tarafından kaydedilen temsilci güncellemelerini mevcut konuşmalara uygula</li>
+<li>https://github.com/infiniflow/ragflow/pull/22097'de @xugangqiang tarafından yazılan &quot;Sürümlendirilmiş kullanıcı önbelleğinden yerel kütüphanelerin sağlanması (çevrimdışı CI, bırak/opt ön pişirme)&quot; işlemini geri alın</li>
+<li>düzeltme (web): https://github.com/infiniflow/ragflow/pull/22096'de @dcc123456 tarafından bir üyeyi kaldırdıktan sonra kiracı kullanıcı listesini yenileyin</li>
+<li>düzeltme(test): https://github.com/infiniflow/ragflow/pull/22039'de @zzy1017-crypto tarafından yapılan yeniden sıralama normalleştirme testinde her zaman doğru olan iddiaları düzeltin</li>
+<li>düzeltme (veri kümesi): https://github.com/infiniflow/ragflow/pull/22021'de @zzy1017-crypto tarafından bağlanma kaybını önlemek için klasörün yeniden adlandırılmasını aynı işlemde senkronize edin</li>
+<li>refactor(besleme): bileşen adlarını ve kimlik kontrollerini https://github.com/infiniflow/ragflow/pull/22081'de @jay77721 tarafından merkezileştirin</li>
+<li>düzeltme (deepdoc): https://github.com/infiniflow/ragflow/pull/22073'de @jay77721 tarafından kaçırılan PDF tablo satırlarını ve birleştirilmiş başlıkları koruyun</li>
+<li>düzeltme (kanallar): https://github.com/infiniflow/ragflow/pull/22106'de @6ba3i tarafından gönderilen yanıtlardan alıntıları çıkar</li>
+<li>düzeltme (senkronizasyon): https://github.com/infiniflow/ragflow/pull/22101'de @6ba3i tarafından başlatılan başlangıç görevi yayınlama hatalarını yeniden deneyin</li>
+<li>düzeltme: https://github.com/infiniflow/ragflow/pull/22107'de @buua436 tarafından yapılan ChatChannel izin testlerini hizalama</li>
+<li>düzeltme (sonsuzluk): https://github.com/infiniflow/ragflow/pull/21782'de @ccclucky tarafından okunan yığın aramasındaki tag_feas kodunu çöz</li>
+<li>Release notes 1.0 GA @wangq8 tarafından https://github.com/infiniflow/ragflow/pull/22109'de</li>
+<li>Dokümanlar: README'lerdeki ve @asiroliu tarafından https://github.com/infiniflow/ragflow/pull/22108'deki dokümanlardaki sürüm referanslarını v1.0.0'ye güncelleyin</li>
+<li>https://github.com/infiniflow/ragflow/pull/22110'de @myf-bee tarafından macos runner'ı arm64 mimarisi için macos-15'e güncelleyin</li>
+</ul>
+<h2>Yeni Katkıda Bulunanlar</h2>
+<ul>
+<li>@adityabatra072 ilk katkısını https://github.com/infiniflow/ragflow/pull/21719'de yaptı</li>
+<li>@eridan-ltu ilk katkısını https://github.com/infiniflow/ragflow/pull/21828'de yaptı</li>
+<li>@Zhi-Xiang-Guo ilk katkısını https://github.com/infiniflow/ragflow/pull/21809'ye yaptı</li>
+<li>@fenglingxiansheng https://github.com/infiniflow/ragflow/pull/21710'ye ilk katkısını yaptı</li>
+<li>@GunaPalanivel https://github.com/infiniflow/ragflow/pull/20633'ye ilk katkısını yaptı</li>
+<li>@MoonPointer-Byte ilk katkısını https://github.com/infiniflow/ragflow/pull/21766'ye yaptı</li>
+<li>@Steve-20-ai https://github.com/infiniflow/ragflow/pull/21823'ye ilk katkısını yaptı</li>
+<li>@mmporong ilk katkısını https://github.com/infiniflow/ragflow/pull/21503'ye yaptı</li>
+<li>@jimmyplup https://github.com/infiniflow/ragflow/pull/21818'ye ilk katkısını yaptı</li>
+<li>@superwiboy ilk katkısını https://github.com/infiniflow/ragflow/pull/21832'de yaptı</li>
+<li>@sandiyochristan https://github.com/infiniflow/ragflow/pull/21933'ye ilk katkısını yaptı</li>
+<li>@liuzelei https://github.com/infiniflow/ragflow/pull/21877'ye ilk katkısını yaptı</li>
+<li>@pcbeingused333 https://github.com/infiniflow/ragflow/pull/21899'ye ilk katkısını yaptı</li>
+<li>@Caldalis ilk katkısını https://github.com/infiniflow/ragflow/pull/21785'de yaptı
+<strong>Tam Changelog</strong>: https://github.com/infiniflow/ragflow/compare/v1.0.0-rc3...v1.0.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/infiniflow/ragflow">sonsuz akış/ragflow</a> · <code>v1.0.0</code> · 2026-11-06 · <a href="https://github.com/infiniflow/ragflow/releases/tag/v1.0.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/ragflow/1.0.0-rc3"> <span class="k">Öncesi →</span> <span class="t">v1.0.0-rc3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/infiniflow/ragflow/releases/tag/v1.0.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener"> <span>infiniflow/ragflow</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class="lv3">Öne Çıkanlar</a><a href="#" class="lv3">Sohbet ve Temsilciler</a><a href="#" class="lv3">Belge Alma ve Alma</a><a href="#" class="lv3">Mimari ve Dağıtım</a><a href="#" class="lv3">Kararlılık</a><a href="#" class="lv3">Karşılaştırmalar</a><a href="#" class="lv3">Yükseltiliyor</a><a href="#" class="lv3">Uyumluluk ve Sınırlamalar</a><a href="#" class="lv3">Göreli referanslar</a><a href="#" class="lv3">Neler Değişti</a><a href="#" class>Yeni Katkıda Bulunanlar</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/ragflow/1.0.0" aria-current="true"> <span class="v">v1.0.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/ragflow/1.0.0-rc3"> <span class="v">v1.0.0-rc3</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/ragflow/0.27.3"> <span class="v">v0.27.3</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/ragflow/1.0.0-rc2"> <span class="v">v1.0.0-rc2</span> <span class="d">26-10-16</span> </a> </li><li> <a href="/releases/ragflow/1.0.0-rc1"> <span class="v">v1.0.0-rc1</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/ragflow/0.27.2"> <span class="v">v0.27.2</span> <span class="d">26-09-10</span> </a> </li><li> <a href="/releases/ragflow/0.27.1"> <span class="v">v0.27.1</span> <span class="d">26-08-28</span> </a> </li><li> <a href="/releases/ragflow/0.27.0"> <span class="v">v0.27.0</span> <span class="d">26-08-19</span> </a> </li> </ul> <a href="/tr/releases/ragflow" class="mono rail-all"> View all 33 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

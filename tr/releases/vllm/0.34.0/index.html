@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vllm v0.34.0 — STAGS NextStack</title><meta name="description" content="1,061 commits from 412 contributors (120 new). Thank you!"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/vllm/0.34.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="vllm v0.34.0 — STAGS NextStack"><meta property="og:description" content="1,061 commits from 412 contributors (120 new). Thank you!"><meta property="og:url" content="https://www.stags.cn/tr/releases/vllm/0.34.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/vllm/0.34.0/#article","headline":"vllm v0.34.0 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/vllm-project/vllm"},"opinion":"高并发用户可升获 KV 吞吐提升但须关注 TPOT；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/vllm/0.34.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/vllm/vllm_v0.34.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/vllm/0.34.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/vllm/0.34.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/vllm/0.34.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/vllm/0.34.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/vllm/0.34.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/vllm/0.34.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/vllm/0.34.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/vllm/0.34.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/vllm/0.34.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/vllm/0.34.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/vllm/0.34.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/vllm/0.34.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/vllm/0.34.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/vllm/0.34.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/vllm/0.34.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/vllm/0.34.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/vllm/0.34.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/vllm/0.34.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/vllm/0.34.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/vllm/0.34.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/vllm/0.34.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/vllm/0.34.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/vllm/0.34.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/vllm/0.34.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/vllm/0.34.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/vllm/0.34.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/vllm/0.34.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/vllm/0.34.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/vllm/0.34.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/vllm/0.34.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/vllm/0.34.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/vllm/0.34.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/vllm/0.34.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/vllm">vllm</a> </nav> <h1 class="detail-title"> <span class="p">vllm</span> v0.34.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>5366 kelimeler · 25 dk okuma</span>  <span class="by-mode mode-analysis">STAG analizi</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>16 Kas 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener"> <span class="k">Kaynak</span>vllm-project/vllm </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/vllm/0.34.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/vllm/0.34.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAG ANALİZİ</p> <div class="verdict-hd"> <h2 id="verdict-h">Upgrade verdict</h2> <span class="verdict-level level-upgrade">Önerilen yükseltme</span> </div> <p class="verdict-text">高并发用户可升获 KV 吞吐提升但须关注 TPOT；其余可等</p> <div class="verdict-row"> <span class="verdict-k">Kim umursamalı</span> <span class="verdict-tags"> <span class="tag">可扩展KV缓存</span><span class="tag">Model Runner V1移除</span><span class="tag">高并发</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk notu</span> <span>移除 Model Runner V1 且默认启用可扩展 KV 缓存，注意 TPOT 代价</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>vllm v0.34.0</h1>
+<h1>v0.34.0</h1>
+<p><strong>412 katkıda bulunandan 1.061 taahhüt (120 yeni).</strong> Teşekkür ederiz!</p>
+<h2>TL;DR</h2>
+<ul>
+<li><strong>10 yeni model</strong> (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe ve daha fazlası!)</li>
+<li><strong>Genişletilebilir KV önbelleği varsayılan olarak açıktır:</strong> vLLM, KV önbelleğini ısınmadan sonra gerçekte boş olan bellekten boyutlandırır, böylece çoğu model daha büyük bir önbellek ve daha fazla aktarım hızı elde eder.</li>
+<li><strong>Model Runner V1 gitti.</strong> Model Runner V2 artık tek GPU çalıştırıcıdır.</li>
+<li><strong>Blackwell ve MI355X'te büyük hızlanmalar</strong>: 1.95× kod çözme (GB200'de Adım 5), 1.6× verim (GLM-5.3-Flash), 1.24–1.40× daha hızlı uzun istemli TTFT (GLM-5.3).</li>
+<li><strong>Yükseltme kontrolü:</strong> varsayılan blok boyutu artık 64, ROCm 7.2 görüntüleri gitti ve <code>huggingface_hub &gt;= 2.0.0</code> gerekli. Bkz. <a href="#before-you-upgrade">Yükseltmeden önce</a>.</li>
+</ul>
+<h2>Yükseltmeden önce</h2>
+<blockquote>
+<p>[!ÖNEMLİ]
+Bu değişiklikler mevcut kurulumları bozabilir.
+| Değiştir | Ne yapmalı | halkla ilişkiler |
+|---|---|---|
+| Model Runner V1 kaldırıldı | <code>VLLM_USE_V2_MODEL_RUNNER=0</code>'yi çıkarın; şimdi başlangıçta başarısız oluyor. Bağlantı Noktası V1, işlemcileri <code>vllm.v1.worker.gpu.sample.logits_processor</code>'ye kaydeder. | #63373 |
+| Varsayılan <code>--block-size</code> 64 (16 idi) | Eski davranışı korumak için <code>--block-size 16</code>'yi iletin. ROCm sayfalanmış dikkat hala 16'yı kullanıyor. #63231 |
+| Genişletilebilir KV önbelleği varsayılan olarak açıktır; <code>gpu_memory_utilization</code> varsayılan olarak 1.0'dir | Eski boyutlandırmayı korumak için <code>--gpu-memory-utilization 0.9</code> veya <code>--no-enable-extensible-kv-cache</code>'yi geçin. | #56492 |
+| ROCm 7.2 eserleri düştü | ROCm 10.0 tekerleklerini ve görsellerini kullanın. <code>-rocm72</code> artık yayınlanmamaktadır. | #61939 |
+| <code>huggingface_hub &gt;= 2.0.0</code> gerekli | Ayrıca <code>tokenizers &gt;= 0.23.3</code> ve <code>timm &gt;= 1.0.30</code> gerektirir. | #64779 |
+| QuTLASS / <code>fp_quant</code> kaldırıldı | <code>fp_quant</code> kontrol noktaları artık yüklenmiyor. | #65230 |
+| Marlin W4A8 kaldırıldı | <code>VLLM_MARLIN_INPUT_DTYPE</code> yerine <code>--quantization humming</code>'yi <code>VLLM_HUMMING_INPUT_QUANT_CONFIG</code> ile kullanın. | #65542 |
+| Keye-VL ve Keye-VL-1.5 kaldırıldı | — | #64287 |
+Tüm önemli değişiklikler, kullanımdan kaldırmalar ve yeni varsayılanlar <a href="#full-changelog">tam changelog</a> içinde listelenmiştir.</p>
+</blockquote>
+<h2>Yeni modeller</h2>
+<p>| Modeli | Notlar | halkla ilişkiler |
+|---|---|---|
+| <strong>Mistral Büyük 4</strong> | Toplam 1T / 52B aktif, FP8 ve NVFP4. NVIDIA Blackwell/Hopper ve AMD MI350'de çalışır. | #64534 |
+| MiniMax-M3.1-Flaş | Blackwell NVFP4 ve ROCm çekirdekleri, DSpark taslağı | #64111 |
+| NVIDIA Nemotron-3.5-Transcribe | 30B-A4B konuşma modeli: sesli sohbet ve <code>/v1/audio/transcriptions</code> | #64282 |
+| Ricursive Ripple-65B Önizleme | BF16 ve NVFP4, <code>ripple</code> akıl yürütme ve araç ayrıştırıcılar | #65745 |
+| Zyphra ZAYA1 | ZAYA1-8B, ZAYA1-74B-önizleme | #65302 |
+| Baidu Sınırsız-OCR-2 | DASH seyrek dikkat | #64016 |
+| Sıvı AI LFM3, LFM3-VL, LFM3-Ses | | #65826, #65827, #65828 |
+| NVIDIA Kanarya-1B-v2 | ASR ve X↔En çevirisi | #64215 |
+| Ming3-ASR | | #63585 |
+| NVIDIA Muhabbetkuşu TDT | vllm-parakeet-eklentisi aracılığıyla | #65005 |</p>
+<h2>Öne Çıkanlar</h2>
+<h3>Genişletilebilir KV önbelleği, varsayılan olarak açık</h3>
+<ul>
+<li>CUDA ve ROCm'de KV önbelleği, bir tahminden değil (#56492) CUDA grafik yakalama ve ısınmadan <strong>sonra</strong> gerçekte boş olan bellekten boyutlandırılmıştır.</li>
+<li><strong>Sonuç:</strong> daha büyük bir önbellek (ör. H200'de MiniMax-M3: 433 bin → 672 bin jeton), dolayısıyla yüksek eşzamanlılıkta verim daha yüksek ve TTFT daha düşük.</li>
+<li><strong>Ödül:</strong> token başına kod çözme gecikmesi bazı modellerde artabilir (eşzamanlılık 128'de bazı H200 modellerinde TPOT +%6–18). <code>--gpu-memory-utilization 0.9</code> veya <code>--no-enable-extensible-kv-cache</code> ile devre dışı bırakın.</li>
+<li>Ayırıcı parçalanması, başlangıç ​​OOM'ları ve KV konnektörleri (#67296, #67485, #66731, #66523, #66197, #65137, #66605, #66674) için düzeltmelerle güçlendirilmiştir.</li>
+</ul>
+<h3>Yalnızca Model Runner V2</h3>
+<ul>
+<li>Model Runner V1 kaldırıldı (#63373).</li>
+<li>Çift toplu örtüşme artık spekülatif kod çözme ve DCP (#61464) dahil olmak üzere MRV2'de çalışıyor.</li>
+</ul>
+<h3>Spekülatif kod çözme</h3>
+<ul>
+<li><strong>Sonek kod çözme</strong> bir GPU spekülatörüyle MRV2 üzerinde çalışır; Arctic Inference'a artık gerek yok (#60339).</li>
+<li><strong>Özel spekülatörler:</strong> bildirimsel yapılandırmalar artı bir <code>register_speculative_method</code> eklentisi API (#63205).</li>
+<li>MRV2 taslak modeli spekülatörleri için <strong>CUDA grafikleri</strong> (#60989).</li>
+<li><strong>Uyarlanabilir doğrulama</strong> XPress (#65175) ile çalışır.</li>
+<li><strong>Taslak KV önbelleği hedefin türüyle eşleşir</strong>, böylece FP8 hedefi bir FP8 taslak önbelleği (#65198) alır.</li>
+</ul>
+<h3>Performans</h3>
+<p>| İyileştirme | Donanım | Kazanç | halkla ilişkiler |
+|---|---|---|---|
+| Adım 5 NVFP4 TRTLLM-Gen'de MoE | 4×GB200 | <strong>1.95×</strong>'ye kadar kod çözme | #65152 |
+| GLM-5.3-Flash DeepGEMM FP8 MegaMoE | NVIDIA | <strong>1.6×</strong> çıktı verimi vs DEP4 | #60895 |
+| Muse Spark Open özel kod çözme (katılım) | GB300 | <strong>1.5×</strong> tek akışlı kod çözme | #64077 |
+| TP altında belirteç parçalı seyrek MLA ön doldurması (varsayılan) | GB200 | GLM-5.3 TTFT <strong>1.24–1.40×</strong> 32K–128K'da daha hızlı | #63956 |
+| Kimi-K3 için KV dengeli MLA kod çözme (katılma) | GB300 | <strong>1.34–1.59×</strong> kod çözmeye dikkat | #63638 |
+| Kırılabilir CUDA grafiklerinde Qwen3.5 (torch.compile yok) | NVIDIA | <strong>3.0–8.8%</strong> daha düşük kod çözme ITL | #51012 |
+| FlyDSL tek çekirdeğin kodunu çözer, Muse Spark Open DSpark | 8×MI355X | <strong>+%35–57</strong> konsantrasyonda etkileşim. 1–8 | #63440 |</p>
+<h3>AMD ROCm</h3>
+<ul>
+<li>Serbest bırakma resimleri ve tekerlekler <strong>yalnızca ROCm 10.0</strong>'dir (#61939).</li>
+<li><code>--all2all-backend mori</code> (#61361) aracılığıyla MoRI EPv2.</li>
+<li>Kimi-K3, MI355X'te özel kod çözme, isteğe bağlı (#61435).</li>
+<li>TRITON_ATTN, RDNA3 ve RDNA4 (#60418) üzerindeki varsayılan dikkat arka ucudur.</li>
+</ul>
+<h3>Sunum ve işlemler</h3>
+<ul>
+<li><strong>Kontrol noktası/geri yükleme</strong> (CRIU + <code>cuda-checkpoint</code>), hem Python hem de Rust ön uçlarında (#62570) <code>/checkpoint/prepare</code>, <code>/checkpoint/status</code> ve <code>/checkpoint/restore</code> aracılığıyla.</li>
+<li><strong>Hataya dayanıklı DP+EP ölçeği küçültme:</strong> ölü sıralar kaldırılır ve uzmanları redisyeniden başlatma olmadan katkıda bulunur (#46370).</li>
+<li>En iyi çaba <strong>NUMA bağlama</strong> varsayılan olarak açıktır (#61258).</li>
+<li><strong>önbelleğe duyarlı giriş</strong> siparişini etkinleştirin (#54625).</li>
+<li>Rust ön ucu: durum bilgisi olmayan <strong>Yanıtlar API</strong> (#63902) ve <strong><code>n &gt; 1</code></strong> (#65625).</li>
+</ul>
+<h2>Yükle</h2>
+<p><strong>Python tekerlekler</strong>
+| Platformu | Yükle |
+|---|---|
+| CUDA 13.0 (PyPI) | <code>pip install vllm</code> |
+| CUDA 13.0 (uv) | <code>uv pip install vllm --torch-backend=auto</code> |
+| ROCm 10.0 | <code>pip install vllm --extra-index-url https://wheels.vllm.ai/rocm/0.34.0/rocm100</code> |
+| XPU | <code>uv pip install vllm --extra-index-url https://wheels.vllm.ai/0.34.0/xpu --extra-index-url https://download.pytorch.org/whl/xpu --index-strategy unsafe-best-match</code> |</p>
+&lt;!-- TODO(inceleyen): vllm_xpu_kernels==0.1.17'nin https://vllm-project.github.io/vllm-xpu-kernels/whl'den geldiğine göre XPU yükleme satırının hala çözüldüğünü doğrulayın (#64633, #60609); sürüm endeksinin de bu ekstra dizine ihtiyacı olabilir. --&gt;
+<p><strong>Docker görüntüleri</strong>
+| Platformu | Resim | Kısa takma ad |
+|---|---|---|
+| CUDA 13.0 (varsayılan) | <code>vllm/vllm-openai:v0.34.0</code> | <code>vllm/vllm:v0.34.0</code> |
+| AWS EFA üzerinden CUDA 13.0 + DeepEP | <code>vllm/vllm-openai:v0.34.0-efa</code> | <code>vllm/vllm:v0.34.0-efa</code> |
+| ROCm 10.0 | <code>vllm/vllm-openai-rocm:v0.34.0</code> | <code>vllm/vllm:v0.34.0-rocm</code> |
+| CPU | <code>vllm/vllm-openai-cpu:v0.34.0</code> | <code>vllm/vllm:v0.34.0-cpu</code> |
+| XPU | <code>vllm/vllm-openai-xpu:v0.34.0</code> | <code>vllm/vllm:v0.34.0-xpu</code> |
+<code>latest</code> etiketleri aynı şekilde çalışır (ör. <code>vllm/vllm:latest-rocm</code>). Varsayılan CUDA görüntüsü artık AWS EFA kullanıcı alanını (libfabric, aws-ofi-nccl) içermektedir. <code>-efa</code> görüntüsü, EFA için oluşturulmuş DeepEP'i ekler ve NCCL'yi varsayılan olarak EFA üzerinden (#65576) yönlendirir.
+Aşağıdaki <strong>Varlıklar</strong> bölümünde kaynak tarball ve CUDA 13.0 (x86_64, arm64), CPU (x86_64, arm64, macOS) ve XPU (x86_64) tekerlekleri bulunur.</p>
+<h2>Tam changelog</h2>
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;Model desteği&lt;/b&gt;&lt;/summary&gt;
+- **Mistral Large 4** (#64534) MRV2 üzerinde aşağıdakilerle çalışır:
+  - seyrek MLA artı DSA indeksleyici ve katmanlar arası KV paylaşımı;
+  - DSpark, DCP/PCP, NIXL P/D ve HiSparse.
+- **Diğer yeni modeller:**
+  - MiniMax-M3.1-Flash (#64111), artı farklı ön doldurma ve kod çözme TP'sinde (#64475) P/D.
+- MTP ve DFlash2'ye sahip Nemotron-3.5-Transcribe (#64282, #64944).
+- **DeepSeek-V4 / V4.1**
+  - Önceden doldurma, sıkıştırılmış KV'yi KV kaynak grubu başına bir kez toplar: adım başına 38 → 4 toplama (#59131).
+  - Kod çözücü tekrar oynatma grafikleri model grafik havuzunu paylaşır: GB200'de (#63155) sıra başına önceden doldurulmuş grafik belleği 15.52 → 9.88 GiB.
+  - `fused_inv_rope_fp8_quant` 3.5× daha hızlı, önceden doldurma %6 daha hızlı (#63540).
+  - GPU başına yaklaşık 512 MiB DSpark/MTP bellek tasarrufu (#63996).
+  - DP sıraları arasında paylaşılan Engram ana bilgisayar tabloları (#62359).
+  - FP8 indeksleyici önbelleğindeki (#62011) DeepGEMM seyrek MQA günlükleri.
+  - Paketlenmiş çoklu görüntü görüntüleme kodlaması, 1.6–2.6× (#65030).
+  - Dil modeli, sıkıştırıcı ve `wo_a` katmanlarında LoRA (#57245, #64880).
+  - PCP'li DSpark (#61994); PP veya DP'li PCP (#63098).
+  - Düzeltmeler: TAM CUDA grafiklerinde seyrek önceden doldurma (#59986), önceden doldurma bellek bütçeleme (#63047), PP'nin altına MTP yerleştirme (#65816), DeepSeek-V3.2 PP (#59961).
+- **GLM**
+  - GLM-5.3-Flash: DeepGEMM FP8 MegaMoE (#60895), uyarlanabilir doğrulama (#60229), FlashKDA'ya (#61614) sıralı QKV.
+  - GLM-5.3 FP8 MoE, H200'de A TMA olarak sıralandı, 6.0–7.6% E2E verimi (#64760).
+  - DSpark ve DFlash taslakları için FP8 KV önbelleği (#63841, #64612, #65553).
+  - GLM-5/GLM-5.3/HY-V4 için FP32 indeksleyici MQA kayıtları yeni `--attention-config.indexer_logits_dtype` (#64580) ile geri yüklendi.
+  - Sigortalı KDA dönüşümleri, RL onarımından sonra eski ağırlıkları düzeltti (#60991).
+- **Muse Spark**
+  - GB300'de (#64077) Muse Spark Open özel kod çözümünü etkinleştirin.
+  - Katmanlar arasında paylaşılan bir RoPE önbelleği: GPU başına 11.5 GiB kaydedildi, 8×B200'de (#65206) 14.5 % daha fazla KV önbelleği.
+  - GEMM ve iletişim+norm füzyonları (#65438, #64638); NVFP4 için hibrit DeepGEMM MegaMoE / TRT-LLM (#64525).
+  - CUDA yönlendirme çekirdeği (#64553), MegaMoE JIT ısınması (#63920), DSpark taslak yükleme düzeltmesi (#65125).
+- **MiniMax-M3 / M3.1**
+  - TP + MegaMoE için dizi paralelliği ve GEMM-RS, %14–20 daha düşük P50 TTFT (#64659), ayrıca PP (#65537) ile.
+  - Birleştirilmiş norm + MXFP8 niceliği, 1.39–1.60× (#64852).
+  - Hopper'da (#57420) Triton sorgusu ile döşenen seyrek ön doldurma; SM90 bölünmüş K indeksleyici (#64037).
+  - Ön doldurma meta verilerinde ana bilgisayar senkronizasyonu yok (#65883); NVFP4 MegaMoE ısınması (#66227); fmha_sm100 indeksleyici güncellemeleri (#66228).
+  - Düzeltmeler: M3.1 önceden doldurma çalışma alanı (#64856), sıra paralelliği (#65496), kodlayıcı CUDA grafikleri (#65226).
+- **Kimi**
+  - Blackwell'deki (#63638) ajansal iş yükleri için `--attention-backend KIMI_K3_KV_BALANCED_MLA`'yi etkinleştirin.
+  - Kimi-K3 MegaMoE simetrik tampon 10.73 → TP8 EP'de (#63541) GPU başına 2.50 GiB.
+  - FlashInfer, FP8 parçalı bağlamlı K/V paketini birleştirdi (#61527).
+  - Düzeltmeler: KDA'nın önceden doldurulması OOM (#63989), FlashKDA/FlashMLA pinleri aracılığıyla NaN'ler (#64759), uyku modu (#64583, #66273).
+  - Kimi K3.1 temel çalışması yapıldı (#66030, #66028), ancak **K3.1 bu sürümde yayınlanamaz**.
+- **Qwen**
+  - Qwen3.5: torch.compile (#51012) yerine kırılabilir CUDA grafikleri; birleştirilmiş norm/geçit + nicelik (#64509) ve AR + norm + nicelik (#64723); GDN `in_proj` çakışması (#64425, #64999).
+  - Qwen3-Next/Qwen3.5 ve Kimi KDA, 1.16–1.50× (#66064) için GDN ön doldurma durumu toplama/dağılım birleştirildi.
+  - Qwen3.8-Flash-Next: `--engram-config '{&quot;disk_offload&quot;: true}'` aracılığıyla PLE disk aktarımı (DGX Spark'ta 27 GiB daha az, #59958), PP (#60234), paylaşılan QSA top-k arabelleği (#65619), yükleme düzeltmeleri (#62318, #65812, #64820, #60490).
+  - Düzeltmeler: uzun bağlamlı int32 taşması (#63761), çok katmanlı MTP (#62111).
+- **Diğer modeller**
+  - PP (#65504) ve KV blok boyutlandırması (#65153) ile Adım5 MegaMoE.
+- Gemma 4: multimodal kodlayıcı DP (#60314), PP (#65989), SM90'da (#60372) FA4 FP8 MMA.
+  - Transformers modelleme arka ucuna taşındı: OLMoE (#63384), Gemma v1 ve StableLM (#66393), Aria (#59767; geçici olarak yaklaşık %11 daha az KV önbellek ve %25 daha düşük görüntü verimi).
+  - EmbeddingGemma 2 (#64885, #60978) için Matryoshka boyutları; RADYO C-RADIO v2/v3/v4 (#58468).
+  - Yukarı akış Transformers yapılandırmasında Qwen3-ASR; ForceAligner (#66097, #63274) için `--hf-overrides`'ye gerek yoktur.
+  - Düzeltmeler: GPT-OSS MXFP4 LoRA (#65825), PLAMo3 GPTQ (#62836), Ling3 (#65088), DomynEdge (#66819).
+- **Çok modlu**
+  - Pixtral/Mistral3 (#56277) için kodlayıcı CUDA grafikleri, paylaşılan yakalama arabellekleri (#65084), `encoder_cudagraph_max_token_budget`'ye (#65227) kadar grup başına bir tekrar.
+  - Nemotron VL (#57924), Gemma 3 (#64487), Gemma 4 (#65577) için cihaz içi giriş normalizasyonu.
+  - MiMo-V2.6 (#64179) için `--mm-encoder-tp-mode data`.
+  - Düzeltmeler: GLM-4.1V/GLM-OCR/GLM-5.3-Flash (#65778), Qwen3-Omni ve Qwen2.5-Omni video bütçelerinde FlashInfer ViT dikkati (#66017, #66190), TP ile dots_ocr (#64543), yalnızca yerleştirme başlangıcı (#65689), medya önbellek tahliyesi (#65363).
+&lt;/detaylar&gt;
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;Motor çekirdeği&lt;/b&gt;&lt;/summary&gt;
+- **Genişletilebilir KV önbelleği**
+  - CUDA ve ROCm'de varsayılan olarak açıktır (#56492).
+  - Ölçülen ayırıcı parçalanması için boşluk payı, 8×H200 (#67296) üzerinde TP8+EP'de Qwen3.5-397B-A17B-FP8'de doğrulandı.
+  - Düzeltmeler: boyutlandırma ve başlangıç ​​OOM'ları (#67485, #66523, #66731, #66197, #65554), başlatılamayan konektörler (#65225), DGX Spark'ta (#65413), `--max-model-len auto` (#65463) %84'e kadar küçük boyutlu önbellekler.
+  - Açık bir `gpu_memory_utilization` belleği kendisinden sakladığında başlatma uyarısı (#66704); ne zaman ayarlanacağına dair belgeler (#67071).
+- **Model Runner V2**
+  - MRV1'in kaldırılmasından sonra tek koşucu (#63373); Özel kod çözme ve DCP'li DBO (#61464).
+  - Ayrı ön doldurma (belirteç) ve kod çözme (istek) CUDA grafik yakalama boyutları (#63406).
+  - Aşamalı yazmalar doğrudan UVA'ya (#63633) kopyalandı; boşta örnekleyici yazmaları atlandı; yaklaşık %10-11 daha hızlı küçük toplu kod çözme (#62748).
+  - Örnekleyici, yük altında bellek büyümesini durdurmak için grafik yakalamanın ardından ısındı (#62560).
+  - Parçalanmış istem logprob'ları için daha düşük tepe belleği (#64841, #64914); Triton ReplaySSM (#65033).
+  - NVIDIA Gizli Bilgi İşlem kod çözme düzeltmeleri (#59981).
+- **Spekülatif kod çözme**
+  - MRV2'de sonek kod çözme (#60339) ve özel spekülatörler (#63205); taslak model CUDA grafikleri (#60989).
+  - Uyarlanabilir doğrulamaya sahip XPress (#65175); Triton çekirdeğinde (#63421) uyarlanabilir doğrulama taslak bütçeleri.
+  - Toplu parçalanmış taslak günlükleri (#63554); DSpark sıralı bloklar (#63886).
+  - DCP (#63796) altında DSpark sürgülü pencereli MLA taslak katmanları (#63795); birleştirilmiş Markov örneklemesi, %42–50 daha az örnekleme süresi (#64476); `draft_lm_head_quantization` (#64368).
+  - Taslak KV önbellek türü hedefle (#65198) hizalandı.
+  - Ngram/EAGLE3/MTP, 1.47–2.03× (#63275) ile izleme tekrarı; 3 kat daha hızlı yeniden örnekleme çekirdeği (#65100).
+  - Düzeltmeler: TAM CUDA grafikleriyle (#64059) 0'ın DFlash kabulü, yeniden örnekleme yarışı (#66048), kabul-tahmin edici iptali (#65229), TAM grafikler altında bağımsız taslak ön doldurma (#65804), dilbilgisi açısından geçersiz taslaklar (#61557).
+- **Zamanlayıcı ve motor yükü**
+  - int32 arabellekleri olarak tutulan bilgi istemi belirteci kimlikleri: 128K istemde istek başına 40 kat daha az CPU (#62702).
+  - İstek başına kimlik listeleri cyclic GC (#65300) dışında tutuldu; %45–50 daha az KV blok tahsisli CPU (#65831).
+- Daha ucuz bir bekleme döngüsüyle (#65773) model çıktısı beklenirken (#65466) yeni istekler ve iptaller işlenir.
+  - `--cache-aware-admission-window` (#54625) aracılığıyla önbelleğe duyarlı kabulü etkinleştirin.
+  - `--max-num-inflight-kv-loads`, toplu iş doluyken (#65319), önbelleğe alınmış rezervasyonlarla eşzamansız KV yüklemelerini başlatır: 47.2 → zamanlama başına 5.4 ms (#65285).
+  - Çok modlu bir öğe artık bir önek isabetiyle (#65271) bölünmüyor.
+- **Başlatma ve derleme**
+  - EngineCore ve işçilerde openai/fastapi içe aktarımı yok (#65423, #65589).
+  - Tahmini devre dışı bırakıldığında CUDA grafik belleği profili atlandı (#64622).
+  - `VLLM_COMPILE_ON_ONE_RANK` aracılığıyla cihazdan bağımsız derleme önbelleği, varsayılan olarak açıktır (#63247); Grafiği etkileyen tüm yapılandırma alanları, derleme önbellek anahtarlarına (#65652) karma hale getirildi.
+  - Büyük EP girişimleri için `--shuffle-safetensors-files` (#42837).
+  - `BasevLLMParameter`'nin Python `__torch_function__`'si düştü: GB300'de (#63785) GLM-5.2-FP8 TTFT −6.1%.
+- **Yaşam Döngüsü**
+  - HTTP (#62570) üzerinden kontrol noktası/geri yükleme işlemini gerçekleştirin; çok çalışanlı CUDA denetim noktası uykusunu etkinleştirme (#64186).
+  - Varsayılan olarak en iyi çabayla NUMA bağlama; Devre dışı bırakmak için `--no-numa-bind` (#61258).
+  - Mistral Large 4 TP8'de (#64630) düğüm başına yaklaşık 578 GiB'a kadar daha az ana bilgisayar belleği olan, tam boyutlu sabitlenmiş yedeklemelere sahip uyku modu; seviye 2 yalnızca parametreleri atar (#66010, #66165, #59994).
+  - Takılabilir paylaşılan ısınma önbellek depolarıyla (#65168) çevrimiçi FP8/MXFP8, ModelOpt CUTLASS FP8/NVFP4/block-FP8 ve AWQ/GPTQ Marlin (#63672, #63754, #64119, #64182) için Hızlı Başlangıç ​​ağırlıklı önbellek yeniden başlatmaları.
+  -`WatermarkConfig.enforce` (#62966).
+- **RL ve ağırlık yüklemesi**
+  - `VLLM_RELOAD_MODE=direct`, kontrol noktası tensörlerini doğrudan canlı modele yazar (#64336, #64352, #65281).
+  - Her yükleme ve güncelleme `finalize_model_weights` (#65914, #64357, #64692, #57678) ile tamamlanır.
+  - Ağırlık aktarma motorları için yük planları (#65235); PP eğitmenleri için güncelleme başına NCCL kaynak sıralaması (#62557).
+  - Tek geçişte doğrulanan seyrek ağırlık yamaları, %40-48 daha kısa duraklama (#66021).
+  - Boşaltılmış KV katmanı duraklatma/uykudan sağ çıkar (#57810); kısmi yığılmış ağırlıklar reddedildi (#63752).
+- **LoRA**
+  - MoE-LoRA çekirdekleri 64 tokene kadar (#64653) küçültür/genişletir; `embed_scale` (#62470) tarafından ölçeklendirilmiş LoRA yerleştirme.
+  - Reddedildi: paketlenmemiş modüllerdeki adaptörler (#63489), EP ile doğrusal olmayan uzman yerleşimi (#62797).
+  - Düzeltmeler: uçuş sırasındaki isteklerle yeniden yüklemeler (#64616), KV paylaşımlı hızlı ön doldurma (#61162), SEQ_CLS kafaları (#63286), kaynaşmış MoE genişletme yuvarlaması (#63894), Mamba-1 (#64681).
+- **Toplu değişmezlik:** LFM2 ShortConv (#62367), FlashInfer FP8 bmm ve W4A16 NVFP4 (#62192), GPTQ (#60479), FA sürgülü pencere (#65627), `aten::mm` out_dtype aşırı yüklemeleri (#60047).
+&lt;/detaylar&gt;
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;Büyük ölçekli sunum&lt;/b&gt;&lt;/summary&gt;
+- **Uzman paralelliği ve hata toleransı**
+  - `POST /v1/fault_tolerance/apply` (#46370) aracılığıyla DP+EP ölçeğinin küçültülmesi; MoRI EPv2 (#61361).
+  - `symm_mem` EPLB ağırlık geçişi arka ucunu etkinleştirin (#62009).
+  - EPLB'li `--enable-ep-weight-filter`: DeepSeek-R1 NVFP4 DEP8, 385 GiB (#64187) yerine sıra başına 105 GiB okur.
+  - `num_redundant_experts` varsayılan olarak minimum geçerli değere (#30614) ayarlanır.
+  - `flashinfer_nvlink_one_sided`'de (#65498) birleştirme hazırlama kopyası atlandı; DeepEP V2 dolgulu satırlar (#54109).
+- **Bağlam paralelliği ve seyrek dikkat**
+  - TP (#63956) altında belirteç parçalı seyrek MLA ön doldurması; FlashMLA seyrek bf16 KV yolundaki DCP (#61609).
+  - MLA kod çözme, A2A'nın `--dcp-comm-backend a2a` (#64994) ile birleşmesinden önce yukarı yansıtılmıştır; daha hızlı DCP seyrek indeksleyici üst-k (#65178, #64129).
+  - MLA katmanları için çapraz katman KV önbellek paylaşımı (#64095).
+  - Düzeltmeler: PCP (#65539), FlashInfer MLA DCP kod çözme (#59392) altında PP sırası türetme.
+- **KV konnektörleri**
+  - NIXL: `transfer_mode` (#64230) aracılığıyla basma modu; `ucx_backend_params` (MI355X'te rocm_ipc: 3.4 → 483.7 Gbps, #62905); %38 daha az hibrit SSM aktarım baytı (#62317); farklı P/D blok boyutlarında blok eşleştirme (#59746), eşleşmeyen el sıkışmaları reddedildi (#59747); genişletilebilir KV önbelleğe sahip aynı ana bilgisayar NVLink (#65137).
+  - Mooncake: seçici kiralamalar (#63420), otomatik `cache_prefix` (#65160), GPU başına RDMA cihazları (#65076), heterojen-TP hibrit paylaşımı (#54307), uyku modu (#59934), kiralama yenileme (#64193).
+  - NIXL, Mooncake ve boşaltma konnektörlerinde (#64096) ileri yönlü blok karmaları; UMBP bağımsız modu (#61795, #61793).
+  - Genişletilebilir KV önbelleğe sahip ağaç dışı ve LMCache MP konektörleri (#66605, #66674).
+- **KV boşaltma**
+  - Derece başına bir ana bilgisayar arabelleği ve HugeTLB sayfalarına katılıma sahip SimpleCPUOffload (#60130); sıfır doldurulmuş havuz yok (#64345).
+  - KVCR v0.2.0 (#64224, #63889); istek grubu başına yayınlanan eşzamansız aramalar (#57474); çok düğümlü motorlarda ikincil katmanlar reddedildi (#62930).
+  - Sertleştirilmiş P2P katmanı (#63781, #64250, #64256, #64251, #64501, #63618, #64300, #63988) ve doğruluk düzeltmeleri (#64229, #63566, #65279, #65631, #64400, #63937, #65640).
+- **HiSparse**
+  - Varsayılan olarak genişletilebilir KV önbelleğini kullanır: %16 daha fazla GPU+ana bilgisayar KV kapasitesi (#65214).
+  - Sigortalı yuva geçersiz kılma, GLM-5.3-NVFP4 (#60103) üzerinde %1.8'ye kadar daha düşük TPOT; daha az karma araştırması (#61263); spekülatif grup önceden getirme (#63801).
+  - Donanım eklentileri için platform arka ucu (#62592); zamanlayıcı kilitlenme düzeltmesi (#62979).
+- **EPD ve dağıtılmış**
+  - GLM-5.3-Flash ve DeepSeek-V4.1 (#64071, #62802) için yalnızca meta veri görüntü ve video girişleri.
+  - Bit bazında aynı 1 aşamalı ve 2 aşamalı özel tümünü azaltma (#57042); FlashInfer, 16 baytlık satırlara (#63123) geçişli tümünü azaltır.
+  - Düğümler arası MNNVL grupları CUDA IPC'nin tamamen azaltılmasını engelledi (#55835).
+&lt;/detaylar&gt;
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;Donanım&lt;/b&gt;&lt;/summary&gt;
+- **NVIDIA**
+  - Adım 5 NVFP4 TRTLLM-Gen MoE (#65152).
+  - DeepSeek-V4.1: lateency_specialized kod çözme genişletilmiş, 5.9–GB300'de (#63921) %17 daha hızlı kod çözme adımı; swap-AB CuTe DSL kod çözme dikkati TP2/TP4, 1.4–2.15× (#62633); isteğe bağlı sigortalı DSpark Markov örneklemesi, 1.6–3.9× (#64442).
+  - Seyrek indeksleyici top-k, BF16 logitlerini doğrudan okur (#62172, #64138); tek fırlatmalı sigortalı ön dolum üst-k (#60618).
+  - H200 ve SM100'deki GLM-5.3 TMA MoE projeksiyonları (#63820, #65746); SM90 yerel küçük kafalı seyrek FlashMLA, GLM-5.3-Flash TP4'te (#64510) +%10.
+  - Hopper'daki (#61903) fp32 yönlendiricileri için CuTe DSL BF16x3 yönlendirici GEMM; B300'de (#65874) DSpark K=8, +%18 için birleştirilmiş GDN MTP kod çözme.
+  - 2× DGX Spark'ta GLM-5.3-Flash, %15 daha düşük TPOT (#62956); entegre GPU'lara daha hızlı ağırlık yükleme (#58868).
+  - Rubin yerellik alanı NVFP4 MoE (#61685); Jetson Thor (SM110) düzeltmeleri (#62133, #65050, #62275).
+- **AMD ROCm**
+  - Yalnızca ROCm 10.0 (#61939); AITER v0.1.28.post1 (#63774, #65937); MoRI EPv2 (#61361).
+  - Muse Spark Open DSpark doğrulaması (#63440), TP8'de DeepSeek-V4.1-Flash (#64101) ve MiniMax-M3.1 DSpark drafter, +%10 P90 etkileşimi (#65386) için MonoKernel kod çözme.
+  - Kimi-K3 özel kod çözme (#61435), AITER ayarlı önceden doldurulmuş GEMM'ler: ortalama TTFT 5.35 → 4.05 s (#63730), isteğe bağlı FlyDSL FP8 MLA ön doldurma (#59124).
+  - MoRIIO (#48989) üzerinden DeepSeek-V4-Pro P/D; Adım-5-Önizleme (#61837) ve ROCm'de Yansıma Işını 1.0 (#62057).
+- RDNA: Varsayılan olarak TRITON_ATTN (#60418), RDNA3'te (#52970) AITER Triton çekirdekleri, gfx1151 (#56307) için HIP GDN ön doldurma arka ucu, isteğe bağlı W4A16 yoğun ön doldurma önbelleği: Strix Halo'da (#60710) TTFT %−22 ila %−26.
+  - Düzeltmeler: Triton 3.8 (#62565), MI355 genişletilebilir KV önbellek OOM'larında (#65418) Kimi-K2.6 int4 ön doldurma regresyonu.
+- **Intel XPU**
+  - Yeni MoE/MLA arayüzleriyle (#60609) PyTorch 2.15 (#63977) ve vllm_xpu_kernels 0.1.17.
+  - Token başına dinamik FP8 aktivasyonları (#61362); daha hızlı toplu Triton MoE (#51605); MRoPE çekirdeği (#59938); GDN meta verilerinin yeniden kullanımı (#64479); DeepSeek-V4 uyarlanabilir doğrulama (#62309).
+- **CPU**
+  - Triton olmadan CPU arka uçlarında MRV2: Arm, IBM Z, PowerPC, RISC-V (#61995).
+  - zentorch 2.14.0.2 (#65669) ve Zen'de Laguna MoE (#63711).
+  - Daha hızlı GDN spesifikasyon kod çözme güncellemeleri (#64829); Gemma 4 MoE gelu_tanh (#61593); yalnızca çift yönlü kodlayıcı dikkati (#63738).
+- **Diğer:** `vllm.model_executor.hw_agnostic.resolve` (#60218) aracılığıyla ağaç dışı katman geçersiz kılmaları; paylaşılan yönlendirilmiş uzman satır onarıcılar (#64689); Yükselen Triton düzeltmesi (#64013).
+&lt;/detaylar&gt;
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;Kuantizasyon&lt;/b&gt;&lt;/summary&gt;
+- Yeni `--quantization lut_b_moe`: MXFP8 aktivasyonlarına sahip 3.14-bit MoE uzmanları hakkında, Rubin'de yerleşik (#62759).
+- W4A8 FP8 MoE yolundaki (#64410) `w4afp8` kontrol noktaları.
+- Hadamard giriş dönüşünü çevrimiçi `mxfp4_hadamard32` ve Quark çevrimiçi dönüş kontrol noktalarıyla (#62750) engelleyin.
+- ModelOpt'ta (#64312) CSF ile sıkıştırılmış NVFP4 blok ölçekleri; çevrimiçi MXFP4 (#51808) için aktivasyon miktarı geçersiz kılmaları.
+- cuBLASLT (#64815) üzerinde DeepSeek-V4.1 MXFP8 doğrusalları; 3 kat daha hızlı MXFP4 aktivasyon miktarı (#63101); SM100+'da (#61641) daha hızlı FP8 quant.
+- Uğultuda QuIP NVFP4 (#65230).
+- Düzeltmeler: NVFP4 NaN logitleri (#63382, #61755), Humming FP8 (#60163, #56606), hadacore (#63514).
+&lt;/detaylar&gt;
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;API ve ön uç&lt;/b&gt;&lt;/summary&gt;
+- **Yeni uç noktalar ve seçenekler**
+  - `/checkpoint/prepare`, `/checkpoint/status`, `/checkpoint/restore` (#62570).
+  - `/v1/responses` (#63896) üzerindeki `thinking_token_budget`; `vllm run-batch` (#64097) içindeki `/v1/completions`.
+  - `/inference/v1/generate` (#63103) üzerinde derleyici akışı.
+  - Antropik Mesajlar API: `min_tokens` (#65459) ve `thinking.type=between_tools` (#65954).
+  - `vllm:request_render_duration_seconds` histogramı (#60213).
+- **Araç çağırma ve akıl yürütme**
+  - Granit 4.2 (#65216) için yeni `granite_toolcall_parser`; llama3_json ParserEngine'e (#63569) taşındı.
+  - Kimi K3 (#62203), `tool_choice=&quot;required&quot;` (#60882), DeepSeek V4/V3.2 (#58780), GLM-4.7 (#64535), Qwen3 (#64675) için artımlı akış.
+  - Düzeltmeler: DeepSeek V4.1 (#62517, #64971, #62729, #62647), GLM-4.7 (#64615), Step3 (#65274), FunctionGemma (#63992), union/enum dize parametreleri (#64518).
+- **Davranış**
+  - Bozuk veya büyük boyutlu resimler ve devre dışı bırakılmış yerel medya, 500 yerine 400 değerini döndürüyor (#63433, #60308, #64032).
+  - Yanıtlar, eksik asistan/akıl yürütme geçmişini kabul eder, ör. Codex'ten (#35508).
+  - Çoklu şablon işlemcileri varsayılan şablonu (#63606) kullanır; boş bir `tools` dizisi OpenAI (#65547) gibi kabul edilir.
+  - İlk akışlı kullanım raporları bilgi istemi belirteçlerini önbelleğe aldı (#65036); düz tamamlama akışı çerçeveleri yaklaşık 9 kat daha hızlı (#52875) oluşturulur.
+- **Rust ön uç**
+  - Ad alanı araçlarıyla (#65853) durum bilgisi olmayan yanıtlar API (#63902); `n &gt; 1` (#65625); `--skip-tokenizer-init` (#64697).
+  - Hibrit ve harici DP yük dengeleme (#64451, #64450); yerel GLM-5.3 sohbet oluşturma (#62424).
+  - Motorun GIL'sinden (#63842) hızlı blok karma işlemi; `--reasoning-effort-map` (#62312).
+  - `--enable-log-outputs`, `--max-log-len`, `--root-path`, `--log-error-stack` (#63769, #64223, #64222, #65001).
+- Python (#65293, #65294, #65623, #65624, #64218, #64526, #63964, #65636) ile daha fazla istek, yanıt ve metrik eşlik.
+&lt;/detaylar&gt;
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;Güvenlik, bağımlılıklar ve yapı&lt;/b&gt;&lt;/summary&gt;
+- **Güvenlik**
+  - Doğrulama hatası temizleyicisindeki ReDoS düzeltildi (#52120).
+  - FunAudioChat sesi, profillenen süreye (#57411) sınırlandı.
+  - `/v1/systemone`, `--trust-request-chat-template`'yi (#64503) onurlandırdı.
+  - Filelock, OpenTelemetry, graphql-core ve diğerleri (#63574) için yükseltilmiş zeminler.
+- **Bağımlılıklar**
+  - PyTorch 2.14.0'de kalıyor. FlashInfer 0.7.3 (#65930).
+  - `huggingface_hub &gt;= 2.0.0`, `tokenizers &gt;= 0.23.3`, `timm &gt;= 1.0.30` (#64779); `transformers &gt;= 5.16.1, &lt; 5.23.0` (#64049, #64529); `mistral-common &gt;= 1.13.0` (#64169).
+  - DeepEP 2.1 (#59844); DeepGEMM pin güncellemeleri (#64411, #64580, #65494); FlashMLA ve FlashKDA pinleri (#61971, #64759).
+  -NIXL 1.5.2 (#64579, #64585); ay keki transfer motoru 0.3.14 (#65576); Run:ai Model Streamer 0.17.1 (#63174); `VLLM_USE_FASTOKENS` (#65679) için `fastokens &gt;= 0.3.5`.
+  - ROCm: AITER v0.1.27 → v0.1.28.post1 (#63774, #65937). XPU: PyTorch 2.15 (#63977), triton-xpu 3.9.0 (#65047), vllm_xpu_kernels 0.1.17 (#60609). CPU: zentorch 2.14.0.2 (#65669).
+- **inşa**
+  - x86_64 CUDA tekerleği yaklaşık 82 MB (yaklaşık %25) daha küçük, çekirdekler değişmedi (#65518).
+  - Varsayılan CUDA görüntüsü AWS EFA kullanıcı alanını yükler; `-efa` görüntüsü artık yalnızca EFA için DeepEP'i ekliyor (#65576); gecelik EFA görüntüleri `vllm/vllm-openai:efa-nightly` (#64028) olarak görüntülenir.
+  - Bir ROCm oluşturma ve yayınlama hattı, yalnızca ROCm 10.0 (#61939).
+  - Kaynak derlemeleri bir tarball'dan (#65162) `triton_kernels`'yi getirir ve ayarlanmış çekirdek yapılandırmalarını tekerlekte (#64063) gönderir.
+  - CUDA `x.yf` kemerleri artık daha düşük bir minöre (#66016) düşmemektedir.
+&lt;/detaylar&gt;
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;Tüm önemli değişiklikler, kullanımdan kaldırmalar ve yeni varsayılanlar&lt;/b&gt;&lt;/summary&gt;
+- **Model Runner V1 kaldırıldı** (#63373).
+  - `VLLM_USE_V2_MODEL_RUNNER` ve `VllmConfig.use_v2_model_runner` gitti; env var'ı `1` dışında herhangi bir şeye ayarlamak başlangıçta başarısız oluyor.
+  - Onunla birlikte bırakıldı: V1 logits işlemci API (`vllm.v1.worker.gpu.sample.logits_processor` tek arayüzdür), `custom_class` spekülatif yöntem, `use_heterogeneous_vocab`, `disable_padded_drafter_batch`, DFlash/DSpark dışında `parallel_drafting`, `external_launcher` ile PP, `NGramPerReqLogitsProcessor` ve Triton'suz x86 CPU'lar.
+  - Kullanımdan kaldırıldı: `parallel_drafting`, `capture_torch_profiler`, `enable_layerwise_nvtx_tracing`.
+- **Varsayılan `--block-size`, 16 (#63231) yerine 64'tür**. Tercih edilen blok boyutuna sahip arka uçlar yine de onu geçersiz kılar (ROCm sayfalanmış dikkat 16'da kalır) ve açık bir `--block-size` yine de kazanır.
+- **`gpu_memory_utilization`, (#56492) üzerindeki genişletilebilir KV önbelleğiyle ayarlanmadığında varsayılan olarak 1.0** olur. (0.8, 1.0)'de 1 GiB veya daha fazlasını engelleyen açık bir değer, bir uyarının (#66704) günlüğe kaydedilmesine neden olur.
+- **ROCm 7.2** tekerlekler ve `-rocm72` görüntüleri artık yayınlanmamaktadır (#61939).
+- **Kaldırıldı:**
+  - QuTLASS ve `fp_quant` yöntemi (#65230).
+  - Marlin INT8/FP8 etkinleştirme (W4A8) yolları ve `VLLM_MARLIN_INPUT_DTYPE`; `--quantization humming`'yi `VLLM_HUMMING_INPUT_QUANT_CONFIG` (#65542) ile kullanın.
+  - Keye-VL ve Keye-VL-1.5 (#64287); `disable_mtp_completeness_check` (#49459); `refresh_derived_weights` kancası (#65914).
+- **Bağımlılıklar:** `huggingface_hub &gt;= 2.0.0` (#64779); `mistral-common &gt;= 1.13.0` (#64169); XPU, vllm_xpu_kernels 0.1.17 (#60609) gerektirir.
+- **Model ve eklenti kodu:** tüm `process_weights_after_loading` kancaları bir imzayı paylaşır ve yükleyici her modülün kancasını çalıştırır (#57678); yapılandırma `compute_hash()`, `compile_factors()` / `hash_config()` (#65652) ile değiştirildi.
+- **API davranışı:**
+  - llama3_json artık araç bağımsız değişkenlerini artımlı olarak yayınlamıyor (#63569).
+  - `language` olmadan Kanarya transkripsiyonu 400 (#65445) değerini döndürür.
+  - Her iki ön uçta da boş bir `tools` dizisi kabul edilir (#65547, #65854).
+- `/v1/systemone`, `--trust-request-chat-template` (#64503) içermeyen, istekle sağlanan sohbet şablonlarını reddeder.
+  - vLLM'nin sarmadığı modüllerdeki LoRA bağdaştırıcıları reddedilir (#63489); yanlış yapılandırılmış NCCL ağırlık aktarımı artar (#57022).
+  - `vllm-rs serve` artık `VLLM_DP_RANK`'den (#65369) `--data-parallel-rank`'yi okumuyor.
+  - AITER, `VLLM_ROCM_USE_AITER=1` (#61457) ihtiyacını MiniMax M3 ve DeepSeek V4 ile paylaşılan uzmanları birleştirdi.
+- **Hala kullanımdan kaldırılmıştır:** `--mamba-cache-mode`'nin hiçbir etkisi yoktur; kaldırılması ertelendi (#64838).
+- **Yeni varsayılanlar:**
+  - Genişletilebilir KV önbelleği (#56492); blok boyutu 64 (#63231); en iyi çabayla NUMA bağlama (#61258).
+  - 1024 veya daha fazla ön doldurma jetonunda (#63956) jeton parçalı seyrek MLA ön doldurma; MLA, A2A birleştirmeden önce yukarı projeksiyonun kodunu çözer (#64994).
+  -`VLLM_COMPILE_ON_ONE_RANK` (#63247); minimum geçerli EPLB `num_redundant_experts` (#30614).
+  - Genişletilebilir KV önbelleğinde (#65214) HiSparse; `encoder_cudagraph_max_token_budget=5120`'ye kadar kodlayıcı CUDA grafikleri, yukarıda (#65227) istekli.
+  - RDNA3/RDNA4'te (#60418) TRITON_ATTN; Triton olmayan CPU'larda MRV2 (#61995); Nemotron Omni (#63218) için `float32` Mamba SSM önbelleği; `vllm bench forward`'de (#64167) Zipf yönlendirmesi.
+&lt;!-- TODO(inceleyen): `--mamba-cache-mode` ve `--ir-op-priority`, &quot;v0.34.0'de kaldırılacak&quot; diyen uyarılarla v0.34.0'de hâlâ mevcuttur ve v0.33.0'nin duyurulduğu gibi (#64838, #63371, #63423) LM Format Enforcer arka ucu dahil olmak yerine hâlâ kullanımdan kaldırılmıştır. Bu notlarda yeni bir kaldırma sürümünün belirtilmesi mi yoksa zaman çizelgesinin dışarıda bırakılması mı gerekiyor? --&gt;
+&lt;/detaylar&gt;
+## Katkıda Bulunanlar
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;120 yeni katkıda bulunan&lt;/b&gt;: hoş geldiniz!&lt;/summary&gt;
+* @0xDexe ilk katkısını https://github.com/vllm-project/vllm/pull/65274'de yaptı
+* @akote123 ilk katkısını https://github.com/vllm-project/vllm/pull/61593'de yaptı
+* @akshay-babbar https://github.com/vllm-project/vllm/pull/57990'ye ilk katkısını yaptı
+* @aleksandr-inherent ilk katkısını https://github.com/vllm-project/vllm/pull/64583'de yaptı
+* @amenomori ilk katkısını https://github.com/vllm-project/vllm/pull/63973'de yaptı
+* @Anchen798 https://github.com/vllm-project/vllm/pull/60252'ye ilk katkısını yaptı
+* @Anieca ilk katkısını https://github.com/vllm-project/vllm/pull/65271'de yaptı
+* @AnvitDevadiga ilk katkısını https://github.com/vllm-project/vllm/pull/59198'de yaptı
+* @asm582 ilk katkısını https://github.com/vllm-project/vllm/pull/66165'de yaptı
+* @bandham-manikanta ilk katkısını https://github.com/vllm-project/vllm/pull/63614'de yaptı
+* @bantianyue https://github.com/vllm-project/vllm/pull/64170'ye ilk katkısını yaptı
+* @bavinainuganti9 ilk katkısını https://github.com/vllm-project/vllm/pull/60314'de yaptı
+* @bogdan-petkovic ilk katkısını https://github.com/vllm-project/vllm/pull/64734'de yaptı
+* @chao-xu-spec https://github.com/vllm-project/vllm/pull/65087'ye ilk katkısını yaptı
+* @ChengYM5685 https://github.com/vllm-project/vllm/pull/61361'ye ilk katkısını yaptı
+* @chennyiiis ilk katkısını https://github.com/vllm-project/vllm/pull/63076'de yaptı
+* @chf003 ilk katkısını https://github.com/vllm-project/vllm/pull/63348'de yaptı
+* @CJJ1008 https://github.com/vllm-project/vllm/pull/62478'ye ilk katkısını yaptı
+* @coderfeli ilk katkısını https://github.com/vllm-project/vllm/pull/64008'de yaptı
+* @CodersAcademy006 https://github.com/vllm-project/vllm/pull/38741'ye ilk katkısını yaptı
+* @DemisEom https://github.com/vllm-project/vllm/pull/65423'ye ilk katkısını yaptı
+* @DongjiGao ilk katkısını https://github.com/vllm-project/vllm/pull/64282'de yaptı
+* @drago1234 ilk katkısını https://github.com/vllm-project/vllm/pull/64013'de yaptı
+* @dudilester ilk katkısını https://github.com/vllm-project/vllm/pull/62881'de yaptı
+* @ekintel ilk katkısını https://github.com/vllm-project/vllm/pull/64829'de yaptı
+* @emmericp ilk katkısını https://github.com/vllm-project/vllm/pull/64622'de yaptı
+* @engint-cerebras ilk katkısını https://github.com/vllm-project/vllm/pull/60487'de yaptı
+* @erezzarum ilk katkısını https://github.com/vllm-project/vllm/pull/64579'de yaptı
+* @ericschreiber ilk katkısını https://github.com/vllm-project/vllm/pull/64279'de yaptı
+* @eugr ilk katkısını https://github.com/vllm-project/vllm/pull/64782'de yaptı
+* @G-haoyu https://github.com/vllm-project/vllm/pull/57662'ye ilk katkısını yaptı
+* @GCSimba https://github.com/vllm-project/vllm/pull/64935'ye ilk katkısını yaptı
+* @giannis2two ilk katkısını https://github.com/vllm-project/vllm/pull/62557'de yaptı
+* @Gin-Sin ilk katkısını https://github.com/vllm-project/vllm/pull/64898'de yaptı
+* @glenmessenger https://github.com/vllm-project/vllm/pull/60899'ye ilk katkısını yaptı
+* @guanzheh https://github.com/vllm-project/vllm/pull/63540'ye ilk katkısını yaptı
+* @GuSangmo ilk katkısını https://github.com/vllm-project/vllm/pull/63738'de yaptı
+* @hechengkai https://github.com/vllm-project/vllm/pull/64188'ye ilk katkısını yaptı
+*@hellozmz ilk katkısını https://github.com/vllm-project/vllm/pull/64037'de yaptı
+* @hemuku90 ilk katkısını https://github.com/vllm-project/vllm/pull/64032'de yaptı
+* @heyemlee https://github.com/vllm-project/vllm/pull/64616'ye ilk katkısını yaptı
+* @Hiro208 https://github.com/vllm-project/vllm/pull/56508'ye ilk katkısını yaptı
+* @hojuna ilk katkısını https://github.com/vllm-project/vllm/pull/64986'de yaptı
+* @Hritik003 https://github.com/vllm-project/vllm/pull/64020'ye ilk katkısını yaptı
+* @Hrushikesh-ramilla https://github.com/vllm-project/vllm/pull/66012'ye ilk katkısını yaptı
+* @hyunnnchoi https://github.com/vllm-project/vllm/pull/59999'ye ilk katkısını yaptı
+* @ilyas-mallah ilk katkısını https://github.com/vllm-project/vllm/pull/60438'de yaptı
+* @isztldav https://github.com/vllm-project/vllm/pull/61609'ye ilk katkısını yaptı
+* @Jackmeson1 https://github.com/vllm-project/vllm/pull/64757'ye ilk katkısını yaptı
+* @jackyYang6 https://github.com/vllm-project/vllm/pull/65817'ye ilk katkısını yaptı
+* @Jaeyeong-CHOI https://github.com/vllm-project/vllm/pull/60177'ye ilk katkısını yaptı
+* @jbelofamd ilk katkısını https://github.com/vllm-project/vllm/pull/62905'de yaptı
+* @jbottleson-nvidia ilk katkısını https://github.com/vllm-project/vllm/pull/63218'ye yaptı
+* @jh-nv ilk katkısını https://github.com/vllm-project/vllm/pull/63817'de yaptı
+* @JimmyToluene https://github.com/vllm-project/vllm/pull/65692'ye ilk katkısını yaptı
+* @jiuyueQ https://github.com/vllm-project/vllm/pull/64300'ye ilk katkısını yaptı
+* @JohnZhao01 https://github.com/vllm-project/vllm/pull/62729'ye ilk katkısını yaptı
+* @jonahsamost https://github.com/vllm-project/vllm/pull/60229'ye ilk katkısını yaptı
+* @KaloyanNaumov ilk katkısını https://github.com/vllm-project/vllm/pull/63566'de yaptı
+* @karverma-amd ilk katkısını https://github.com/vllm-project/vllm/pull/64094'de yaptı
+* @kazutoiris https://github.com/vllm-project/vllm/pull/65174'ye ilk katkısını yaptı
+* @kbenkhaled ilk katkısını https://github.com/vllm-project/vllm/pull/56102'de yaptı
+* @lance5890 https://github.com/vllm-project/vllm/pull/65557'ye ilk katkısını yaptı
+* @lHrHenry233 https://github.com/vllm-project/vllm/pull/65812'ye ilk katkısını yaptı
+* @Liamup777 https://github.com/vllm-project/vllm/pull/65834'ye ilk katkısını yaptı
+* @ltllt1 https://github.com/vllm-project/vllm/pull/62647'ye ilk katkısını yaptı
+* @luckyq https://github.com/vllm-project/vllm/pull/62613'ye ilk katkısını yaptı
+* @lvvgang ilk katkısını https://github.com/vllm-project/vllm/pull/42837'de yaptı
+* @majq92 ilk katkısını https://github.com/vllm-project/vllm/pull/64543'de yaptı
+* @Manfredss ilk katkısını https://github.com/vllm-project/vllm/pull/60163'de yaptı
+* @MayaJShetty https://github.com/vllm-project/vllm/pull/64551'ye ilk katkısını yaptı
+* @Medhavin38 https://github.com/vllm-project/vllm/pull/65001'ye ilk katkısını yaptı
+* @mirza-halilcevic https://github.com/vllm-project/vllm/pull/65428'de ilk katkısını yaptı
+* @MrGeva https://github.com/vllm-project/vllm/pull/65883'ye ilk katkısını yaptı
+* @my-git9 https://github.com/vllm-project/vllm/pull/64471'ye ilk katkısını yaptı
+* @nbommi19 https://github.com/vllm-project/vllm/pull/63018'ye ilk katkısını yaptı
+* @Neuro1729 ilk katkısını https://github.com/vllm-project/vllm/pull/60978'de yaptı
+* @neverhook https://github.com/vllm-project/vllm/pull/63064'ye ilk katkısını yaptı
+* @NikitaLogvinenko https://github.com/vllm-project/vllm/pull/57167'ye ilk katkısını yaptı
+* @nkuhn-vmw ilk katkısını https://github.com/vllm-project/vllm/pull/60490'de yaptı
+* @nrenvo ilk katkısını https://github.com/vllm-project/vllm/pull/62497'de yaptı
+* @nsusanto ilk katkısını https://github.com/vllm-project/vllm/pull/53166'de yaptı
+* @Nuriel32 https://github.com/vllm-project/vllm/pull/62529'ye ilk katkısını yaptı
+* @nv-nikitaj https://github.com/vllm-project/vllm/pull/63382'ye ilk katkısını yaptı
+* @obendidi ilk katkısını https://github.com/vllm-project/vllm/pull/59383'de yaptı
+* @paolo-perrone https://github.com/vllm-project/vllm/pull/64097'ye ilk katkısını yaptı
+* @Prakash-sa https://github.com/vllm-project/vllm/pull/63853'ye ilk katkısını yaptı
+* @qqaatw https://github.com/vllm-project/vllm/pull/65494'ye ilk katkısını yaptı
+* @rexlee8776 https://github.com/vllm-project/vllm/pull/62500'ye ilk katkısını yaptı
+* @roborluo ilk katkısını https://github.com/vllm-project/vllm/pull/62632'de yaptı
+* @Rockyeast ilk katkısını https://github.com/vllm-project/vllm/pull/63864'de yaptı
+* @rudrakshkarpe ilk katkısını https://github.com/vllm-project/vllm/pull/63189'de yaptı
+* @RuibinCheung https://github.com/vllm-project/vllm/pull/63637'ye ilk katkısını yaptı
+* @saichowdary007 https://github.com/vllm-project/vllm/pull/53011'ye ilk katkısını yaptı
+* @saifltr ilk katkısını https://github.com/vllm-project/vllm/pull/63992'de yaptı
+* @sarankumar1325 https://github.com/vllm-project/vllm/pull/64666'ye ilk katkısını yaptı
+* @seanbell ilk katkısını https://github.com/vllm-project/vllm/pull/64820'de yaptı
+* @shoutoutuoadi325 https://github.com/vllm-project/vllm/pull/55669'ye ilk katkısını yaptı
+* @Shr3yash https://github.com/vllm-project/vllm/pull/59341'ye ilk katkısını yaptı
+* @shustovTE ilk katkısını https://github.com/vllm-project/vllm/pull/66048'de yaptı
+* @srkim-business https://github.com/vllm-project/vllm/pull/62318'ye ilk katkısını yaptı
+* @subin9 ilk katkısını https://github.com/vllm-project/vllm/pull/63286'de yaptı
+* @suvigyav-cohere https://github.com/vllm-project/vllm/pull/62966'ye ilk katkısını yaptı
+* @tevinshi2015 https://github.com/vllm-project/vllm/pull/57519'ye ilk katkısını yaptı
+* @Than0316 https://github.com/vllm-project/vllm/pull/64937'ye ilk katkısını yaptı
+* @UsamaKenway https://github.com/vllm-project/vllm/pull/62275'ye ilk katkısını yaptı
+* @vcdlk ilk katkısını https://github.com/vllm-project/vllm/pull/65866'de yaptı
+* @VidyasagarDudekula ilk katkısını https://github.com/vllm-project/vllm/pull/62265'de yaptı
+* @wguo7 https://github.com/vllm-project/vllm/pull/64984'ye ilk katkısını yaptı
+* @world-executed ilk katkısını https://github.com/vllm-project/vllm/pull/63137'ye yaptı
+* @xinyuangui2 https://github.com/vllm-project/vllm/pull/63548'ye ilk katkısını yaptı
+* @xu797 https://github.com/vllm-project/vllm/pull/65127'ye ilk katkısını yaptı
+* @xutingl ilk katkısını https://github.com/vllm-project/vllm/pull/65725'de yaptı
+* @xzwgit https://github.com/vllm-project/vllm/pull/60762'ye ilk katkısını yaptı
+* @yeh-sudo ilk katkısını https://github.com/vllm-project/vllm/pull/65050'de yaptı
+* @yiminghub2024 https://github.com/vllm-project/vllm/pull/64180'ye ilk katkısını yaptı
+* @zhenwenqi2024 https://github.com/vllm-project/vllm/pull/62592'ye ilk katkısını yaptı
+* @ziywang50 https://github.com/vllm-project/vllm/pull/65620'ye ilk katkısını yaptı
+* @zw-g ilk katkısını https://github.com/vllm-project/vllm/pull/63606'de yaptı
+* @zylen-det ilk katkısını https://github.com/vllm-project/vllm/pull/63292'de yaptı
+&lt;/detaylar&gt;
+&lt;detaylar&gt;
+&lt;summary&gt;&lt;b&gt;Katkıda bulunan 412 kişinin tamamı&lt;/b&gt;&lt;/summary&gt;
+@BugenZhao, @Thangnguyenvn98, @AndreasKaratzas, @njhill, @hmellor, @khluu, @aoshen02, @Juntian777, @mgoin, @NickLucche, @gau-nernst, @okorzh-amd, @yewentao256, @vadiklyutiy, @yma11, @zyongye, @Pb314314, @jejeelee, @WoosukKwon, @fxmarty-amd, @waizuichougou, @stefankoncarevic, @xsxszab, @djramic, @ZJY0516, @vMaroon, @MatthewBonanni, @Fangzhou-Ai, @liranschour, @TheEpicDolphin, @chaojun-zhang, @gcanlin, @whx-sjtu, @Alex-Wengg, @roberteg16, @subhashpolisetti, @hshrivastava-droid, @hao-aaron, @mkhazraee, @divakar-amd, @Isotr0py, @seungrokj, @jperezdealgaba, @aarushjain29, @vllmellm, @bzsuni, @liusy58, @zhenwei-intel, @Etelis, @rasmith, @Ankursingh, @reidliu41, @jzakrzew, @ZhenchengLin, @charxwu, @xinli-sw, @subin9, @namgyu-yun, @frida-andersson, @dilberx, @joshschell-amd, @simon-veitner-redhat, @akii96, @cjackal, @chaunceyjiang, @wzhao18, @chunfangamd, @robertgshaw2-redhat, @cpersson-amd, @CJJ1008, @yzong-rh, @zhenwenqi2024, @johncalesp, @SherifWaly, @gc-fu, @Vegetog, @Manfredss, @sohom-cs, @albertoperdomo2, @Dao007forever, @Alex-ai-future, @taneem-ibrahim, @gty111, @bogdan-petkovic, @jiuyueQ, @noooop, @lucamotz, @RyanMa29, @paulpak58, @ilmarkov, @azaidy, @yifanFengg, @mispa-ms, @jh-nv, @xqoasis, @Prakash-sa, @juliendenize, @galletas1712, @mjkvaak-amd, @louie-tsai, @wtdcode, @nrenvo, @hyukjlee, @srkim-business, @hemuku90, @amenomori, @nsusanto, @zohaibm-amd, @grYe99, @LopezCastroRoberto, @janbernloehr, @RuibinCheung, @yaoyaoding, @DongjiGao, @luyixiao95, @ayush1399, @qli88, @qianlihuang, @roikoren755, @simondanielsson, @faaany, @inc-jeong, @bohnstingl, @fadara01, @spandantiwari, @BaoYunkai, @erezzarum, @mrn3088, @indivats, LucasWilkinson, @Change72, @esmeetu, @franciscojavierarceo, @hickeyma, @zydo, @roborluo, @fuscof-ibm, @sfeng33, @gkswns0531, @anhtra3889, @lesj0610, @HollowMan6, @tomasruizt, @nien-hui, @DemisEom, @aijanai, @wxsIcey, @chao-xu-spec, @Woolgathererer, @VidyasagarDudekula, @sragrawal, @GCSimba, @ganeshr10, @Liamup777, @hj-mistral, @ivanium, @YaashuDave, @vgokhale, @shen-shanshan, @soodoshll, @Blaze-DSP, git-jxj, @oonyshch, @zhou-yuhan, @shoutoutuoadi325, @brandonfzhang, @arpera, @zhewenl, @cleonard530, @dharak-cohere, @itej89, @Rockyeast, @he-yufeng, @xinyuangui2, @ischencheng, @NVShreyas, @GuSangmo, @neverhook, @JaredforReal, @nkuhn-vmw, @YukioZzz, @cagrikymk, @alec-flowers, @zylen-det, @xinnywinne, @wangxiyuan, @amd-xavierwang, @lucas-santos-amd, @hclsys, @stu-cao, @lijipeng787, @Sunt-ing, @Shr3yash, @giannis2two, @Hritik003, @yiminghub2024, @AlanFokCo, @lucifer1004, @bvolpato, @Yejing-Lai, @nbommi19, @paolo-perrone, @bantianyue, @AnvitDevadiga, @tarukumar, @Ronald1995, @suiyoubi, @mayuyuace, @drago1234, @mrodden, @nv-nikitaj, @jbelofamd, @hellozmz, @HwwwwwwwH, @SumanthRH, @alexm-redhat, @freyfwt, @rexlee8776, @qthequartermasterman, @coderfeli, @SIDDARTHAREDDY8, @shengliangxu, @jbottleson-nvidia, @yuanheng-zhao, @g-haoyu, @ericschreiber, @milesial, @jonahsamost, @jayzuccarelli, @sungsooha, @KaloyanNaumov, @javieratomic, @akshay-babbar, @saichowdary007, @tzielinski-habana, @CodersAcademy006, @glenmessenger, @abmfy, @orozery, @hongxiayang, @MIR-AMD, @zRzRzRzRzRzRzR, @peakcrosser7, @guan404ming, @afierka-intel, @kouroshHakha, @jikunshang, @luckyq, @chengy-sysu, @xaguilar-amd, @stecasta, @brandonpelfrey, @avininjamay8, @sarankumar1325, @hechengkai, @lizzzcai, @fangyuchu, @majiayu000, @seanbell, @karverma-amd, @wangyicong52, @
+ChengYM5685, @HangruiCao2000, @AMD-yanfeiwang, @TimRen01, @0z5a, @ActiveSky, @noa-neria, @Jackmeson1, @aniskumar-nv, @mindungil, @meenchen, @jthomson04, @anencore94, @SCcagg5, @heyemlee, @saifltr, @nvyutwu, @world-executed, @JulienDarve, @davidteather, @wguo7, @GodRishUniverse, @nilig, @benenzhu, @joa-stdn, @maithilijoshi20, @hyunnnchoi, @mickaelseznec, @suvigyav-cohere, @YangXu1990uiuc, @nishantrevur, @isztldav, @yeh-sudo, @chennyiiis, @ZhengGong-amd, @tevinshi2015, @Jaeyeong-CHOI, @andakai, @xu797, @zxd1997066, @Willian-Zhang, @kbenkhaled, @kliuae, @kazutoiris, @kushaldabbe, @liulanze, @UsamaKenway, @Anieca, @TQCB, @bandham-manikanta, @effi-ofer, @mirza-halilcevic, @umarkovi-amd, @nemanjaudovic, @yousafshah, @hlin99, @nliu365, @fanxingran, @afriedri, @NikitaLogvinenko, @rjrock, @0xDexe, @mosafariuk, @zixi-qi, @ltllt1, @djmmoss, @MayaJShetty, @chf003, @tlrmchlsmth, @JohnZhao01, @rudrakshkarpe, @Josephasafg, @obendidi, @Medhavin38, @Anchen798, @my-git9, @haosdent, @Than0316, @aleksandr-inherent, @tpopp, @SiluPanda, @okdshin, @fululi12, @eugr, @jamesETsmith, @askliar, @tahsintunan, @dudilester, @xzwgit, @jcotant-inferact, @Chinmay-Kulkarni-AMD, @JimmyToluene, @artem-spector, @Gin-Sin, @zexplorerhj, @jackyYang6, @qqaatw, @lHrHenry233, @zw-g, @gbyu-amd, @tryryry, @linitra24, @engint-cerebras, @katec846, @bnellnm, @MrGeva, @waynehacking8, @xutingl, @jiacao-amd, @hojuna, @MuonChaser, @bavinainuganti9, @zupengwang, @hungnnvidia, @akote123, @lance5890, @Neuro1729, @eicherseiji, @ziywang50, @lvvgang, @Hrushikesh-ramilla, @ilyas-mallah, @Mazukiri, @chenjr97, @micah-wil, @liuyumoye, @shustovTE, @emmericp, @Nuriel32, @sricursion, @Id545, @PerryZhang01, @ekintel, @GirasoleY, @guanzheh, @ShuoleiWang, @asm582, @pst2154, @mawong-amd, @majq92, @sheralskumar, @Hiro208, @vcdlk, @ZhouXiaoya25, @snadampal, @csahithi, @hnt2601, @ybgao-nvidia, @jiaqiang-dot-liu, @ketor, @ApostaC
+&lt;/detaylar&gt;
+---
+&gt; **Kaynak** [vllm-project/vllm](https://github.com/vllm-project/vllm) · `v0.34.0` · 2026-11-16 · [yukarı akış sürümü](https://github.com/vllm-project/vllm/releases/tag/v0.34.0)
+*İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/vllm/0.33.0rc3"> <span class="k">Öncesi →</span> <span class="t">v0.33.0rc3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/vllm-project/vllm/releases/tag/v0.34.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener"> <span>vllm-project/vllm</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>TL;DR</a><a href="#" class>Yükseltmeden önce</a><a href="#" class>Yeni modeller</a><a href="#" class>Öne Çıkanlar</a><a href="#" class="lv3">Genişletilebilir KV önbelleği, varsayılan olarak açık</a><a href="#" class="lv3">Yalnızca Model Runner V2</a><a href="#" class="lv3">Spekülatif kod çözme</a><a href="#" class="lv3">Performans</a><a href="#" class="lv3">AMD ROCm</a><a href="#" class="lv3">Sunum ve işlemler</a><a href="#" class>Yükle</a><a href="#" class>Tam changelog</a><a href="#" class>Katkıda Bulunanlar</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/vllm/0.34.0" aria-current="true"> <span class="v">v0.34.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/vllm/0.33.0rc3"> <span class="v">v0.33.0rc3</span> <span class="d">26-11-02</span> </a> </li><li> <a href="/releases/vllm/0.32.0"> <span class="v">v0.32.0</span> <span class="d">26-10-18</span> </a> </li><li> <a href="/releases/vllm/0.31.0"> <span class="v">v0.31.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/vllm/0.30.0"> <span class="v">v0.30.0</span> <span class="d">26-09-22</span> </a> </li><li> <a href="/releases/vllm/0.29.0"> <span class="v">v0.29.0</span> <span class="d">26-09-09</span> </a> </li><li> <a href="/releases/vllm/0.28.0"> <span class="v">v0.28.0</span> <span class="d">26-08-26</span> </a> </li><li> <a href="/releases/vllm/0.27.1"> <span class="v">v0.27.1</span> <span class="d">26-08-11</span> </a> </li> </ul> <a href="/tr/releases/vllm" class="mono rail-all"> View all 21 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

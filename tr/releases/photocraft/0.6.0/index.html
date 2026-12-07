@@ -1,0 +1,624 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>photocraft v0.6.0 — STAGS NextStack</title><meta name="description" content="Motion Blur: 6x to 70x faster (one merged kernel applied over whole rows) · Applying a text data set re-renders the type layer instead of blanking it (#990)"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/photocraft/0.6.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="photocraft v0.6.0 — STAGS NextStack"><meta property="og:description" content="Motion Blur: 6x to 70x faster (one merged kernel applied over whole rows) · Applying a text data set re-renders the type layer instead of blanking it (#990)"><meta property="og:url" content="https://www.stags.cn/tr/releases/photocraft/0.6.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/photocraft/0.6.0/#article","headline":"photocraft v0.6.0 release notes","datePublished":"2026-10-10","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/storytold/photocraft"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/photocraft/0.6.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/photocraft/photocraft_v0.6.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/photocraft/0.6.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/photocraft/0.6.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/photocraft/0.6.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/photocraft/0.6.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/photocraft/0.6.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/photocraft/0.6.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/photocraft/0.6.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/photocraft/0.6.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/photocraft/0.6.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/photocraft/0.6.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/photocraft/0.6.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/photocraft/0.6.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/photocraft/0.6.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/photocraft/0.6.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/photocraft/0.6.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/photocraft/0.6.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/photocraft/0.6.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/photocraft/0.6.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/photocraft/0.6.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/photocraft/0.6.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/photocraft/0.6.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/photocraft/0.6.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/photocraft/0.6.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/photocraft/0.6.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/photocraft/0.6.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/photocraft/0.6.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/photocraft/0.6.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/photocraft/0.6.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/photocraft/0.6.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/photocraft/0.6.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/photocraft/0.6.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/photocraft/0.6.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/photocraft/0.6.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/photocraft">photocraft</a> </nav> <h1 class="detail-title"> <span class="p">photocraft</span> v0.6.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>7363 kelimeler · 34 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>10 Eki 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener"> <span class="k">Kaynak</span>storytold/photocraft </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/photocraft/0.6.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/photocraft/0.6.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>photocraft v0.6.0</h1>
+<h2>Neler Değişti</h2>
+<ul>
+<li>Hareket Bulanıklığı: https://github.com/storytold/photocraft/pull/902'de @Ar-maan05 tarafından 6 kat ila 70 kat daha hızlı (tüm satırlara birleştirilmiş bir çekirdek uygulandı)</li>
+<li>Bir metin veri kümesi uygulamak, https://github.com/storytold/photocraft/pull/1025'de @ianswope tarafından yazılan (#990) yazı katmanını boşaltmak yerine yeniden oluşturur</li>
+<li>PSD: https://github.com/storytold/photocraft/pull/1129'de @wstock tarafından bir özel sipariş maskesi kaydı, bu okuma mantıksız olduğunda (#949) Photoshop'un sırası olarak yanlış okunmaz</li>
+<li>ui.window.open: geçersiz bir belge dizini bir hatadır, https://github.com/storytold/photocraft/pull/1133'de @Elvis33LE tarafından yazılan bir yan etki değil</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1261'de @Ni-zav tarafından daha önce uygulanan Yeni Kılavuz Düzeni değerlerini hatırlayın</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1262'de @Ni-zav tarafından son çokgen kement noktasının kaldırılmasına izin ver</li>
+<li>PSD dışa aktarma: boş katmanı yazın ve kanalları @DWAA1660 tarafından https://github.com/storytold/photocraft/pull/1290'de ham olarak maskeleyin</li>
+<li>#1286'yı düzeltin: https://github.com/storytold/photocraft/pull/1331'de @bflatastic tarafından seçim araçlarının sağ click menüsündeki Seçimi Silin ve Doldurun</li>
+<li>#1275'in bir parçası: Studio temaları, https://github.com/storytold/photocraft/pull/1333'de @bflatastic tarafından Taşı aracının Otomatik Seçim geçişini gösteriyor</li>
+<li>Düzeltme #1323: https://github.com/storytold/photocraft/pull/1332'de @bflatastic tarafından kutu katlanmadan önce bir Deformasyon köşesi duruyor</li>
+<li>görev: yanlışlıkla oluşturulan fb-*.log dosyalarını kaldırın ve https://github.com/storytold/photocraft/pull/1155'de @ArianPashae tarafından yazılan *.log'u yok sayın</li>
+<li>Filtre › Son Filtre, filtrenin https://github.com/storytold/photocraft/pull/1307'de @marcardenas tarafından ilk kez çalıştırıldığı katmana (#1270) değil, etkin katmana uygulanır</li>
+<li>Degrade aracı: %10 ölçekli kat duraklarının ötesine sürüklenen bir tutamaç; diğer tutamaç @marcardenas tarafından https://github.com/storytold/photocraft/pull/1306'de (#1243) olduğu yerde kalıyor</li>
+<li>düzeltme(ui): gizli kılavuzların https://github.com/storytold/photocraft/pull/1268'de @Ni-zav tarafından yapılan tuval girişini engellemesini önle</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1269'de @Ni-zav tarafından Dosya menüsünde yapılandırılmış Hızlı Dışa Aktarma formatını görüntüle</li>
+<li>düzeltme (dışa aktarma): https://github.com/storytold/photocraft/pull/1279'de @Ni-zav tarafından Dışa Aktarma Tercihlerine WebP kalite kontrolleri ekleme</li>
+<li>PSD metin dolgusu: FillFlag'i koruyun, böylece Photopea tarafından düzenlenen metin dolgusunu korur ve https://github.com/storytold/photocraft/pull/1368'de @ragedotdev tarafından @bflatastic tarafından yazılan #1240'ı taşır.</li>
+<li>Serbest Dönüşüm: W/H ve X/Y alanları, https://github.com/storytold/photocraft/pull/1340'de @marcardenas by @bflatastic'in #1295'ini taşıyan büyük belgelere ulaşır</li>
+<li>Seç › Değiştir: Kanvas sınırlarına efekt uygula, https://github.com/storytold/photocraft/pull/1339'de @marcardenas by @bflatastic'in #1296'sını taşıyor</li>
+<li>Katmanlar paneli: bir karışım modunun üzerine gelindiğinde, https://github.com/storytold/photocraft/pull/1081'de @bflatastic tarafından tuvalde (#970) canlı olarak önizlenir</li>
+<li>docs: craftrules herkese açık değil — bunu @bfenty tarafından https://github.com/storytold/photocraft/pull/779'de bağlamak yerine (#493) söyleyin</li>
+<li>i18n: https://github.com/storytold/photocraft/pull/833'de @RicSchonfelder tarafından pt-br etiket çarpışmaları (Geçiş/Dağıtma, Sıvılaştırma/Çözünme) düzeltildi</li>
+<li>Düşman numaralarında asla çökmeyin: LUT boyutları, Hızlı Seçim noktaları, bağlantı grubu kimlikleri @tanish2k09 tarafından https://github.com/storytold/photocraft/pull/869'de</li>
+<li>https://github.com/storytold/photocraft/pull/885'de @ianswope tarafından yapılan 360 GB tahsiste (#755) sınırları olan ancak kanal verileri olmayan bir PSD katmanı artık iptal edilmiyor</li>
+<li>Yeni Belge: https://github.com/storytold/photocraft/pull/891'de @jason4short tarafından clipboard görüntüsünün boyutuna sahip bir Clipboard ön ayarı</li>
+<li>Katman kopyaları numaralandırılmıştır: https://github.com/storytold/photocraft/pull/897'de @jason4short tarafından yazılan &quot;Katman 1 kopya kopyası&quot; değil, &quot;Katman 1 kopya 2&quot;</li>
+<li>300000x300000 boyutundaki file.new, https://github.com/storytold/photocraft/pull/900'de @ianswope tarafından yazılan (#705) geri dönmeden önce artık ~360 GB kutucuğu doldurmuyor</li>
+<li>Tamsayı taşması olmadan geniş dilimli dikdörtgenleri https://github.com/storytold/photocraft/pull/991'de @Ni-zav ile bölün</li>
+<li>https://github.com/storytold/photocraft/pull/998'de @Ni-zav tarafından koordinat sınırlarında katman dilimi kenar boşluklarını doyurun</li>
+<li>image.crop, https://github.com/storytold/photocraft/pull/1013'de @mnmlyw tarafından paniklemek (#959) yerine i32 içinde hareket ettirilemeyen bir başlangıç noktasını veya uzak kenarı reddeder</li>
+<li>Ölçek İşaretleyicisini Yerleştir: 8 pikselin altındaki bir belge, https://github.com/storytold/photocraft/pull/1014'de @mnmlyw tarafından yazılan panik (#932) yerine hata döndürür</li>
+<li>Zaman çizelgesi: aralık dışı süre ve fps reddedilir ve adım atmak asla panik yapmaz (#1009) @mnmlyw tarafından https://github.com/storytold/photocraft/pull/1023'de</li>
+<li>Dilim testi: @echelon tarafından https://github.com/storytold/photocraft/pull/1374'de sabit 3 genişlikli satırlar için as_chunks (#991'e kadar devam)</li>
+<li>degrade.fill.stop, https://github.com/storytold/photocraft/pull/1000'de @mnmlyw tarafından taşma (#958) yerine BadParams ile aralık dışı bir dizini reddeder</li>
+<li>Bağlantı Katmanları, https://github.com/storytold/photocraft/pull/1022'de @mnmlyw tarafından taşamayan (#961) bir grup kimliği tahsis eder</li>
+<li>Medyan, Toz ve Çizikler: çalışma süresi yarıçapla doğrusal olarak artar, https://github.com/storytold/photocraft/pull/901'de @Ar-maan05 tarafından 8, 16 ve 32 bit (#498) ile aynı çıktı</li>
+<li>dokümanlar: https://github.com/storytold/photocraft/pull/1205'de @Streetblock tarafından yol haritasında uygulanan araç durumunu yenileyin</li>
+<li>Seçenekler çubuğu: airbrush, yumuşatma seçenekleri ve simetri düğmeleri çalışır (#1177), @ChrisWaldenDev tarafından https://github.com/storytold/photocraft/pull/1214'de</li>
+<li>Başlangıç: https://github.com/storytold/photocraft/pull/1228'de @liowald tarafından yapılan pencereleme hatalarından sonra GPU arka ucunu koruyun</li>
+<li>Fırça Dağılımı: aralık dışı miktarlar reddedilir ve dab düzeltmeleri taşamaz (#977) @mnmlyw tarafından https://github.com/storytold/photocraft/pull/1034'de</li>
+<li>https://github.com/storytold/photocraft/pull/1036'de @jason4short tarafından Aralıklama kapatıldığında, zamanlanmamış vuruş bölümlerini mesafeye göre boşluk bırak</li>
+<li>Değişkenler: @tiredIsa tarafından https://github.com/storytold/photocraft/pull/1062'ye aktarılan CSV (#989) veri kümesini içe aktarırken Unicode'u koruyun</li>
+<li>image.analiz.recordMeasurements: https://github.com/storytold/photocraft/pull/1184'de @wstock tarafından taşmak yerine ölçülemeyecek kadar büyük bir alanı reddedin</li>
+<li>İçeriği Düzenle, https://github.com/storytold/photocraft/pull/1037'de @jason4short tarafından zaten açık olan içerik belgesine geçiş yapar</li>
+<li>https://github.com/storytold/photocraft/pull/1078'de @bflatastic tarafından yeni bir katman (#1035) oluşturmak yerine hedeflenen katman maskesine (veya kanalına) yapıştırın</li>
+<li>Mutlak kolorimetrik, https://github.com/storytold/photocraft/pull/1125'de @wstock tarafından yapılan sıfır veya sonlu olmayan medya beyazını (#972) reddediyor</li>
+<li>Klonlama Damgası / Düzeltme Fırçası: uzak kaynak, https://github.com/storytold/photocraft/pull/1165'de @wstock tarafından yazılan sınır dışı dilim (#1111) değil, hatalı parametreler hatasıdır</li>
+<li>@CQMHV tarafından https://github.com/storytold/photocraft/pull/1238'de Görüntüyü Düzleştirdikten sonra Arka Plan konumu kilidini koruyun</li>
+<li>Şekil geçişleri: https://github.com/storytold/photocraft/pull/1321'de @Elvis33LE tarafından orta noktalara, opaklık duraklarına, dengelemeye, renk taklidine ve hizalamaya saygı gösterin</li>
+<li>Bir sayı tuşunu basılı tutmak, https://github.com/storytold/photocraft/pull/1030'de @ianswope tarafından yazılan iki basamaklı değer (#953) değil, bir basamağın opaklığını ayarlar</li>
+<li>Katmanlar paneli: Alt-click, iki katman arasındaki çizgi, https://github.com/storytold/photocraft/pull/1066'de @bflatastic tarafından hazırlanan bir clipping maskesi (#967) oluşturur veya serbest bırakır</li>
+<li>⌘/Ctrl-kaydırma tuvali yana doğru kaydırır; Kaydırma çubukları https://github.com/storytold/photocraft/pull/1069'de @bflatastic tarafından her zaman (#635, #620) gösteriliyor</li>
+<li>En Yakın Komşu: @MokuLakshithReddy tarafından https://github.com/storytold/photocraft/pull/1141'de ortalama olmadan azaltmalarda tek kaynak pikselleri örnekleyin (#1114)</li>
+<li>Düzeltme: https://github.com/storytold/photocraft/pull/1178'de @Cyanoxide tarafından çeşitli dosya formatlarının hatalı bir şekilde <code>.psd</code> olarak kaydedilmesi sorunu çözüldü</li>
+<li>Yeni ayarlama ve dolgu katmanları, https://github.com/storytold/photocraft/pull/1282'de @Pathos0925 tarafından etkin seçimi maske (#1250) olarak alır</li>
+<li>Araçlar gizli katmanları yalnız bırakıyor: gizli bir katmanın boyanması veya taşınması https://github.com/storytold/photocraft/pull/872'de @bflatastic tarafından reddedildi (#571)</li>
+<li>CI: ~1,6 kat daha hızlı çalıştırma (yalnızca Linux PR'lerde 2,2 kat), https://github.com/storytold/photocraft/pull/1075'de @bflatastic tarafından artık disk dışı arızalar yok</li>
+<li>feat(ui): Renk panelinin hex ve RGB okumalarını https://github.com/storytold/photocraft/pull/1016'de @roaldosulejmani tarafından düzenleyin</li>
+<li>Deep EXR: https://github.com/storytold/photocraft/pull/1021'de @Elvis33LE tarafından sabit bir RGBA dörtlüsü değil, düzleştirilmiş pikseli düzene göre yazın</li>
+<li>Damlalık imleci: https://github.com/storytold/photocraft/pull/1028'de @jason4short tarafından örnekleme yapılırken artı işareti yerine pipet</li>
+<li>Seçenek, https://github.com/storytold/photocraft/pull/1038'de @jason4short tarafından yapılan bir vuruş için Soldurma/Yakma ve Bulanıklaştırma/Keskinleştirme seçeneklerini döndürür</li>
+<li>CPU efekt haritaları: katmanları önbelleğe alınmış piksellerine göre doldurun, opaklığı azaltın/https://github.com/storytold/photocraft/pull/1059'de @Elvis33LE tarafından görülebilir</li>
+<li>düzeltme(cli): https://github.com/storytold/photocraft/pull/1299'de @Ni-zav tarafından çalıştırma, bilgi ve dönüştürme sırasında eksik yazı tipi geri dönüşlerini bildirin</li>
+<li>Corpus: derin OpenEXR test görüntülerini sabitleyin ve bunları https://github.com/storytold/photocraft/pull/881'de @tanish2k09 tarafından yazılan CI'de (FILE-216-3, #216'nın parçası) kontrol edin</li>
+<li>Seçim araçları: ⌘ Taşıma aracı gibi hareket eder; ⌘⌥ kopyalar (pikseller seçimin içinde, katman dışarıda) @jason4short tarafından https://github.com/storytold/photocraft/pull/896'ye kopyalanır</li>
+<li>Katman kompozisyonları: i32'ye uymayan ofsetler, https://github.com/storytold/photocraft/pull/1039'de @mnmlyw tarafından taşma (#1017) yerine bir uyarıyla bırakılır</li>
+<li>MCP doc_save: köprü modu, https://github.com/storytold/photocraft/pull/1138'de @Elvis33LE tarafından varsayılanlarla kaydetmek yerine yalnızca başsız seçenekleri reddeder</li>
+<li>Taşıma aracı: tuvalden sarkan efektlere sahip katmanlar ~2 kat daha hızlı (#761, #128) @bflatastic tarafından https://github.com/storytold/photocraft/pull/893'de sürüklenir</li>
+<li>Çalışma yüzeyleri: https://github.com/storytold/photocraft/pull/1032'de @mnmlyw tarafından taşma (#931) yerine 32 bit aralığını aşan koordinatlar reddedilir</li>
+<li>Otomatik kaydetme: https://github.com/storytold/photocraft/pull/1124'de @Elvis33LE tarafından sessiz bir işlem yapılmaması değil, başlatılamayan bir iş parçacığı rapor edilir</li>
+<li>Masaüstü: https://github.com/storytold/photocraft/pull/1143'de @switch87 tarafından günlük kayıtlarını standart hataya ve dönen bir günlük dosyasına yazın</li>
+<li>düzeltme: https://github.com/storytold/photocraft/pull/1010'de @buivanvu94 tarafından uç durum çökmeleri, sınırsız tahsisler ve kullanıcı arayüzü senkronizasyon kusurları çözüldü</li>
+<li>UI Scale Auto, sistemin kesirli ölçeğini https://github.com/storytold/photocraft/pull/1237'de @DWAA1660 tarafından 4K (#1072) olarak tutar</li>
+<li>ham: https://github.com/storytold/photocraft/pull/1310'de @switch87 tarafından Nikon sıkıştırılmış NEF'in (kayıpsız + kayıplı) kodunu çözer</li>
+<li>Alt Gölge açısı senkronizasyonunu düzeltin ve https://github.com/storytold/photocraft/pull/882'de @DWAA1660 tarafından radyal bir kadran ekleyin</li>
+<li>PSD notları: i32::MAX yakınındaki bir simge konumu, https://github.com/storytold/photocraft/pull/1176'de @wstock tarafından taşmak yerine (#939) kaydetme sırasında doygunluğa ulaşıyor</li>
+<li>Renk Seçici düzenini ve aralığını (#1188) @shorbank tarafından https://github.com/storytold/photocraft/pull/1196'de iyileştirin</li>
+<li>Araç çubuğu: başlık şivronu, https://github.com/storytold/photocraft/pull/1200'de @prekabreki tarafından bir ve iki sütun (#1197) arasında geçiş yapar</li>
+<li>https://github.com/storytold/photocraft/pull/1204'de @Ni-zav tarafından Flatpak içindeki ana CJK yazı tiplerini bulun</li>
+<li>Seç › Renk Aralığı: Photoshop'un Örneklenmiş Renkler modeli, Örnekten Çıkart ve https://github.com/storytold/photocraft/pull/1239'de @Unemars tarafından çekilen görüntüdeki damlalık</li>
+<li>PSD: https://github.com/storytold/photocraft/pull/1242'de @Streetblock tarafından ön kontrol düzeni tahsisleri ve kodu çözülmüş arabelleklerin yeniden kullanılması</li>
+<li>Düzelt #1271, düzeltme #1316: Tercihler › Arayüz › Sistem Başlık Çubuğu @bflatastic tarafından https://github.com/storytold/photocraft/pull/1344'de</li>
+<li>Unicode olmayan bir komut satırı argümanı, https://github.com/storytold/photocraft/pull/1168'de @wstock tarafından başlatılan bir başlatma paniği (#1108) değil, bir kullanım hatasıdır.</li>
+<li>https://github.com/storytold/photocraft/pull/1170'de @CQMHV tarafından yanlış belgenin geri alınmasıyla dönüşüm iptali düzeltildi</li>
+<li>Çalışma Yüzeyini Ekrana Sığdır: @wstock tarafından https://github.com/storytold/photocraft/pull/1181'de büyük koordinatlara sahip bir pano için i32 taşması yok</li>
+<li>filter.cameraRaw: https://github.com/storytold/photocraft/pull/1183'de @wstock tarafından taşmak yerine geliştirilemeyecek kadar büyük bir alanı reddedin</li>
+<li>PSD düzlemi bantlar halinde karışıyor; belge histogramı https://github.com/storytold/photocraft/pull/1185'de @Elvis33LE tarafından UI iş parçacığını hesaplar</li>
+<li>https://github.com/storytold/photocraft/pull/1192'de @Powiadomienie'nin Lehçe çevirisini ekleyin</li>
+<li>Katman stili: %100'ün altındaki Dolgu'daki Dış vuruş, https://github.com/storytold/photocraft/pull/906'de @llduyll10 tarafından iç kısmı temiz bırakır</li>
+<li>Düzeltme(metin): https://github.com/storytold/photocraft/pull/1085'de @cold-atom tarafından küçük EngineData gerçeklerinin ayrıştırılabilir (#979) tutulması</li>
+<li>Hiçbir şey seçilmeden sil, https://github.com/storytold/photocraft/pull/1087'de @metzmehard tarafından yazılan her türden (#1077) seçilen katmanları siler</li>
+<li>https://github.com/storytold/photocraft/pull/1190'de @Ni-zav tarafından çıkarma ve kesişme için boş seçimleri boş bırakın</li>
+<li>Filtreler katman kilitlerine saygı duyar; işleme filtreleri ve Doldurma Yolu, https://github.com/storytold/photocraft/pull/1195'de @prekabreki tarafından oluşturulan piksel kilitli katmanı (#1102) reddediyor</li>
+<li>Yeniden ışık: Halo, bulanıklık erişimini kapsar, 8 MP'nin üzerinde sessiz işlem yapılmaz, kutu-Gauss bulanıklığı (#735'e kadar devamı) @mvanhorn tarafından https://github.com/storytold/photocraft/pull/895'de</li>
+<li>Yardım › Ara: cliArama alanını tıklattığınızda https://github.com/storytold/photocraft/pull/1027'de @jason4short tarafından yazılan menü açık kalır</li>
+<li>Tercihler: https://github.com/storytold/photocraft/pull/1064'de @tiredIsa tarafından yapılan tek bir kısayolu veya menü rengini geçersiz kılmayı (#988) sıfırlayın</li>
+<li>El aracı: %100, Ekrana Sığdır ve Ekranı Doldur düğmeleri, https://github.com/storytold/photocraft/pull/1363'de @rozaqabdul656 tarafından @bflatastic tarafından #1314 taşıyan</li>
+<li>SVG, şekil katmanları olarak açılır ve vektör akıllı nesnesi (FILE-215-9, #215'in parçası) olarak @ljkx tarafından https://github.com/storytold/photocraft/pull/1305'ye yerleştirilir</li>
+<li>https://github.com/storytold/photocraft/pull/1042'de @Lime-3010 tarafından fırça imlecinin içinde Klon Damgası kaynak önizlemesini göster</li>
+<li>Temizle, Kes ve Görüntü › Ayarlamalar, https://github.com/storytold/photocraft/pull/1194'de @prekabreki tarafından hazırlanan piksel kilitli katmanı (#1103) reddediyor</li>
+<li>PSD paralel katman kanallarını dışa aktarır; paylaşılan proxy önbelleği; https://github.com/storytold/photocraft/pull/1230'de @Elvis33LE tarafından bantlı CMYK dışa aktarımı</li>
+<li>https://github.com/storytold/photocraft/pull/1294'de @optimalbytee tarafından her karenin ortalamasını (45-117x hızlanma) alarak Mozaik'i optimize edin</li>
+<li>@switch87 tarafından https://github.com/storytold/photocraft/pull/1309'de öncelikle Camera Raw'ları açın (Aç / İptal)</li>
+<li>ORF: https://github.com/storytold/photocraft/pull/1090'de @wstock tarafından sıkıştırılmış varyant (#1008) değil, IFD0 içinde kısa kesilmiş bir dosya hatalı biçimlendirilmiştir</li>
+<li>https://github.com/storytold/photocraft/pull/1172'de @wstock tarafından bir daha asla açılmayan (#1101) yazmak yerine, NaN veya sonsuz kayan nokta içeren bir .pcraft'ı kaydetmeyi reddedin
+*channel.merge: https://github.com/storytold/photocraft/pull/1179'de @wstock tarafından yazılan alakasız bir belgeyi kapatmak yerine tekrarlanan bir kaynak dizinini reddedin</li>
+<li>Layer.delete bir belgenin son katmanını (#1107) @prekabreki tarafından https://github.com/storytold/photocraft/pull/1189'de tutar</li>
+<li>Boya Kovası ve Degrade, @prekabreki tarafından https://github.com/storytold/photocraft/pull/1193'de şeffaflıkla kilitlenmiş bir katmanda (#1104) alfayı korur</li>
+<li>Belge sekmeleri: https://github.com/storytold/photocraft/pull/1293'de @LordFarquaadtheCreator tarafından çok fazla olduklarında (#1276) bir » menüye geçiş yapın ve bu menüye taşın</li>
+<li>PhotoCraft CLI Windows simgesini ve sürüm meta verilerini @mvanhorn tarafından https://github.com/storytold/photocraft/pull/889'ye yerleştirin</li>
+<li>https://github.com/storytold/photocraft/pull/892'de @GamerWil26 tarafından ayrı mip oluşturma hedefleriyle bozulmuş, küçültülmüş tuval önizlemeleri düzeltildi</li>
+<li>Klasik Degrade şeffaflığını düzeltin ve https://github.com/storytold/photocraft/pull/905'de @jerrykimo'nun Degrade Düzenleyicisini açın</li>
+<li>i18n(pl): Lehçe kataloğunun yanında @echelon tarafından https://github.com/storytold/photocraft/pull/1426'de yer alan dizeleri çevirin</li>
+<li>https://github.com/storytold/photocraft/pull/1435'de @echelon tarafından docs/scorecard.md (#1016'dan sonra 139 tercih) yeniden oluşturun</li>
+<li>1272 numaralı düzeltme: yeniden atanan bir kısayol, yeni komutunu https://github.com/storytold/photocraft/pull/1330'de @bflatastic tarafından çalıştırıyor</li>
+<li>Kalem tabletleri: kalem Wayland'de çalışır (Xwayland aracılığıyla), macOS basınç düzeltmeleri (#639, #759) @bflatastic tarafından https://github.com/storytold/photocraft/pull/1070'de</li>
+<li>İçeriğe Uygun Doldurma: büyük bir seçim için panik yerine boyut hatası, https://github.com/storytold/photocraft/pull/1409'de @mnmlyw tarafından @bflatastic tarafından #1024 taşınıyor</li>
+<li>https://github.com/storytold/photocraft/pull/658'de @agorevski tarafından yazılan radyal bulanıklık örnekleme yoğunluğunu (#515) düzeltin</li>
+<li>Right-click Fırça Ön Ayarı seçici, https://github.com/storytold/photocraft/pull/1080'de @bflatastic tarafından hazırlanan Photoshop (#615, #1031) gibi hazır ayarları seçer</li>
+<li>Fırça testleri: dikişler, sert kenar, sıfır dağılım ve ABR uç rengi (#213), @reynold-hu tarafından https://github.com/storytold/photocraft/pull/1221'de</li>
+<li>Özellik: https://github.com/storytold/photocraft/pull/1326'de @Cyanoxide ile sayısal alanlara yukarı/aşağı ok tuşlarıyla artış ekleme</li>
+<li>codec bileşenleri README: kayıplı WebP, https://github.com/storytold/photocraft/pull/1396'de @ragtux tarafından yerleşik VP8 kodlayıcı (#1352) tarafından yazılmıştır.</li>
+<li>Perspektif Çarpıtma: https://github.com/storytold/photocraft/pull/1398'de @kayrockscreenprinting tarafından uçağın orta köşe sürüklemesinin değiştirilmesi sürüklemeyi sonlandırıyor (#952)</li>
+<li>Kukla Çarpıtma: ağı boşaltan bir genişletme reddedildi, panik değil (#951) https://github.com/storytold/photocraft/pull/1410'de @kayrockscreenprinting tarafından</li>
+<li>Canlılık: Photoshop'un Doygunluğu ve Titreşimi, @Unemars tarafından https://github.com/storytold/photocraft/pull/1418 formatında ölçülmüştür (doğrusal ışık, 0.288 R + 0.712 G gri)</li>
+<li>Seç › Değiştir, https://github.com/storytold/photocraft/pull/1274'de @DWAA1660 tarafından (#993) sıkıştırmak yerine negatif yarıçapı reddeder</li>
+<li>Cetveller: https://github.com/storytold/photocraft/pull/1235'de @jeremyfry tarafından cetvel ünitesini değiştirmek için right-click</li>
+<li>https://github.com/storytold/photocraft/pull/1416'de @shmuelbiller1 tarafından kaydedildiğinde düzeltme/1350 koruma etkin</li>
+<li>Yakınlaştırma: Yakınlaştırma aracının click'i, https://github.com/storytold/photocraft/pull/1241'de @reynold-hu tarafından yazılan Yakınlaştırma Clicked Noktadan Merkeze (#204) saygı duruşunda bulunur</li>
+<li>Tercihler: Yakınlaştırma aracı https://github.com/storytold/photocraft/pull/1480'de @echelon tarafından okunduğunda artık Clicked Noktadan Merkeze Yakınlaştırma'yı göster (#1241'e kadar devam)</li>
+<li>feat(ui): https://github.com/storytold/photocraft/pull/1298'de @Ni-zav tarafından katman sürükleyip bırakma sırasında Katmanlar panelini otomatik kaydırma</li>
+<li>Tercihler › Performans › Düşük Çözünürlüklü Önizlemeler: https://github.com/storytold/photocraft/pull/1247'de @Unemars tarafından kapalıyken tam çözünürlükte canlı önizlemeler</li>
+<li>Damlalık: https://github.com/storytold/photocraft/pull/1227'de @reynold-hu tarafından örnekleme sırasındaki karşılaştırma halkası (#213)</li>
+<li>Yazım Aracı: https://github.com/storytold/photocraft/pull/1202'de @remidesbois1 tarafından düzenleme sırasında (#1091) Ctrl/Cmd geçici dönüştürme kolları</li>
+<li>i18n: @ArthurViniciusBA1 tarafından https://github.com/storytold/photocraft/pull/1291'de Doldurma iletişim kutusunu, katman stili konturlarını ve Görüntü Boyutu &quot;(oldu...)&quot; ifadesini çevirin</li>
+<li>Pipet imleç testi: Windows, https://github.com/storytold/photocraft/pull/1437'de @bflatastic tarafından hassas artı işaretini kendisi çizer (Windows'ta ana işaret kırmızıdır)</li>
+<li>https://github.com/storytold/photocraft/pull/1148'de @CQMHV tarafından başka bir sekmeyi kapatırken etkin belgeyi koruyun</li>
+<li>https://github.com/storytold/photocraft/pull/1390'de @bflatastic tarafından @CQMHV tarafından #1170 taşınarak kaynak belgedeki dönüşümleri iptal edin</li>
+<li>https://github.com/storytold/photocraft/pull/1403'de @bflatastic tarafından @Ni-zav tarafından yazılan #1297'yi taşıyarak seçilen birkaç katmanı tek adımda bir gruba taşıyın</li>
+<li>https://github.com/storytold/photocraft/pull/1489'de @echelon tarafından yapılan en son topluluk birleştirmesinden sonra oluşturulan dokümanları yeniden oluşturun</li>
+<li>tuvalin tamamını https://github.com/storytold/photocraft/pull/810'de @Elvis33LE tarafından yeniden düzenlemek yerine adımın hasarını geri alma/yeniden bildirme</li>
+<li>Renk Arama: .cube giriş alanını koruyun ve https://github.com/storytold/photocraft/pull/1130'de @Elvis33LE tarafından uygulayamadıklarımızı reddedin</li>
+<li>ui.set, https://github.com/storytold/photocraft/pull/820'de @Elvis33LE tarafından ilk alanı uygulamadan önce her alanı doğrular</li>
+<li>https://github.com/storytold/photocraft/pull/1084'de @mvanhorn tarafından J grubu açılır penceresindeki Kırmızı Göz aracı</li>
+<li>Katmanlı TIFF: https://github.com/storytold/photocraft/pull/835'de @ljkx tarafından yapılan #672 inceleme değişiklikleri (bilinmeyen blokları bayt sıralarıyla tutun, io motorun arkasında, fikstür ilişkilendirmesi)</li>
+<li>Gelişmiş Harmanlama: nakavt, grup halinde harmanlama, şeffaflık şekilleri, maske gizleme efektleri (DOSYA-215-16, #215'in parçası) @ljkx tarafından https://github.com/storytold/photocraft/pull/903'de</li>
+<li>I18N: https://github.com/storytold/photocraft/pull/1094'de @txiki739 tarafından gönderilen başlangıç bildirimlerini ve karşılama metnini yerelleştirin</li>
+<li>Kement: Alt clicks düz bölümler ekler, Alt'ı serbest bırakırsanız https://github.com/storytold/photocraft/pull/888'de @jason4short tarafından yazılan ana hat kapatılır</li>
+<li>Katmanlar paneli: Photoshop'ta @bani4kaskashka tarafından https://github.com/storytold/photocraft/pull/1216'de olduğu gibi, katmanı buraya kopyalamak için bir satırı Alt tuşuna basarak sürükleyin</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1401'de @SckraT tarafından Yeni Belge ön ayarlı başlıklarını kartlarının içine sarın</li>
+<li>İçe aktarma sırasında piksel içermeyen PSD tipi katmanlar oluşturulur; PostScript yazı tipi adları, https://github.com/storytold/photocraft/pull/1406'de @diegochagas tarafından yüklenen aileye çözümlenir</li>
+<li>Eğriler: @mralonsocorona tarafından https://github.com/storytold/photocraft/pull/873'ye siyah, gri ve beyaz nokta damlalıkları ekleyin</li>
+<li>GPU başlatma: pencereleme hataları arka ucu korur; başarısız bir CPU başlatması CPU'yu sabitlemiyor; https://github.com/storytold/photocraft/pull/1342'de @liowald tarafından #1228 ve @shovel-kun tarafından #1145 ve @bflatastic tarafından taşınıyor</li>
+<li>https://github.com/storytold/photocraft/pull/1289'de @shorbank tarafından katman ve grup renk etiketleri (#1283) ekleyin</li>
+<li>Renk Dengesi: Photoshop'un kaydırıcısı çift click sıfırlama, tekerlek ve ok adımları, Alt+İptal Sıfırlama, Özellikler Sıfırlama ve https://github.com/storytold/photocraft/pull/1256'de @Unemars tarafından yazılan geçmiş</li>
+<li>Düzeltme #1248: https://github.com/storytold/photocraft/pull/1392'de @bflatastic tarafından seçilen her katmanda Clipping Maskesi eylemi oluşturun ve yayınlayın</li>
+<li>1288 numaralı düzeltme: https://github.com/storytold/photocraft/pull/1395'de oynatma kafası @bflatastic tarafından hareket ettiğinde düzenlemelerin video karesinde tutulması</li>
+<li>Açılır menüler açıldığında ok tuşlarını alır ve https://github.com/storytold/photocraft/pull/1341'de @rozaqabdul656 tarafından @bflatastic tarafından #1324'ü taşır.</li>
+<li>Taşıma aracı, https://github.com/storytold/photocraft/pull/1068'de @bflatastic tarafından bir seçim (#578) olduğunda seçilen pikselleri taşır</li>
+<li>Düzeltme #1371: büyük macOS ekran kimliklerini okuyun, ICC baytlarını https://github.com/storytold/photocraft/pull/1412'de @bflatastic tarafından yazılan hatanın dışında tutun</li>
+<li>1354 numaralı düzeltme: macOS menü çubuğu, https://github.com/storytold/photocraft/pull/1413'deki @bflatastic kısayolları gibi diyalogların altında kalıcıdır</li>
+<li>1387 numaralı düzeltme: https://github.com/storytold/photocraft/pull/1414'de @bflatastic tarafından yazılan her temada Yazma aracının yazı tipi, stili ve boyut kontrolleri gösteriliyor</li>
+<li>Seçim araçları: ⌥ hiçbir şey seçilmeden https://github.com/storytold/photocraft/pull/1364'de @bflatastic tarafından yapılan yeni bir seçim (#1190'a kadar) çizer</li>
+<li>1380 numaralı düzeltme: web yapısı, @bflatastic'in https://github.com/storytold/photocraft/pull/1424'deki kaydedilmemiş çalışmasının bulunduğu sayfadan ayrılmadan önce soruyor</li>
+<li>Camera Raw, @switch87 tarafından https://github.com/storytold/photocraft/pull/1361'de kendine ait bir pencerede açılır</li>
+<li>Farklı Dışa Aktar: https://github.com/storytold/photocraft/pull/1394'de @ragtux tarafından yalnızca yüksekliği değiştiren bir ölçek uygulandı (#1353)</li>
+<li>Yeni Belge: Milimetre veya başka bir fiziksel birim cinsinden yazılan boyut, https://github.com/storytold/photocraft/pull/1378'de @MarekSpodBiedry tarafından yazılan rakamları (#1147) tutar</li>
+<li>PNM: başlık değil dosya, https://github.com/storytold/photocraft/pull/1365'de @kayrockscreenprinting tarafından kod çözmenin rezerve ettiği (#1110) şeyi sınırlar</li>
+<li>Seç › Değiştir, iletişim kutusunun minimum değerinin altındaki bir yarıçapı reddeder; #1391 by @MarekSpodBiedry by @bflatastic https://github.com/storytold/photocraft/pull/1485 içinde</li>
+<li>Düzenle › Araç Çubuğu: gizli araçlar araç çubuğundan ayrılır ve https://github.com/storytold/photocraft/pull/1486'de @MarekSpodBiedry tarafından @bflatastic tarafından yazılan #1376'yı taşır.</li>
+<li>Boya Kovası: Tüm Katmanlar, https://github.com/storytold/photocraft/pull/1487'de @bflatastic tarafından @harrisonoconnorhover tarafından #1386 taşıyan görünür görüntüyü örnekler.</li>
+<li>Renk Örnekleri: .aco/.ase içe ve dışa aktarmalı kullanıcı renk örneği modeli (FILE-215-14, #215'in parçası) @ljkx tarafından https://github.com/storytold/photocraft/pull/886'de</li>
+<li>https://github.com/storytold/photocraft/pull/1518'de @echelon tarafından yapılan en son topluluk birleştirmesinden sonra oluşturulan dokümanları yeniden oluşturun</li>
+<li>Araç çubuğu testi: https://github.com/storytold/photocraft/pull/1519'de @echelon tarafından egui::Vec2'yi nitelendirin (ui-egui testleri ana üzerinde derlenmez)</li>
+<li>Büyük belge: https://github.com/storytold/photocraft/pull/1427'de @ianswope tarafından yapılan yavaş CPU geri dönüş yeniden çizimini (#1015) açıklayan bir bildirim</li>
+<li>i18n: split &quot;Light&quot; — yazı tipi ağırlıkları kendi bağlamlarını alır, Camera Raw, https://github.com/storytold/photocraft/pull/1061'de @Elvis33LE tarafından yazılan panel terimini korur</li>
+<li>https://github.com/storytold/photocraft/pull/922'de @mvanhorn tarafından hazırlanan S grubu açılır menüsündeki Desen Damgası aracı</li>
+<li>1229 numaralı düzeltme: Çokgen Kement aracı, https://github.com/storytold/photocraft/pull/1338'de @bflatastic tarafından Backspace'teki son köşesini kaldırır (#1262'nin devamı)</li>
+<li>Belge sekmeleri: https://github.com/storytold/photocraft/pull/1367'de @LordFarquaadtheCreator tarafından @bflatastic tarafından #1293 taşıyan bir » menüye geçiş yapın ve taşıyın</li>
+<li>1381 numaralı düzeltme: Wayland'de tür seçildiğinde artık https://github.com/storytold/photocraft/pull/1421'de @bflatastic tarafından silinmiyor</li>
+<li>Dosya iletişim kutuları artık https://github.com/storytold/photocraft/pull/1071'de @bflatastic tarafından yazılan (#673, #574) uygulamayı dondurmuyor veya kilitlemiyor</li>
+<li>1357 numaralı düzeltme: Her Katman Stili efekt satırı, https://github.com/storytold/photocraft/pull/1422'de @bflatastic tarafından onay kutusunu gösteriyor</li>
+<li>Renk örneklerinin içe/dışa aktarımı ve Farklı Dışa Aktar testi, https://github.com/storytold/photocraft/pull/1528'de @echelon tarafından oluşturulan eşzamansız dosya iletişim kutusunu (ana derlenmez) kullanır</li>
+<li>Renk Aralığı: https://github.com/storytold/photocraft/pull/1377'de @abc2cb ile önizlemeleri, örneklemeyi ve damlalık duyarlılığını iyileştirin</li>
+<li>Yüzey Bulanıklığı: 16 bit ve 32 bit katmanlarda 4 kat ila 20 kat daha hızlı, https://github.com/storytold/photocraft/pull/1529'de @tanish2k09 tarafından @echelon tarafından #1095 taşınıyor</li>
+<li>https://github.com/storytold/photocraft/pull/1530'de @echelon tarafından yapılan en son topluluk birleştirmesinden sonra oluşturulan dokümanları yeniden oluşturun</li>
+<li>type.create: Bilinmeyen veya aralık dışı karakter aralığı, https://github.com/storytold/photocraft/pull/1303'de @MarekSpodBiedry tarafından yazılan type.edit (#994) örneğinde olduğu gibi hatalı parametreler hatasıdır</li>
+<li>Kontrol sunucusu: Kötü bir JSON yanıtı &quot;id&quot; taşır: null, https://github.com/storytold/photocraft/pull/1304'de @MarekSpodBiedry tarafından yapılan diğer tüm bilinmeyen kimlik hataları (#1006) gibi</li>
+<li>Ekstra Seçeneklerini Göster: onay kutuları https://github.com/storytold/photocraft/pull/1320'de @MarekSpodBiedry tarafından yazılan Bayrakları göster (#957) seçeneğini okur ve ayarlar</li>
+<li>Sayısal alanlar: ok tuşu adımları asla https://github.com/storytold/photocraft/pull/1450'de @bflatastic tarafından ters veya NaN aralığıyla (#1326'ya kadar devam eder) kenetlenmez</li>
+<li>Yeni Belge: https://github.com/storytold/photocraft/pull/1452'de @SckraT by @bflatastic'in #1401'ini taşıyan önceden ayarlanmış başlıklar kartlarının içine sarılır</li>
+<li>https://github.com/storytold/photocraft/pull/1467'de @syd168 tarafından UI Yazı Tipi Boyutu Küçük olmadığında başlatma paniği düzeltildi</li>
+<li>Klon Damgası: canlı vuruş, vuruşlar baskı makinesinde başlar, kaynağın fırçanın altında önizlemesi @jason4short tarafından https://github.com/storytold/photocraft/pull/1026'de yapılır</li>
+<li>Wayland: bırakma bildirimi, https://github.com/storytold/photocraft/pull/1073'de @bflatastic tarafından yapılan bu yükleme için yapıştırma ve XWayland komutunu sunar (#338, #386)</li>
+<li>https://github.com/storytold/photocraft/pull/1040'de @jason4short tarafından hazırlanan Tarih Fırçası, Şifa Fırçası ve dab araçları için canlı vuruşlar</li>
+<li>Unicode olmayan argümanlar: https://github.com/storytold/photocraft/pull/1359'de @bflatastic tarafından yazılan masaüstü bildirimini (#1168'e kadar) çevirin</li>
+<li>1313 numaralı düzeltme: https://github.com/storytold/photocraft/pull/1388'de @bflatastic'in Photoshop'taki gibi Sekme tüm panelleri gizler, Shift+Tab panel sabitlemeyi gizler</li>
+<li>Seçim araçları: ok tuşları https://github.com/storytold/photocraft/pull/1502'de @davidmann4 tarafından yazılan seçim taslağını (#1428) kaydırır</li>
+<li>Gri bir yüzeyin ağ çarpıklığı, eski ve çarpık bölgeleri ayrı ayrı yazar (#995) @kayrockscreenprinting tarafından https://github.com/storytold/photocraft/pull/1500'de</li>
+<li>https://github.com/storytold/photocraft/pull/1496'de @davidmann4 tarafından başka bir katman (#1400) seçildiğinde dönüşümü uygulayın</li>
+<li>https://github.com/storytold/photocraft/pull/1495'de @harrisonoconnorhover tarafından konturlu vektör şekillerini bölerken belge derinliğini koruyun</li>
+<li>Kukla Çarpıtma: içeriği çok fazla uzatan pinler https://github.com/storytold/photocraft/pull/1492'de @kayrockscreenprinting tarafından reddediliyor (#1019)</li>
+<li>Kanvas: Dama görüntüyle birlikte hareket eder; %500'den piksel ızgarası, piksellerin üzerinde yalnızca @Jeremy8776 tarafından https://github.com/storytold/photocraft/pull/1491'de</li>
+<li>Sıvılaştırma: Alt, https://github.com/storytold/photocraft/pull/1484'de @davidmann4 tarafından yapılan Photoshop'ta (#1442) olduğu gibi, Burguyu tersine çevirir ve Büzme/Bloat'ı değiştirir</li>
+<li>.pcraft: i32 piksel aralığının dışındaki bir döşeme dizini, https://github.com/storytold/photocraft/pull/1483'de @kayrockscreenprinting tarafından oluşturulan bozuk bir dosyadır (#938)</li>
+<li>Kamera RAW: https://github.com/storytold/photocraft/pull/1475'de @Unemars tarafından ölçülen Nikon D4 profili (görüntü alanı, beyaz seviyesi, renk matrisi, ton eğrisi)</li>
+<li>düzeltme (psd): https://github.com/storytold/photocraft/pull/1473'de @Ni-zav tarafından Photoshop uyumlu Fotoğraf Filtresi ayarlama bloklarını yazın</li>
+<li>https://github.com/storytold/photocraft/pull/1471'de @optimalbytee tarafından sağlanan uyarlanabilir FFT evrişimi ile geniş Hareket Bulanıklığını hızlandırın</li>
+<li>Kırpma: https://github.com/storytold/photocraft/pull/1470'de @kayrockscreenprinting tarafından kenar başına 300000 pikseli aşan açık bir dikdörtgen reddedildi (#960)</li>
+<li>[P1] PNG metin meta verileri kod çözme sınırlarını https://github.com/storytold/photocraft/pull/1460'de @Streetblock ile zorunlu kılın</li>
+<li>https://github.com/storytold/photocraft/pull/1459'de @harrisonoconnorhover tarafından GPU tuvalinde Rastgele Döndürme önizlemelerini görünür tutun</li>
+<li>Düzeltme #1543: https://github.com/storytold/photocraft/pull/1563'de @bflatastic tarafından panik yerine büyük boyutlu Saten ve Eğim Verme ve Kabartma boyutları oluşturuluyor</li>
+<li>Düzeltme #1544: Görüntü Boyutu, tarama bütçesini aşan yeniden örneklemeyi reddediyor; yeniden örnekleme, https://github.com/storytold/photocraft/pull/1569'de @bflatastic tarafından olduğu gibi bantları yazar</li>
+<li>https://github.com/storytold/photocraft/pull/1334'de @fplachecinski tarafından Docker web dağıtımı</li>
+<li>macOS DMG: @XusBadia tarafından https://github.com/storytold/photocraft/pull/1201'de markalı pencere arka planı ve simge düzeni</li>
+<li>Doldurma ve ayarlama katmanları, vektör maskeleri olarak aktif yolu alır ve https://github.com/storytold/photocraft/pull/1570'de @bflatastic tarafından @davidmann4 tarafından #1539'u taşır.</li>
+<li>belgeler: MCP aracı adları ve iş araçları, codec README JPEG meta verileri ve https://github.com/storytold/photocraft/pull/1573'de @bflatastic tarafından hazırlanan derin EXR</li>
+<li>Düzeltme #1531: çalışma yüzeylerini orijinalin yanına kopyalayın, panoları https://github.com/storytold/photocraft/pull/1584'de @bflatastic'in Taşı aracıyla sürükleyin</li>
+<li>Serbest Dönüşüm: https://github.com/storytold/photocraft/pull/1535'de @davidmann4 tarafından ölçeklenirken (#1329) referans noktası kutuyla birlikte hareket eder</li>
+<li>MCP köprüsü: https://github.com/storytold/photocraft/pull/1527'de @harrisonoconnorhover tarafından verilen yanıtın (#1007) kaybolmasından sonra düzenlemeleri tekrar oynatma</li>
+<li>Kontrol: https://github.com/storytold/photocraft/pull/1525'de @harrisonoconnorhover tarafından yanıtlama son tarihi (#1109) sonrasında sıraya alınan istekleri reddet</li>
+<li>Geri al: bir boya darbesinin geri alınması boyalı katmanı aktif tutar (#1356) @davidmann4 tarafından https://github.com/storytold/photocraft/pull/1523'de</li>
+<li>PSD: Renk Arama tetrahedral enterpolasyonunun https://github.com/storytold/photocraft/pull/1515'de @davidmann4 tarafından üç çizgili (#1347) olarak kaydedildiği konusunda uyar</li>
+<li>TIFF: belirtilmemiş bir ekstra örnekten sonraki alfa, https://github.com/storytold/photocraft/pull/1513'de @davidmann4 tarafından şeffaf (#1349) açıldı</li>
+<li>Kırpma aracı: Photoshop'un https://github.com/storytold/photocraft/pull/1508'de @Unemars tarafından yaptığı gibi, bir çerçeve düzenlenirken tuvalin ötesindeki pikselleri gösterir</li>
+<li>Yardım › Arama: click, https://github.com/storytold/photocraft/pull/1507'de @davidmann4 tarafından yazılan Yardım (#1447, #1438) dosyasını açtıktan sonra alanı odaklı tutun</li>
+<li>Yazı tipi menüsü yüksekliğini korur ve https://github.com/storytold/photocraft/pull/1505'de @davidmann4 tarafından yazılan arama alanına (#1369) odaklanır</li>
+<li>Bölme Dilim: https://github.com/storytold/photocraft/pull/1504'de @kayrockscreenprinting tarafından bir bölüm en fazla 10.000 parça (#1020) üretir</li>
+<li>Kanvas: büyük bir görünüm merkezi, https://github.com/storytold/photocraft/pull/1441'de @kayrockscreenprinting tarafından taşma olmadan (#980) seçim taslağını çizer</li>
+<li>Eklentiler: eksik bir parametrenin varsayılanı, https://github.com/storytold/photocraft/pull/1443'de @MarekSpodBiedry tarafından bildirilen min..max (#1012) değerine sabitlenir</li>
+<li>Eklenti adları, https://github.com/storytold/photocraft/pull/1444'de @MarekSpodBiedry tarafından yazılan bidi kontrollerini, sıfır genişlikli boşlukları ve diğer görünmez format karakterlerini (#1011) reddeder</li>
+<li>Farklı yatay ve dikey çözünürlüklere sahip bir dosya açıldığında, https://github.com/storytold/photocraft/pull/1445'de @MarekSpodBiedry tarafından dikey olanın korunmadığı (#1018) belirtiliyor</li>
+<li>Kontrol kanalı: ui.click, https://github.com/storytold/photocraft/pull/1446'de @MarekSpodBiedry tarafından yapılan sınırsız girişi (#982) sıraya koymak yerine 256'nın üzerindeki bir sayımı reddeder</li>
+<li>Dönüşümün https://github.com/storytold/photocraft/pull/1440'de @harrisonoconnorhover tarafından iki kez uygulanmasıyla Yeniden Dönüştürme aksiyonunun oynatılmasını düzeltin</li>
+<li>MCP önizlemeleri: https://github.com/storytold/photocraft/pull/1600'de @bflatastic tarafından @harrisonoconnorhover tarafından #1533 taşıyan desteklenmeyen belge dizinlerini (#1005) reddedin</li>
+<li>Kalem: son bağlantının giden tutamacını (#1482) yeniden şekillendirin; https://github.com/storytold/photocraft/pull/1601'de @Ni-zav tarafından @bflatastic tarafından #1538 ve #1541 taşıyan bağımsız yuvarlak-dikdört köşe yarıçapları (#1520)</li>
+<li>Akümülatörleri daha hızlı bulanıklaştırın ve yeniden boyutlandırın; https://github.com/storytold/photocraft/pull/1602'de @bflatastic tarafından @GamerWil26 tarafından #1511 ve #1509 taşıyan kapalı belge dokularını yayınlayın</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1565'de bir widget @buivanvu94 tarafından odaklandığında Sil ve Geri Al kısayollarının katmanı silmesine izin ver</li>
+<li>Windows: https://github.com/storytold/photocraft/pull/1160'de @mrjeye'nin fırça ipuçları için yerel bitmap imleçlerini kullanın</li>
+<li>https://github.com/storytold/photocraft/pull/1232'de @abc2cb tarafından büyütülmüş tam Tür Renk Seçici ve ekran damlalığı ekleyin</li>
+<li>i18n: https://github.com/storytold/photocraft/pull/1292'de @ArthurViniciusBA1 tarafından pt-br çarpışmalarını düzeltin (Görüntüleme/Önizleme, Çevir/Tersine Çevir, Hafif/İnce, Çarpıt/Deforme Et)</li>
+<li>https://github.com/storytold/photocraft/pull/1562'de @Camthalion77 tarafından Yunanca yerelleştirme</li>
+<li>https://github.com/storytold/photocraft/pull/1041'de @jason4short tarafından her piksele vuruş başına bir kez Soldurma ve Yakma tonu uygulanır</li>
+<li>full_res_preview testi: WARP, https://github.com/storytold/photocraft/pull/1593'de @bflatastic tarafından egui_kittest'in 10 saniyelik oluşturma beklemesini (Windows CI) aştığında tekrar bekleyin</li>
+<li>i18n(el): @echelon tarafından https://github.com/storytold/photocraft/pull/1618'de ekran renk seçici dizelerini çevirin (#1232 + #1562'den beri ana kırmızı)</li>
+<li>Geçmiş: https://github.com/storytold/photocraft/pull/1157'de @Elvis33LE tarafından bayt bütçesinin altında tutulan döşemeleri aşamalı olarak sayın</li>
+<li>beceri: https://github.com/storytold/photocraft/pull/1516'de @0x6Ason tarafından kaydedilen Yeni Belge ön ayarlarını ekleyin</li>
+<li>i18n(el): @echelon tarafından https://github.com/storytold/photocraft/pull/1620 dilinde kaydedilen Yeni Belge ön ayar dizelerini (#1516 + #1562'den beri ana kırmızı) çevirin</li>
+<li>https://github.com/storytold/photocraft/pull/1093'de @GamerWil26 tarafından Eylem düzenleme, iç içe oynatma ve işlev tuşu kısayollarını iyileştirin</li>
+<li>PSD kaydetme: Lr16/Lr32 katman bloklarını https://github.com/storytold/photocraft/pull/1158'de @Elvis33LE tarafından çıktıya aktarın</li>
+<li>https://github.com/storytold/photocraft/pull/1566'de @optimalbytee tarafından kesin Şekil Bulanıklığı evrişimini hızlandırın</li>
+<li>Komut arama: https://github.com/storytold/photocraft/pull/1156'de @Elvis33LE tarafından kaydedilen indeks ve kabuk komut kimlikleri</li>
+<li>i18n(el): https://github.com/storytold/photocraft/pull/1623'de @bflatastic tarafından yazılan &quot;Bir ekran pikseli seçin veya iptal etmek için Esc tuşuna basın&quot; ifadesini (ana xtask i18n testi) çevirin</li>
+<li>Pipet imleç testi: Windows, https://github.com/storytold/photocraft/pull/1626'de @bflatastic tarafından bitmap (#1160'tan beri Windows CI kırmızısı) ile hassas artı işaretini bildirir</li>
+<li>Görünümü Döndür aracı (#1611, @mvanhorn) ve ui_set, https://github.com/storytold/photocraft/pull/1633'de @bflatastic tarafından taşınan her alanı (#1599, @kubuntugamer) açıklar</li>
+<li>https://github.com/storytold/photocraft/pull/1611'de @mvanhorn tarafından hazırlanan El açılır menüsünde Görünümü Döndürme aracı</li>
+<li>Katman tanılamadaki gramer makaleleri (#1549) ve geçersiz belge dizini hataları (#1557), https://github.com/storytold/photocraft/pull/1634'de @buivanvu94 tarafından @bflatastic tarafından #1571 ve #1586 taşıyan</li>
+<li>Yolsuz bir PSD veya PSB kaydı, belgeyi temiz bırakır (#1547), https://github.com/storytold/photocraft/pull/1635'de @kubuntugamer tarafından @bflatastic tarafından yazılan #1589'u taşır</li>
+<li>fix(io): katmanlı TIFF dışa aktarımı, tutulan EXIF'in @kubuntugamer tarafından https://github.com/storytold/photocraft/pull/1597'de bırakılacağı konusunda uyarıyor</li>
+<li>@rozaqabdul656 tarafından https://github.com/storytold/photocraft/pull/1596'de Uygula Görüntüsü ve Hesaplamalar diyaloglarını açın</li>
+<li>düzeltme(raw): https://github.com/storytold/photocraft/pull/1595'de @SBaksa tarafından yalnızca DefaultCropSize'a sahip bir DNG, etkin alanın kaynağından (#950) kırpılır</li>
+<li>Katmanlar paneli: https://github.com/storytold/photocraft/pull/1592'de @dhiorns15 tarafından yazılan Opaklık ve Dolgu için açılır kaydırıcılar</li>
+<li>https://github.com/storytold/photocraft/pull/1587'de @hideoneric tarafından Marquee sürükleme taslağını tam piksellere tutturun</li>
+<li>düzeltme (otomatik kaydetme): arka planda yazma hatalarını bildirin ve https://github.com/storytold/photocraft/pull/1577'de @shmuelbiller1 tarafından yapılan değiştirilmemiş revizyonları yeniden deneyin</li>
+<li>düzeltme (motor): https://github.com/storytold/photocraft/pull/1572'de @shmuelbiller1 tarafından belgesinde arka planda iş muhasebesini bitir</li>
+<li>[P2] https://github.com/storytold/photocraft/pull/1645'de @Streetblock tarafından yapılan piksel düzenlemelerinden sonra birleştirilmiş maskeleri geçersiz kılın</li>
+<li>Katmanlar paneli: Katmanlar arasındaki çizgide ⌥-click, @Unemars tarafından https://github.com/storytold/photocraft/pull/1642'de Photoshop'a karşı ölçülmüştür (#1066'nın devamı)</li>
+<li>macOS: sonlandır: ile çıkın, pencereyi kapatarak değil (#1575, #1458) https://github.com/storytold/photocraft/pull/1624'de @brennanMKE tarafından</li>
+<li>https://github.com/storytold/photocraft/pull/1560'de @rozaqabdul656 tarafından düzenleme yaparken eski PSD metin kökenlerini görünür tutun</li>
+<li>Photoshop'ta olduğu gibi (#218) her boyama aracı için bir fırça bulundurun; https://github.com/storytold/photocraft/pull/1685'de @agincel by @bflatastic'in #1629'unu taşıyın</li>
+<li>Linux: sunucu tercihini (X11 / XWayland) görüntüler, böylece dosya düşmeleri çalışır, https://github.com/storytold/photocraft/pull/1686'de @bflatastic tarafından @switch87 tarafından #1319 taşınır</li>
+<li>düzeltme(puan kartı): #204 tercih satırlarını tamamlandı olarak işaretleyin; okuyucuları, izin verilenler listesi ve test mevcut (#1002), @MarekSpodBiedry tarafından https://github.com/storytold/photocraft/pull/1694'de mevcuttur</li>
+<li>düzeltme(kontrol): ui.inspect, https://github.com/storytold/photocraft/pull/1695'de @MarekSpodBiedry tarafından belgelenen görünüm tercihlerini (#1003) bildirir</li>
+<li>düzeltme(motor): Photoshop'un yaptığı gibi Kopyala ve Kes seçimini kaldırarak katman (#1096), @MarekSpodBiedry tarafından https://github.com/storytold/photocraft/pull/1696'de</li>
+<li>düzeltme(motor): katman sınırları, https://github.com/storytold/photocraft/pull/1697'de @MarekSpodBiedry tarafından bir seçim dönüşümünün pikselleri (#1097) dışına taşıdığı alanı bırakır</li>
+<li>düzeltme(ui): Photoshop tarzı durum çubuğu, @MarekSpodBiedry tarafından https://github.com/storytold/photocraft/pull/1698'de açık belge olmayan mesajları (#1567) gösterir</li>
+<li>düzeltme(ui): Navigatör, https://github.com/storytold/photocraft/pull/1699'de @MarekSpodBiedry tarafından yapılan canlı boyama darbesi (#1631) sırasında görüntüsünü korur</li>
+<li>düzeltme(motor): clicks'i Otomatik Seçme aracını https://github.com/storytold/photocraft/pull/1701'de @MarekSpodBiedry tarafından tamamen kilitli katmanlar (#1641) boyunca taşıyın</li>
+<li>düzeltme(io): siyah kaynağı kullanan bir CMYK Kanal Karıştırıcı, https://github.com/storytold/photocraft/pull/1702'de @MarekSpodBiedry tarafından CMYK belgelerinde (#940) ham kalıyor</li>
+<li>düzeltme(io): https://github.com/storytold/photocraft/pull/1703'de @MarekSpodBiedry tarafından kaydedildiğinde (#944) silmek yerine, okunamayan bir PSD Anno bloğunu saklayın</li>
+<li>düzeltme (otomasyon): yol olmadan köprü doc_save başsız gibi geri yazıyor (#946) @MarekSpodBiedry tarafından https://github.com/storytold/photocraft/pull/1704'de</li>
+<li>düzeltme(xtask): puan kartının performans özeti artık https://github.com/storytold/photocraft/pull/1705'de @MarekSpodBiedry tarafından izlenen (#947) çalıştırılmayan senaryoları saymıyor</li>
+<li>düzeltme(ui): Klavye Kısayolları iletişim kutusu, https://github.com/storytold/photocraft/pull/1707'de @MarekSpodBiedry tarafından yazılan kısayolları (#956) silmek yerine hatalı biçimlendirilmiş bir geçersiz kılma haritasını reddediyor</li>
+<li>düzeltme (oluşturma): merkezden gelen hassas iç parlaklık artık boş değil (#966) @MarekSpodBiedry tarafından https://github.com/storytold/photocraft/pull/1708'de</li>
+<li>fix(engine): prefs.set ve prefs.reset, https://github.com/storytold/photocraft/pull/1709'de @MarekSpodBiedry tarafından yazılan metin harmanlama gammasını (#987) uygular</li>
+<li>belgeler: README araç sayısı ve liste eşleşmesi Tool::ALL (#996), @MarekSpodBiedry tarafından https://github.com/storytold/photocraft/pull/1710'de</li>
+<li>düzeltme (oluşturma): https://github.com/storytold/photocraft/pull/1722'de @hideoneric tarafından 32 bit belgelerde 1'de clip Ekleme ve Bölme işlemi yapmayın</li>
+<li>Katmanlı TIFF: https://github.com/storytold/photocraft/pull/1712'de @llduyll10 tarafından her katmanın gizli olduğu (karışım aralıkları değiştirilmiş) açılmış bir Intel sipariş dosyası</li>
+<li>https://github.com/storytold/photocraft/pull/1644'de @rozaqabdul656 tarafından yazı tiplerinde küçük büyük harf oluşturma sorunu düzeltildi</li>
+<li>CR2: ColorData'nın çekim halindeki beyaz dengesini https://github.com/storytold/photocraft/pull/1640'de @Elvis33LE tarafından yazılan kelimeler olarak okuyun</li>
+<li>AF.3: yerel Affinity içe aktarma (katmanlar, çalışma yüzeyleri, vektörler, metin, resimler), https://github.com/storytold/photocraft/pull/1778'de @callmeBalloch tarafından @bflatastic tarafından #1607 taşıyan</li>
+<li>https://github.com/storytold/photocraft/pull/1786'de @bflatastic tarafından Muda'nın Tauri değil, yerel bir menü sandığı olduğunu açıklığa kavuşturun</li>
+<li>düzeltme(docs): kontrol protokolü Tercihleri Uygula ve Tamam, https://github.com/storytold/photocraft/pull/1678'de @buivanvu94 tarafından kontrol üzerinden (#1555) reddedildi</li>
+<li>docs(control): yöntem imzalarını https://github.com/storytold/photocraft/pull/1674'de @Ni-zav tarafından kabul edilen parametrelerle (#1550) hizalayın</li>
+<li>docs(mcp): başsız kayıt örneklerinde kapsamlı dosya kökleri verin… @Ni-zav tarafından, https://github.com/storytold/photocraft/pull/1673'de</li>
+<li>belgeler: https://github.com/storytold/photocraft/pull/1692'de @yearth tarafından Windows kaynak oluşturma önkoşullarını ve uygulama kontrolü hatalarını açıklayın</li>
+<li>fix(i18n): https://github.com/storytold/photocraft/pull/1791'de @Streetblock tarafından yapılan 32 Almanca kullanıcı arayüzü çevirisini iyileştirin</li>
+<li>Rötuş araçları: https://github.com/storytold/photocraft/pull/1784'de @kayrockscreenprinting tarafından on bir komutun (#976) tamamındaki vuruş noktası sınırını test edin</li>
+<li>CI: PR'lerde veya ana sistemde macOS yok; macOS, @echelon tarafından https://github.com/storytold/photocraft/pull/1820'deki sürümlerle oluşturulmuş ve test edilmiştir</li>
+<li>Sıvılaştırma: bir vuruş segmenti yalnızca sahaya ulaşabilen noktalarda yürür (#937), https://github.com/storytold/photocraft/pull/1736'de @kayrockscreenprinting tarafından</li>
+<li>düzeltme(ui): Esc bir Kalem yolunu sonlandırır ve onu atmak yerine onu korur (#1769) @Duke242 tarafından https://github.com/storytold/photocraft/pull/1787'de</li>
+<li>düzeltme (ui): https://github.com/storytold/photocraft/pull/1690'de @Ni-zav tarafından yapılan arka plan iş kontrollerinin seçim izlemesini engellemesini önleyin</li>
+<li>Eşitleme, Ortalama ve Bulutlar, https://github.com/storytold/photocraft/pull/1777'de @kayrockscreenprinting tarafından yazılan katmanı (#935) değil, hedeflenen kanalı düzenler</li>
+<li>Görüntüle › Göster › Hedef Yolu, https://github.com/storytold/photocraft/pull/1794'de @kayrockscreenprinting tarafından yapılan yol ana hatlarını (#1119'un parçası) gizler</li>
+<li>düzeltme (kanvas): https://github.com/storytold/photocraft/pull/1676'de @Ni-zav tarafından yapılan başsız testlerle döndürme önizlemelerini etkin belgeye izole edin</li>
+<li>Degrade Haritası: https://github.com/storytold/photocraft/pull/1780'de @davidmann4 tarafından degrade kitaplığından (#1588) ön ayarları seçin</li>
+<li>https://github.com/storytold/photocraft/pull/1439'de @AlanRockefeller tarafından büyük harf ve karışık harf uzantıları için Linux Açık filtrelerinin düzeltilmesi</li>
+<li>düzeltme(motor): https://github.com/storytold/photocraft/pull/1652'de @0x6Ason tarafından yapılan canlı vuruş güncellemelerinden önce koordinatları doğrulayın</li>
+<li>https://github.com/storytold/photocraft/pull/1654'de @midasdf tarafından paralel bantlar arasında kaynaklanan eklenti hatalarını koruyun</li>
+<li>test(sıvılaştırma): Alt-tersine çevrilmiş vuruşların https://github.com/storytold/photocraft/pull/1675'de @Ni-zav tarafından tekrar oynatıldığında hayatta kaldığını ve geri aldığını/yeniden yaptığını doğrulayın</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1680'de @Ni-zav tarafından yapılan ikincil click (#1579) üzerinde Katmanlar altbilgi açılır menülerini aç</li>
+<li>Tercihler: @midasdf tarafından https://github.com/storytold/photocraft/pull/1677'de Sistem Başlık Çubuğu (#1661) için bir sonraki lansman bildirimini göster</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1681'de @Ni-zav tarafından yazılan seçenekler çubuğu örneğinden (#1651) Gradients ön ayar tarayıcısını açın</li>
+<li>Seçici Renk ve Renk Arama: Yanlış yazılan bir anahtar, https://github.com/storytold/photocraft/pull/1790'de @kayrockscreenprinting tarafından yapılan bir hatadır (#936)</li>
+<li>Katmanlar paneli: Efekt satırlarındaki gözler https://github.com/storytold/photocraft/pull/1664'de @Chandirasegaran'ın efektlerini gösterir ve gizler</li>
+<li>macOS: https://github.com/storytold/photocraft/pull/1639'de @brennanMKE tarafından yazılan tam temizlemeyi reddeden KOBİ paylaşımlarına (#1336) kaydedin</li>
+<li>Kaydet/Kapat: https://github.com/storytold/photocraft/pull/1723'de @harrisonoconnorhover tarafından yazılan (#1098) belgeleri atmadan önce katmanlı TIFF yazmalarını bitirin</li>
+<li>düzeltme(kontrol): https://github.com/storytold/photocraft/pull/1671'de @Ni-zav tarafından yazılan komutları (#1556) çağırmadan önce modal menü politikasına uyun</li>
+<li>düzeltme(kontrol): https://github.com/storytold/photocraft/pull/1672'de @Ni-zav tarafından ui.inspect'te (#1558) açık Fırça Ön Ayarı seçicisini açığa çıkarma</li>
+<li>düzeltme(io): https://github.com/storytold/photocraft/pull/1684'de @Elvis33LE tarafından kaydedilen belge aracılığıyla PNG metin meta verilerini koruyun</li>
+<li>https://github.com/storytold/photocraft/pull/1668'de @storybored379 tarafından paylaşılan MCP kurallarını ve iptal edilebilir Render Videosunu ekleyin</li>
+<li>https://github.com/storytold/photocraft/pull/1669'de @coolvitto'nun Japonca çevirilerini güncelleyin</li>
+<li>Japonca: komut adları https://github.com/storytold/photocraft/pull/1860'de @echelon tarafından yazılan menü terimleriyle (#1669'un devamı) eşleşir</li>
+<li>[P2] Maske önbellek belleğini bağlayın ve bunu https://github.com/storytold/photocraft/pull/1650'de @Streetblock tarafından Purge All'a ekleyin</li>
+<li>Araç çubuğu renk çipleri, Renk Seçici ve panel altbilgileri, @Unemars'ın https://github.com/storytold/photocraft/pull/1729'deki Photoshop'taki gibi</li>
+<li>[P2] @Streetblock tarafından https://github.com/storytold/photocraft/pull/1653'de eşzamanlı soğuk maske derlemelerini paylaşın</li>
+<li>Filtre › Diğer › https://github.com/storytold/photocraft/pull/1683'de @switch87 tarafından yazılan Color to Alpha (#1576)</li>
+<li>düzeltme (indeksli renk): https://github.com/storytold/photocraft/pull/1741'de @Elvis33LE tarafından yapılan tam sayı sayıları, palet durakları ve eşzamansız önizlemeler</li>
+<li>Paketleme: https://github.com/storytold/photocraft/pull/1864'de @bflatastic tarafından Windows MSI kurulum sihirbazı (klasör seçimi, ilerleme, sürüm, tamamlandığında başlatma)</li>
+<li>düzeltme (codec'ler): EXIF, XMP ve Photoshop APP13'ten çözünürlüğü okuyun; https://github.com/storytold/photocraft/pull/1744'de @switch87 tarafından tutarlı bir şekilde (#1691) yaz</li>
+<li>düzeltme(ui): bir Cmd+V, @switch87 tarafından https://github.com/storytold/photocraft/pull/1743'de bir katmanı (#1638) yapıştırır</li>
+<li>denetleme: her akıllı nesnenin kaynağını @jmverges ile https://github.com/storytold/photocraft/pull/1785'de rapor edin</li>
+<li>Yama Aracı: seçimi kementten sonra ve https://github.com/storytold/photocraft/pull/1720'de @MarekSpodBiedry tarafından yazılan hiçbir şeyi hareket ettirmeyen click (#1715) sonrasında sürüklemeyi söyleyin</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1728'de @buivanvu94 tarafından bir katman kenarını (#1501) geçecek şekilde sürüklendiğinde Katmanlar panelini otomatik kaydırmaya devam et</li>
+<li>Kanvas yakınlaştırma: Photoshop'un aralığı, merdiveni ve ⌥ tekerlekli basamağı; https://github.com/storytold/photocraft/pull/1718'de @Unemars tarafından sınırda kayma yok</li>
+<li>Damlalık: Örnek Boyutu, Örnek katmanları ve Örnekleme Halkasını Göster (#1745 taşıma) @bflatastic tarafından https://github.com/storytold/photocraft/pull/1894'de</li>
+<li>feat(damlalık): Örnek Boyutu, Örnek katmanları ve Örnekleme Halkasını Göster (#1649), @switch87 tarafından https://github.com/storytold/photocraft/pull/1745'de</li>
+<li>Ham derleme: raw.pixls.us'tan gerçek kamera dosyaları, @bflatastic tarafından https://github.com/storytold/photocraft/pull/1895'de Oracle tarafından test edilmiştir (#1636 taşıma)</li>
+<li>Ham derleme: raw.pixls.us'tan gerçek kamera dosyaları, https://github.com/storytold/photocraft/pull/1636'de @Elvis33LE tarafından oracle testine tabi tutulmuştur</li>
+<li>Oluşturun: https://github.com/storytold/photocraft/pull/1896'de @bflatastic tarafından yapılan bir döşemeden (#1462 taşıma) sonra bunları temizlemek yerine karışım alanı bayraklarını geri yükleyin</li>
+<li>xtask: corpus --all --update-manifest, https://github.com/storytold/photocraft/pull/1897'de @bflatastic tarafından yazılan her bildirimi (#1706 taşıma) yeniden getirir</li>
+<li>Katmanlar paneli: katman efektlerini başka bir katmana sürükleyin, https://github.com/storytold/photocraft/pull/1898'de @bflatastic tarafından yazılan kopyaları (#1734 taşıma) Alt tuşuna basarak sürükleyin</li>
+<li>Katmanlar paneli: katman efektlerini taşımak için başka bir katmana sürükleyin, https://github.com/storytold/photocraft/pull/1734'de @MarekSpodBiedry tarafından yazılan kopyaları (#1719) Alt tuşuna basarak sürükleyin</li>
+<li>Puan Kartı: UI-217-2'yi tamamlandı olarak işaretleyin; Geometri gidiş-dönüş https://github.com/storytold/photocraft/pull/1808'de @reynold-hu tarafından test edilmiştir (#217)</li>
+<li>Puan Kartı: BUG-205 ve BUG-207 satırlarını tamamlandı olarak işaretleyin; düzeltmeler ve testleri ana sayfada (#205, #207) @reynold-hu tarafından https://github.com/storytold/photocraft/pull/1795'de bulunmaktadır.</li>
+<li>GPU eşlik testleri: @Sir-Starch tarafından https://github.com/storytold/photocraft/pull/1852'de tek adımlı tolerans f32 gevşekliğini (#1848) verin</li>
+<li>Camera_raw_scope: https://github.com/storytold/photocraft/pull/1856'de @Sir-Starch tarafından GPU_LOCK (#1855) ile GPU testlerini serileştirin</li>
+<li>Sevk panik korumasını uçtan uca test edin; @reynold-hu tarafından https://github.com/storytold/photocraft/pull/1803'de yapılan mark REL-3</li>
+<li>Ton/Doygunluk: https://github.com/storytold/photocraft/pull/1863'de @reynold-hu tarafından Doygunluk ve Açıklık kaydırıcılarında (#217) renk tonu izleyen renk izleri</li>
+<li>image.mode.bitmap: bilinmeyen bir yarı ton şekli, https://github.com/storytold/photocraft/pull/1842'de @xsvm tarafından yapılan hatalı parametreler hatasıdır</li>
+<li>Cmd+K tercihleri, https://github.com/storytold/photocraft/pull/1900'de @texjer tarafından Cmd+F'de arama (Photoshop'un varsayılanları)</li>
+<li>Dosya &gt; Aç, https://github.com/storytold/photocraft/pull/1889'de @reynold-hu tarafından son kullanılan klasörde (#217) başlar</li>
+<li>düzeltme (biçim): https://github.com/storytold/photocraft/pull/1832'de @maxm11 tarafından altıgen olmayan çiftlerdeki (#1818) baştaki '+'yı reddet</li>
+<li>Görüntü Boyutu, https://github.com/storytold/photocraft/pull/1836'de @kayrockscreenprinting tarafından uygulanan boyutu (#1815) bildirir</li>
+<li>RAW: https://github.com/storytold/photocraft/pull/1839'de @kayrockscreenprinting ile daraltmadan (#1817) önce yön aralığını kontrol edin</li>
+<li>https://github.com/storytold/photocraft/pull/1799'de @dmatviichuk tarafından yapılan Ukraynaca kullanıcı arayüzü çevirisini ekleyin</li>
+<li>Define Pattern, https://github.com/storytold/photocraft/pull/1850'de @kayrockscreenprinting tarafından desenin adını sorar</li>
+<li>düzeltme(uygulama): https://github.com/storytold/photocraft/pull/1834'de @maxm11 tarafından --control kurulumu başarısız olduğunda durum 2 ile çıkın (#1816)</li>
+<li>düzeltme (katmanlar): Uzun belgelerin Katmanlar paneli küçük resimleri, https://github.com/storytold/photocraft/pull/1805'de @MarekSpodBiedry tarafından yazılan küçük resim yüksekliğini (#1762) dolduruyor</li>
+<li>düzeltme(ui): yatay cetvel, https://github.com/storytold/photocraft/pull/1835'de @maxm11 tarafından Görüntüle &gt; Yatay Çevir (#1814) yapıldığında işaretlerin korunmasını sağlar</li>
+<li>Kırpma aracı: https://github.com/storytold/photocraft/pull/1806'de @davidmann4 tarafından seçilen çerçeveye (#1789) kırpmaları girin</li>
+<li>https://github.com/storytold/photocraft/pull/1796'de @stevanmarjanovic tarafından ekrana sığacak şekilde El aracını çift click</li>
+<li>https://github.com/storytold/photocraft/pull/1831'de @Dazzanova tarafından Akıllı Nesne içerikleri düzenlenirken yerleştirilen katmanın kaybolması düzeltildi</li>
+<li>Rasterleştirme Vektör Maskesi, @kayrockscreenprinting tarafından https://github.com/storytold/photocraft/pull/1807'de tüylü bir kenar (#992) tutar</li>
+<li>düzeltme: Farklı Kaydet'i başlatın ve belgenin yanındaki iletişim kutularını https://github.com/storytold/photocraft/pull/1866'de @0x6Ason ile dışa aktarın</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1868'de bir sekme @0x6Ason tarafından clicklendiğinde daraltılmış panelleri genişlet</li>
+<li>Maskeler: , https://github.com/storytold/photocraft/pull/1809'de @davidmann4 tarafından yazılan katman maskesinin yakut kaplamasını (#1765) değiştirir</li>
+<li>Fırça ön ayarlı ızgara: sütunları ortalayın ve her satırı https://github.com/storytold/photocraft/pull/1883'de @dhiorns15 ile girintileyin</li>
+<li>Doldur: https://github.com/storytold/photocraft/pull/1861'de @kayrockscreenprinting tarafından renk örneklerinden Özel Deseni seçin</li>
+<li>https://github.com/storytold/photocraft/pull/1877'de @nvict-service tarafından Hollandaca (nl) kullanıcı arayüzü çevirisi eklendi</li>
+<li>Diyaloglar: uzun filtre diyaloglarını kaydırın; https://github.com/storytold/photocraft/pull/1822'de @kayrockscreenprinting tarafından taşınan iletişim kutusu yerinde yeniden açılıyor</li>
+<li>düzeltme (motor): https://github.com/storytold/photocraft/pull/1858'de @0x6Ason tarafından yeni ayarlama ve dolgu katmanlarına beyaz bir maske verin</li>
+<li>Filtre iletişim kutuları: Tamam, filtre https://github.com/storytold/photocraft/pull/1825'de @kayrockscreenprinting tarafından görüntülenene kadar önizlemeyi korur</li>
+<li>Katmanlar: yeni bir boş katman artık https://github.com/storytold/photocraft/pull/1846'de @davidmann4 tarafından yazılan her katmanı (#1771) yeniden oluşturmuyor</li>
+<li>Şema diyalogları bir spesifikasyondan sonraki notları yok sayar; Seçici Rengin OK özelliği @kayrockscreenprinting tarafından https://github.com/storytold/photocraft/pull/1886'de yeniden çalışıyor</li>
+<li>Sistem başlık çubuğu: uygulama içi işareti ve başlığı gizleyin, dosyayı işletim sistemi başlığında https://github.com/storytold/photocraft/pull/1903'de @rafi612 ile gösterin</li>
+<li>Kanvas: Piksel değiştirmeyen düzenlemeler (kement seçimi) https://github.com/storytold/photocraft/pull/1853'de @davidmann4 tarafından yeniden birleştirilmez (#1773)</li>
+<li>düzeltme(motor): https://github.com/storytold/photocraft/pull/1862'de @0x6Ason tarafından katman kompozisyonlarını uygulamadan önce düzenlenmiş düzenleri koruyun</li>
+<li>Seçilen bir yol üzerindeki Ctrl+T, https://github.com/storytold/photocraft/pull/1871'de @alonfaraj tarafından yazılan yolu (#1770) dönüştürür</li>
+<li>Serbest Dönüşüm: kenar, ölçeklendirmeyi orantılı olarak yönetir, ⇧ https://github.com/storytold/photocraft/pull/1873'de @kuvshin888 tarafından bir ekseni uzatır (Photoshop CC 2019+ gibi)</li>
+<li>GPU tuvali: @davidmann4 tarafından https://github.com/storytold/photocraft/pull/1847'de değiştirilen katman döşemelerinin her birini paralel olarak (#1774) dönüştürün</li>
+<li>Kanvas: CPU kanvası piksel ızgarası, @Jeremy8776'nın https://github.com/storytold/photocraft/pull/1891'deki GPU kanvası gibi boş pikselleri atlar</li>
+<li>Resim › Ayarlamalar: @kayrockscreenprinting tarafından https://github.com/storytold/photocraft/pull/1800'de paralel (#1772) döşeme başına uygulanır</li>
+<li>Web: uygulamanın yanında sunulan, isteğe bağlı olarak yüklenen yazı tipleri (fonts/manifest.txt, craft-fonts formatı) @kuvshin888 tarafından https://github.com/storytold/photocraft/pull/1875'de</li>
+<li>Yeni Belge, https://github.com/storytold/photocraft/pull/1869'de @kayrockscreenprinting tarafından yapılan son belgenin ayarlarından (#1810) başlar</li>
+<li>feat(pen): https://github.com/storytold/photocraft/pull/1478'de @Ni-zav tarafından Ctrl/Cmd+Z ile devam eden noktaları geri alın</li>
+<li>düzeltme (motor): https://github.com/storytold/photocraft/pull/1878'de @0x6Ason tarafından geçersiz yeni belge parametrelerini reddet</li>
+<li>Komut paleti: son zamanlarda https://github.com/storytold/photocraft/pull/1824'de @reynold-hu tarafından yazılan boş bir sorguda (#217) komutları çalıştırın</li>
+<li>feat(ui): https://github.com/storytold/photocraft/pull/1477'de @Ni-zav tarafından paylaşılan karıştırma kontrolleriyle Kontur Düzenle iletişim kutusunu ekleyin</li>
+<li>Kırpma aracı: https://github.com/storytold/photocraft/pull/1879'de @davidmann4 tarafından yazılan (#1792) kırpma çerçevesini dışına sürükleyerek döndürün</li>
+<li>Kontrol: Kabuk diyalogları https://github.com/storytold/photocraft/pull/1811'de @kayrockscreenprinting tarafından &quot;kabuk&quot; (#1004) olarak listelenir ve yönetilir</li>
+<li>MCP: https://github.com/storytold/photocraft/pull/1845'de @kayrockscreenprinting tarafından $ref, $defs veya boole şemaları (#1782) içermeyen araç şemaları</li>
+<li>Belge sekmeleri: Finder'da ortaya çıkarın ve yeniden sıralamak için sürükleyin (#217), https://github.com/storytold/photocraft/pull/1906'de @reynold-hu tarafından</li>
+<li>https://github.com/storytold/photocraft/pull/1821'ye @shorbank tarafından ortalanmış ve dönüştürülebilir boyama simetri eksenleri (#1648) eklendi</li>
+<li>SVG içe aktarma: https://github.com/storytold/photocraft/pull/1901'de @syd168 tarafından yığının taşması yerine derinlemesine iç içe işaretlemeyi reddedin</li>
+<li>ham: etiketsiz cRAW siyah seviyesi; @Gotya-OFFCIAL tarafından https://github.com/storytold/photocraft/pull/1902'de ölçülen görüntü alanları (D800E, ILCE-7)</li>
+<li>Filtre önizlemeleri kullanıcı arayüzü iş parçacığını hesaplar; kaydırıcı https://github.com/storytold/photocraft/pull/1899'de @kayrockscreenprinting tarafından yerleştiğinde eski olan iptal edilir</li>
+<li>https://github.com/storytold/photocraft/pull/1872'de @kstppd tarafından Fujifilm kameraları tarafından kullanılan RAF formatı desteği</li>
+<li>https://github.com/storytold/photocraft/pull/1857'de @harrisonoconnorhover tarafından tarayıcının Web indirmeleri için kaydedilmesi ve eski dışa aktarma boyutları düzeltildi</li>
+<li>https://github.com/storytold/photocraft/pull/1844'de @quiple tarafından Yazma aracındaki belirli yazı tipleri için stil listesi görüntüleme sorununu düzeltin</li>
+<li>https://github.com/storytold/photocraft/pull/1882'de @harrisonoconnorhover tarafından otomasyonun gömülü Akıllı Nesne içeriklerini düzenlemesine izin verin</li>
+<li>https://github.com/storytold/photocraft/pull/1524'de @optimalbytee tarafından yapılan taşınabilir satır okumalarıyla Mozaik'i hızlandırın</li>
+<li>feat(export): https://github.com/storytold/photocraft/pull/1493'de @Ni-zav tarafından seçilen ayarlama katmanı yığınlarını .cube LUT'lar olarak dışa aktarın</li>
+<li>https://github.com/storytold/photocraft/pull/1499'de @optimalbytee tarafından çıkışı değiştirmeden Radyal Bulanıklık örneklemesini optimize edin</li>
+<li>PSD: Optik karakter aralığı, https://github.com/storytold/photocraft/pull/1517'de @shmuelbiller1 tarafından yapılan gidiş-dönüş yolculukta (Txt2 otomatik karakter aralığı modları) hayatta kalır</li>
+<li>codec bileşenleri: PNG dışa aktarma, https://github.com/storytold/photocraft/pull/1932'de @rossaai tarafından yapılan herhangi bir çekirdek sayımında aynı baytları verir</li>
+<li>i18n(uk): https://github.com/storytold/photocraft/pull/1974'de @dmatviichuk tarafından yazılan damlalık ve renk seçici ifadelerini iyileştirin</li>
+<li>https://github.com/storytold/photocraft/pull/1956'de @shmuelbiller1 tarafından sınırsız limitin deflate edilmesi/ziplenmesi düzeltildi</li>
+<li>Yapıştır: OS clipboard @jason4short tarafından https://github.com/storytold/photocraft/pull/1912'ye taşındığında eski bir görüntüyü bırakın</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1936'de @Ni-zav tarafından yapılan kaydedilmemiş değişiklik istemlerinde yerel macOS etiketlerini göster</li>
+<li>gpu: F32_MAX'ı tam olarak yazın, böylece besteci gölgelendirici https://github.com/storytold/photocraft/pull/1982'de @joe2643 tarafından WebGPU üzerinde oluşturulur</li>
+<li>Dolgu katmanları, https://github.com/storytold/photocraft/pull/1915'de @kayrockscreenprinting tarafından hazırlanan belge modunda (#1905) renklerini korur</li>
+<li>PSD dışa aktarma: desen dolgusu katmanları desenlerini https://github.com/storytold/photocraft/pull/1917'de @kayrockscreenprinting tarafından CMYK ve Lab'da (#1907) tutar</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1914'de @Ni-zav tarafından dikdörtgen tuvallerde doğru yüzde ızgara aralığı ve yapışma</li>
+<li>düzeltme (inpaint): https://github.com/storytold/photocraft/pull/1969'de @Ni-zav tarafından yakınlık eşleşmesi arama yarıçaplarının görüntü boyutlarına bağlanması</li>
+<li>Baskı Boyutu, @reynold-hu'nun https://github.com/storytold/photocraft/pull/1923'deki Ekran Çözünürlüğü tercihini (#204) onurlandırmaktadır.</li>
+<li>PSD içe aktarma: https://github.com/storytold/photocraft/pull/1925'de @kayrockscreenprinting tarafından bir ayarlama katmanı okunamadığında uyar (#1763'ün parçası)</li>
+<li>Akıllı içerik testi: https://github.com/storytold/photocraft/pull/2042'de @echelon tarafından reddedilen yolu dosya adına göre eşleştirin (#1882'den beri Windows CI kırmızısı)</li>
+<li>düzeltme (akıllı): dolgu katmanlarını https://github.com/storytold/photocraft/pull/1937'de @Ni-zav ile dönüştürürken desen kaynaklarını koruyun</li>
+<li>Menüler: Her öğenin devre dışı bırakıldığı bir alt menü de devre dışı bırakıldı (#1976), @MarekSpodBiedry tarafından https://github.com/storytold/photocraft/pull/1984'de</li>
+<li>düzeltme (boya): https://github.com/storytold/photocraft/pull/1967'de @Ni-zav tarafından yapılan hızlı dokunuşlarda kalem basıncını koruyun</li>
+<li>düzeltme(metin): https://github.com/storytold/photocraft/pull/1942'de @Ni-zav tarafından içe aktarılan PSD sekmelerini tofu yerine boşluk olarak oluşturma</li>
+<li>Tür: tel Yeni tür katmanlarını https://github.com/storytold/photocraft/pull/1935'de @reynold-hu tarafından yazılan yer tutucu metinle (#204) doldurun</li>
+<li>Tür: https://github.com/storytold/photocraft/pull/1927'de @reynold-hu'nun Kullanım Escape to Commit tercihini (#204) bağlayın</li>
+<li>Şeffaf PNG, TIFF ve diğer düz görüntüler https://github.com/storytold/photocraft/pull/1913'de @LloydNicholson tarafından Arka Plan olarak değil, Katman 0 olarak açılır</li>
+<li>Dosya İşleme: https://github.com/storytold/photocraft/pull/1941'de @reynold-hu tarafından Farklı Kaydet (#204) yoluyla Küçük Harf Uzantısını kablolayın</li>
+<li>düzeltme (rötuş): https://github.com/storytold/photocraft/pull/1968'de @Ni-zav tarafından orijinal piksellerden Yakınlık Eşleşmesi örneği</li>
+<li>feat(ui): @Ni-zav tarafından https://github.com/storytold/photocraft/pull/1948'de Serbest Dönüştürme sırasında dönüş imlecini ve canlı açıyı gösterir</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/1945'de @Ni-zav tarafından daha kolay pencere hareketi için diyalog başlığı sürükleme hedeflerini genişlet</li>
+<li>düzeltme(eylemler): https://github.com/storytold/photocraft/pull/1990'de @Ni-zav tarafından hiçbiri seçilmediğinde ilk eylemi oyna</li>
+<li>Kırpma aracı: bekleyen bir mahsul, https://github.com/storytold/photocraft/pull/1957'deki @davidmann4 tarafından yazılan (#1918) belgesiyle birlikte kalır</li>
+<li>düzeltme (iletişim kutuları): https://github.com/storytold/photocraft/pull/1944'de @Ni-zav tarafından başarılı bir şekilde uygulandıktan sonra doğrulanmış filtre ayarlarını hatırlayın</li>
+<li>Kırpma aracı: ok tuşları itme, X yönünü değiştirir, G × Y okuması (#1919), @davidmann4 tarafından https://github.com/storytold/photocraft/pull/1958'de</li>
+<li>PSD içe aktarma: desen dolgulu bir şekil, desen dolgu katmanı olarak açılır (#1917'den sonra gövde tabanını düzeltir) https://github.com/storytold/photocraft/pull/2059'de @echelon tarafından</li>
+<li>Tercihler: https://github.com/storytold/photocraft/pull/1986'de @Hathor875 tarafından wire Large_tabs, Export_clipboard ve show_channels_in_color (#204)</li>
+<li>Kırpma aracı: kaplama seçenekleri (üçte bir, ızgara, çapraz, üçgen, altın oran/sarmal), O / ⇧O (#1919) @davidmann4 tarafından https://github.com/storytold/photocraft/pull/2026'de</li>
+<li>Kanvas: https://github.com/storytold/photocraft/pull/1978'de @maxm11 tarafından yakınlaştırma herhangi bir ekran ölçeğinde (#1943) fizikseldir</li>
+<li>feat(ui): https://github.com/storytold/photocraft/pull/1924'de @Ni-zav tarafından panel sekmesi bağlam menülerine Sekmeyi Kapat ve Kapat Grubunu ekleyin</li>
+<li>düzeltme (kanvas): masaüstünün https://github.com/storytold/photocraft/pull/2003'de @switch87 tarafından yazılan Alt-click (#1658, #1659) aldığında söyleyin</li>
+<li>düzeltme (oluşturma): https://github.com/storytold/photocraft/pull/1929'de @Ni-zav tarafından kanal başına ton kayıtlarından önce Curves master'ı uygulayın</li>
+<li>feat(ui): https://github.com/storytold/photocraft/pull/1947'de @Ni-zav tarafından yapılan Renk Arama LUT içe aktarmaları için yerel dosya seçiciyi kullanın</li>
+<li>Hızlı Seçim: Photoshop'un davranışı @Unemars tarafından https://github.com/storytold/photocraft/pull/1966'de ölçülüp yerleştirildi</li>
+<li>Tercih denetimi: Clipboard okumalarını @echelon tarafından https://github.com/storytold/photocraft/pull/2069'de tekrar kablolu olarak dışa aktarın</li>
+<li>düzeltme (oluşturma): https://github.com/storytold/photocraft/pull/1964'de @shmuelbiller1 tarafından yapılan şeffaf dolgunun arkasındaki dış parıltıyı ortadan kaldırın</li>
+<li>DNG: https://github.com/storytold/photocraft/pull/1971'de @Elvis33LE'nin TIFF öngörücüleriyle sıkıştırma 8'in havasını söndürün</li>
+<li>düzeltme (gpu): https://github.com/storytold/photocraft/pull/2005'de @raghav2005 tarafından yapılan CPU geri dönüşüyle sert degrade duraklarını koruyun</li>
+<li>https://github.com/storytold/photocraft/pull/2018'de @optimalbytee tarafından başarılı Farklı Kaydetme işleminden sonra belge adlarını güncelleyin</li>
+<li>Katmanlar paneli: karışım modu menüsü üzerindeki kaydırma tekerleği, https://github.com/storytold/photocraft/pull/1961'de @skraus2 tarafından yazılan modlar arasında geçiş yapar</li>
+<li>Hakkında penceresi: sabit tablo başlıkları, hizalanmış sütunlar, https://github.com/storytold/photocraft/pull/2000'de @dhiorns15 tarafından yerleştirilmiş sekmeler</li>
+<li>Metin: https://github.com/storytold/photocraft/pull/2030'de @davidmann4 tarafından yazılan eksik glifler (#1909) için Tayca özellikli yazı tiplerine geri dönün</li>
+<li>İletişim kutuları: https://github.com/storytold/photocraft/pull/2040'de @davidmann4 tarafından seçilen (#1757) ilk değerlerinde açılır</li>
+<li>Geçmiş: https://github.com/storytold/photocraft/pull/2039'de @davidmann4 tarafından yapılan panel altbilgi çalışmasından (#1117) mevcut durumu ve Yeni Belgeyi silin</li>
+<li>Akıllı Clipboard Eşleştirme (#2034), https://github.com/storytold/photocraft/pull/2045'de @alex-ctms tarafından yapılmıştır</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/2051'de @zenjabba tarafından yapılan farklı çalışma alanı ön ayarlarını (#1120) uygulama</li>
+<li>Oluşturma: https://github.com/storytold/photocraft/pull/2076'de @davidmann4 tarafından büyük belgelerde (#1909) bağlı efekt belleği</li>
+<li>düzeltme: @roaldosulejmani tarafından https://github.com/storytold/photocraft/pull/2008'de Photoshop'un kullanıcıya yönelik dizelerden (#1985) kaldırılması</li>
+<li>dokümanlar: doğru raster yetenekleri ve kod çözme limitleri (#520) @zenjabba tarafından https://github.com/storytold/photocraft/pull/2050'de</li>
+<li>Fırçalar: https://github.com/storytold/photocraft/pull/1949'de @davidmann4 tarafından başlangıçta (#1843) değil, talep üzerine içe aktarılan ipuçlarının kodunu çözün</li>
+<li>Düzenle › Doldur ve Düzenle › Kontur: renk, https://github.com/storytold/photocraft/pull/2019'de @kayrockscreenprinting ile Renk Seçiciyi açar</li>
+<li>Düzenle › Kontur: tam opak pikseller, Photoshop gibi merkez ve https://github.com/storytold/photocraft/pull/2025'de @kayrockscreenprinting tarafından tuval kenarındaki konturlar</li>
+<li>düzeltme (motor): seçilen katmanları https://github.com/storytold/photocraft/pull/2052'de @zenjabba tarafından düzenlenebilir bir Akıllı Nesneye (#1079) dönüştürün</li>
+<li>Keski eğimi: yüzeyler herhangi bir kenar açısında düzdür (#1926), @Sir-Starch tarafından https://github.com/storytold/photocraft/pull/2006'de</li>
+<li>Fırça darbeleri zamanlamasını taşır: ilk hareketler sayılır, yumuşatma her cihazda aynı hissi verir, tutulan airbrush https://github.com/storytold/photocraft/pull/2110'de @tanish2k09 tarafından oluşturulur</li>
+<li>düzeltme(linux): https://github.com/storytold/photocraft/pull/2097'de @zenjabba tarafından gönderilen desteklenmeyen başlangıç bildirimini (#2089) devre dışı bırakın</li>
+<li>düzeltme(ui): 32 bit Önizleme Seçeneklerini https://github.com/storytold/photocraft/pull/2105'de @zenjabba tarafından yazılan pencere (#2081) içinde tutun</li>
+<li>Maskeler: maske düğmesi, https://github.com/storytold/photocraft/pull/2114'deki katman maskesini (#2075) @davidmann4 ile değiştirmek yerine bir vektör maskesi ekler</li>
+<li>düzeltme(ui): https://github.com/storytold/photocraft/pull/2108'de @zenjabba tarafından yapılan maske görünümünde (#2078) fırça darbelerini canlı olarak göster</li>
+<li>EXR: çok parçalı dosyalar renkli kısmı açar; exr_info hepsini https://github.com/storytold/photocraft/pull/2116'de @Elvis33LE tarafından listeliyor</li>
+<li>Serbest Dönüşüm: önizleme, kutu açıkken (#1384) @ianswope tarafından https://github.com/storytold/photocraft/pull/2099'de yapılan düzenlemeleri takip eder</li>
+<li>Kırpma aracı: Düzleştir düğmesini ve ⌘/Ctrl tuşunu basılı tutarak çerçeveyi (#1919) @davidmann4 tarafından https://github.com/storytold/photocraft/pull/2127'de hizalayın</li>
+<li>Kırpma aracı: @davidmann4 tarafından https://github.com/storytold/photocraft/pull/2128'de Kırpılmış Alanı (H) ve Kırpma Kalkanı renk/opaklık seçeneklerini (#1919) göster</li>
+<li>Desenler, https://github.com/storytold/photocraft/pull/1950'de @kayrockscreenprinting tarafından belgenin renk modunda (Gri, CMYK) boyanır</li>
+<li>Şekil araçları: click, https://github.com/storytold/photocraft/pull/2031'de @davidmann4 tarafından yazılan Dikdörtgen Oluştur / Elips Oluştur (#1175) öğesini açar</li>
+<li>DNG: JPEG XL sıkıştırma 52546 (DNG 1.7, Samsung Expert RAW), @ravelund tarafından https://github.com/storytold/photocraft/pull/2047 formatında</li>
+<li>Katman stili renkleri, https://github.com/storytold/photocraft/pull/2103'de @kayrockscreenprinting tarafından belgenin modunu (Gri, CMYK) korur</li>
+<li>feat(canvas): Caps Lock, boyama araçları için hassas artı işaretini zorlar (#1758) @switch87 tarafından https://github.com/storytold/photocraft/pull/2111'de</li>
+<li>Yakın ilgi içe aktarma: özel şekiller ve örnek derleme (#1606), @alex-ctms tarafından https://github.com/storytold/photocraft/pull/2035'de</li>
+<li>Seçim mesafesi dönüşümleri: 7.6-10.6x, https://github.com/storytold/photocraft/pull/2093'de @excited-raccoon tarafından 4K'yı geçtikten sonra daha hızlı ve doğru</li>
+<li>Yakınlık Eşleşmesi: 1.5-3.8x daha hızlı vuruş aramaları, https://github.com/storytold/photocraft/pull/2101'de @excited-raccoon tarafından hazırlanan daha küçük maske tabloları</li>
+<li>perf: bevel_bench, keski eğiminin boyutunu değiştirmenin maliyeti (#2006 takibi) @Sir-Starch tarafından https://github.com/storytold/photocraft/pull/2118'de</li>
+<li>Arka planda kaydedin, böylece büyük kayıtlar pencereyi dondurmaz (#2017), @brennanMKE tarafından https://github.com/storytold/photocraft/pull/2072'de</li>
+<li>Fırçalar: https://github.com/storytold/photocraft/pull/2001'de @davidmann4 tarafından içe aktarılan .abr dosyalarının (#1851) klasör hiyerarşisini koruyun</li>
+<li>https://github.com/storytold/photocraft/pull/2115'de @harrisonoconnorhover tarafından otomatik olarak kaydedilen belgeleri kurtarırken başlatmanın hızlı yanıt vermesini sağlayın</li>
+<li>Kalem basıncı her örneği takip eder: tek karedeki hareketler artık karenin son basıncını paylaşmıyor Yazan: https://github.com/storytold/photocraft/pull/2112'de @tanish2k09</li>
+<li>FIX(brush_panel): çoklu fırça seçimi, ADD(brush_panel): geçerli fırçayı güncellemek için düğme, UPDATE(brush_panel): kopyalanan fırça, https://github.com/storytold/photocraft/pull/2007'de @siraxe tarafından hemen oluşturulmalıdır.</li>
+<li>düzeltme (web): https://github.com/storytold/photocraft/pull/2054'de @zenjabba tarafından IndexedDB'de (#479) içe aktarılan fırça kitaplıklarını sürdürme</li>
+<li>düzeltme (Metin): sunulan yazı tipleri, https://github.com/storytold/photocraft/pull/2109'de @hamada147 tarafından web'de komut dosyası yedekleri haline geliyor</li>
+<li>ci(web): https://github.com/storytold/photocraft/pull/1689'de @Ni-zav tarafından yapılan çekme isteklerinde tarayıcı yapılarını ve wasm boyutunu doğrulayın</li>
+<li>Degrade Düzenleyici penceresi: Degrade aracının renk örneği, https://github.com/storytold/photocraft/pull/1983'de @Zam233 tarafından hazırlanan özelleştirilebilir bir degrade düzenleyiciyi açar</li>
+<li>Katmanlar: Hedeflenen maskeleri silin ve Düz Renk'i https://github.com/storytold/photocraft/pull/1997'de @abc2cb tarafından küçük resme göre düzenleyin</li>
+<li>prefs_ui: https://github.com/storytold/photocraft/pull/2194'de @echelon tarafından üretim kodundan sonra Recovery_tests'i bildirin (prefs_usage'ı düzeltir)</li>
+<li>Temalar: https://github.com/storytold/photocraft/pull/2098'ye @maxm11 tarafından yazılan Solarized Dark (#1136) ekleyin</li>
+<li>https://github.com/storytold/photocraft/pull/1998'ye @SilentYeti tarafından yerel katmanlı Paint.NET (.pdn) içe aktarımı eklendi</li>
+<li>https://github.com/storytold/photocraft/pull/1823'ye @shivthedev-92 tarafından Adwaita ve Adwaita Dark temaları (+ açık temalarda fırça çipi düzeltmesi) eklendi</li>
+<li>Araç Çubuğu: Stüdyo temaları, @luniiya tarafından https://github.com/storytold/photocraft/pull/2002'de aşağıdaki Anahtar Renkleri ile yuvarlak renk çipleri çizer</li>
+<li>Görünüm modları: https://github.com/storytold/photocraft/pull/1981'de @luniiya tarafından sistemle senkronizasyon, karanlık ve açık temaları ayırma</li>
+<li>Bildirimler: https://github.com/storytold/photocraft/pull/2100'de @maxm11 tarafından Arayüz tercihleri (#2022) ile bir gecikmeden sonra otomatik gizleme</li>
+<li>https://github.com/storytold/photocraft/pull/1746'de @mroxso tarafından yazılan yazı tipi menülerine yazı tipi önizlemeleri ve klavye cycling ekleyin</li>
+<li>kullanıcı arayüzü: Panels::rail ve Panels::menu_bar, bir yerleştirme uygulamasının https://github.com/storytold/photocraft/pull/1960'de @rossaai tarafından yazılan simge rayını ve menü çubuğunu gizlemesine izin verir</li>
+<li>Klavye Kısayolları: Photoshop .kys setlerini içe aktarın; İlk lansman, Photoshop'un @texjer tarafından https://github.com/storytold/photocraft/pull/1987'deki canlı setini (#1163) alıyor</li>
+<li>Katman Stili ve metin stilleri (#2015) için https://github.com/storytold/photocraft/pull/2049'de @shorbank tarafından paylaşılan Renk Seçiciyi kullanın</li>
+</ul>
+<h2>Yeni Katkıda Bulunanlar</h2>
+<ul>
+<li>@wstock https://github.com/storytold/photocraft/pull/1129'ye ilk katkısını yaptı</li>
+<li>@DWAA1660 https://github.com/storytold/photocraft/pull/1290'ye ilk katkısını yaptı</li>
+<li>@ArianPashae https://github.com/storytold/photocraft/pull/1155'ye ilk katkısını yaptı</li>
+<li>@marcardenas ilk katkısını https://github.com/storytold/photocraft/pull/1307'de yaptı</li>
+<li>@RicSchonfelder ilk katkısını https://github.com/storytold/photocraft/pull/833'ye yaptı</li>
+<li>@Streetblock https://github.com/storytold/photocraft/pull/1205'ye ilk katkısını yaptı</li>
+<li>@ChrisWaldenDev https://github.com/storytold/photocraft/pull/1214'ye ilk katkısını yaptı</li>
+<li>@liowald https://github.com/storytold/photocraft/pull/1228'ye ilk katkısını yaptı</li>
+<li>@MokuLakshithReddy ilk katkısını https://github.com/storytold/photocraft/pull/1141'de yaptı</li>
+<li>@Pathos0925 https://github.com/storytold/photocraft/pull/1282'ye ilk katkısını yaptı</li>
+<li>@roaldosulejmani ilk katkısını https://github.com/storytold/photocraft/pull/1016'de yaptı</li>
+<li>@switch87 ilk katkısını https://github.com/storytold/photocraft/pull/1143'de yaptı</li>
+<li>@buivanvu94 https://github.com/storytold/photocraft/pull/1010'ye ilk katkısını yaptı</li>
+<li>@shorbank https://github.com/storytold/photocraft/pull/1196'ye ilk katkısını yaptı</li>
+<li>@prekabreki ilk katkısını https://github.com/storytold/photocraft/pull/1200'de yaptı</li>
+<li>@Unemars ilk katkısını https://github.com/storytold/photocraft/pull/1239'de yaptı</li>
+<li>@Powiadomienie https://github.com/storytold/photocraft/pull/1192'ye ilk katkısını yaptı</li>
+<li>@llduyll10 https://github.com/storytold/photocraft/pull/906'ye ilk katkısını yaptı</li>
+<li>@cold-atom https://github.com/storytold/photocraft/pull/1085'ye ilk katkısını yaptı</li>
+<li>@metzmehard ilk katkısını https://github.com/storytold/photocraft/pull/1087'de yaptı</li>
+<li>@Lime-3010 https://github.com/storytold/photocraft/pull/1042'ye ilk katkısını yaptı</li>
+<li>@optimalbytee ilk katkısını https://github.com/storytold/photocraft/pull/1294'de yaptı</li>
+<li>@LordFarquaadtheCreator ilk katkısını https://github.com/storytold/photocraft/pull/1293'ye yaptı</li>
+<li>@GamerWil26 https://github.com/storytold/photocraft/pull/892'ye ilk katkısını yaptı</li>
+<li>@reynold-hu https://github.com/storytold/photocraft/pull/1221'ye ilk katkısını yaptı</li>
+<li>@ragtux ilk katkısını https://github.com/storytold/photocraft/pull/1396'de yaptı</li>
+<li>@kayrockscreenprinting ilk katkısını https://github.com/storytold/photocraft/pull/1398'de yaptı</li>
+<li>@jeremyfry ilk katkısını https://github.com/storytold/photocraft/pull/1235'de yaptı</li>
+<li>@shmuelbiller1 ilk katkısını https://github.com/storytold/photocraft/pull/1416'de yaptı</li>
+<li>@ArthurViniciusBA1 ilk katkısını https://github.com/storytold/photocraft/pull/1291'de yaptı</li>
+<li>@txiki739 ilk katkısını https://github.com/storytold/photocraft/pull/1094'de yaptı</li>
+<li>@bani4kaskashka ilk katkısını https://github.com/storytold/photocraft/pull/1216'de yaptı</li>
+<li>@SckraT ilk katkısını https://github.com/storytold/photocraft/pull/1401'ye yaptı</li>
+<li>@diegochagas https://github.com/storytold/photocraft/pull/1406'ye ilk katkısını yaptı</li>
+<li>@mralonsocorona https://github.com/storytold/photocraft/pull/873'ye ilk katkısını yaptı</li>
+<li>@MarekSpodBiedry ilk katkısını https://github.com/storytold/photocraft/pull/1378'de yaptı</li>
+<li>@syd168 https://github.com/storytold/photocraft/pull/1467'ye ilk katkısını yaptı</li>
+<li>@davidmann4 https://github.com/storytold/photocraft/pull/1502'ye ilk katkısını yaptı</li>
+<li>@harrisonoconnorhover https://github.com/storytold/photocraft/pull/1495'ye ilk katkısını yaptı</li>
+<li>@Jeremy8776 https://github.com/storytold/photocraft/pull/1491'ye ilk katkısını yaptı</li>
+<li>@fplachecinski ilk katkısını https://github.com/storytold/photocraft/pull/1334'de yaptı</li>
+<li>@XusBadia ilk katkısını https://github.com/storytold/photocraft/pull/1201'de yaptı</li>
+<li>@mrjeye ilk katkısını https://github.com/storytold/photocraft/pull/1160'de yaptı</li>
+<li>@Camthalion77 https://github.com/storytold/photocraft/pull/1562'ye ilk katkısını yaptı</li>
+<li>@0x6Ason ilk katkısını https://github.com/storytold/photocraft/pull/1516'de yaptı</li>
+<li>@kubuntugamer ilk katkısını https://github.com/storytold/photocraft/pull/1597'de yaptı</li>
+<li>@rozaqabdul656 https://github.com/storytold/photocraft/pull/1596'ye ilk katkısını yaptı</li>
+<li>@SBaksa https://github.com/storytold/photocraft/pull/1595'ye ilk katkısını yaptı</li>
+<li>@dhiorns15 https://github.com/storytold/photocraft/pull/1592'ye ilk katkısını yaptı</li>
+<li>@hideoneric ilk katkısını https://github.com/storytold/photocraft/pull/1587'de yaptı</li>
+<li>@yearth ilk katkısını https://github.com/storytold/photocraft/pull/1692'ye yaptı</li>
+<li>@Duke242 ilk katkısını https://github.com/storytold/photocraft/pull/1787'de yaptı</li>
+<li>@AlanRockefeller https://github.com/storytold/photocraft/pull/1439'ye ilk katkısını yaptı</li>
+<li>@Chandirasegaran https://github.com/storytold/photocraft/pull/1664'ye ilk katkısını yaptı</li>
+<li>@coolvitto ilk katkısını https://github.com/storytold/photocraft/pull/1669'de yaptı</li>
+<li>@jmverges ilk katkısını https://github.com/storytold/photocraft/pull/1785'de yaptı</li>
+<li>@Sir-Starch ilk katkısını https://github.com/storytold/photocraft/pull/1852'de yaptı</li>
+<li>@xsvm ilk katkısını https://github.com/storytold/photocraft/pull/1842'de yaptı</li>
+<li>@texjer ilk katkısını https://github.com/storytold/photocraft/pull/1900'de yaptı</li>
+<li>@maxm11 ilk katkısını https://github.com/storytold/photocraft/pull/1832'de yaptı</li>
+<li>@dmatviichuk https://github.com/storytold/photocraft/pull/1799'ye ilk katkısını yaptı</li>
+<li>@stevanmarjanovic ilk katkısını https://github.com/storytold/photocraft/pull/1796'de yaptı</li>
+<li>@Dazzanova ilk katkısını https://github.com/storytold/photocraft/pull/1831'de yaptı</li>
+<li>@nvict-service ilk katkısını https://github.com/storytold/photocraft/pull/1877'de yaptı</li>
+<li>@rafi612 ilk katkısını https://github.com/storytold/photocraft/pull/1903'de yaptı</li>
+<li>@alonfaraj ilk katkısını https://github.com/storytold/photocraft/pull/1871'de yaptı</li>
+<li>@kuvshin888 ilk katkısını https://github.com/storytold/photocraft/pull/1873'de yaptı</li>
+<li>@Gotya-OFFCIAL ilk katkısını https://github.com/storytold/photocraft/pull/1902'de yaptı</li>
+<li>@kstppd ilk katkısını https://github.com/storytold/photocraft/pull/1872'de yaptı</li>
+<li>@quiple ilk katkısını https://github.com/storytold/photocraft/pull/1844'de yaptı</li>
+<li>@rossaai https://github.com/storytold/photocraft/pull/1932'ye ilk katkısını yaptı</li>
+<li>@joe2643 https://github.com/storytold/photocraft/pull/1982'ye ilk katkısını yaptı</li>
+<li>@LloydNicholson https://github.com/storytold/photocraft/pull/1913'ye ilk katkısını yaptı</li>
+<li>@Hathor875 ilk katkısını https://github.com/storytold/photocraft/pull/1986'de yaptı</li>
+<li>@raghav2005 ilk katkısını https://github.com/storytold/photocraft/pull/2005'de yaptı</li>
+<li>@skraus2 ilk katkısını https://github.com/storytold/photocraft/pull/1961'de yaptı</li>
+<li>@alex-ctms ilk katkısını https://github.com/storytold/photocraft/pull/2045'ye yaptı</li>
+<li>@zenjabba https://github.com/storytold/photocraft/pull/2051'ye ilk katkısını yaptı</li>
+<li>@ravelund ilk katkısını https://github.com/storytold/photocraft/pull/2047'de yaptı</li>
+<li>@excited-raccoon https://github.com/storytold/photocraft/pull/2093'ye ilk katkısını yaptı</li>
+<li>@hamada147 ilk katkısını https://github.com/storytold/photocraft/pull/2109'de yaptı</li>
+<li>@Zam233 https://github.com/storytold/photocraft/pull/1983'ye ilk katkısını yaptı</li>
+<li>@SilentYeti https://github.com/storytold/photocraft/pull/1998'ye ilk katkısını yaptı</li>
+<li>@shivthedev-92 ilk katkısını https://github.com/storytold/photocraft/pull/1823'de yaptı</li>
+<li>@luniiya https://github.com/storytold/photocraft/pull/2002'ye ilk katkısını yaptı</li>
+<li>@mroxso ilk katkısını https://github.com/storytold/photocraft/pull/1746'de yaptı
+<strong>Tam Changelog</strong>: https://github.com/storytold/photocraft/compare/v0.5.0...v0.6.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/storytold/photocraft">hikaye anlatımı/photocraft</a> · <code>v0.6.0</code> · 2026-10-10 · <a href="https://github.com/storytold/photocraft/releases/tag/v0.6.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/photocraft/0.7.0"> <span class="k">← Sonraki</span> <span class="t">v0.7.0</span> </a> <span></span> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/storytold/photocraft/releases/tag/v0.6.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener"> <span>storytold/photocraft</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/photocraft/0.23.1"> <span class="v">v0.23.1</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/photocraft/0.23.0"> <span class="v">v0.23.0</span> <span class="d">26-11-11</span> </a> </li><li> <a href="/releases/photocraft/0.22.0"> <span class="v">v0.22.0</span> <span class="d">26-11-09</span> </a> </li><li> <a href="/releases/photocraft/0.21.0"> <span class="v">v0.21.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/photocraft/0.20.2"> <span class="v">v0.20.2</span> <span class="d">26-11-05</span> </a> </li><li> <a href="/releases/photocraft/0.20.1"> <span class="v">v0.20.1</span> <span class="d">26-11-03</span> </a> </li><li> <a href="/releases/photocraft/0.19.0"> <span class="v">v0.19.0</span> <span class="d">26-11-01</span> </a> </li><li> <a href="/releases/photocraft/0.18.0"> <span class="v">v0.18.0</span> <span class="d">26-10-31</span> </a> </li> </ul> <a href="/tr/releases/photocraft" class="mono rail-all"> View all 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

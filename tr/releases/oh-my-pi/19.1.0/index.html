@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-pi v19.1.0 — STAGS NextStack</title><meta name="description" content="Added standby tools support through Agent.setStandbyTools() and AgentContext.standbyTools, allowing tools to remain inactive until a request explicitly enables tool use."><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/oh-my-pi/19.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-pi v19.1.0 — STAGS NextStack"><meta property="og:description" content="Added standby tools support through Agent.setStandbyTools() and AgentContext.standbyTools, allowing tools to remain inactive until a request explicitly enables tool use."><meta property="og:url" content="https://www.stags.cn/tr/releases/oh-my-pi/19.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/oh-my-pi/19.1.0/#article","headline":"oh-my-pi v19.1.0 release notes","datePublished":"2026-11-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/can1357/oh-my-pi"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/oh-my-pi/19.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/oh-my-pi/oh-my-pi_v19.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-pi/19.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-pi/19.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-pi/19.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-pi/19.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-pi/19.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-pi/19.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-pi/19.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-pi/19.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-pi/19.1.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-pi/19.1.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-pi/19.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-pi/19.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-pi/19.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-pi/19.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-pi/19.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-pi/19.1.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-pi/19.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-pi/19.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-pi/19.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-pi/19.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-pi/19.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-pi/19.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-pi/19.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-pi/19.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-pi/19.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-pi/19.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-pi/19.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-pi/19.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-pi/19.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-pi/19.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-pi/19.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-pi/19.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-pi/19.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/oh-my-pi">oh-my-pi</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-pi</span> v19.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>4241 kelimeler · 20 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>21 Kas 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span class="k">Kaynak</span>can1357/oh-my-pi </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-pi/19.1.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/oh-my-pi/19.1.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>oh-my-pi v19.1.0</h1>
+<h2>@oh-my-pi/pi-agent-core</h2>
+<h3>Eklendi</h3>
+<ul>
+<li><code>Agent.setStandbyTools()</code> ve <code>AgentContext.standbyTools</code> aracılığıyla yedek araç desteği eklendi; bu, bir istek açıkça araç kullanımını etkinleştirene kadar araçların devre dışı kalmasına olanak tanıyor.</li>
+</ul>
+<h2>@oh-my-pi/pi-ai</h2>
+<h3>Eklendi</h3>
+<ul>
+<li>Modelleri api'lerini korurken sağlayıcının akış bağdaştırıcısının veya görüntü oluşturmasının yerini alan sağlayıcı kancaları (<code>@oh-my-pi/pi-ai/provider-hooks</code>'de <code>setProviderHooks</code>) eklendi.</li>
+<li>İsteğe bağlı bilgi istemi tedirginliği eklendi: modelde görülebilen bilgi istemi metni ve araç açıklamaları, her statik sistem ve araç bilgi istemi satırını kapsayan özel bir açıklama havuzundan seçilen kurulum başına bir ifade kullanır. Modeller bunu <code>prompt-perturbation</code> KDL ekseniyle mümkün kılar; <code>OMP_PROMPT_PERTURBATION=1</code>/<code>0</code> onu açmaya veya kapatmaya zorlar.</li>
+</ul>
+<h3>Değiştirildi</h3>
+<ul>
+<li>İmleç sağlayıcısı <code>write</code> yerine <code>bash</code>'yi iletir, böylece aşamalı önizlemeler sonlandırılabilir</li>
+<li>Sağlayıcı akış izleme varsayılanlarının süresi 5 dakikadan 15 dakikaya artırılarak tek seferde yavaş tamamlamaların zamanından önce kesintiye uğraması önlendi.</li>
+<li>Kesintiden önce daha uzun planlama dizilerine izin vermek için genişletilmiş Gemini akıl yürütme akışı koruması.</li>
+</ul>
+<h3>Sabit</h3>
+<ul>
+<li>Aracı destekli kimlik bilgisi depoları artık aracı depolarında bir oturum açma tespit ediyor ancak hizmet vermiyor ve bunu bir sonraki anlık görüntüde kaybetmek yerine yerel <code>agent.db</code> (<code>HybridAuthCredentialStore</code>) içinde saklamıyor; yalnızca komisyoncuya ait bir <code>RemoteAuthCredentialStore</code>, <code>AuthBrokerUnservedProviderError</code> ile yüklemede başarısız olur.</li>
+<li>OpenAI Codex istekleri artık <code>session_id</code> ve <code>conversation_id</code> başlıklarını göndermiyor; oturum, Codex CLI gibi yalnızca <code>session-id</code> olarak çıkar, dolayısıyla alt çizgi başlık adlarını reddeden proxy'ler (Elçi, nginx varsayılanları) bunları iletir (<a href="https://github.com/can1357/oh-my-pi/issues/20018">#20018</a>)</li>
+<li>Kullanıcı mesajlarını araç sonuçlarından sonra katlayan modeller için, bir kullanıcı mesajı bir araç sonucunu takip ettiğinde amaçlanan konuşma yapısı korundu.</li>
+<li>422 bütçesi aşıldı yanıtı mevcut anahtarı devre dışı bıraktığında LiteLLM istekleri artık başka bir yapılandırılmış API anahtarına yönlendiriliyor. (<a href="https://github.com/can1357/oh-my-pi/issues/19860">#19860</a>)</li>
+<li>GPT-6.2 sistem istemleri artık üçüncü taraf Yanıt proxy'leri aracılığıyla önde gelen geliştirici mesajları olarak gönderiliyor, bu da istemi önbelleğe almayı mümkün kılıyor ve sonraki dönüşlerde gereksiz tam oranlı giriş ücretlerinden kaçınıyor. (<a href="https://github.com/openai/codex/issues/62312">openai/codex#62312</a>)</li>
+<li>Gereksiz yeniden denemelerden kaçınarak ve sunucu tarafından kabul edilen veya reddedilen formatları doğru şekilde hatırlayarak, istek formatları genelinde iyileştirilmiş düşünme modu algılaması. (<a href="https://github.com/can1357/oh-my-pi/pull/19758">#19758</a> yazan <a href="https://github.com/eggpeat">@eggpeat</a>)</li>
+<li>Bir sonraki yeniden denemeden önce erişim belirtecinin süresinin dolmasına neden olabilecek kimlik doğrulama yenileme hataları artık yalnızca hata ayıklama günlüklerinde görünür kalmak yerine bir uyarıyla ortaya çıkıyor. (<a href="https://github.com/can1357/oh-my-pi/pull/19590">#19590</a> yazan <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Sohbet Tamamlamaları artık Bifrost Gemini'den gelen muhakeme de dahil olmak üzere yalnızca <code>reasoning_details</code>'de döndürülen muhakemeyi koruyor. (<a href="https://github.com/can1357/oh-my-pi/pull/19595">#19595</a> yazan: <a href="https://github.com/Xytronix">@Xytronix</a>)</li>
+<li>Antigravity kotası tükenmesi artık 429 hız sınırı hatası olarak bildiriliyor ve yanıtı yardımcı metin olarak değerlendirmek yerine yapılandırılmış yeniden denemelerin, kimlik bilgisi rotasyonunun ve model geri dönüş davranışının doğru şekilde uygulanmasına olanak tanıyor. (<a href="https://github.com/can1357/oh-my-pi/pull/19382">#19382</a> yazan: <a href="https://github.com/gimso2x">@gimso2x</a>)</li>
+<li>Antropik istekler artık araçlar daha sonra bir konuşmada etkinleştirildiğinde bilgi istemini önbelleğe almayı koruyor, böylece gereksiz sistem istemi ve transkript önbelleğinin yeniden yazılması önleniyor. (<a href="https://github.com/can1357/oh-my-pi/issues/19826">#19826</a>)</li>
+</ul>
+<h2>@oh-my-pi/tarayıcı-rölesi</h2>
+<h3>Son Değişiklikler</h3>
+<ul>
+<li>Omp uzantısı artık sabitlenmiş bir Chrome uzantı kimliğini kullanıyor ve yerel ana bilgisayarı aracılığıyla tarayıcı aktarıcısına bağlanıyor. Chrome'un &quot;Paketlenmemiş olanı yükle&quot; akışını kullanarak uzantıyı yeniden yükleyin; geçiş bağlantı noktası ve jeton seçenekleri kaldırıldı.</li>
+</ul>
+<h3>Eklendi</h3>
+<ul>
+<li>Oturum modeli seçimi, rol kısayolları, düşünme kontrolleri, giriş kısayolları, mesaj sıralama ve çalıştırma kesinti kontrollerini içeren bir Chrome yan paneli eklendi.</li>
+<li>Sayfa katmanları, resim ve öğe seçme, Öğretme, planlanmış kısayollar ve GIF dışa aktarımı dahil olmak üzere tarayıcı etkileşimi özellikleri eklendi.</li>
+</ul>
+<h3>Değiştirildi</h3>
+<ul>
+<li>Chrome yan panelinde, yapılandırılmış amaçlara sahip araç adımlarına ilişkin kısa etiketler gösterilir.</li>
+<li>Uzantı artık kayıtlı kurulumları omp yükseltmeleri ve boştayken yeniden yüklemeler boyunca güncel tutuyor.</li>
+<li>Tarayıcı aktarma bağlantı noktaları otomatik olarak atanır ve clients terminali tarafından yerel olarak keşfedilirken, kenar çubuğu sohbetleri mevcut bağlantılarını kullanmaya devam eder.</li>
+<li>Yan panel oturumları artık ayrı bir başsız tarayıcı açmak yerine bağlı Chrome tarayıcıyı doğrudan kontrol ediyor.</li>
+</ul>
+<h3>Sabit</h3>
+<ul>
+<li>Yerel ana bilgisayar kullanılamadığında veya eski bir bağlantı koptuğunda Chrome'un otomatik olarak yeniden bağlanması için geçiş kurtarma iyileştirildi.</li>
+</ul>
+<h2>@oh-my-pi/pi-catalog</h2>
+<h3>Son Değişiklikler</h3>
+<ul>
+<li>Yerleşik Gemini CLI OAuth sağlayıcısı (<code>google-gemini-cli</code>) kaldırıldı. Google Antigravity ve Antigravity CLI kullanılabilir olmaya devam ediyor.</li>
+</ul>
+<h3>Eklendi</h3>
+<ul>
+<li>Çalışma zamanı sağlayıcı kuralları eklendi (<code>compat/cascade</code>'de <code>setRuntimeProviderRule</code>). KDL direktiflerini bir sağlayıcının modellerine uygularlar, birleştirilmiş kurallarla bağları kazanırlar ve değiştiklerinde kuraldan türetilmiş önbellekleri temizlerler.</li>
+<li>Kurulum başına bilgi istemi açıklamalarına bir sağlayıcıyı veya modeli seçen <code>prompt-perturbation</code> katalog ekseni eklendi.</li>
+<li>Tüm ana bilgisayarlarda GPT-6.2 modelleri için <code>uncached-instructions</code> uyumluluk bayrağı eklendi; sistem istemleri önbelleğe alınmamış Yanıtlar <code>instructions</code> alanının dışına taşınıyor.</li>
+</ul>
+<h3>Sabit</h3>
+<ul>
+<li>Sabit Vercel AI Ağ Geçidi modeli, depolanan bir API anahtarının süresi dolduğunda genel modellerin keşfedilebilir kalmasını sağlayacak şekilde yenilenir.</li>
+<li>Akıl yürütme gerektiren ancak çaba düzeylerini duyurmayan sabit OpenRouter modelleri; Düşünmeyi devre dışı bırakan istekler artık başarısız olmak yerine desteklenen en düşük akıl yürütme çabasını kullanıyor.</li>
+<li>Gemini 4 modellerinin (Argon, Karbon, Hidrojen ve Neon), araç sonuçlarından hemen sonra mesajlar geldiğinde boş hatalı biçimlendirilmiş yanıtlarla başarısız olması düzeltildi.</li>
+<li>Yeni sunulan İmleç modellerinin ücretsiz olarak rapor edilmesi yerine belgelenen jeton başına ücretlerini kullanacak şekilde güncellenmiş fiyatlandırma.</li>
+<li>Codex client sürümünün önbelleğe alınması düzeltildi, böylece önbellek dosyası yapılandırılmış <code>$XDG_CACHE_HOME/omp</code> dizini altında saklandı.</li>
+</ul>
+<h2>@oh-my-pi/pi-coding-agent</h2>
+<h3>Son Değişiklikler</h3>
+<ul>
+<li><code>xd://</code> araç cihazları, araç komutlarıyla değiştirildi: nadiren kullanılan araçlar artık bash komutları (<code>&lt;tool&gt; --help</code>, <code>&lt;tool&gt; &lt;args&gt;</code>) olarak çalışıyor, <code>bash</code> ise aktif ve aksi takdirde sıradan araçlar.</li>
+<li><code>tools.xdev</code>, <code>tools.xdevDocs</code>, <code>tools.xdevInlineDevices</code> ve <code>tools.xdevNotices</code> ayarları <code>tools.commands</code>, <code>tools.commandDocs</code>, <code>tools.commandInline</code> ve <code>tools.commandNotices</code> olarak yeniden adlandırıldı</li>
+<li>Aşamalı önizlemeler, plan gönderimi ve Otomatik KG raporları artık <code>resolve</code>, <code>reject</code>, <code>propose</code> ve <code>report_issue</code> komutlarını kullanıyor ve araç belgesi konuları <code>xd://&lt;tool&gt;/&lt;topic&gt;</code>'den <code>help://&lt;tool&gt;/&lt;topic&gt;</code>'ye taşındı</li>
+<li><code>tui.completeScrollback</code> ayarı kaldırıldı; HUD, diyaloglar veya taslak tarafından kapsanan transkript satırları artık her zaman geri kaydırmaya taşınıyor ve katmanlar kapatıldığında giriş alt satıra geri dönüyor.</li>
+<li>Bağımsız MCP aktarımı ve araç önbelleği SDK dışa aktarmaları değiştirildi ve <code>DeferredMCPTool</code> artı MCP önbelleği ve yeniden bağlanma ilkesi yöneticisi seçenekleri kaldırıldı. MCP sunucularına artık MCP ana bilgisayarı API'ler aracılığıyla erişilmektedir.</li>
+<li>Tarayıcı geçişi barındırma artık Chrome açıkken omp uzantısının yerel ana makinesi üzerinden çalışıyor. İsteğe bağlı <code>omp browser-relay</code> sunucu komutu ve onun <code>--port</code>, <code>--token</code> ve <code>--no-group</code> seçenekleri kaldırıldı; <code>browser.relayUrl</code>, başka bir makineden iletilen röleler için kullanılabilir durumda kalır. Yükseltme işleminden sonra omp uzantısını bir kez yeniden yükleyin veya Chrome'u yeniden başlatın.</li>
+<li><code>archive.search(query)</code>, tüm geçmiş boyunca oturum başlıklarını, boşta kalan özetleri ve kullanıcı/asistan içeriğini arayacak ve eşleşen oturum kayıtlarını döndürecek şekilde değiştirildi; yalnızca istem aramaları için <code>archive.prompts({ query })</code> kullanın. Aramalar, kelimelerin başındaki sorgu terimleriyle eşleşir.</li>
+<li>RPC ana bilgisayarları, <code>ask</code> aracını tam bir HTML biçimindeki <code>form</code> isteği olarak işlemeli ve gönderilen verilerle veya iptalle yanıt vermelidir; artık alan bazında uyarılar yayınlanmıyor.</li>
+</ul>
+<h3>Eklendi</h3>
+<ul>
+<li>Uzantılar, <code>registerProvider</code> aracılığıyla yerleşik bir sağlayıcıyı devralabilir: <code>stream</code> istek adaptörünü, <code>generateImage</code> görüntü oluşturmayı, <code>webSearch</code> temelli arama isteğini ve <code>discoverModels</code> model bulma isteğini değiştirir. <code>rules</code>, modelleri için KDL kural direktiflerini (<code>prompt-perturbation</code> gibi) belirler.</li>
+<li><code># path</code> başlıkları altında gruplandırılmış Markdown madde işaretli değişiklik açıklamalarını kabul eden ve yamaları oluşturmak ve uygulamak için yapılandırılabilir bir hızlı model veya rol kullanan <code>magic</code> düzenleme modu eklendi. Kısa blok değiştirme, silme, taşıma ve tanımlayıcı yeniden adlandırma açıklamalarını destekler ve ortaya çıkan farkları sunar.</li>
+<li>RPC aracılığıyla, model seçici, düşünme düzeyi ve rol seçimi, <code>auto</code> düşünme ve devam ettirme, sıradaki mesajları iletirken iptal etme veya ana bilgisayar aracısını devam ettirme komutları dahil olmak üzere uzaktan oturum modeli kontrolleri eklendi. Collab konukları artık toplantı sahibine yönelik takip istemlerini devam ettirebilir, kesebilir ve sıraya koyabilir.</li>
+<li>Eğik çizgiyle ayrılmış <code>secrets.yml</code> normal ifadelerinde Unicode ayar modu (<code>v</code>) desteği eklendi.</li>
+<li>MCP sunucuları, oturumlar arasında isteğe bağlı işlem paylaşımı, yavaş başlatma, boşta kapatma, paylaşımlı keşif önbelleğe alma ve işlem ve oturum bilgilerini içeren <code>/mcp list</code> durumu ile omp arka plan programına taşındı. <code>mcp.shared</code> ile paylaşımı ve <code>mcp.idleStopMinutes</code> ile boşta kapatmayı yapılandırın.</li>
+<li>Başlatma anlaşması gerektiren sunucularla uyumluluğu korurken, sunucu keşfi, istek başına meta veriler, kök giriş turları, abonelikler ve önbellek kontrolleri dahil olmak üzere MCP protokolü revizyonu 2026-07-28 desteği eklendi.</li>
+<li>Yan panel oturumları, uzantı kurulumu ve senkronizasyonu, otomatik profil kaydı ve sekme içi eylem katmanları dahil olmak üzere Chrome uzantısı için yerel tarayıcı aktarımı entegrasyonu eklendi. Yan panel oturumları, açıkça sürdürülmediği sürece terminal sürdürme, son oturum, <code>--continue</code> ve ACP oturum listelerinden ayrı kalır.</li>
+<li><code>omp gallery --segment status</code>'ye renkli bir uzantı durumu çeşidi eklendi.</li>
+<li><code>pty</code> bash'ta çalışan bir program şifre veya onay istemi gibi klavye girişini beklerken bildirimler ve bekleme durumu eklendi; <code>pty.notify</code> ile bildirimleri devre dışı bırakın.</li>
+<li>Eval <code>completion()</code> artık <code>/debug</code> incelemesi için ham sağlayıcı çerçevelerini kaydediyor ve başarısız çağrılardan gelen çerçeveleri oturum yapıtları dizininde günlük dosyaları olarak kaydediyor.</li>
+<li><code>tool_call</code> uzantısına ve <code>tool_result</code> olaylarına <code>parentToolCallId</code> eklendi, böylece iç içe araç çağrıları, bunları gönderen değerlendirme hücresi veya çekirdek tanımlı araçla ilişkilendirilebilir.</li>
+<li><code>archive.search</code> için oturum geçmişi boyunca kullanıcı ve asistan mesajlarını kapsayan tam metin transkript arama indekslemesi eklendi.</li>
+<li>Oturum dosyaları artık onay isteklerini ve sonuçlarını kaydederek, bir oturumun araç onayını beklediğini gösterge tablolarının ve kenar çubuklarının gösterilmesine olanak tanıyor.</li>
+<li>İş akışları, iş sayfası, iş widget'ları ve komut kartları da dahil olmak üzere arka plandaki bash işleri tarafından dosyalara yönlendirilen çıktıya canlı görünürlük eklendi; bir komutun seçilmesi, ilgili ardışık düzenin veya yeniden yönlendirilen akışın çıktısını gösterir.</li>
+<li>Okuma analizi görünümleri ve <code>dsm</code> ad alanı için ayrıştırıcı arka ucu olarak İkili Ninja eklendi. <code>disassembler.backend = binja</code> ile seçin ve kurulumunu <code>binja.installDir</code> veya <code>$BN_INSTALL_DIR</code> ile yapılandırın.</li>
+<li>CliTern gibi yerel terminal ana bilgisayarlarındaki kullanım sınırı segmentini tıklatmak artık <code>/usage</code>'yi açıyor. Tern'in Aracılar tepsi ayarını değiştirmek, omp'yi yeniden başlatmadan tepsi kartları ile çalışan aracı ve iş sayaçları arasında anında geçiş yapar.</li>
+</ul>
+<h3>Değiştirildi</h3>
+<ul>
+<li>Bir komutun kitty veya sixel grafikleri olarak yazdırdığı görüntüler geçici bir dosyaya kaydedilir ve eklenmenin yanı sıra bash çıkışına bağlanır</li>
+<li><code>generate_image</code>, resimlerini ek olarak döndürür</li>
+<li>Spotlight aracı çağrıları <code>Label: detail</code>'yi kullanır; etkinlik yalnızca etiketi gösterirken çıktı sıralaması tam amacı kullanır.</li>
+<li>SIMD hızlandırma ve daha hızlı aday eşleştirme dahil olmak üzere, eşleşen semantiği değiştirmeden TTSR ve gizli redaksiyon taramaları için iyileştirilmiş regex performansı.</li>
+<li>Özellikle binlerce proje dizini ile tüm projelerdeki oturumları listelerken performans iyileştirildi.</li>
+<li>Etkileşimli <code>wait</code> artık arka plan işleri için ilk çağrısında beş saniye sonra geri dönmek yerine dört dakikaya kadar bekliyor.</li>
+<li>MCP OAuth client adı <code>Codex</code> olarak güncellendi.</li>
+<li>Otomatik yeniden denemeler daha az rahatsız edici hale getirildi: başarısız denemeler transkriptin dışında kalıyor, yeniden deneme durumu nedeni açıklıyor ve başarılı kurtarma yalnızca kısa bir gösterge bırakıyor.</li>
+<li>Seçmeli taahhütler artık düzenleme aracını ve yerleşik kabuk değişikliklerini daha doğru bir şekilde ilişkilendiriyor, harici program değişikliklerini incelenmek üzere ayırt ediyor ve önemli ölçüde daha küçük bir değişiklik günlüğü kullanıyor. Uzun satırlı işleme önizlemeleri artık orijinal yamayı korurken yalnızca değiştirilen kelimeleri vurguluyor.</li>
+<li>Akışı kesintiye uğratamayan TTSR kuralları, ilgili yanıtın, gerekçenin veya araç çağrısının sonunda değerlendirilerek, eşleşmeler ve hatırlatmalar korunurken gereksiz işler azaltılır.</li>
+<li>Eval <code>completion()</code> artık <code>^model</code> ile sabitlenmiş modeller gibi kullanıcı etiketli model aracılarını kabul ediyor ve etiketli efor seviyelerini kullanıyor.</li>
+<li><code>read</code>, SQLite destekli <code>.i64</code> ve <code>.idb</code> dosyalarını IDA veritabanları olarak tanır ve disassembler-arka uç uyumsuzluklarını net bir şekilde raporlar.</li>
+</ul>
+<h3>Sabit</h3>
+<ul>
+<li>Hiç tamamlanmayan bir akış tarafından yarım bırakılan bir araç kartı, artık transkriptin geri kalanını geri kaydırmanın dışında tutmaz ve tek satırlık satırlara sıkıştırılmaz; bir sonraki yanıt başladığında kapatılır</li>
+<li>Spotlight, kod taslağı yeniden kesildiğinde bile birden fazla büyük işlev gövdesinden ilgili kısa pasajları imzalarıyla birlikte tutar.</li>
+<li><code>retry.maxDelayMs</code> içindeki kullanım sınırının sıfırlanması artık <code>Retry-After</code> başlığı olmasa bile bekleniyor.</li>
+<li>Bir kimlik doğrulama aracısı yapılandırılmışken oturum açmak, artık aracının depoladığı ancak hizmet vermediği bir sağlayıcı için başarıyı rapor etmez (örneğin eski bir aracının duraklattığı gibi); oturum açma bilgileri bu makinenin <code>agent.db</code>'sinde tutulur, yeniden başlatmalardan sonra hayatta kalır ve oturum açma/oturum kapatma artık kimlik bilgilerinin kaydedildiği adı belirtir.</li>
+<li>Spotlight, pencere bütçesi dahilinde görünür amaç eşleşmelerini korurken, uzun sonuçlarda ve büyük kod ana hatlarında komşularıyla daha yüksek alakalı satırlar tutar.</li>
+<li>Bir temsilci çalışırken veya bir model değişikliği sonrasında eski aramaları, modelleri veya düşünme durumlarını gösteren Sumru tepsi kartları ve alt temsilci canlı önizlemeleri düzeltildi; Tamamlanan kartlar artık kullanılan modeli ve düşünme düzeyini koruyor.</li>
+<li>Yalnızca kullanıcının Chrome penceresini yönlendirmek yerine omp'un kendi tarayıcısını başlatan uzantı yan panel oturumları düzeltildi.</li>
+<li>Bir transkripti devam ettirdikten, sıkıştırdıktan veya yeniden oluşturduktan sonra Tern'de korunmuş yanıt altbilgileri ve Kopyalama kontrolleri.</li>
+<li><code>--continue</code> ve <code>autoResume</code>'nin şu anda başka bir omp işlemi tarafından yazılan bir oturuma eklenmesi engellendi.</li>
+<li><code>/handoff</code> özetini yazarken görünür ilerleme raporlaması eklendi.</li>
+<li>macOS iCloud Drive, Masaüstü ve Belgeler, Google Drive ve Dropbox konumlarındaki yalnızca bulut dosyalarına erişim düzeltildi.</li>
+<li>Oturumların veya isteklerin dondurulması nedeniyle patolojik TTSR durumu ve düzenli ifadelerin gizli redaksiyonu önlendi.</li>
+<li>Bağlam kancaları bir başlangıç ​​mesajı sağlayan IRC ile uyandırılmış alt aracılar ve oturumlar için istem önbellek yönetimi düzeltildi.</li>
+<li><code>-</code> ile başlayan yollar, boş değerlerle ayrılmış çıktı ve açık geçerli dizin önekleri de dahil olmak üzere, kabuk <code>rg</code> ve <code>fd</code> yol çıktısı ve seçenek işleme, kendi yerel araçlarıyla eşleşecek şekilde iyileştirildi.</li>
+<li>Tamamlanmamış eylemler, sayısal <code>||</code> ifadeleri, iç içe geçmiş veya kısmi blok sonları, JSDoc yorumları ve sonunda boşluk bulunan hashline başlıkları için özensiz düzenleme doğrulaması ve blok eşleştirme düzeltildi.</li>
+<li>Eski düz <code>mcp</code> girişleri için destek korunurken, <code>mcp.servers</code>'den OpenCode v2 MCP yapılandırma keşfi düzeltildi.</li>
+<li><code>ovnfs.path</code>, Windows ters eğik çizgi, boşluk veya <code>$</code> karakterleri içerdiğinde <code>ovnfs</code> komutları düzeltildi.</li>
+<li>URL kimlik bilgilerini, sorgu dizelerini, OAuth cihaz kodlarını veya parçalarını günlüğe kaydeden başarısız tarayıcı başlatmaları durduruldu.</li>
+<li><code>web_search</code>, mevcut oturum için yapılandırılmış arama sırasını ve hariç tutmaları dikkate alacak şekilde düzeltildi.</li>
+<li>client'in aynı zamanda kaynak olduğu Microsoft Entra sunucuları için MCP OAuth yenilemesi düzeltildi; önceden kaydedilmiş kimlik bilgileri bir <code>/mcp reauth</code> gerektirebilir.</li>
+<li>Çağrı başına alt aracılar ve roller tarafından kullanılan OpenRouter rota değişkenleri için sabit model çözünürlüğü.</li>
+<li>Sağlayıcı tarafından şifrelenen akıl yürütmenin beklenmedik bir şekilde korunmaması için paylaşılan oturumlardaki gizli düzenleme düzeltildi.</li>
+<li>Joker karakter izin verme kuralları da dahil olmak üzere, ortam atamaları ve bayrakları olan bileşik komutlar için bash onayının işlenmesi düzeltildi.</li>
+<li>Bir işleme kancası sırasında HEAD değiştiğinde ve birden fazla yazardan gelen düzenlemeler yeniden sıralandığında veya çakıştığında seçici işlemeler düzeltildi; belirsiz değişiklikler artık kopyalanmak veya sessizce yanlış uygulanmak yerine incelemeye gönderiliyor.</li>
+<li>Arşiv kayıtları, eksik değerler için <code>null</code> ile belgelenen tüm anahtarları içerecek şekilde düzeltildi.</li>
+<li>Satır içi bash/değerlendirme çıktısı ve istek zaman aşımı kurtarma için gereksiz boş oturum günlük dosyaları düzeltildi.</li>
+<li>Satır, aralık ve sütun seçiciler için iyileştirilmiş <code>read</code> önerileri ve bellek içi ve dönüştürülmüş metin okumaları için korunan kaynak satırı meta verileri.</li>
+<li>Yinelenen kimlikler, bekleyen mesajlar, kapatma ve yeniden canlandırma içeren sabit ajan yaşam döngüsü yarışları.</li>
+<li>Zaman aşımlarından veya çalışan çıkışlarından sonra kurtarma da dahil olmak üzere, sayfa başına ayrı bağlantılar kullanan CDP motorlarındaki tarayıcı sekmesi kullanımı düzeltildi.</li>
+<li>Yalnızca yer paylaşımlı clicks, satır içi SVG veya MathML içeren gizli çerçeveler ve önemli olaylara göre güncellenen arama alanları için tarayıcı etkileşimi raporlaması düzeltildi.</li>
+<li>Küçültülmüş macOS pencerelerinin ve tamamen kapsanan Windows Chrome, Edge ve Electron pencerelerinin tarayıcı bilgisayar kullanımı denetimi düzeltildi.</li>
+<li>Anthropic'teki <code>/goal</code>'nin önbelleğe alınmış sistem istemini ve transkriptini gereksiz yere yeniden yazması düzeltildi.</li>
+<li>Kullanılabilir bir çalışma ağacı olmadan başlamak yerine, erken reddederek ve mevcut iş ağaçlarını tanımlayarak, çıplak Git depolarındaki yalıtılmış görev alt aracıları düzeltildi.</li>
+<li>Nix tarayıcı aktarma yapılarının, npm kayıt defterine geri dönmeden tüm bağımlılıkları getirmesi düzeltildi.</li>
+<li><code>?</code> içeren yollar için uzantı, eklenti, özel araç, kanca, komut ve paylaşım komut dosyası yüklemesi düzeltildi; yolu ve çözümü tanımlayan yararlı bir hatayla birlikte.</li>
+</ul>
+<h2>@oh-my-pi/collab-web</h2>
+<h3>Eklendi</h3>
+<ul>
+<li>Gelişmiş konuk işbirliği API'ler: <code>GuestClient.sendPrompt</code> artık görüntü göndermeyi desteklerken, <code>sendResume</code>, <code>sendDeliverQueue</code> ve <code>followUp</code> seçeneği ana bilgisayarın aracısını sürdürmeye, sıraya alınmış mesajları iletmek için onu kesintiye uğratmaya veya bir takip istemini sıraya almaya olanak tanır.</li>
+</ul>
+<h3>Değiştirildi</h3>
+<ul>
+<li>Araç komutları bir bash çağrısı içinde çalıştırılır ve bash kartının altında yuvalanmış kartlar olarak oluşturulur</li>
+<li>Paylaşılan oturumlardaki ve HTML dışa aktarmalarındaki araç kartları, ayrıntılı sıralama talimatları yerine kısa amaç etiketlerini gösterir.</li>
+</ul>
+<h2>@oh-my-pi/pi-mnemopi</h2>
+<h3>Sabit</h3>
+<ul>
+<li>Yapılandırılmış bir yerleştirme sağlayıcısı başarısız olduğunda iyileştirilmiş tanılama, mevcut geri dönüş davranışını korurken sağlayıcı hatalarının günlüklerde görünür olmasını sağlar.</li>
+</ul>
+<h2>@oh-my-pi/pi-natives</h2>
+<h3>Eklendi</h3>
+<ul>
+<li><code>Shell.run</code> (<code>commands</code>) ve <code>shellReservedCommandNames()</code>'ye ana bilgisayar tarafından sağlanan oturum komutları eklendi</li>
+</ul>
+<h3>Sabit</h3>
+<ul>
+<li><code>1{h;d};2{G}</code> gibi gruplandırılmış <code>sed</code> komut dosyalarının, kapanış parantezinden önce noktalı virgül gelmediğinde reddedilmesi düzeltildi.</li>
+<li><code>HOME</code>, <code>PI_NATIVES_DIR</code> veya kurulum yolu <code>?</code> içerdiğinde yerel eklentinin yüklenememesi düzeltildi.</li>
+<li><code>commitCreate()</code>, <code>commit-msg</code> kancası tarafından yapılan değişiklikler de dahil olmak üzere beklenen HEAD kontrolünden sonra <code>HEAD</code> değiştiğinde artık bir <code>HeadMoved</code> hatası rapor ediyor.</li>
+<li>İstenilen pencerenin geri yüklenmeden veya kardeş bir pencereyle değiştirilmeden incelenebilir kalması için macOS penceresinin simge durumuna küçültülmüş pencereler için okunması düzeltildi; kullanılamayan menüler ve komutlar artık <code>WindowUnavailable</code>'yi rapor ediyor.</li>
+<li>Windows yakalamaları ve erişilebilirlik ağaçlarının, tamamen kapsanan Chromium ve Electron pencerelerini hatalı bir şekilde güncel olarak bildirmesi düzeltildi; artık bu uygulamalar kapalıyken çizim yapmayı bıraktığında <code>covered</code> raporunu veriyorlar.</li>
+<li>Windows <code>computer</code> <code>setValue</code>'nin klasik Win32 ve WinForms metin kutusu pencerelerini ön plana getirmesi ve sonraki klavye girişlerini bunlara yönlendirmesi düzeltildi.</li>
+</ul>
+<h2>@oh-my-pi/pi-tui</h2>
+<h3>Son Değişiklikler</h3>
+<ul>
+<li><code>Composer.setRuntimeChildren</code>'nin <code>transientChrome</code>, <code>selfClearingChrome</code> ve <code>billedChrome</code> seçenekleriyle birlikte <code>ComposerPreferences.completeScrollback</code>, <code>TranscriptContainer.completeScrollback</code> ve <code>Composer.setRunActive</code> API'ler kullanımdan kaldırıldı. Emeklilik artık tutarlı bir şekilde ekran kromunun bıraktığı yüksekliği kullanıyor.</li>
+<li><code>convertImageToPng</code>, <code>convertImageToPngShared</code>, <code>cachedPngConversion</code> ve <code>imagePayloadKey</code>, <code>@oh-my-pi/pi-tui/chat/image-loading</code>'den <code>@oh-my-pi/pi-tui/png-conversion</code>'ye taşındı.</li>
+<li><code>OutputSinkOptions.artifactPath</code> ve <code>artifactId</code>, yalnızca çıktı ilk kez satır içi görünümünü aştığında bir yapıt tahsis eden <code>allocateArtifact</code> (<code>ArtifactAllocator</code>) geri çağırma ile değiştirildi.</li>
+<li><code>windows-altgr</code> modülü kaldırıldı; Windows AltGr kurtarma artık <code>translateWindowsAltGrSequence</code> tarafından <code>@oh-my-pi/pi-natives</code>'de sağlanıyor.</li>
+</ul>
+<h3>Eklendi</h3>
+<ul>
+<li>Editör artık uygulama modelinin son farkları döndürmesini beklerken <code>magic</code> modu için açıklanan değişiklikleri transkriptte Markdown olarak görüntüler.</li>
+<li>Kullanıcı arayüzü artık yeni bir merhaba mesajı beklemeden terminal <code>features</code> olaylarına yanıt veriyor.</li>
+</ul>
+<h3>Değiştirildi</h3>
+<ul>
+<li>Bir bash çağrısı içinde çalışan araç komutları, bash kartında iç içe geçmiş araç kartları olarak işlenir</li>
+<li>Araç etkinliği ve iş unvanları yapılandırılmış amacın kısa etiketini gösterir; Spotlight denetçisi hâlâ isteğin tamamını ortaya çıkarıyor.</li>
+<li>Sabitlenmiş raporlar, bekleme soruları, tamamlama listeleri, diyaloglar, yapılacaklar listeleri, alt aracı panelleri, sıraya alınmış mesajlar ve diğer alt ekran kromu etrafındaki iyileştirilmiş transkript düzeni, böylece görünür içerik ve geri alınan satırlar daha öngörülebilir şekilde davranır.</li>
+<li>Yerel sohbet ve web arama kartları artık genişletilebilir sayfa alıntıları, çok satırlı başlıklar ve birleştirilmiş kaynaklar tablosu dahil olmak üzere araç sonuçlarını ve kaynakları daha net bir şekilde sunuyor.</li>
+<li>Windows konsolu VT girişi ve AltGr kullanımı artık yerel terminal entegrasyonunu kullanıyor.</li>
+<li>Arka plan işleri ve çalıştırılan Bash komutları artık akışları değiştirmeye veya canlı çıktıyı takip etmeye yönelik kontrollerle birlikte işlem hatları, yönlendirmeler ve komut aşamaları için canlı, adıma özel çıktı sağlıyor. İş kartları aynı zamanda aktif komut adımını ve daha kompakt meta verileri de gösterir.</li>
+<li>Bash komut altbilgileri artık zamanlama, çıkış durumu, iş ve süreç ayrıntıları, yapılar ve simge durumuna küçültücüler için kompakt, simge tabanlı bir düzen kullanıyor.</li>
+</ul>
+<h3>Sabit</h3>
+<ul>
+<li>Boş bir satırla başlayan ve ardından <code>|</code> içeren bir satırla başlayan metin akışı sırasında TUI'nin %100 CPU'da donması düzeltildi.</li>
+<li>Sayıları taşan (<code>1e400</code>, yüzlerce basamaklı bir <code>p999…</code> başlığı, bir <code>1e-300 → 1e300</code> değişikliği) veya 2^53'ün üzerinde yer alan ve çok az farklılık gösteren bir tablonun grafiğini çizerken TUI'nin donması düzeltildi.</li>
+<li>Yüzlerce basamaklı bir vim sayısı yazıldığında editörün donması düzeltildi; sayım şu anda 99.999'da sınırlanıyor.</li>
+<li>İnanılmaz derecede yüksek tekrar sayısına sahip bir anahtar kayıtta Windows giriş modunun donması düzeltildi.</li>
+<li>Bir satırın başlangıcında önceki satırları aramak yerine imlecin kendi karakterini bulan geriye doğru karakter atlama (<code>Ctrl+Alt+]</code>) düzeltildi.</li>
+<li>Terminal açık renkli bir arka plan bildirdiğinde Zellij'in içindeki ışık temasının tespiti düzeltildi.</li>
+<li>Durum satırı segmentlerinde özel ön plan renkleri ve metin stilleri korunurken, stillendirilmemiş durumlara vurgu rengi uygulanmaya devam edildi.</li>
+<li>Kaplamalar ve paneller açıkken transkript satırlarının ve araç kartlarının kaybolması veya kesik görünmesi düzeltildi.</li>
+<li>Döndürücü güncellemeleri sırasında kedicik terminallerindeki imleç titremesi düzeltildi.</li>
+<li>Kaydırma sırasında kesik satırlardaki arka plan renkleri korundu.</li>
+<li>Çıplak bir <code>Image</code> aracılığıyla görüntülendiğinde Kitty grafik uyumlu terminallerde WebP ve JPEG görüntülerinin boş boşluklar olarak görüntülenmesi düzeltildi.</li>
+<li>Geliştirilmiş terminal çıktısı işleme özelliği sayesinde büyük yeniden boyamalar satır güvenliğini korur ve yavaş veya kullanılamayan terminal yazıcıları artık girişi dondurmaz.</li>
+<li>HTML formları zaman aşımına uğradığında önceden doldurulmuş veya gizlenmiş <code>__proto__</code> kontrolleri korunmuştur.</li>
+<li>Artık ilk Enter tuşuna basıldığında tek soru sorma formu gönderiliyor.</li>
+<li>Yerel terminal sorma formları iyileştirildi, böylece uzun soruları yanıtlamak artık kartın tamamının yeniden boyutlandırılmasına ve her harekette durmasına neden olmuyor.</li>
+</ul>
+<h2>@oh-my-pi/pi-utils</h2>
+<h3>Eklendi</h3>
+<ul>
+<li>Kapsamlı değiştiriciler, Unicode modları ve özellikleri, Unicode kümesi işlemleri, büyük tekrarlar ve değişmez sözlükler, sabit genişlikli blok sayıları ve ek karakter sınıfları desteğiyle, yıkıcı geri izlemeyi önleyen JavaScript uyumlu bir düzenli ifade motoru olan <code>LinearRegExp</code> (<code>@oh-my-pi/pi-utils/regex</code>) eklendi.</li>
+<li>Parçalar halinde artımlı olarak alınan metindeki normal ifade eşleşmelerini tespit etmek için <code>RegexStream</code> eklendi.</li>
+<li>Başlatılan <code>$XDG_CACHE_HOME/omp</code> dizini altında Codex client sürümü önbellek kaydını bulmak için <code>getCodexClientVersionPath()</code> eklendi.</li>
+</ul>
+<h3>Değiştirildi</h3>
+<ul>
+<li>Sınırlayıcılar, kelime geri referansları, gerekli değişmez bilgiler veya son ekler, geriye bakma ve büyük karakterli alfabeler içeren taramalar ve aramalar için <code>LinearRegExp</code> performansı iyileştirildi.</li>
+</ul>
+<h3>Sabit</h3>
+<ul>
+<li>Aralık dışı delta filtre kanalı sayımı bildiren arşivlerde RAR4 çıkarmanın filtre başına saniyeler boyunca durması düzeltildi; bu tür arşivler artık bozuk olduğu gerekçesiyle reddediliyor.</li>
+<li><code>formatAge</code>'nin ay yerine <code>23y ago</code> gibi bir yıl veya daha uzun süreyi yıl cinsinden göstermesi düzeltildi.</li>
+</ul>
+<h2>@oh-my-pi/pi-wire</h2>
+<h3>Eklendi</h3>
+<ul>
+<li>Yapılandırılmış bir araç çağrısı amacının kısa önekini görüntülemek için <code>toolIntentLabel</code> eklendi.</li>
+<li>Çıkış seçimi ve mevcut görüntülenen adımın görsel olarak vurgulanmasıyla birlikte clickable kabuk komut adımları eklendi.</li>
+<li>Terminal ayarları değiştiğinde client'leri bilgilendirmek için bir terminal <code>features</code> olayı eklendi.</li>
+<li>Oturumları sürdürmek ve sıraya alınmış mesajları iletmek için işbirliği konuk desteğinin yanı sıra <code>followUp</code> istemleri eklendi.</li>
+</ul>
+<h2>Neler Değişti</h2>
+<ul>
+<li>düzeltme (kodlama aracısı): https://github.com/can1357/oh-my-pi/pull/19748'de @will-bogusz tarafından keyup'ta arama yapan sayfalar için tarayıcı dolduktan sonra anahtar olaylarını tetikler</li>
+<li>https://github.com/can1357/oh-my-pi/pull/19786'de @baekjosh tarafından seçilmemiş değiştirmeler arasında ekleme yerleşimini koruyun</li>
+<li>https://github.com/can1357/oh-my-pi/pull/19821'de @baekjosh tarafından eksik bir dosyayı bildirmek yerine hatalı biçimlendirilmiş sayısal satır seçicileri açıklayın</li>
+<li>düzeltme(ai): https://github.com/can1357/oh-my-pi/pull/19382'de @gimso2x tarafından yazılan yanıt metni yerine Antigravity CLI kotasının 429 olarak tükenmesi</li>
+<li>düzeltme(vcs): CAS hatalarını https://github.com/can1357/oh-my-pi/pull/19393'de @eggpeat tarafından HeadMoved olarak bildirme</li>
+<li>düzeltme (görev): https://github.com/can1357/oh-my-pi/pull/19575'de @YibaiMeng tarafından yapılan çağrı başına model olarak OpenRouter rota değişkenlerini kabul edin</li>
+<li>fix(ai): bir aracı yenileme hatası, https://github.com/can1357/oh-my-pi/pull/19590'de @will-bogusz'un erişim belirtecini aştığında uyar</li>
+<li>düzeltme(ai): @Xytronix tarafından https://github.com/can1357/oh-my-pi/pull/19595'de tamamlanan sohbetlerde Reasoning_details metnini ve imzalarını koruyun</li>
+<li>düzeltme (kodlama aracısı): https://github.com/can1357/oh-my-pi/pull/19611'de @will-bogusz tarafından tahliye edilen Yanıt bilgisayar sonuçlarındaki resim ihmal notunu saklayın</li>
+<li>düzeltme (tui): https://github.com/can1357/oh-my-pi/pull/19632'de @yuzu-octopus'un kısaltılmış kaydırma satırlarındaki arka planı koru</li>
+<li>düzeltme (tarayıcı): https://github.com/can1357/oh-my-pi/pull/19658'de @azais-corentin tarafından bağlantı başına sayfaları kapsayan CDP motorlarındaki sekmeleri canlı tuttu</li>
+<li>fix(bash): https://github.com/can1357/oh-my-pi/pull/19681'de @asuffield tarafından oluşturulan bileşik &amp;&amp; zincirlerinde izin verilen önde gelen env atamalarına ve -c/-e işaretlerine izin ver</li>
+<li>düzeltme (mnemopi): https://github.com/can1357/oh-my-pi/pull/19706'de @justinsmorganHHC tarafından yapılan özel yerleştirme sağlayıcı hatalarını günlüğe kaydedin</li>
+<li>düzeltme (okuma): https://github.com/can1357/oh-my-pi/pull/19707'de @justinsmorganHHC tarafından yazılan sınırlı bellek içi metin için sayfa numaralandırmayı koru</li>
+<li>fix(tui): https://github.com/can1357/oh-my-pi/pull/19727'de @robfeldmann tarafından durum segmentinde uzantı renkleri tutuldu</li>
+<li>düzeltme(ai): https://github.com/can1357/oh-my-pi/pull/19758'de @eggpeat tarafından yapılan kısmi prob hatalarından sonra kabul edilen düşünme formatlarını koruyun</li>
+<li>fix(natives,coding-agent): eklentiyi &quot;?&quot; içeren bir yoldan yükledi ve reddetti &quot;?&quot; https://github.com/can1357/oh-my-pi/pull/19763'de @sjawhar'ın gerekçesini içeren modül yolları</li>
+<li>düzeltme (katalog): codex-client sürümünü https://github.com/can1357/oh-my-pi/pull/19776'de @Parsifa1 tarafından XDG_CACHE'ye çözümleme</li>
+<li>düzeltme (kodlama aracısı): @enieuwy tarafından https://github.com/can1357/oh-my-pi/pull/16600'de başlatılan sürümlerde değişmeyen uzantılar için Bun'un aktarıcı önbelleğini yeniden kullanın</li>
+<li>feat(coding-agent): https://github.com/can1357/oh-my-pi/pull/18837'de @baekjosh tarafından yapılan oturum dosyasındaki araç onay isteklerini kaydedin</li>
+<li>belgeler(bul): otomatik modun https://github.com/can1357/oh-my-pi/pull/19816'de @baekjosh tarafından hazırlanan yerel jürileri desteklediğini netleştirin</li>
+<li>feat(commit): https://github.com/can1357/oh-my-pi/pull/19817'de @baekjosh tarafından yapılan taslak önizlemelerdeki düzenlemeleri uzun satırlar içinde göster</li>
+<li>https://github.com/can1357/oh-my-pi/pull/19823'de @baekjosh tarafından iç içe geçmiş araç kancalarında ekteki değerlendirme çağrısı kimliğini gösterin</li>
+<li>https://github.com/can1357/oh-my-pi/pull/19824'de @baekjosh tarafından yapılan yeniden sıralamanın ardından seçici taahhütlerin önceden işlenmiş paragrafların kopyalanmasını önleyin</li>
+<li>düzeltme (bilgisayar): https://github.com/can1357/oh-my-pi/pull/19825'de @baekjosh tarafından simge durumuna küçültülmüş macOS pencerelerine salt okunur erişimi koruyun</li>
+<li>düzeltme (kodlama aracısı): https://github.com/can1357/oh-my-pi/pull/19846'de @JustasMasiulis tarafından soğuk canlanma sırasında değiştirmenin benimsenmesini koruyun</li>
+<li>düzeltme (kodlama aracısı): https://github.com/can1357/oh-my-pi/pull/19845'de @JustasMasiulis tarafından park edildikten veya yeniden açıldıktan sonra eski ajan tutamaçlarını reddet</li>
+<li>düzeltme (kodlama aracısı): kimlik bilgilerini https://github.com/can1357/oh-my-pi/pull/19844'de @JustasMasiulis tarafından yapılan URL açıcı teşhisinin dışında tutun</li>
+<li>feat(coding-agent): https://github.com/can1357/oh-my-pi/pull/19752'de @m4ul3r tarafından Binary Ninja disassembler arka ucunu ekleyin</li>
+<li>düzeltme (görev): https://github.com/can1357/oh-my-pi/pull/19798'de @roboomp tarafından çıplak depo konteynerinden izolasyon reddedildi</li>
+<li>düzeltme (yerli): https://github.com/can1357/oh-my-pi/pull/19814'de @will-bogusz tarafından pencerelerini etkinleştirmeden Windows düzenleme değerlerini yazın</li>
+<li>fix(ai): https://github.com/can1357/oh-my-pi/pull/19827'de @roboomp tarafından yapılan ilk antropik istekten ertelenen bekleme araçlarının bildirildiği</li>
+<li>düzeltme(tui): Kitty'ye PNG olmayan görüntü kaynakları için https://github.com/can1357/oh-my-pi/pull/19829'de @jaredlyon tarafından bir PNG gönder</li>
+<li>düzeltme (web araması): https://github.com/can1357/oh-my-pi/pull/19837'de @BUR4KBEY tarafından web_search'ün oturumun kendi ayarlarını göz ardı etmesi engellendi</li>
+<li>düzeltme (katalog): mevcut İmleç kadrosunu fiyatlandırın ve https://github.com/can1357/oh-my-pi/pull/19842'de @fenilmodi00 tarafından 500K Grok şeridinin sınırlandırılmamasını sağlayın</li>
+<li>düzeltme(mcp): https://github.com/can1357/oh-my-pi/pull/19855'de @jerry153fish tarafından yapılan OAuth yenilemesinde orijinal hibe kapsamlarını tekrarlayın</li>
+<li>feat(rpc): RPC ana bilgisayarlarının, sorma aracının HTML formunun tamamını https://github.com/can1357/oh-my-pi/pull/18646'de @pasquale95 tarafından oluşturmasına izin verin</li>
+<li>düzeltme(bekleme): https://github.com/can1357/oh-my-pi/pull/19873'de @H4vC tarafından üst pencerede etkileşimli iş beklemesi başlatıldı</li>
+<li>düzeltme(ovnfs): Windows ovnfs.path'ı https://github.com/can1357/oh-my-pi/pull/19874'de @H4vC tarafından bash'tan çalıştırılabilir tuttu</li>
+<li>düzeltme (kodlama aracısı): https://github.com/can1357/oh-my-pi/pull/19886'de @JustasMasiulis tarafından görev aracısı kimliğinin yeniden kullanılmasından sonra eski etkinliği göz ardı edin</li>
+<li>düzeltme (kodlama aracısı): https://github.com/can1357/oh-my-pi/pull/19885'de @JustasMasiulis tarafından yapılan kanca yollarını düzenlemede yastıklı hashline başlıklarını rapor edin</li>
+<li>düzeltme(nix): https://github.com/can1357/oh-my-pi/pull/19999'de @shaunkh tarafından tarayıcı aktarma depoları için bun.nix'i yeniden oluşturun</li>
+<li>düzeltme(ast): https://github.com/can1357/oh-my-pi/pull/20025'de @eggpeat tarafından adlandırılmış dosya hedeflerini kendi yollarına göre raporla</li>
+<li>docs(env): https://github.com/can1357/oh-my-pi/pull/20027'de @eggpeat tarafından sağlanan doğru görsel ve web araması kimlik bilgileri kılavuzu</li>
+<li>fix(ai): bir uzantı, sağlayıcının ilk kullanım bağdaştırıcısını @ahsanatha tarafından https://github.com/can1357/oh-my-pi/pull/20030'ye kaydettiğinde kalıcı kullanım raporları tutuldu</li>
+<li>düzeltme (kodlama aracısı): https://github.com/can1357/oh-my-pi/pull/19868'de @roboomp tarafından uzantı bilgisi bildirimlerinin üzerine yazılması önlendi</li>
+<li>düzeltme (oturum): https://github.com/can1357/oh-my-pi/pull/19879'de @roboomp tarafından ttsr yeniden deneme enjeksiyonundan önce kesintiye uğrayan çalışma beklendi</li>
+<li>fix(ai): https://github.com/can1357/oh-my-pi/pull/19881'de @FnSGit tarafından yapılan boş bir Antropik isteğin arayanın karşılaştığı nedenini adlandırdı</li>
+<li>düzeltme (katalog): Gemini 4 Neon'un Devin'deki görsellerinin faturalandırıldığı 1.089 token tutarındaki bütçe @will-bogusz tarafından https://github.com/can1357/oh-my-pi/pull/19883'de</li>
+<li>düzeltme (yerli): https://github.com/can1357/oh-my-pi/pull/19884'de @will-bogusz tarafından GTK mesaj diyaloglarını Wayland'deki pencereler olarak listele</li>
+<li>düzeltme (görev): Claude Code araç adlarını Claude eklenti aracılarında @joseotaviorf tarafından https://github.com/can1357/oh-my-pi/pull/19887'ye çevrildi</li>
+<li>düzeltme (kodlama aracısı): başka bir işlem istatistik veritabanını https://github.com/can1357/oh-my-pi/pull/19896'de @Xytronix tarafından yazarken/kullanım geçmişini boyalı tutun</li>
+<li>düzeltme (kodlama aracısı): konuşma, transkripsiyon ve karar satırlarını https://github.com/can1357/oh-my-pi/pull/19900'de @Xytronix tarafından bildirilen yöntemlere göre yönlendir</li>
+<li>düzeltme(ai,katalog): Devin giriş kimliğini @will-bogusz tarafından https://github.com/can1357/oh-my-pi/pull/19928'de kuruluş tarafından kapsanarak saklayın</li>
+<li>düzeltme(ai): https://github.com/can1357/oh-my-pi/pull/19929'de @will-bogusz tarafından Devin girişlerini isteğe bağlı bakiyeden önce kotaya göre sıralayın</li>
+<li>belgeler (web araması): https://github.com/can1357/oh-my-pi/pull/19932'de @eggpeat tarafından yazılan xAI ve Hacker News yenilik notlarını uzlaştırın</li>
+<li>fix(coding-agent): https://github.com/can1357/oh-my-pi/pull/20012'de @nick-maderight tarafından yapılan kullanıcı kesintileri dışında ebeveyn-aracı öldürmelerini etiketleyin</li>
+<li>fix(xfs): https://github.com/can1357/oh-my-pi/pull/20013'de @sjawhar tarafından exec::ordered'ın tüketicideki giriş akışındaki paniği yeniden başlattı</li>
+<li>düzeltme(xfs): https://github.com/can1357/oh-my-pi/pull/20014'de @sjawhar tarafından tohum çalıştırılmadan önce yürüyüş bırakıldığında yürüyüşteki tohum çiziklerini canlı tuttu</li>
+<li>belgeler (yerel dosyalar): https://github.com/can1357/oh-my-pi/pull/20023'de @eggpeat tarafından yapılan masaüstü dışa aktarmalarını ve ABI sözleşmesini düzeltin</li>
+<li>düzeltme (bash): https://github.com/can1357/oh-my-pi/pull/20024'de @eggpeat tarafından glob ve özel cd hedeflerini kabuğa bırakın</li>
+<li>düzeltme(cli): --plan'ın https://github.com/can1357/oh-my-pi/pull/20028'de @eggpeat tarafından yazılan bir sonraki bayrağı tüketmesini önleyin</li>
+<li>düzeltme(düzenleme): canonical_key, https://github.com/can1357/oh-my-pi/pull/19926'de @FnSGit tarafından üst dizin eksik olduğunda normalleştirilmemiş yolu döndürür</li>
+</ul>
+<h2>Yeni Katkıda Bulunanlar</h2>
+<ul>
+<li>@gimso2x ilk katkısını https://github.com/can1357/oh-my-pi/pull/19382'de yaptı</li>
+<li>@m4ul3r ilk katkısını https://github.com/can1357/oh-my-pi/pull/19752'de yaptı</li>
+<li>@BUR4KBEY https://github.com/can1357/oh-my-pi/pull/19837'ye ilk katkısını yaptı</li>
+<li>@fenilmodi00 ilk katkısını https://github.com/can1357/oh-my-pi/pull/19842'de yaptı</li>
+<li>@jerry153fish https://github.com/can1357/oh-my-pi/pull/19855'ye ilk katkısını yaptı</li>
+<li>@pasquale95 https://github.com/can1357/oh-my-pi/pull/18646'ye ilk katkısını yaptı</li>
+<li>@shaunkh ilk katkısını https://github.com/can1357/oh-my-pi/pull/19999'de yaptı</li>
+<li>@ahsanatha https://github.com/can1357/oh-my-pi/pull/20030'ye ilk katkısını yaptı</li>
+<li>@FnSGit ilk katkısını https://github.com/can1357/oh-my-pi/pull/19881'ye yaptı
+<strong>Tam Changelog</strong>: https://github.com/can1357/oh-my-pi/compare/v19.0.1...v19.1.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/can1357/oh-my-pi">can1357/oh-my-pi</a> · <code>v19.1.0</code> · 2026-11-21 · <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.1.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-pi/19.1.1"> <span class="k">← Sonraki</span> <span class="t">v19.1.1</span> </a> <a href="/releases/oh-my-pi/19.0.1"> <span class="k">Öncesi →</span> <span class="t">v19.0.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.1.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span>can1357/oh-my-pi</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>@oh-my-pi/pi-agent-core</a><a href="#" class="lv3">Eklendi</a><a href="#" class>@oh-my-pi/pi-ai</a><a href="#" class="lv3">Eklendi</a><a href="#" class="lv3">Değiştirildi</a><a href="#" class="lv3">Sabit</a><a href="#" class>@oh-my-pi/tarayıcı-rölesi</a><a href="#" class="lv3">Son Değişiklikler</a><a href="#" class="lv3">Eklendi</a><a href="#" class="lv3">Değiştirildi</a><a href="#" class="lv3">Sabit</a><a href="#" class>@oh-my-pi/pi-catalog</a><a href="#" class="lv3">Son Değişiklikler</a><a href="#" class="lv3">Eklendi</a><a href="#" class="lv3">Sabit</a><a href="#" class>@oh-my-pi/pi-coding-agent</a><a href="#" class="lv3">Son Değişiklikler</a><a href="#" class="lv3">Eklendi</a><a href="#" class="lv3">Değiştirildi</a><a href="#" class="lv3">Sabit</a><a href="#" class>@oh-my-pi/collab-web</a><a href="#" class="lv3">Eklendi</a><a href="#" class="lv3">Değiştirildi</a><a href="#" class>@oh-my-pi/pi-mnemopi</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-pi/19.1.1"> <span class="v">v19.1.1</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-pi/19.1.0" aria-current="true"> <span class="v">v19.1.0</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.1"> <span class="v">v19.0.1</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.0"> <span class="v">v19.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.2"> <span class="v">v18.22.2</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.1"> <span class="v">v18.22.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.0"> <span class="v">v18.22.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-pi/18.21.0"> <span class="v">v18.21.0</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/tr/releases/oh-my-pi" class="mono rail-all"> View all 40 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

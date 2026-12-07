@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>druid 24.0.0 — STAGS NextStack</title><meta name="description" content="Apache Druid 24.0.0 contains over 300 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 67 contributors."><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/druid/24.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="druid 24.0.0 — STAGS NextStack"><meta property="og:description" content="Apache Druid 24.0.0 contains over 300 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 67 contributors."><meta property="og:url" content="https://www.stags.cn/tr/releases/druid/24.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/druid/24.0.0/#article","headline":"druid 24.0.0 release notes","datePublished":"2022-09-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/druid"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/druid/24.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/druid/druid_druid-24.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/druid/24.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/druid/24.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/druid/24.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/druid/24.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/druid/24.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/druid/24.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/druid/24.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/druid/24.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/druid/24.0.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/druid/24.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/druid/24.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/druid/24.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/druid/24.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/druid/24.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/druid/24.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/druid/24.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/druid/24.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/druid/24.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/druid/24.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/druid/24.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/druid/24.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/druid/24.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/druid/24.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/druid/24.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/druid/24.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/druid/24.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/druid/24.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/druid/24.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/druid/24.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/druid/24.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/druid/24.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/druid/24.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/druid/24.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/druid">druid</a> </nav> <h1 class="detail-title"> <span class="p">druid</span> 24.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>4360 kelimeler · 20 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--major">ae</span> <span><span class="k">Yayınlandı</span>16 Eyl 2022</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span class="k">Kaynak</span>apache/druid </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/druid/24.0.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/druid/24.0.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>druid büyücü-24.0.0</h1>
+<h2>Öne Çıkanlar</h2>
+<ul>
+<li><strong>Sürüm oluşturma — anlamsal bir kopuş değil, bir çıkıntı</strong> — Druid, baştaki sıfırı bırakarak ve rakamları değiştirerek <code>0.23.0</code>'den <code>24.0.0</code>'ye atlar, ancak release note'ler bunun <code>0.23.0</code>/<code>0.22.0</code> gibi önceki sürümlerden &quot;önemli ölçüde farklı olmadığını&quot; açıkça söyler ve aynı özel dikkat gerektiren değişiklikleri en aza indirme politikasına sahiptir. <code>24.0.0</code>'yi ana sürüm sonu olarak okumayın; yine de herhangi bir yükseltme işleminde yaptığınız gibi &quot;24.0.0'ye Yükseltme&quot; bölümünü inceleyin.</li>
+<li><strong>SQL tabanlı besleme artık önerilen toplu yoldur</strong> — Çok aşamalı sorgu görev motoru (MSQ), JSON besleme özelliklerine alternatif olarak harici verilerin SQL <code>INSERT</code>/<code>REPLACE</code> alımını ve sorgulanmasını ekler ve bu sürümden itibaren toplu alım için önerilir; yerel toplu iş ve Hadoop alımı desteklenmeye devam eder. Geçiş adımı: <code>druid-multi-stage-query</code> uzantısını <code>common.runtime.properties</code>'deki <code>druid.extensions.loadlist</code>'ye ekleyin (yükseltmeler ve Docker kurulumları için gereklidir). Düz <code>SELECT</code> (<code>INSERT ... SELECT</code>/<code>REPLACE ... SELECT</code>'nin aksine) deneyseldir ve belgeler ilk önce aşamalandırmayı önerir; toplu ardışık düzenleri çalıştırıyorsanız yükseltmeye ve pilot uygulamaya değer; Yalnızca SQL seçimine sahip kullanıcılar bekleyebilir.</li>
+<li><strong>Yuvalanmış veriler birinci sınıf bir tür haline gelir</strong> — Yeni <code>COMPLEX&lt;json&gt;</code> sütunları, yapılandırılmış JSON'nin yanı sıra, yuvalanmış <code>STRING</code>, <code>LONG</code> ve <code>DOUBLE</code> sabit değerleri için özelleştirilmiş dahili sütunları/dizinleri depolar; sanal bir sütun aracılığıyla neredeyse yerel hızda okunabilir ve filtrelenebilir. Yeni SQL ve yerel JSON işlevleri, sorgu zamanında değerleri çıkarmanıza/dönüştürmenize ve bunları SQL tabanlı beslemede veya yerel bir <code>transformSpec</code>'de kullanmanıza olanak tanıyarak <code>flattenSpec</code>'ye bir alternatif sunar. Şu anda iç içe geçmiş verileri düzleştiren ekiplerin, alımı yükseltmek ve basitleştirmek için somut bir nedeni var.</li>
+<li><strong>Sonuçları sessizce değiştirebilen davranış değişiklikleri</strong> — Yükseltmeden önce sorguları/yapılandırmayı gözden geçirin: ilk/son dize toplayıcıları artık <code>__time</code>'yi değil yalnızca değeri karşılaştırır (eski davranışı geri yüklemek için <code>ORDER BY MAX(timeCol)</code>'yi kullanın); <code>&quot;in&quot;</code> filtresi, SQL <code>IN</code>'den farklı olarak <code>values</code> dizisi <code>null</code> içerdiğinde artık <code>null</code> ile eşleşiyor; <code>DruidSchema</code> ve <code>SegmentMetadataQuery</code> artık alfabetik olarak sıralamak yerine besleme sütunu sırasını koruyor; Avro uzantısı artık ayrıştırıcı nesnelerini sızdırmıyor, bu nedenle önceden oluşturulmuş bir dize sütunu <code>GenericRecord.toString()</code> yerine <code>Map.toString()</code> döndürüyor (buna güveniyorsanız eski Avro uzantısını kullanın); ve <code>GroupByQueryToolChest</code>, harita tabanlı satır geriye dönük uyumluluğu varsayılan olarak devre dışı bırakır ve bunu yeniden etkinleştirmek için bir yapılandırma seçeneği sunar. JDBC sürücüsü artık farklı <code>Statement</code> ve <code>PreparedStatement</code> ile standardı takip ediyor.</li>
+<li><strong>Performans ve çalışabilirlik kazanımları - ölçeklendirme için yükseltme</strong> — Dikkate değer iyileştirmeler arasında vektörleştirilmiş sayısal <code>latest</code> ve dize son toplayıcıları, <code>IN</code> filtreleri için doğrudan UTF-8 erişimi, <code>JacksonUtils</code> aracılığıyla <code>SerializerProvider</code>'nin yeniden kullanımı, otomatik GroupBy sözlük boyutlandırması, <code>enableRewriteJoinToFilter</code> aracılığıyla filtreye JOIN'in yeniden yazılması, aracılar arasında daha eşit JDBC bağlantı dağıtımı ve <code>setNumProcessorsPerTask</code>, büyük makinelerde <code>OutOfMemoryError</code>'yi tetikleyen otomatik boyutlu iş parçacığı havuzlarını durdurmak için. Ayrıca yeni: <code>TIME_IN_INTERVAL</code> (zaman filtreleri için <code>BETWEEN</code>'yi tercih edin), <code>EIGHT_HOUR</code> ayrıntı düzeyi, S3 özel uç noktalar/imzalama bölgeleri, boş parçalarla Kinesis alımı, örnekleyici API, <code>maxBytesInMemory</code>/<code>maxClientResponseBytes</code>'yi sınırlar ve iyileştirilmiş Java 17 desteğiyle Java 11 tam olarak desteklenir (artık deneysel değildir). Performansa duyarlı veya büyük ölçekli dağıtımlar yükseltilmelidir; SQL alımına, iç içe sütunlara veya bu düzeltmelere ihtiyaç duymayan ve yukarıdaki davranış değişikliklerine maruz kalmayan kullanıcılar makul ölçüde atlayabilir.
+Apache Druid 24.0.0, 300'ün üzerinde yeni özellik, hata düzeltmeleri, performans iyileştirmeleri, dokümantasyon iyileştirmeleri ve katkıda bulunan 67 kişiden gelen ek test kapsamını içerir. <a href="https://github.com/apache/druid/milestone/46">Ek ayrıntılar için tüm değişiklik setine bakın</a>.</li>
+</ul>
+<h1>&lt;a name=&quot;24.0.0-new-features&quot; href=&quot;#24.0.0-major-version&quot;&gt;#&lt;/a&gt; Ana sürüm artışı</h1>
+<p>Bu sürümden başlayarak, önde gelen <code>0</code>'yi sürüm sürümünden çıkardık ve diğer tüm rakamları bir basamak sola yükselttik. Druid şu anda önceki 0.23.0 sürümünden bir üst sürüm olan ana sürüm 24'te. Geriye dönük uyumluluk veya son değişiklikler açısından bu sürüm, 0.23.0 veya 0.22.0 gibi diğer önceki ana sürümlerden önemli ölçüde farklı değildir. Önceki sürümlerde kullandığımız politikanın aynısını sürdürüyoruz: yükseltme sırasında özel dikkat gerektiren değişikliklerin sayısını en aza indirmek ve release note'lerde mevcut olan değişiklikleri belirtmek. Bu sürümde, bu sürümdeki geriye dönük olarak uyumsuz değişikliklerin listesi için lütfen <a href="#24.0.0-upgrading-to-24.0">24.0.0'ye Yükseltme bölümüne</a> bakın.</p>
+<h1>&lt;a name=&quot;24.0.0-new-features&quot; href=&quot;#24.0.0-new-features&quot;&gt;#&lt;/a&gt; Yeni Özellikler</h1>
+<h2>&lt;a name=&quot;24.0.0-new-features-multi-stage-query-task-engine&quot; href=&quot;#24.0.0-new-features-multi-stage-query-task-engine&quot;&gt;#&lt;/a&gt; Çok aşamalı sorgu görev motoru</h2>
+<p>Apache Druid için <a href="https://druid.apache.org/docs/latest/multi-stage-query/index.html">SQL tabanlı besleme</a>, çok aşamalı sorgu görev motoru (MSQ görev motoru) adı verilen bir sorgu motorunu içeren, dağıtılmış çok aşamalı bir sorgu mimarisi kullanır. MSQ görev motoru, Druid'in sorgu yeteneklerini genişletir, böylece harici verilere başvuran sorgular yazabileceğiniz gibi SQL INSERT ve REPLACE ile alım gerçekleştirebilirsiniz. Temel olarak, Druid'in yerel beslemesinin kullandığı JSON besleme özelliklerini kullanmak yerine SQL tabanlı besleme gerçekleştirebilirsiniz. Kullanımı kolay sözdizimine ek olarak SQL arayüzü, birden çok veri karıştırmayı içeren dönüşümler gerçekleştirmenize olanak tanır.
+Druid 24.0.0'den itibaren toplu alım için çok aşamalı sorgu görev motorunun kullanıldığı SQL tabanlı alım önerilir. Yerel toplu işlem ve Hadoop tabanlı besleme de desteklenmeye devam ediyor. <a href="https://druid.apache.org/docs/latest/multi-stage-query/known-issues.html">Bilinen sorunları</a> incelemenizi ve özelliği üretime sunmadan önce bir hazırlama ortamında test etmenizi öneririz. Çok aşamalı sorgu görev motorunun düz <code>SELECT</code> ifadeleriyle (<code>INSERT ... SELECT</code> veya <code>REPLACE ... SELECT</code> değil) kullanılması deneyseldir.
+Druid'in daha önceki bir sürümünden yükseltme yapıyorsanız veya Docker kullanıyorsanız, <code>druid-multi-stage-query</code> uzantısını <code>common.runtime.properties</code> dosyanızdaki <code>druid.extensions.loadlist</code>'ye eklemeniz gerekecektir.
+Daha fazla bilgi için SQL tabanlı alıma ilişkin <a href="https://druid.apache.org/docs/latest/multi-stage-query/index.html">Genel Bakış</a> belgelerine bakın.
+#12524
+#12386
+#12523
+#12589</p>
+<h2>&lt;a name=&quot;24.0.0-new-features-nested-columns-&quot; href=&quot;#24.0.0-new-features-nested-columns-&quot;&gt;#&lt;/a&gt; İç içe sütunlar</h2>
+<p>Druid artık iç içe geçmiş veri yapılarının yeni eklenen <code>COMPLEX&lt;json&gt;</code> sütun türünde doğrudan depolanmasını destekliyor. <code>COMPLEX&lt;json&gt;</code> sütunları, yapılandırılmış verilerin bir kopyasını JSON biçiminde depolar ve ayrıca iç içe geçmiş değişmez değerler (<code>STRING</code>, <code>LONG</code> ve <code>DOUBLE</code> türleri) için özel dahili sütunlar ve dizinleri depolar. Optimize edilmiş bir sanal sütun, Druid'in bu değerleri standart Druid <code>LONG</code>, <code>DOUBLE</code> ve <code>STRING</code> sütunlarıyla tutarlı hızlarda okumasına ve filtrelemesine olanak tanır.
+Yeni eklenen Druid SQL, yerel JSON işlevleri ve sanal sütun, <code>COMPLEX&lt;json&gt;</code> değerlerini sorgu zamanında çıkarmanıza, dönüştürmenize ve oluşturmanıza olanak tanır. Ayrıca, SQL tabanlı beslemede <code>INSERT</code> ve <code>REPLACE</code> ifadelerinde JSON işlevlerini veya yerel beslemede bir <code>transformSpec</code>'de, besleme için iç içe geçmiş verileri &quot;düzleştirmek&quot; üzere bir <code>flattenSpec</code> nesnesi kullanmaya alternatif olarak kullanabilirsiniz.
+Bkz. <a href="docs/querying/sql-json-functions.md">SQL JSON işlevleri</a>, <a href="docs/misc/math-expr.md#json-functions">yerel JSON işlevleri</a>, <a href="docs/querying/nested-columns.md">İç içe sütunlar</a>, <a href="docs/querying/virtual-columns.md#nested-field-virtual-column">sanal sütunlar</a> ve daha fazla ayrıntı için <a href="https://github.com/apache/druid/issues/12695">özellik özeti</a>.
+#12753
+#12714
+#12753
+#12920</p>
+<h2>&lt;a name=&quot;24.0.0-new-features-updated-java-support&quot; href=&quot;#24.0.0-new-features-updated-java-support&quot;&gt;#&lt;/a&gt; Güncellenmiş Java desteği</h2>
+<p>Java 11 tam olarak desteklenmektedir ve artık deneysel değildir. Java 17 desteği geliştirildi.
+#12839</p>
+<h1>&lt;a name=&quot;24.0.0-query-engine-updates&quot; href=&quot;#24.0.0-query-engine-updates&quot;&gt;#&lt;/a&gt; Motor güncellemelerini sorgula</h1>
+<h3>&lt;a name=&quot;24.0.0-query-engine-updates-updated-column-indexes-and-query-processing-of-filters&quot; href=&quot;#24.0.0-query-engine-updates-updated-column-indexes-and-query-processing-of-filters&quot;&gt;#&lt;/a&gt; Sütun dizinleri ve filtrelerin sorgu işlemleri güncellendi</h3>
+<p>Sütun dizinleri olağanüstü derecede esnek olacak şekilde yeniden düzenlendi; bu, sonunda çok çeşitli dizin türlerini modellememize olanak tanıyacak. Güncellenmiş dizinleri kullanan filtreleri oluşturmak için makineler eklendi ve aynı zamanda diğer sütun uygulamalarının, Druid'in sağladığı geçerli filtre kümesinde dizin oluşturmayı kullanması için bağdaştırıcılar sağlamak amacıyla yerleşik dizin türlerini uygulamasına da izin verildi.
+#12388</p>
+<h3>&lt;a name=&quot;24.0.0-query-engine-updates-time-filter-operator&quot; href=&quot;#24.0.0-query-engine-updates-time-filter-operator&quot;&gt;#&lt;/a&gt; Zaman filtresi operatörü</h3>
+<p>Artık sorgu sonuçlarını zamana göre filtrelemek için Druid SQL operatörünü TIME_IN_INTERVAL kullanabilirsiniz. Zamanında filtreleme yapmak için SQL BETWEEN operatörü yerine TIME_IN_INTERVAL'ı tercih edin. Daha fazla bilgi için, bkz. <a href="docs/querying/sql-scalar.md#date-and-time-functions">Tarih ve saat işlevleri</a>.
+#12662</p>
+<h3>&lt;a name=&quot;24.0.0-query-engine-updates-null-values-and-the-%22in%22-filter&quot; href=&quot;#24.0.0-query-engine-updates-null-values-and-the-%22in%22-filter&quot;&gt;#&lt;/a&gt; Boş değerler ve &quot;in&quot; filtresi</h3>
+<p>Bir <code>values</code> dizisi <code>null</code> içeriyorsa &quot;in&quot; filtresi boş değerlerle eşleşir. Bu, boş değerlerle eşleşmeyen SQL IN filtresinden farklıdır.
+Daha fazla bilgi için bkz. <a href="/docs/querying/filters.md">Sorgu filtreleri</a> ve <a href="/docs/querying/sql-data-types.md">SQL veri türleri</a>.
+#12863</p>
+<h3>&lt;a name=&quot;24.0.0-query-engine-updates-virtual-columns-in-search-queries&quot; href=&quot;#24.0.0-query-engine-updates-virtual-columns-in-search-queries&quot;&gt;#&lt;/a&gt; Arama sorgularındaki sanal sütunlar</h3>
+<p>Önceden, bir <a href="/docs/querying/searchquery.md">arama sorgusu</a> yalnızca veri kaynağında mevcut olan boyutlarda arama yapabiliyordu. Arama sorguları artık sorguda parametre olarak <a href="/docs/querying/virtual-columns.md">sanal sütunları</a> destekliyor.
+#12720</p>
+<h3>&lt;a name=&quot;24.0.0-query-engine-updates-optimize-simple-min-%2F-max-sql-queries-on-__time&quot; href=&quot;#24.0.0-query-engine-updates-optimize-simple-min-%2F-max-sql-queries-on-__time&quot;&gt;#&lt;/a&gt; Basit MIN / MAX SQL sorgularını __time'da optimize edin</h3>
+<p><code>select max(__time) from ds</code> gibi basit sorgular artık bir segmentteki zaman boyutu sıralamasından yararlanmak için <code>timeBoundary</code> sorguları olarak çalışıyor. Bu özelliği etkinleştirmek için bir özellik bayrağı ayarlayabilirsiniz.
+#12472
+#12491</p>
+<h3>&lt;a name=&quot;24.0.0-query-engine-updates-string-aggregation-results&quot; href=&quot;#24.0.0-query-engine-updates-string-aggregation-results&quot;&gt;#&lt;/a&gt; Dize toplama sonuçları</h3>
+<p>İlk/son dize toplayıcı artık yalnızca değerlere göre karşılaştırma yapıyor. Daha önce, ilk/son dize toplayıcının değerleri önce <code>_time</code> sütununa ve ardından değerlere göre karşılaştırılıyordu.
+Mevcut sorgularınız varsa ve hem <code>_time</code> sütununu hem de değerleri kullanmaya devam etmek istiyorsanız sorgularınızı ORDER BY MAX(timeCol) kullanacak şekilde güncelleyin.
+#12773</p>
+<h3>&lt;a name=&quot;24.0.0-query-engine-updates-reduced-allocations-due-to-jackson-serialization&quot; href=&quot;#24.0.0-query-engine-updates-reduced-allocations-due-to-jackson-serialization&quot;&gt;#&lt;/a&gt; Jackson serileştirmesi nedeniyle tahsislerde azalma</h3>
+<p>Yeniden kullanımını sağlamak için <code>JacksonUtils</code>'de yeni yardımcı işlevler tanıtıldı ve uygulandı
+<code>SerializerProvider</code> nesneleri.
+Ek olarak, <code>GroupByQueryToolChest</code>'deki harita tabanlı satırlar için geriye dönük uyumluluk varsayılan olarak devre dışı bırakılmıştır; bu, ağır <code>ObjectMapper</code>'nin kopyalanması ihtiyacını ortadan kaldırır. Yöneticilerin geriye dönük uyumluluğu açıkça etkinleştirmesine olanak tanıyan bir yapılandırma seçeneği sunuldu.
+#12468</p>
+<h3>&lt;a name=&quot;24.0.0-query-engine-updates-updated-ipaddress-java-library-&quot; href=&quot;#24.0.0-query-engine-updates-updated-ipaddress-java-library-&quot;&gt;#&lt;/a&gt; IPAdresi Java kitaplığı güncellendi</h3>
+<p>IP adreslerini işlemek için yeni bir <a href="https://github.com/seancfoley/IPAddress">IPAdresi</a> Java kitaplığı bağımlılığı eklendi. Kütüphane IPv6 desteğini içerir. Ek olarak, yeni kütüphaneyi kullanmak için IPv4 işlevleri taşındı.
+#11634</p>
+<h3>&lt;a name=&quot;24.0.0-query-engine-updates-query-performance-improvements&quot; href=&quot;#24.0.0-query-engine-updates-query-performance-improvements&quot;&gt;#&lt;/a&gt; Sorgu performansı iyileştirmeleri</h3>
+<p>Optimize edilmiş SQL işlemleri ve işlevleri aşağıdaki gibidir:</p>
+<ul>
+<li>Vektörleştirilmiş sayısal en son toplayıcılar (#12439)</li>
+<li>RangeSet'lerde <code>isEmpty()</code> ve <code>equals()</code> optimize edildi (#12477)</li>
+<li>Yielder nesnelerinin optimize edilmiş yeniden kullanımı (#12475)</li>
+<li>Dizinli sayısal sütunlardaki işlemler artık daha hızlı (#12830)</li>
+<li>Tahsisleri azaltarak GroupBy optimize edildi. Giriş ve anahtar sahiplerinin yeniden kullanılmasıyla tahsisler azaltıldı (#12474)</li>
+<li>Dize son toplayıcının vektörleştirilmiş bir sürümü eklendi (#12493)</li>
+<li>IN filtreleri için Doğrudan UTF-8 erişimi eklendi (#12517)</li>
+<li>Druid'in aynı temel satırda (#12577) birden çok kez arama yapması durumunda çıktılarını önbelleğe almak için sanal sütunlar etkinleştirildi</li>
+<li>Druid artık IN birleştirmelerinde mümkün olduğunda birleştirmeyi filtre olarak yeniden yazıyor (#12225)</li>
+<li>GroupBy sözlükleri için otomatik boyutlandırma eklendi (#12763)</li>
+<li>Druid artık JDBC bağlantılarını aracılar arasında daha eşit bir şekilde dağıtıyor (#12817)</li>
+</ul>
+<h2>&lt;a name=&quot;24.0.0-streaming-ingestion&quot; href=&quot;#24.0.0-streaming-ingestion&quot;&gt;#&lt;/a&gt; Akış beslemesi</h2>
+<h3>&lt;a name=&quot;24.0.0-streaming-ingestion-kafka-consumers&quot; href=&quot;#24.0.0-streaming-ingestion-kafka-consumers&quot;&gt;#&lt;/a&gt; Kafka tüketicileri</h3>
+<p>Daha önce kaydedilen ve besleme için kullanılan tüketiciler, Kafka bunları silene kadar varlığını sürdürüyordu. Yalnızca bir konunun tamamının tüketildiğinden emin olmak için kullanıldılar. Artık oyalanan tüketici grupları yok.
+#12842</p>
+<h3>&lt;a name=&quot;24.0.0-streaming-ingestion-kinesis-ingestion&quot; href=&quot;#24.0.0-streaming-ingestion-kinesis-ingestion&quot;&gt;#&lt;/a&gt; Kinesis alımı</h3>
+<p>Artık boş parçalar olsa bile Kinesis alımını gerçekleştirebilirsiniz. Önceden tüm parçaların en az bir kayda sahip olması gerekiyordu.
+#12792</p>
+<h2>&lt;a name=&quot;24.0.0-batch-ingestion&quot; href=&quot;#24.0.0-batch-ingestion&quot;&gt;#&lt;/a&gt; Toplu alım</h2>
+<h3>&lt;a name=&quot;24.0.0-batch-ingestion-batch-ingestion-from-s3&quot; href=&quot;#24.0.0-batch-ingestion-batch-ingestion-from-s3&quot;&gt;#&lt;/a&gt; S3'ten toplu alım</h3>
+<p>Artık varsayılan S3 uç noktanızdan ve imzalama bölgenizden farklı uç noktalardan veri alabilirsiniz.
+Daha fazla bilgi için, bkz. <a href="../development/extensions-core/s3.md#connecting-to-s3-configuration">S3 config</a>.
+#11798</p>
+<h2>&lt;a name=&quot;24.0.0-improvements-to-ingestion-in-general&quot; href=&quot;#24.0.0-improvements-to-ingestion-in-general&quot;&gt;#&lt;/a&gt; Genel olarak beslemede iyileştirmeler</h2>
+<p>Bu sürüm genel olarak alıma yönelik aşağıdaki iyileştirmeleri içerir.</p>
+<h3>&lt;a name=&quot;24.0.0-improvements-to-ingestion-in-general-increased-robustness-for-task-management&quot; href=&quot;#24.0.0-improvements-to-ingestion-in-general-increased-robustness-for-task-management&quot;&gt;#&lt;/a&gt; Görev yönetimi için artırılmış sağlamlık</h3>
+<p>Otomatik olarak boyutlandırılan çeşitli iş parçacığı havuzlarının makul olmayan bir şekilde büyümesini önlemek için <code>setNumProcessorsPerTask</code> eklendi. Her görevin havuzlarını, sanki makinenin tamamındaki tek süreçmiş gibi boyutlandırması ideal değildir. Büyük makinelerde bu, &quot;yerel iş parçacığı oluşturulamamasından&quot; kaynaklanan <code>OutOfMemoryError</code>'nin yaygın bir nedenini çözer.
+#12592</p>
+<h3>&lt;a name=&quot;24.0.0-improvements-to-ingestion-in-general-avatica-jdbc-driver&quot; href=&quot;#24.0.0-improvements-to-ingestion-in-general-avatica-jdbc-driver&quot;&gt;#&lt;/a&gt; Avatica JDBC sürücüsü</h3>
+<p>JDBC sürücüsü artık JDBC standardını takip ediyor ve iki tür ifade kullanıyor: Statement ve PreparadStatement.
+#12709</p>
+<h3>&lt;a name=&quot;24.0.0-improvements-to-ingestion-in-general-eight-hour-granularity&quot; href=&quot;#24.0.0-improvements-to-ingestion-in-general-eight-hour-granularity&quot;&gt;#&lt;/a&gt; Sekiz saatlik ayrıntı düzeyi</h3>
+<p>Druid artık <code>EIGHT_HOUR</code> ayrıntı düzeyini kabul ediyor. Gelen verileri <code>EIGHT_HOUR</code> paketlerine bölebilir ve sorgu sonuçlarını sekiz saatlik ayrıntı düzeyine göre gruplandırabilirsiniz.
+#12717</p>
+<h2>&lt;a name=&quot;24.0.0-ingestion-general&quot; href=&quot;#24.0.0-ingestion-general&quot;&gt;#&lt;/a&gt; Genel besleme</h2>
+<h3>&lt;a name=&quot;24.0.0-ingestion-general-updated-avro-extension&quot; href=&quot;#24.0.0-ingestion-general-updated-avro-extension&quot;&gt;#&lt;/a&gt; Avro uzantısı güncellendi</h3>
+<p>Önceki Avro uzantısı ayrıştırıcıdan nesneleri sızdırıyordu. Bu nesneler alımınıza sızdıysa, .toString() değerine sahip bir dize sütunu olarak depolanan nesneleriniz vardı. Bu dize sütunu, yükseltme sonrasında kalacak ancak <code>GenericRecord.toString</code> yerine <code>Map.toString()</code> değerini döndürecektir. Önceki davranışa güvendiyseniz daha önceki bir sürümdeki Avro uzantısını kullanabilirsiniz.
+#12828</p>
+<h3>&lt;a name=&quot;24.0.0-ingestion-general-sampler-api&quot; href=&quot;#24.0.0-ingestion-general-sampler-api&quot;&gt;#&lt;/a&gt; Örnekleyici API</h3>
+<p>API örnekleyicinin ek sınırları vardır: <code>maxBytesInMemory</code> ve <code>maxClientResponseBytes</code>. Bu seçenekler mevcut <code>numRows</code> ve <code>timeoutMs</code> seçeneklerini artırır.  <code>maxBytesInMemory</code>, örnekleme sırasında Overlord'daki bellek kullanımını kontrol etmek için kullanılabilir.  <code>maxClientResponseBytes</code>, client'ler tarafından işlemeyi tercih edecekleri maksimum yanıt boyutunu belirtmek için kullanılabilir.
+#12947</p>
+<h2>&lt;a name=&quot;24.0.0-sql&quot; href=&quot;#24.0.0-sql&quot;&gt;#&lt;/a&gt; SQL</h2>
+<h3>&lt;a name=&quot;24.0.0-sql-column-order&quot; href=&quot;#24.0.0-sql-column-order&quot;&gt;#&lt;/a&gt; Sütun sırası</h3>
+<p><code>DruidSchema</code> ve <code>SegmentMetadataQuery</code> özellikleri artık sütunları alfabetik olarak sıralamak yerine sütun sırasını koruyor. Bu, sorgu sırasının besleme sırasına daha iyi eşleştiği anlamına gelir.
+#12754</p>
+<h3>&lt;a name=&quot;24.0.0-sql-converting-joins-to-filter&quot; href=&quot;#24.0.0-sql-converting-joins-to-filter&quot;&gt;#&lt;/a&gt; JOIN'leri filtreye dönüştürme</h3>
+<p>Bir sorgu için <code>enableRewriteJoinToFilter</code> bağlam parametresini <code>true</code> olarak ayarlayarak JOIN'leri çalışma zamanında bir filtre olarak kısmen veya tamamen temel tabloya göndererek performansı artırabilirsiniz.
+Druid artık sorgu hesaplama birleşiminin sağ taraftaki herhangi bir sütuna başvurması durumunda birleştirme filtrelerini aşağı itiyor.
+#12749
+#12868</p>
+<h3>&lt;a name=&quot;24.0.0-sql-add-is_active-to-sys.segments&quot; href=&quot;#24.0.0-sql-add-is_active-to-sys.segments&quot;&gt;#&lt;/a&gt; sys.segments'e is_active'i ekleyin</h3>
+<p><code>(is_published = 1 AND is_overshadowed = 0) OR is_realtime = 1)</code>'nin kısaltması olarak <code>is_active</code> eklendi. Bu, &quot;şu anda öyle olsun ya da olmasın, sorgulanabilir olması gereken tüm segmentleri&quot; temsil eder.
+#11550</p>
+<h3>&lt;a name=&quot;24.0.0-sql-%60usenativequeryexplain%60-now-defaults-to-true&quot; href=&quot;#24.0.0-sql-%60usenativequeryexplain%60-now-defaults-to-true&quot;&gt;#&lt;/a&gt; <code>useNativeQueryExplain</code> artık varsayılan olarak true değerine ayarlanmıştır</h3>
+<p><code>useNativeQueryExplain</code> özelliği artık varsayılan olarak <code>true</code> olarak ayarlanmıştır. Bu, EXPLAIN PLAN FOR'un açıklama planını varsayılan olarak eşdeğer yerel sorguların JSON temsili olarak döndürdüğü anlamına gelir. Daha fazla bilgi için bkz. <a href="/docs/configuration/index.md">Aracı Tarafından Oluşturulan Sorgu Yapılandırma Eki</a>.
+#12936</p>
+<h3>&lt;a name=&quot;24.0.0-inline-query-engine&quot; href=&quot;#24.0.0-inline-query-engine&quot;&gt;#&lt;/a&gt; Druid sorgu motorunu kullanarak satır içi verilerle sorgu çalıştırma</h3>
+<p><code>select 1</code> gibi herhangi bir tabloya başvurmayan bazı sorgular artık yürütmeden önce her zaman <code>InlineDataSource</code> ile yerel bir Druid sorgusuna çevriliyor. <code>SELECT (1, 2)</code> gibi sorgular için çeviri mümkün değilse bir hata oluşur. Önceki sürümlerde bu sorgu çalışmaya devam ediyordu.
+#12897</p>
+<h2>&lt;a name=&quot;24.0.0-coordinator%2Foverlord&quot; href=&quot;#24.0.0-coordinator%2Foverlord&quot;&gt;#&lt;/a&gt; Koordinatör/Overlord</h2>
+<h3>&lt;a name=&quot;24.0.0-coordinator%2Foverlord-you-can-configure-the-coordinator-to-kill-segments-in-the-future&quot; href=&quot;#24.0.0-coordinator%2Foverlord-you-can-configure-the-coordinator-to-kill-segments-in-the-future&quot;&gt;#&lt;/a&gt; Koordinatörü segmentleri sonlandıracak şekilde yapılandırabilirsiniz gelecekte</h3>
+<p>Druid kümesini, <code>interval_end</code>'si gelecekteki bir tarih olan segmentleri öldürecek şekilde yapılandırmak için artık <code>druid.coordinator.kill.durationToRetain</code>'yi negatif bir döneme ayarlayabilirsiniz. Örneğin, PT-24H, öldürme görevinin sistem tarafından oluşturulduğu sırada aralık_bitiş tarihlerinin gelecekte 24 saat veya daha kısa olması durumunda segmentlerin öldürülmesine izin verecektir.
+Bir küme operatörü ayrıca yeni bir yapılandırma olan <code>druid.coordinator.kill.ignoreDurationToRetain=true</code>'yi ayarlayarak <code>druid.coordinator.kill.durationToRetain</code>'yi tamamen göz ardı edebilir. Bu, sonlandırılacak segmentleri ararken <code>interval_end</code> tarihini yok sayar ve bunun yerine kullanılmamış olarak işaretlenen herhangi bir segmenti öldürebilir. Bu yeni yapılandırma varsayılan olarak kapalıdır ve küme operatörünün bunu etkinleştirmeden önce riskleri tam olarak anlaması ve kabul etmesi gerekir.</p>
+<h3>&lt;a name=&quot;24.0.0-coordinator%2Foverlord-improved-overlord-stability&quot; href=&quot;#24.0.0-coordinator%2Foverlord-improved-overlord-stability&quot;&gt;#&lt;/a&gt; Geliştirilmiş Overlord kararlılığı</h3>
+<p>Yönetim iş parçacığı ile kümeden durum güncellemelerinin alınması arasındaki çekişme azaltıldı. Bu, büyük (1000+) görev sayısı olduğunda Overlord'un ve bir kümedeki tüm görevlerin kararlılığını artırır.
+#12099</p>
+<h3>&lt;a name=&quot;24.0.0-coordinator%2Foverlord-improved-coordinator-segment-logging&quot; href=&quot;#24.0.0-coordinator%2Foverlord-improved-coordinator-segment-logging&quot;&gt;#&lt;/a&gt; Geliştirilmiş Koordinatör segmenti günlüğü kaydı</h3>
+<p>Geçerli çoğaltma düzeylerini içerecek şekilde Koordinatör yükleme kuralı günlüğü güncellendi. Bazı günlük iletilerine eksik bölüm kimliği ve katman bilgileri eklendi.
+#12511</p>
+<h3>&lt;a name=&quot;24.0.0-coordinator%2Foverlord-optimized-overlord-get-tasks-memory-usage&quot; href=&quot;#24.0.0-coordinator%2Foverlord-optimized-overlord-get-tasks-memory-usage&quot;&gt;#&lt;/a&gt; Optimize edilmiş derebeyi GET görevleri bellek kullanımı</h3>
+<p>Web konsolunun dolaylı olarak Overlord'un GET görevlerini API çağırmasından kaynaklanan önemli bellek yükü giderildi. Bu, besleme sekmesi birden çok kez açıldığında yanıt vermemeye veya Overlord hatasına neden olabilir.
+#12404</p>
+<h3>&lt;a name=&quot;24.0.0-coordinator%2Foverlord-reduced-time-to-create-intervals&quot; href=&quot;#24.0.0-coordinator%2Foverlord-reduced-time-to-create-intervals&quot;&gt;#&lt;/a&gt; Aralık oluşturma süresi kısaltıldı</h3>
+<p>Aralık oluşturma için harcanan zamanı azaltarak segment maliyeti hesaplama süresini optimize etmek için, segment aralığını her seferinde ilkellerden oluşturmak yerine saklayın ve aralıkları interne ederek depolama aralıklarının bellek yükünü azaltın. Segmentlere ilişkin aralık kümesinin önem düzeyi düşüktür.
+#12670</p>
+<h2>&lt;a name=&quot;24.0.0--brokers%2Foverlord&quot; href=&quot;#24.0.0--brokers%2Foverlord&quot;&gt;#&lt;/a&gt; Komisyoncular/Overlord</h2>
+<p>Aracıların artık varsayılan olarak sorgu başına maksimum 25 MB kuyruğa alınması var. Daha önce herhangi bir temerrüt sınırı yoktu. Kullanım durumunuza bağlı olarak, özellikle büyük sonuç kümeleriniz veya büyük miktarda ara verileriniz varsa değeri artırmanız gerekebilir. Kullanılabilir maksimum belleği ayarlamak için <code>druid.broker.http.maxQueuedBytes</code> özelliğini kullanın.
+Daha fazla bilgi için, bkz. <a href="docs/configuration/index.md">Yapılandırma referansı</a>.</p>
+<h2>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console&quot;&gt;#&lt;/a&gt; Web konsolu</h2>
+<blockquote>
+<p>Web Konsolu deneyiminizi yükseltmeye hazırlanın! - @vogievetsky</p>
+</blockquote>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support&quot;&gt;#&lt;/a&gt; Sekmeler ve uzun süreli sorgu desteği içeren yeni sorgu görünümü (WorkbenchView)</h3>
+<p><img src="https://user-images.githubusercontent.com/177816/185309077-8840ff85-19a9-4fc0-8398-4f2446ff29b3.png" alt="" />
+Yeni sorgu görünümünü, tıpkı eski Sorgu görünümünde olduğu gibi yerel ve sql-yerel sorguların yanı sıra /druid/v2/sql/task ve /druid/indexer/v1/task/* API'lerle çok aşamalı, görev tabanlı sorguları yürütmek için kullanabilirsiniz. Sql-msq-task tabanlı sorguların önemli bir noktası uzun süre çalışabilmeleridir. Bu, aşağıdakiler dahil ancak bunlarla sınırlı olmamak üzere birçok kullanıcı deneyimi değişikliğine ilham verdi/gerektirdi:</p>
+<h4>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-tabs&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-tabs&quot;&gt;#&lt;/a&gt; Sekme</h4>
+<p>Artık birçok sorguyu aynı anda depolayabilir ve çalıştırabilirsiniz; bu da sorgu görünümü kullanıcı deneyimini önemli ölçüde geliştirir.
+<img src="https://user-images.githubusercontent.com/177816/185309114-fe82cccd-a917-415c-a394-a3485403226d.png" alt="" />
+Birkaç sekme açabilir, bunları çoğaltabilir ve herhangi bir konsola yapıştırıp orada yeniden açmak için metin olarak kopyalayabilirsiniz.</p>
+<h4>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-progress-reports-%28counter-reports%29&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-progress-reports-%28counter-reports%29&quot;&gt;#&lt;/a&gt; İlerleme raporları (sayaç raporları)</h4>
+<p>Çok aşamalı sorgu görev motoruyla çalıştırılan sorgular, özet ilerleme çubuğunda gösterilen ayrıntılı ilerleme raporlarına ve her adıma ilişkin sayaçların özetlerini sağlayan ayrıntılı yürütme tablosuna sahiptir.
+<img src="https://user-images.githubusercontent.com/177816/185309244-cba3d640-c48a-49bd-8c72-ed3e842b0cb2.png" alt="" /></p>
+<h4>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-error-and-warning-reports&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-error-and-warning-reports&quot;&gt;#&lt;/a&gt; Hata ve uyarı raporları</h4>
+<p>Çok aşamalı sorgu görev motoruyla çalıştırılan sorgular, herhangi bir terslik olması durumunda kullanıcı dostu uyarılar ve hatalar sunar.
+Yeni sorgu görünümü, bunları yığın izleme de dahil olmak üzere tüm ayrıntılarıyla görselleştirmeye yönelik bileşenlere sahiptir.
+<img src="https://user-images.githubusercontent.com/177816/185309488-421e7410-251d-4590-88f1-92fb23f4be13.png" alt="" /></p>
+<h4>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-recent-query-tasks-panel&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-recent-query-tasks-panel&quot;&gt;#&lt;/a&gt; Son sorgu görevleri paneli</h4>
+<p>Çok aşamalı sorgu görev motoruyla çalıştırılan sorgular görevlerdir. Bu, şu anda yürütülen ve yakın geçmişte yürütülen sorguların gösterilmesini mümkün kılar.
+<img src="https://user-images.githubusercontent.com/177816/185309579-e2ce021c-6bf6-4576-bdee-ff552e1c4c3b.png" alt="" />
+Son sorgu görevleri panelindeki herhangi bir sorgu için yürütme ayrıntılarını görüntüleyebilir, ayrıca onu yeni bir sekme olarak ekleyebilir ve sorgu üzerinde yinelemeye devam edebilirsiniz. Sorun giderme amacıyla kullanılacak belirli bir sorgunun tüm önemli ayrıntılarını içeren bir JSON dosyası olan &quot;sorgu ayrıntı arşivi&quot;ni indirmek de mümkündür.</p>
+<h4>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-connect-external-data-flow&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-connect-external-data-flow&quot;&gt;#&lt;/a&gt; Harici veri akışını bağlayın</h4>
+<p>Harici veri akışını bağlama, kaynak verilerinizi örneklemek, şemasını belirlemek ve besleme işinizi başlatmadan önce kullanım durumunuza uyacak şekilde düzenleyebileceğiniz tam biçimli bir SQL sorgusu oluşturmak için örnekleyiciyi kullanmanıza olanak tanır. Bu işaretle ve click akışı, yazmaktan çok tasarruf etmenizi sağlayacaktır.
+<img src="https://user-images.githubusercontent.com/177816/185309631-5ceed7d0-2bb2-43b9-83ed-fdcad4a152be.png" alt="" /></p>
+<h4>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-preview-button&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-preview-button&quot;&gt;#&lt;/a&gt; Önizleme düğmesi</h4>
+<p>Bir INSERT veya REPLACE SQL sorgusu yazdığınızda Önizleme düğmesi görünür. INSERT veya REPLACE yan tümcesini kaldırmak ve sorgunuzu sınırlı bir &quot;satır içi&quot; sorgu olarak yürütmek için Click düğmesini tıklayın. Bu, Druid'in SQL sorgunuzdaki tüm dönüşümlerinizi uyguladıktan sonra verilerinizin şekli hakkında fikir sahibi olmanızı sağlar.</p>
+<h4>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-results-table&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-results-table&quot;&gt;#&lt;/a&gt; Sonuçlar tablosu</h4>
+<p>Sorgu sonuçları tablosu stil ve işlev açısından iyileştirildi. Artık size sütun türleri için yazım simgeleri gösteriyor ve iç içe geçmiş sütunları kolaylıkla değiştirme yeteneğini destekliyor.</p>
+<h4>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-helper-queries&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-helper-queries&quot;&gt;#&lt;/a&gt; Yardımcı sorgular</h4>
+<p>Web Konsolu artık dizüstü bilgisayar ve CTE kullanıcıları için bazı kullanıcı arayüzü olanaklarına sahiptir. Bir sorguyu tutan daraltılabilir öğeler olan yardımcı sorgulara, tıpkı bir With ifadesinde tanımlandığı gibi ana sorgudan başvurabilirsiniz. Karmaşık bir sorgu oluşturduğunuzda, parçaları tek tek önizlemek için onu birden çok sorguya bölmek yararlı olacaktır.</p>
+<h4>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-additional-web-console-tools&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-new-query-view-%28workbenchview%29-with-tabs-and-long-running-query-support-additional-web-console-tools&quot;&gt;#&lt;/a&gt; Ek Web Konsolu araçları</h4>
+<p>... menüsünde daha fazla araç mevcuttur:</p>
+<ul>
+<li>Sorguyu açıklayın - sql-yerel ve çok aşamalı sorgu görev motoru sorguları için sorgu planını gösterin.</li>
+<li>Besleme spesifikasyonunu SQL'e dönüştürün - Yerel toplu iş ve Hadoop tabanlı spesifikasyonlarınızı SQL tabanlı formata geçirmenize yardımcı olur.</li>
+<li>Sorgu ayrıntısı arşivini aç - daha önce indirilen bir sorgu ayrıntısı arşivini açmanıza olanak tanır.</li>
+<li>Demo sorgularını yükle - çok aşamalı sorgu görevi motoru işlevselliğiyle oynamak için önceden hazırlanmış bir dizi sorguyu yüklemenize olanak tanır.</li>
+</ul>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-new-sql-base-data-loader&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-new-sql- Based-data-loader&quot;&gt;#&lt;/a&gt; Yeni SQL tabanlı veri yükleyici</h3>
+<p>Veri yükleyici, kullanıcıların nokta ve click ve hızlı önizlemeleri kullanarak bir JSON besleme spesifikasyonu oluşturmasına yardımcı olan bir GUI sihirbazı olarak mevcuttur. SQL veri yükleyicisi bunun SQL tabanlı alım analogudur.
+Yerel tabanlı veri yükleyici gibi, SQL tabanlı veri yükleyici de tüm durumu SQL sorgusunun kendisinde saklar. Herhangi bir aşamada sorguyu doğrudan değiştirmeyi seçebilirsiniz. Veri yükleyicinin <strong>Harici verileri bağlama</strong> iş akışından ne kadar farklı olduğu hakkında daha fazla bilgi için bkz. (#12919).</p>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-web-console-other-changes-and-improvements&quot; href=&quot;#24.0.0--brokers%2Foverlord-web-console-other-changes-and-improvements&quot;&gt;#&lt;/a&gt; Diğer değişiklikler ve iyileştirmeler</h3>
+<ul>
+<li>Sorgu görünümü o kadar çok yeni işlevselliğe sahiptir ki, başlıktaki ilk görünüm olarak en sola taşınmıştır.</li>
+<li>Artık içindeki verilerin önizlemesini görmek için bir veri kaynağı veya segment üzerinde click yapabilirsiniz.</li>
+<li>Görev tablosu artık bir görevin iptal edilip edilmediğini, başarısız bir görevden farklı bir renkte açıkça gösteriyor.</li>
+<li>Druid konsolunda bir JSON yükünü görüntülediğinizde kullanıcı deneyimi iyileştirildi. Artık sözdizimi vurgulama ve arama var.</li>
+<li>Druid konsolu artık verilerin yeniden indekslenmesi için sütun sırasını belirlemek amacıyla bir tarama sorgusu tarafından döndürülen sütun sırasını kullanabilir.</li>
+<li>Druid konsolunda hataların görüntülenme şekli iyileştirildi. Hatalar artık tek bir uzun çizgi olarak görünmüyor.
+Daha fazla ayrıntı ve diğer iyileştirmeler için bkz. (#12919)</li>
+</ul>
+<h2>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics&quot;&gt;#&lt;/a&gt; Metrikler</h2>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-sysmonitor-stats-for-peons&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-sysmonitor-stats-for-peons&quot;&gt;#&lt;/a&gt; Peon'lar için Sysmonitor istatistikleri</h3>
+<p>Bellek veya takas gibi Sysmonitor istatistikleri artık raporlanmıyor çünkü Peon'lar her zaman MiddleManagerse ile aynı ana bilgisayarda çalışıyor. Bu, mükerrer istatistiklerin artık rapor edilmeyeceği anlamına gelir.
+#12802</p>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-prometheus-&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-prometheus-&quot;&gt;#&lt;/a&gt; Prometheus</h3>
+<p>Artık aşağıdaki özellikleri true olarak ayarlayarak ana bilgisayarı ve hizmeti Prometheus için etiketler olarak ekleyebilirsiniz:
+-<code>druid.emitter.prometheus.addHostAsLabel</code>
+-<code>druid.emitter.prometheus.addServiceAsLabel</code>
+#12769</p>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-rows-per-segment&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-rows-per-segment&quot;&gt;#&lt;/a&gt; Segment başına satır</h3>
+<p>(Deneysel) Artık bir segmentteki ortalama satır sayısını ve segmentlerin önceden tanımlanmış paketlerdeki dağılımını aşağıdaki metriklerle görebilirsiniz: <code>segment/rowCount/avg</code> ve <code>segment/rowCount/range/count</code>.
+Metrikleri aşağıdaki özellikle etkinleştirin: <code>org.apache.druid.server.metrics.SegmentStatsMonitor</code>
+#12730</p>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-new-%60sqlquery%2Fplanningtimems%60-metric&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-new-%60sqlquery%2Fplanningtimems%60-metric&quot;&gt;#&lt;/a&gt; Yeni <code>sqlQuery/planningTimeMs</code> metriği</h3>
+<p>SQL sorgularına yönelik, bir SQL sorgusundan yerel bir sorgu oluşturmak için gereken süreyi hesaplayan yeni bir <code>sqlQuery/planningTimeMs</code> metriği var.
+#12923</p>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-statsd-metrics-reporter&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-statsd-metrics-reporter&quot;&gt;#&lt;/a&gt; StatsD ölçüm raporlayıcısı</h3>
+<p>StatsD metrikleri raporlayıcı uzantısı artık aşağıdaki metrikleri içeriyor:</p>
+<ul>
+<li>koordinatör/zaman</li>
+<li>koordinatör/küresel/zaman</li>
+<li>katman/gerekli/kapasite</li>
+<li>katman/toplam/kapasite</li>
+<li>katman/çoğaltma/faktör</li>
+<li>katman/geçmiş/sayım</li>
+<li>kompakt/görev/sayım</li>
+<li>CompactTask/maxSlot/count</li>
+<li>kompaktGörev/kullanılabilir Yuva/sayım</li>
+<li>segment/beklemeKompakt/bayt</li>
+<li>segment/beklemeKompakt/sayı</li>
+<li>aralık/beklemeKompakt/sayım</li>
+<li>segment/atlaKompakt/bayt</li>
+<li>segment/atlaKompakt/sayı</li>
+<li>aralık/atlaKompakt/sayım</li>
+<li>segment/sıkıştırılmış/bayt</li>
+<li>segment/sıkıştırılmış/sayım</li>
+<li>aralık/sıkıştırılmış/sayı
+#12762</li>
+</ul>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-new-worker-level-task-metrics&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-new-worker-level-task-metrics&quot;&gt;#&lt;/a&gt; Yeni çalışan düzeyinde görev metrikleri</h3>
+<p>Her orta düzey yönetici çalışanının başarılı/başarısız görevler ve görev yuvası kullanımına ilişkin ölçümleri raporlamasına olanak tanıyan yeni bir monitör olan <code>WorkerTaskCountStatsMonitor</code> eklendi.
+#12446</p>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-improvements-to-the-jvmmonitor&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-improvements-to-the-jvmmonitor&quot;&gt;#&lt;/a&gt; JvmMonitor'daki iyileştirmeler</h3>
+<p>JvmMonitor artık daha fazla üretim ve toplayıcı senaryosunu işleyebiliyor. Monitör daha sağlamdır ve hem Java 11 hem de 15'te ZGC için düzgün çalışır.
+#12469</p>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-garbage-collection&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-garbage-collection&quot;&gt;#&lt;/a&gt; Çöp toplama</h3>
+<p>Çöp toplama ölçümleri artık MXBeans'i kullanıyor.
+#12481</p>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-metric-for-task-duration-in-the-pending-queue&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-metric-for-task-duration-in-the-pending-queue&quot;&gt;#&lt;/a&gt; Bekleyen kuyruktaki görev süresine ilişkin ölçüm</h3>
+<p>Bir görevin bekleme kuyruğunda ne kadar süre kalacağını ölçmek için <code>task/pending/time</code> metriği tanıtıldı.
+#12492</p>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-emit-metrics-object-for-scan%2C-timeseries%2C-and-groupby-queries-during-cursor-creation&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-emit-metrics-object-for-scan%2C-timeseries%2C-and-groupby-queries-during-cursor-creation&quot;&gt;#&lt;/a&gt; İmleç oluşturma sırasında Tarama, Zaman Serisi ve GroupBy sorguları için metrik nesnesini yayınla</h3>
+<p>Tarama, zaman serisi ve grup sorguları için vektörleştirilmiş metrik ekler.
+#12484</p>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-emit-state-of-replace-and-append-for-native-batch-tasks&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-emit-state-of-replace-and-append-for-native-batch-tasks&quot;&gt;#&lt;/a&gt; Emisyon durumu yerel toplu görevler için değiştirme ve ekleme</h3>
+<p>Druid artık metrikler yayınlıyor; böylece farklı toplu alım türlerinin (özellikle değiştirme ve kaldırıldı olarak işaretleme oluşturma) kullanımını izleyebilir ve değerlendirebilirsiniz.
+#12488
+#12840</p>
+<h3>&lt;a name=&quot;24.0.0--brokers%2Foverlord-metrics-kafkaemitter-emits-%60querytype%60&quot; href=&quot;#24.0.0--brokers%2Foverlord-metrics-kafkaemitter-emits-%60querytype%60&quot;&gt;#&lt;/a&gt; KafkaEmitter <code>queryType</code> yayar</h3>
+<p>KafkaEmitter artık yerel sorgular için <code>queryType</code> özelliğini düzgün bir şekilde yayıyor.
+#12915</p>
+<h2>&lt;a name=&quot;24.0.0--brokers%2Foverlord-security&quot; href=&quot;#24.0.0--brokers%2Foverlord-security&quot;&gt;#&lt;/a&gt; Güvenlik</h2>
+<p>Artık S3 erişim anahtarları gibi <code>/status/properties</code>'den gelen API yanıtında hassas olan özellikleri gizleyebilirsiniz. Gizlemek istediğiniz özellikleri (büyük/küçük harfe duyarlı olmayan) belirtmek için <code>common.runtime.properties</code>'deki <code>druid.server.hiddenProperties</code> özelliğini kullanın.
+#12950</p>
+<h2>&lt;a name=&quot;24.0.0--brokers%2Foverlord-other-changes&quot; href=&quot;#24.0.0--brokers%2Foverlord-other-changes&quot;&gt;#&lt;/a&gt; Diğer değişiklikler</h2>
+<ul>
+<li>Artık diskte saklanan istek günlükleri için saklama süresini <code>druid.request.logging.durationToRetain</code> özelliğiyle yapılandırabilirsiniz. Saklama süresini <code>P1D</code>'den (#12559) daha uzun olacak şekilde ayarlayın</li>
+<li>Artık, value.yaml dosyanızdaki geçmiş StatefulSet için canlılık ve hazırlık araştırması gecikmelerini belirtebilirsiniz. Varsayılan 60 saniyedir (#12805)</li>
+<li>Yerel ikili operatörler için geliştirilmiş istisna mesajı (#12335)</li>
+<li>URI var olmayan bir dosyaya işaret ettiğinde ortaya çıkan hata mesajları iyileştirildi (#12490)</li>
+<li>Modüllerin geliştirilmiş yapı performansı (#12486)</li>
+<li>Bir kafka konusundan silinen kayıtları işlemek için druid-kafka-extraction-namespace uzantısı kullanılarak yapılan aramalar iyileştirildi (#12819)</li>
+<li>Çekirdek Apache Kafka bağımlılıkları 3.2.0'ye (#12538) güncellendi</li>
+<li>ORC, 1.7.5 (#12667) olarak güncellendi</li>
+<li>İskele 9.4.41.v20210516 (#12629) olarak güncellendi</li>
+<li><code>CompressionStrategy</code>'ye (#12408) <code>Zstandard</code> sıkıştırma kütüphanesi eklendi</li>
+<li>Gelişmiş performans için varsayılan gzip arabellek boyutu 8 KB olarak güncellendi (#12579)</li>
+<li>Sıkıştırma yapılandırmasındaki varsayılan <code>inputSegmentSizeBytes</code> 100.000.000.000.000 (~100TB) olarak güncellendi</li>
+</ul>
+<h1>&lt;a name=&quot;24.0.0-bug-fixes&quot; href=&quot;#24.0.0-bug-fixes&quot;&gt;#&lt;/a&gt; Hata düzeltmeleri</h1>
+<p>Druid 24.0 68'den fazla hata düzeltmesi içerir. Listenin tamamını <a href="https://github.com/apache/druid/issues?q=is%3Aclosed+label%3ABug+milestone%3A24.0.0+">burada</a> bulabilirsiniz</p>
+<h1>&lt;a name=&quot;24.0.0-upgrading-to-24.0&quot; href=&quot;#24.0.0-upgrading-to-24.0&quot;&gt;#&lt;/a&gt; 24.0'ye yükseltiliyor</h1>
+<h2>&lt;a name=&quot;24.0.0-upgrading-to-24.0-permissions-for-multi-stage-query-engine&quot; href=&quot;#24.0.0-upgrading-to-24.0-permissions-for-multi-stage-query-engine&quot;&gt;#&lt;/a&gt; Çok aşamalı sorgu motoru için izinler</h2>
+<p>Çok aşamalı sorgu görev motorunu kullanarak harici verileri okumak için <a href="/docs/operations/security-user-auth.md">HARİCİ kaynak türü</a> için OKUMA izinlerine sahip olmanız gerekir. Doğru izne sahip olmayan kullanıcılar, EXTERN içeren SQL sorgularını çalıştırmaya çalışırken 403 hatasıyla karşılaşırlar.
+İzni atama şekliniz yetkilendiricinize bağlıdır. Örneğin, Druid'deki [temel güvenlik]((/docs/development/extensions-core/druid-basic-security.md) ile, <a href="/docs/development/extensions-core/druid-basic-security.md#permissions">roles API</a> dosyasına bir <code>POST</code> isteği göndererek <code>EXTERNAL READ</code> iznini ekleyin.
+Örnek, <code>MyBasicMetadataAuthorizer</code> adlı temel yetkilendiriciyi kullanarak <code>admin</code> rolüne sahip kullanıcılar için izinler ekler. Aşağıdaki izinler verilir:</p>
+<ul>
+<li>VERİ KAYNAĞI OKUMA</li>
+<li>VERİ KAYNAĞI YAZIMI</li>
+<li>YAPILANDIRMA OKUMA</li>
+<li>YAPILANDIRMA YAZIMI</li>
+<li>DEVLET OKUMA</li>
+<li>DEVLET YAZISI</li>
+<li>HARİCİ OKUMA</li>
+</ul>
+<pre><code>curl --location --request POST 'http://localhost:8081/druid-ext/basic-security/authorization/db/MyBasicMetadataAuthorizer/roles/admin/permissions' \
+--header 'Content-Type: application/json' \
+--data-raw '[
+{
+  &quot;resource&quot;: {
+    &quot;name&quot;: &quot;.*&quot;,
+    &quot;type&quot;: &quot;DATASOURCE&quot;
+  },
+  &quot;action&quot;: &quot;READ&quot;
+},
+{
+  &quot;resource&quot;: {
+    &quot;name&quot;: &quot;.*&quot;,
+    &quot;type&quot;: &quot;DATASOURCE&quot;
+  },
+  &quot;action&quot;: &quot;WRITE&quot;
+},
+{
+  &quot;resource&quot;: {
+    &quot;name&quot;: &quot;.*&quot;,
+    &quot;type&quot;: &quot;CONFIG&quot;
+  },
+  &quot;action&quot;: &quot;READ&quot;
+},
+{
+  &quot;resource&quot;: {
+    &quot;name&quot;: &quot;.*&quot;,
+    &quot;type&quot;: &quot;CONFIG&quot;
+  },
+  &quot;action&quot;: &quot;WRITE&quot;
+},
+{
+  &quot;resource&quot;: {
+    &quot;name&quot;: &quot;.*&quot;,
+    &quot;type&quot;: &quot;STATE&quot;
+  },
+  &quot;action&quot;: &quot;READ&quot;
+},
+{
+  &quot;resource&quot;: {
+    &quot;name&quot;: &quot;.*&quot;,
+    &quot;type&quot;: &quot;STATE&quot;
+  },
+  &quot;action&quot;: &quot;WRITE&quot;
+},
+{
+  &quot;resource&quot;: {
+    &quot;name&quot;: &quot;EXTERNAL&quot;,
+    &quot;type&quot;: &quot;EXTERNAL&quot;
+  },
+  &quot;action&quot;: &quot;READ&quot;
+}
+]'
+</code></pre>
+<h2>&lt;a name=&quot;24.0.0-upgrading-to-24.0-behavior-for-unused-segments&quot; href=&quot;#24.0.0-upgrading-to-24.0-behavior-for-unused-segments&quot;&gt;#&lt;/a&gt; Kullanılmayan segmentler için davranış</h2>
+<p>Druid, kullanılmamış olarak işaretlenen bölümleri otomatik olarak korur. Daha önce Druid, tutulma süreleri geçtikten sonra kullanılmayan segmentleri meta veri deposundan ve derin depolamadan kalıcı olarak siliyordu. Bu davranış <code>0.23.0</code>'den geri döndürüldü.
+#12693</p>
+<h2>&lt;a name=&quot;24.0.0-upgrading-to-24.0-default-for-%60druid.processing.fifo%60&quot; href=&quot;#24.0.0-upgrading-to-24.0-default-for-%60druid.processing.fifo%60&quot;&gt;#&lt;/a&gt; <code>druid.processing.fifo</code> için varsayılan</h2>
+<p><code>druid.processing.fifo</code> için varsayılan değer artık doğrudur. Bu, eşit öncelikli görevlerin FIFO yöntemiyle ele alındığı anlamına gelir. Çoğu kullanım durumunda bu değişiklik, ağır yüklü kümelerdeki performansı artırabilir.
+#12571</p>
+<h2>&lt;a name=&quot;24.0.0-upgrading-to-24.0-update-to-jdbc-statement-closure&quot; href=&quot;#24.0.0-upgrading-to-24.0-update-to-jdbc-statement-closure&quot;&gt;#&lt;/a&gt; JDBC ekstresinin kapatılmasıyla ilgili güncelleme</h2>
+<p>Önceki sürümlerde Druid, ResultSet kapatıldığında JDBC Bildirimini otomatik olarak kapatıyordu. Druid, EOF'deki ResultSet'i kapattı. Druid herhangi bir istisna durumunda bildirimi kapattı. Ancak bu davranış standart değildir.
+Bu sürümde Druid'in JDBC sürücüsü JDBC standartlarını daha yakından takip ediyor:
+ResultSet, EOF'de otomatik olarak kapanır ancak Statement'i veya HazırlanmışStatement'ı kapatmaz. Kodunuz bu ifadeleri muhtemelen bir try-with-resources bloğu kullanarak kapatmalıdır.
+ReadyStatement artık farklı parametrelerle birden çok kez kullanılabilir. (Daha önce ResultSet'in kapatılması PrettyStatement'ı kapattığı için bu doğru değildi.)
+Bir Açıklamaya veya Hazırlık Durumuna yapılan herhangi bir çağrı bir hataya neden olursa, client kodunun yine de ifadeyi açıkça kapatması gerekir. JDBC standartlarına göre hata durumunda ifadeler otomatik olarak kapatılmaz. Bu, başarısız bir ifadeyi kapatmadan önce hakkında bilgi edinmenizi sağlar.
+Eski davranışa bağlı kodunuz varsa gerekli close ifadesini eklemek için kodunuzu değiştirmeniz gerekebilir.
+#12709</p>
+<h2>&lt;a name=&quot;24.0.0-upgrading-to-24.0-known-issues&quot; href=&quot;#24.0.0-upgrading-to-24.0-known-issues&quot;&gt;#&lt;/a&gt; Bilinen sorunlar</h2>
+<h2>&lt;a name=&quot;24.0.0-upgrading-to-24.0-credit&quot; href=&quot;#24.0.0-upgrading-to-24.0-credit&quot;&gt;#&lt;/a&gt; Kredi</h2>
+<h2>@2bethere
+@317brian
+@a2l007
+@abhagraw
+@abhishekagarwal87
+@abhishekrb19
+@adarshsanjeev
+@aggarwalakshay
+@AmatyaAvadhanula
+@BartMiki
+@capistrant
+@chenrui333
+@churromorales
+@clintropolis
+@cloventt
+@CodingParsley
+@kripto
+@dampcake
+@dependabot[bot]
+@dherg
+@didip
+@dongjoon-hyun
+@ektravel
+@EsoragotoSpirit
+@exherb
+@FrankChen021
+@gianm
+@hellmarbecker
+@hwball
+@iandr413
+@imply-cheddar
+@jarnoux
+@jasonk000
+@jihoonson
+@jon-wei
+@kfaraz
+@LakshSingla
+@liujianhuanzz
+@liuxiaohui1221
+@lmsurpre
+@loquisgon
+@makine424
+@maytasm
+@MC-JY
+@Mihaylov93
+@nishantmonu51
+@paul-rogers
+@petermarshallio
+@pjfanning
+@rockc2020
+@rohangarg
+@somu-ima
+@suneet-s
+@superivaj
+@techdocsmith
+@tejaswini-ima
+@TSFenwick
+@vimil-saju
+@vogievetsky
+@vtlim
+@williamhyun
+@wiquan
+@yazar-jill
+@xvrl
+@yuanlihan
+@zachjsh
+@zemin-piao</h2>
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/apache/druid">apache/druid</a> · <code>druid-24.0.0</code> · 2022-09-16 · <a href="https://github.com/apache/druid/releases/tag/druid-24.0.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/druid/24.0.1"> <span class="k">← Sonraki</span> <span class="t">24.0.1</span> </a> <a href="/releases/druid/0.23.0"> <span class="k">Öncesi →</span> <span class="t">0.23.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/druid/releases/tag/24.0.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span>apache/druid</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Öne Çıkanlar</a><a href="#" class>&lt;a name=&quot;24.0.0-new-features-multi-stage-query-task-engine&quot; href=&quot;#24.0.0-new-features-multi-stage-query-task-engine&quot;&gt;#&lt;/a&gt; Çok aşamalı sorgu görev motoru</a><a href="#" class>&lt;a name=&quot;24.0.0-new-features-nested-columns-&quot; href=&quot;#24.0.0-new-features-nested-columns-&quot;&gt;#&lt;/a&gt; İç içe sütunlar</a><a href="#" class>&lt;a name=&quot;24.0.0-new-features-updated-java-support&quot; href=&quot;#24.0.0-new-features-updated-java-support&quot;&gt;#&lt;/a&gt; Güncellenmiş Java desteği</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-query-engine-updates-updated-column-indexes-and-query-processing-of-filters&quot; href=&quot;#24.0.0-query-engine-updates-updated-column-indexes-and-query-processing-of-filters&quot;&gt;#&lt;/a&gt; Sütun dizinleri ve filtrelerin sorgu işlemleri güncellendi</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-query-engine-updates-time-filter-operator&quot; href=&quot;#24.0.0-query-engine-updates-time-filter-operator&quot;&gt;#&lt;/a&gt; Zaman filtresi operatörü</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-query-engine-updates-null-values-and-the-%22in%22-filter&quot; href=&quot;#24.0.0-query-engine-updates-null-values-and-the-%22in%22-filter&quot;&gt;#&lt;/a&gt; Boş değerler ve &quot;in&quot; filtresi</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-query-engine-updates-virtual-columns-in-search-queries&quot; href=&quot;#24.0.0-query-engine-updates-virtual-columns-in-search-queries&quot;&gt;#&lt;/a&gt; Arama sorgularındaki sanal sütunlar</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-query-engine-updates-optimize-simple-min-%2F-max-sql-queries-on-time&quot; href=&quot;#24.0.0-query-engine-updates-optimize-simple-min-%2F-max-sql-queries-on-time&quot;&gt;#&lt;/a&gt; Basit MIN / MAX SQL sorgularını time&#39;da optimize edin</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-query-engine-updates-string-aggregation-results&quot; href=&quot;#24.0.0-query-engine-updates-string-aggregation-results&quot;&gt;#&lt;/a&gt; Dize toplama sonuçları</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-query-engine-updates-reduced-allocations-due-to-jackson-serialization&quot; href=&quot;#24.0.0-query-engine-updates-reduced-allocations-due-to-jackson-serialization&quot;&gt;#&lt;/a&gt; Jackson serileştirmesi nedeniyle tahsislerde azalma</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-query-engine-updates-updated-ipaddress-java-library-&quot; href=&quot;#24.0.0-query-engine-updates-updated-ipaddress-java-library-&quot;&gt;#&lt;/a&gt; IPAdresi Java kitaplığı güncellendi</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-query-engine-updates-query-performance-improvements&quot; href=&quot;#24.0.0-query-engine-updates-query-performance-improvements&quot;&gt;#&lt;/a&gt; Sorgu performansı iyileştirmeleri</a><a href="#" class>&lt;a name=&quot;24.0.0-streaming-ingestion&quot; href=&quot;#24.0.0-streaming-ingestion&quot;&gt;#&lt;/a&gt; Akış beslemesi</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-streaming-ingestion-kafka-consumers&quot; href=&quot;#24.0.0-streaming-ingestion-kafka-consumers&quot;&gt;#&lt;/a&gt; Kafka tüketicileri</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-streaming-ingestion-kinesis-ingestion&quot; href=&quot;#24.0.0-streaming-ingestion-kinesis-ingestion&quot;&gt;#&lt;/a&gt; Kinesis alımı</a><a href="#" class>&lt;a name=&quot;24.0.0-batch-ingestion&quot; href=&quot;#24.0.0-batch-ingestion&quot;&gt;#&lt;/a&gt; Toplu alım</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-batch-ingestion-batch-ingestion-from-s3&quot; href=&quot;#24.0.0-batch-ingestion-batch-ingestion-from-s3&quot;&gt;#&lt;/a&gt; S3&#39;ten toplu alım</a><a href="#" class>&lt;a name=&quot;24.0.0-improvements-to-ingestion-in-general&quot; href=&quot;#24.0.0-improvements-to-ingestion-in-general&quot;&gt;#&lt;/a&gt; Genel olarak beslemede iyileştirmeler</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-improvements-to-ingestion-in-general-increased-robustness-for-task-management&quot; href=&quot;#24.0.0-improvements-to-ingestion-in-general-increased-robustness-for-task-management&quot;&gt;#&lt;/a&gt; Görev yönetimi için artırılmış sağlamlık</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-improvements-to-ingestion-in-general-avatica-jdbc-driver&quot; href=&quot;#24.0.0-improvements-to-ingestion-in-general-avatica-jdbc-driver&quot;&gt;#&lt;/a&gt; Avatica JDBC sürücüsü</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-improvements-to-ingestion-in-general-eight-hour-granularity&quot; href=&quot;#24.0.0-improvements-to-ingestion-in-general-eight-hour-granularity&quot;&gt;#&lt;/a&gt; Sekiz saatlik ayrıntı düzeyi</a><a href="#" class>&lt;a name=&quot;24.0.0-ingestion-general&quot; href=&quot;#24.0.0-ingestion-general&quot;&gt;#&lt;/a&gt; Genel besleme</a><a href="#" class="lv3">&lt;a name=&quot;24.0.0-ingestion-general-updated-avro-extension&quot; href=&quot;#24.0.0-ingestion-general-updated-avro-extension&quot;&gt;#&lt;/a&gt; Avro uzantısı güncellendi</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/druid/39.0.0"> <span class="v">39.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/druid/38.0.0"> <span class="v">38.0.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/druid/37.0.0"> <span class="v">37.0.0</span> <span class="d">26-05-08</span> </a> </li><li> <a href="/releases/druid/36.0.0"> <span class="v">36.0.0</span> <span class="d">26-02-09</span> </a> </li><li> <a href="/releases/druid/35.0.1"> <span class="v">35.0.1</span> <span class="d">25-12-15</span> </a> </li><li> <a href="/releases/druid/35.0.0"> <span class="v">35.0.0</span> <span class="d">25-11-18</span> </a> </li><li> <a href="/releases/druid/34.0.0"> <span class="v">34.0.0</span> <span class="d">25-08-11</span> </a> </li><li> <a href="/releases/druid/33.0.0"> <span class="v">33.0.0</span> <span class="d">25-04-29</span> </a> </li> </ul> <a href="/tr/releases/druid" class="mono rail-all"> View all 71 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

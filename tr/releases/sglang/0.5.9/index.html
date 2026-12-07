@@ -1,0 +1,1006 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sglang v0.5.9 — STAGS NextStack</title><meta name="description" content="LoRA Weight Loading Overlap with Computation: Overlap LoRA weight loading with computation during inference, reducing TTFT by 78% and TPOT by 34.88% on large adaptors: #15512"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/sglang/0.5.9/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="sglang v0.5.9 — STAGS NextStack"><meta property="og:description" content="LoRA Weight Loading Overlap with Computation: Overlap LoRA weight loading with computation during inference, reducing TTFT by 78% and TPOT by 34.88% on large adaptors: #15512"><meta property="og:url" content="https://www.stags.cn/tr/releases/sglang/0.5.9/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/sglang/0.5.9/#article","headline":"sglang v0.5.9 release notes","datePublished":"2026-02-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/sgl-project/sglang"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/sglang/0.5.9/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/sglang/sglang_v0.5.9" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/sglang/0.5.9/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/sglang/0.5.9/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/sglang/0.5.9/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/sglang/0.5.9/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/sglang/0.5.9/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/sglang/0.5.9/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/sglang/0.5.9/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/sglang/0.5.9/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/sglang/0.5.9/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/sglang/0.5.9/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/sglang/0.5.9/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/sglang/0.5.9/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/sglang/0.5.9/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/sglang/0.5.9/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/sglang/0.5.9/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/sglang/0.5.9/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/sglang/0.5.9/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/sglang/0.5.9/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/sglang/0.5.9/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/sglang/0.5.9/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/sglang/0.5.9/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/sglang/0.5.9/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/sglang/0.5.9/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/sglang/0.5.9/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/sglang/0.5.9/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/sglang/0.5.9/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/sglang/0.5.9/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/sglang/0.5.9/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/sglang/0.5.9/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/sglang/0.5.9/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/sglang/0.5.9/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/sglang/0.5.9/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/sglang/0.5.9/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/sglang">sglang</a> </nav> <h1 class="detail-title"> <span class="p">sglang</span> v0.5.9 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>9013 kelimeler · 41 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--patch">yama</span> <span><span class="k">Yayınlandı</span>24 Şub 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener"> <span class="k">Kaynak</span>sgl-project/sglang </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/sglang/0.5.9/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/sglang/0.5.9/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>argo v0.5.9</h1>
+<h1>Öne Çıkanlar</h1>
+<ul>
+<li><strong>LoRA Ağırlık Yüklemesinin Hesaplamayla Çakışması</strong>: Çıkarım sırasında LoRA ağırlık yüklemesinin hesaplamayla örtüşmesi, büyük adaptörlerde TTFT'yi ~%78 ve TPOT'u ~34.88% oranında azaltır: #15512</li>
+<li><strong>DeepSeek V3.2 için TRT-LLM NSA Çekirdek Entegrasyonu</strong>: Native Sparse Attention için TRT-LLM DSA çekirdeklerini entegre ederek hem --nsa-prefill-backend hem de --nsa-decode-backend için trtllm ile Blackwell platformlarında DeepSeek V3.2 performansını 3 kat-5 kat artırın
+(küçük doğruluk düşüşüyle birlikte): #16758, #17662, #18389</li>
+<li><strong>Flashinfer Hepsinden Hepsine MoE Dağıtıcı</strong>: MoE modellerinde optimize edilmiş yönlendirmeyi etkinleştirerek verimli uzman paralellik iletişimi için Flashinfer hepsine MoE dağıtıcısını ekleyin: #14668</li>
+<li><strong>Multimodal Kodlayıcı için FA4 (FP4 Dikkat) Desteği</strong>: Multimodal kodlayıcılar için FP4 dikkat arka ucunu ve değişken uzunluklu dikkat işlevini tanıtın, görüş dili modelleri için daha düşük hassasiyetli çıkarımlara olanak sağlayın: #13539</li>
+<li><strong>Antropik Uyumlu API Uç Nokta</strong>: SGLang'a yerel Antropik API uyumluluğu ekleyerek Antropik API formatı için oluşturulmuş araçlar ve client'lerle doğrudan entegrasyona olanak tanır: #18630</li>
+<li><strong>SGLang-Diffusion Gelişmiş Optimizasyonları</strong>: Belirteç düzeyinde dizi parçalama, paralel VAE kod çözme, birleştirilmiş çekirdekler, Nunchaku ve FP8 desteği ve ComfyUI eklentisindeki birden fazla yeni modeli içeren üretime hazır iyileştirmeler: <a href="https://lmsys.org/blog/">blog</a></li>
+<li><strong>Spec V2 Kritik hata düzeltmesi</strong>: Spekülatif kod çözme v2'de meşale çöp toplamanın neden olduğu dizin dışı hatayı düzelterek spekülatif doğrulamanın güvenilirliğini artırın: #18958</li>
+<li><strong>GB300 NVL72'de DeepSeek'in dağıtılması</strong>: NVIDIA'nın en yeni GB300 platformunda önceden doldurma-kod çözme ayrıştırma ve diğer SGLang özelliklerini kullanarak uzun bağlam çıkarımı için optimizasyon çalışması: <a href="https://lmsys.org/blog/">blog</a></li>
+<li><strong>AITER sürümünü 0.1.10.post3'ye yükseltin</strong>: FP8 Önceden Doldurma/Kod Çözme/KV Önbelleğini destekler</li>
+<li><strong>docs.sglang.io'da Sürüm Taahhüt Araması</strong>: Belirli bir PR veya taahhüt içeren en eski resmi sürümü kolayca bulun ve kullanıcılar ve geliştiriciler için sürüm takibini kolaylaştırın: #18450, <a href="https://docs.sglang.io/references/release_lookup.html">link</a></li>
+</ul>
+<h2>Yeni Model Desteği</h2>
+<ul>
+<li>Kimi-K2.5: #17789, <a href="https://cookbook.sglang.io/autoregressive/Moonshotai/Kimi-K2.5">yemek kitabı</a></li>
+<li>GLM-5: <a href="https://cookbook.sglang.io/autoregressive/GLM/GLM-5">yemek kitabı</a> (transformatör yükseltmesi için hala özel bir docker gerekiyor, transformatör yükseltmesi riskli olduğundan bir rc sürümüyle devam edecek)</li>
+<li>Qwen 3.5: #18489, #18926, #18937, <a href="https://cookbook.sglang.io/autoregressive/Qwen/Qwen3.5">yemek kitabı</a></li>
+<li>MiniMax 2.5: <a href="https://cookbook.sglang.io/autoregressive/MiniMax/MiniMax-M2.5">yemek kitabı</a></li>
+<li>Ernie4.5-VL: #15679</li>
+<li>Adım3-VL: #17513</li>
+<li>Adım-3.5-Flash: #18084, <a href="https://cookbook.sglang.io/autoregressive/StepFun/Step3.5">yemek kitabı</a></li>
+<li>LLaDA 2.1: <a href="https://cookbook.sglang.io/autoregressive/LLaDA/LLaDA-2.1">yemek kitabı</a></li>
+<li>Halka 2.5 1T / Ling 2.5 1T: #18598, <a href="https://cookbook.sglang.io/autoregressive/InclusionAI/Ring-2.5-1T">yemek kitabı</a>, <a href="https://cookbook.sglang.io/autoregressive/InclusionAI/Ling-2.5-1T">yemek kitabı</a></li>
+<li>MOVA (Dağıtım): #17704</li>
+<li>GLM-OCR: #17582, <a href="https://cookbook.sglang.io/autoregressive/GLM/GLM-OCR">yemek kitabı</a></li>
+<li>DeepSeek-OCR-2: #17897</li>
+</ul>
+<h2>SGLang-Difüzyon</h2>
+<ul>
+<li>ComfyUI Eklentisinde birden fazla yeni modeli destekleyin</li>
+<li>Daha hızlı görüntü/video üretimi için Paralel Katlama ve Paralel VAE Kod Çözme</li>
+<li>Difüzyon modelleri için Nunchaku ve FP8 desteği</li>
+<li>Daha iyi verimlilik için Çerçeve Parçalamanın yerine Sıra Parçalama (belirteç düzeyinde)</li>
+<li>LTX-2 desteği: #17495, #17496</li>
+<li>MOVA model desteği: #17704</li>
+<li>Cache-DiT optimizasyonları ve birleştirilmiş çekirdek iyileştirmeleri</li>
+<li>Dağıtım hattında çok sayıda hata düzeltmesi ve yeniden düzenleme</li>
+</ul>
+<h2>Performans</h2>
+<ul>
+<li>TRT-LLM NSA çekirdeklerini Blackwell'de 3-5 kata kadar hızlandırmayla entegre edin: #16758, #17662, #18389</li>
+<li>LoRA ağırlık yükleme çakışması TTFT'yi ~%78 oranında azaltır: #15512</li>
+<li>Hepsi bir arada MoE dağıtıcısı Flashinfer: #14668</li>
+<li>Multimodal kodlayıcı için FA4: #13539</li>
+<li>Qwen3 için GDN kod çözümünü optimize edin Sonraki: #17094</li>
+<li>Llama-4-Scout, MiniMax M2 için kaynaşmış MoE çekirdeklerini ayarlayın: #17891, #18851, #18833</li>
+<li>Parçalanmayı önlemek için simetrik bellek ön tahsisi: #17089</li>
+<li>fused_moe triton çekirdeğini optimize edin TMA: #18782</li>
+<li>Ernie4.5-VL döner gömme için kaynaşmış triton çekirdeği: #18856</li>
+<li>Destek MxINT4 Flashinfer TRT-LLM MoE GEMM: #16892</li>
+<li>GPT-OSS MxFP4 için AITER önyargılı MoE desteği: #17735</li>
+</ul>
+<h2>Önceden Doldurma-Kod Çözme Ayrıştırma</h2>
+<ul>
+<li>MORI-IO ile KV aktarımını destekleyin: #14626</li>
+<li>Mooncake düğüm içi NVLink KV aktarımı: #17866</li>
+<li>Farklı TP boyutuna sahip MHA modeli için KV ofset hesaplamasını iyileştirin: #18163</li>
+<li>Belge SGLANG_MOONCAKE_CUSTOM_MEM_POOL: #18259</li>
+</ul>
+<h2>Difüzyon LLM (dLLM)</h2>
+<ul>
+<li>Cuda grafiği toplu boyut sınırlamasını kaldırın: #17458</li>
+<li>Ortak M2T ve T2T kod çözme için JointThreshold algoritması: #18171</li>
+<li>Temel dLLM planlama stratejisi ve uygulaması: #17484</li>
+</ul>
+<h2>Spekülatif Kod Çözme</h2>
+<ul>
+<li>Spec V2'de meşale çöp toplamanın neden olduğu indeks dışı hata düzeltildi: #18958</li>
+<li>Eagle v1 filtre uyumsuzluğunu düzeltmek için doğrulamadan önce zaman aşımını ileri doğru hareket ettirin: #18760</li>
+</ul>
+<h2>Bağımlılıklar</h2>
+<ul>
+<li>Flashinfer 0.6.3 olarak güncellendi: #17700</li>
+<li>AITER, 0.1.10.post3 olarak güncellendi: #18741</li>
+<li>Mooncake transfer motoru 0.3.9'ye güncellendi: #18316</li>
+</ul>
+<h2>AMD Donanımı</h2>
+<ul>
+<li>AITER, FP8 Ön Doldurma, FP8 Kod Çözme, FP8 KV Önbellek desteğiyle v0.1.10.post3'ye güncellendi</li>
+<li>ROCm 7 standardizasyonu ve ROCm 6.3'nin kullanımdan kaldırılması: #17785</li>
+<li>Kimi K2.5 0. Gün ROCm desteği: #17863</li>
+<li>FP8 ön doldurma dikkat çekirdeği entegrasyonu: #18528</li>
+<li>MORI EP için iki toplu örtüşme: #17953</li>
+<li>DeepSeek V3.2 ve Kimi-K2 gecelik CI testleri: #17523</li>
+</ul>
+<h2>NPU/Yükseliş</h2>
+<ul>
+<li>MiniCPM3-4B desteği: #16866</li>
+<li>Ascend'de Qwen 3.5 desteği: #18544</li>
+<li>StableLM-2 için doğruluk iyileştirmeleri: #17470</li>
+<li>DeepSeek V3.2 ve DeepSeek-VL2 için hata düzeltmeleri: #17007</li>
+</ul>
+<h2>CPU Arka Uç</h2>
+<ul>
+<li>CPU'da Qwen3-Sonraki modeli optimize edin: #12525</li>
+<li>Flash_attn_varlen_func'u optimize edin: #15708</li>
+<li>CPU için INT4 çekirdeklerini ekleyin: #8226</li>
+</ul>
+<h2>Çekirdek Zayıflama</h2>
+<ul>
+<li>GPTQ-Marlin yeniden paketleme çekirdeğini JIT'e taşıyın: #18543</li>
+<li>AWQ Marlin yeniden paketleme çekirdeğini JIT'e taşıyın: #18949</li>
+</ul>
+<h2>Belgeler</h2>
+<ul>
+<li>RL belgelerini ekleyin: #17663</li>
+<li>Meşale derleme açıklamasını güncelleyin: #17819</li>
+<li>SpecV2/BAĞIMSIZ/NGRAM için spesifikasyon kod çözme belgelerini iyileştirin: #18321</li>
+<li>Dağıtım belgelerini birleştirin: #18095</li>
+</ul>
+<h1>Neler Değişti</h1>
+<ul>
+<li>README testini CI kayıt belgeleri ve https://github.com/sgl-project/sglang/pull/17368'de @alisonshao tarafından hazırlanan 5090/H100 kılavuzuyla güncelleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/17573'de @amote-i tarafından npu'nun bağımlılık belgelerini güncelleyin</li>
+<li>[AMD] CI - https://github.com/sgl-project/sglang/pull/17340'de @yctseng0211 tarafından performans testini taşıyın ve stage-b-test-1-gpu-amd'yi düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/16388'de @liusy58 tarafından yazılan EPD OOM'dan kaçınmak için mm özellik havuzu başlatmayı atlayın</li>
+<li>https://github.com/sgl-project/sglang/pull/17566'de mamba env ayarını @ispobock tarafından güncelleyin</li>
+<li>[NPU]hata düzeltmesi: https://github.com/sgl-project/sglang/pull/17007'de @JiaruiChang5268 tarafından dsv3.2 ve dsvl2 düzeltmesi</li>
+<li>[AMD CI] https://github.com/sgl-project/sglang/pull/17555'de @bingxche tarafından yapılan 2-GPU sgl-çekirdek Testlerini ekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/17626'de @merrymercy'den tembel ithal torchao</li>
+<li>Unit-test-deepep-8-gpu ve Unit-test-backend-4-gpu-gb200'ü @alisonshao tarafından https://github.com/sgl-project/sglang/pull/17438'de yeniden etkinleştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/17532'de @zminglei tarafından parçalı cuda grafiğiyle gpt-oss başlatma hatası düzeltildi</li>
+<li>[NPU] [CI] https://github.com/sgl-project/sglang/pull/17614'de @iforgetmyname tarafından yapılan mtp testini geçici olarak devre dışı bırakın</li>
+<li>https://github.com/sgl-project/sglang/pull/17621'de @Hexq0210 tarafından Ascend NPU için [NPU] güncelleme belgesi</li>
+<li>https://github.com/sgl-project/sglang/pull/17569'de @zyzshishui tarafından rocm'de wan için dit_layerwise_offload'u kapatın</li>
+<li>https://github.com/sgl-project/sglang/pull/17637'de @liusy58 tarafından liusy58 için cooldown_interval_minutes değerini 0 olarak ayarlayın</li>
+<li>https://github.com/sgl-project/sglang/pull/17089'de @nvcastet tarafından parçalanmayı önlemek için simetrik bellek ön tahsisini destekleyin</li>
+<li>[DeepSeek V3.2] https://github.com/sgl-project/sglang/pull/16758'de @akhilg-nv tarafından bf16 kvcache ile trtllm NSA'yı etkinleştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/13539'de @vincentzed tarafından fa4 mm arka ucu ve varlen func'ı ekleyin</li>
+<li>[Refactor] Nextn config için cebirsel veri türü + https://github.com/sgl-project/sglang/pull/17347'de @xyjixyjixyji tarafından yapılan bazı temel yeniden faktörler</li>
+<li>[DLLM] https://github.com/sgl-project/sglang/pull/17458'de @btw616 tarafından yapılan cuda grafiği toplu boyut sınırlamasını kaldırın</li>
+<li>https://github.com/sgl-project/sglang/pull/17434'de @mansoor-s tarafından tamamlamalara ve sohbet/tamamlamalar uç noktalarına dönüş yönlendirilmiş uzmanlar ekleyin</li>
+<li>[MUSA][1/N] sglang.check_env, @yeahdongcn tarafından, https://github.com/sgl-project/sglang/pull/16959'de</li>
+<li>[MUSA][2/N] sgl-çekirdek @yeahdongcn tarafından https://github.com/sgl-project/sglang/pull/17053'de oluşturuldu</li>
+<li>https://github.com/sgl-project/sglang/pull/17286'de post_residual_addition'ı daha genel olarak @nanjiangwill tarafından düzeltin</li>
+<li>özellik: https://github.com/sgl-project/sglang/pull/17219'de @dougyster tarafından yapılan bench_serving'e openai uyumlu API isteğinin eklenmesi</li>
+<li>[NPU]https://github.com/sgl-project/sglang/pull/16866'de @McZyWu tarafından npu için MiniCPM3-4B modeli desteklenir</li>
+<li>[NPU] https://github.com/sgl-project/sglang/pull/17470'de @McZyWu tarafından npu için stablelm-2-1-6b'nin doğruluk problemini çözdü</li>
+<li>[Docker] https://github.com/sgl-project/sglang/pull/17668'de @Fridge003 tarafından yapılan kontrol hatasını önlemek için cuda 13 görüntüsü için cudnn==9.16'yi yükleyin</li>
+<li>Yeniden Düzenleme: DeepSeek ortak yardımcı programlarını https://github.com/sgl-project/sglang/pull/16969'de @DotSlash-A tarafından paylaşılan modüle çıkarın</li>
+<li>[Dağıtım] https://github.com/sgl-project/sglang/pull/17495'de @gmixiaojin tarafından LTX-2 Desteği PR1</li>
+<li>[Dağıtım] https://github.com/sgl-project/sglang/pull/17496'de @gmixiaojin tarafından LTX-2 Desteği PR2</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/17538'de @dougyster tarafından postasız sürümler için gecelik tekerlek adlandırma</li>
+<li>[JIT Çekirdeği]https://github.com/sgl-project/sglang/pull/17588'de @HydraQYH tarafından JIT Çekirdek Başlığı için Bazı CUDA Çalışma Zamanı API Sarıcısını Ekleyin</li>
+<li>Düzeltme: https://github.com/sgl-project/sglang/pull/17508'de @strgrb tarafından kda'da sigmoid hatası</li>
+<li>https://github.com/sgl-project/sglang/pull/17570'de @ispobock tarafından hazırlanan daha fazla model için yerleştirmede attn tp grubunu kullanın</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/17658'de @BBuf tarafından jit çekirdeğine difüzyon zamanı yerleştirme eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/17353'de @BBuf tarafından fa4'ün sgl çekirdeğinden jit çekirdeğine taşınması</li>
+<li>https://github.com/sgl-project/sglang/pull/17464'de @glenliu21 tarafından LoRA örtüşme yüklemesi ve kullanılmayan işlevi temizleme için dokümantasyon örneği eklendi</li>
+<li>[Hata düzeltmesi] https://github.com/sgl-project/sglang/pull/17129'de @yunkchen tarafından ön doldurma düğümü ısınmasında günlük istekleri düzeyi &gt;=2 olduğunda TypeError düzeltildi</li>
+<li>[Kimi-Linear] https://github.com/sgl-project/sglang/pull/17506'de @yuan-luo tarafından hazırlanan RadixLinearAttention'ı desteklemek için Kimi-Linear'ı yeniden düzenleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/17545'de @mengchengTang tarafından [NPU] torch_npu profil oluşturucu tensorboard yol türü düzeltmesi</li>
+<li>[NVIDIA] https://github.com/sgl-project/sglang/pull/14668'de @trevor-m tarafından flashinfer hepsi bir arada MOE dağıtıcısı eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/17681'de @Kangyan-Zhou tarafından yapılan ön testteki test zaman aşımı sorununu düzeltin</li>
+<li>NSA indeksleyici testini düzeltin ve https://github.com/sgl-project/sglang/pull/17682'de @Kangyan-Zhou tarafından yapılan ön işleme testine taşıyın</li>
+<li>https://github.com/sgl-project/sglang/pull/17683'de @Kangyan-Zhou tarafından yapılan kesinti nedeniyle lora örtüşme yükleme testini geçici olarak devre dışı bırakın</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/17685'de @JustinTong0323 tarafından konumsal değişken yerine kwarg kullanılacak şekilde Register_image_processor'u yeniden düzenleyin</li>
+<li>[difüzyon]: https://github.com/sgl-project/sglang/pull/17301'de @dutsc tarafından yapılan altyazı ve gizli ZImage SP parçalamayı düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/17691'de @Kangyan-Zhou'nun yorumlarını kırparak eğik çizgi komut işleyici tetikleme durumunu düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/17533'de @alisonshao tarafından yapılan CI ağırlık doğrulamasına PyTorch .bin dosya doğrulamasını ekleyin</li>
+<li>[DeepSeek-V3.2] https://github.com/sgl-project/sglang/pull/17662'de @mmangkad tarafından target_verify/draft_extend'de TRT-LLM NSA'yı düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/17630'de @ispobock tarafından belirtilen özelliklerle swa bellek havuzu boyutunu düzeltin</li>
+<li>[Yeniden Düzenleme] [CI] https://github.com/sgl-project/sglang/pull/17584'de @Makcum888e tarafından yapılan gereksiz CI test çalıştırmaları adım 2'yi kaldırın</li>
+<li>https://github.com/sgl-project/sglang/pull/17701'de @Makcum888e tarafından yazılan https://github.com/sgl-project/sglang/pull/17584/'den satırı geri döndür</li>
+<li>[Refactor] https://github.com/sgl-project/sglang/pull/17118'de @luke396 tarafından yapılan JIT çekirdek kıyaslamalarında is_in_ci() yardımcı programını kullanın</li>
+<li>https://github.com/sgl-project/sglang/pull/17709'de @slin1237 tarafından yayınlanan akıl yürütme ayrıştırıcı kutusunu kullanın</li>
+<li>https://github.com/sgl-project/sglang/pull/17710'de @slin1237 tarafından yazılan resmi openai protokol kutusunun kullanılmasına yönelik güncelleme</li>
+<li>https://github.com/sgl-project/sglang/pull/17711'de @slin1237 tarafından resmi oai spesifikasyonuyla değiştirildiği için kendi kendine yönetilen protokolleri kaldırın</li>
+<li>[difüzyon] yeniden düzenlemesi: https://github.com/sgl-project/sglang/pull/17659'de @mickqian tarafından yapılan işe yaramaz tembel içe aktarma önbellek düzenleme kodlarını kaldırın</li>
+<li>https://github.com/sgl-project/sglang/pull/16892'de @HandH1998 tarafından mxint4 flashinfer_trtllm moe gemm desteği</li>
+<li>@Kangyan-Zhou'nun https://github.com/sgl-project/sglang/pull/17694'deki gece testleriyle ilgili birkaç güncelleme</li>
+<li>https://github.com/sgl-project/sglang/pull/17697'de @Kangyan-Zhou tarafından sağlanan difüzyon desteğini dahil etmek için pyproject.tml dosyasına bir tüm tip ekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/17718'de @Kangyan-Zhou tarafından CPU farklılıkları için b200 çekirdek testleri zaman aşımını uzatın</li>
+<li>[çeşitli] https://github.com/sgl-project/sglang/pull/17719'de @slin1237 tarafından anlamlı atm olmadığı için araç ayrıştırıcıyı ve ağaç kıyaslamasını kaldırın</li>
+<li>[çeşitli] mevcut takım çağrı kodunu https://github.com/sgl-project/sglang/pull/17720'de @slin1237 tarafından yazılan yeni kasa paketiyle değiştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/17696'de @Kangyan-Zhou tarafından GH eserlerine gecelik test ölçümlerini yükleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/17687'de @Kangyan-Zhou tarafından yapılan detokenizer metin arabelleğe almayı işleyerek kesintili akış logprobs testini düzeltin</li>
+<li>[Hata düzeltmesi]https://github.com/sgl-project/sglang/pull/17511'de @chenxu214 tarafından NPU'da modelslim quant_config ekleme ve &quot;enable-piecewise-cuda-graph&quot; ile hata düzeltme tekrarlandı</li>
+<li>Sgl-çekirdek kurulumunu düzeltin: https://github.com/sgl-project/sglang/pull/17728'de @alisonshao tarafından eksik olan eserler olduğunda PyPI geri dönüşü yerine başarısız olun</li>
+<li>https://github.com/sgl-project/sglang/pull/17738'de @Kangyan-Zhou tarafından yapılan qwen235b gecelik testlerine EP=2 eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/17625'de @Kangyan-Zhou tarafından yapılan push tetikleyicisini kaldırmak için nightly-test-nvidia.yml dosyasını güncelleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/17740'de @slin1237 tarafından resmi rmcp sandığı ile değiştirildiği için kendi kendini yöneten mcp'yi kaldırın</li>
+<li>[Kimi-Linear] https://github.com/sgl-project/sglang/pull/17731'de @yuan-luo tarafından kimi-linear'da yinelenen kodu kaldırın</li>
+<li>[NIXL] https://github.com/sgl-project/sglang/pull/17146'de @zackyoray tarafından KVManager için özel NIXL arka uç seçimi eklendi</li>
+<li>Performans/doğruluk test paketlerini https://github.com/sgl-project/sglang/pull/17609'de @alisonshao tarafından hazırlanan normal aşama b paketleriyle birleştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/17746'de @slin1237 tarafından resmi smg wa ile değiştirildiği için kendi kendine yönetilen wasm'ı kaldırın</li>
+<li>@Kangyan-Zhou'nun https://github.com/sgl-project/sglang/pull/17745 sürümündeki ARM için bazı dağıtım paketlerini hariç tutun</li>
+<li>https://github.com/sgl-project/sglang/pull/17748'de @slin1237 tarafından wasm uç noktası güncellendi</li>
+<li>[Düzeltme] https://github.com/sgl-project/sglang/pull/17343'de @Prozac614 tarafından pipelines_core başlatma işleminde eksik arka uç argümanını iletin</li>
+<li>https://github.com/sgl-project/sglang/pull/17750'de @slin1237 tarafından yazılan tamamen ölü kod olduğundan multimodal'ı kaldırın</li>
+<li>https://github.com/sgl-project/sglang/pull/16868'de @McZyWu tarafından npu için baichuan2-13B'ye yönelik doğruluk geliştirmesi</li>
+<li>https://github.com/sgl-project/sglang/pull/17700'de @shaharmor98 tarafından hazırlanan FI versiyonunu artırın</li>
+<li>https://github.com/sgl-project/sglang/pull/17645'de @yizhang2077 tarafından server_args'da mamba radix önbellek mantığını yeniden düzenleyin</li>
+<li>[AMD CI] https://github.com/sgl-project/sglang/pull/17656'de @sogalin tarafından moonshotai/Kimi-K2-Instruct-0905 test senaryoları eklendi</li>
+<li>[NPU]DeepSeek-V3.2, https://github.com/sgl-project/sglang/pull/15381'de @lawtherWu tarafından sağlanan npu mlaprolog'u destekler</li>
+<li>Test_gpt_oss_4gpu.py'yi https://github.com/sgl-project/sglang/pull/17743'de @alisonshao tarafından B200 test paketine ekleyin</li>
+<li>düzeltme: whl'yi her gece https://github.com/sgl-project/sglang/pull/17762'de @dougyster tarafından yazılan cuda sürüm klasörüne taşıyın</li>
+<li>[NPU] https://github.com/sgl-project/sglang/pull/17641'de @Makcum888e tarafından pyproject npu'yu pyproject diğerinden ayırın</li>
+<li>https://github.com/sgl-project/sglang/pull/17734'de @whybeyoung tarafından sağlanan sağlık kontrolü için özel mantık</li>
+<li>[Dokümanlar] @zijiexia tarafından https://github.com/sgl-project/sglang/pull/17663'ye RL dokümantasyonu eklendi</li>
+<li>düzeltme (işlemci): https://github.com/sgl-project/sglang/pull/17040'de @Mahdi-CV tarafından InternVL işlemcisinde InternS1 text_config desteği</li>
+<li>[hata düzeltmesi] Hf3fs çökme # 16614'ün https://github.com/sgl-project/sglang/pull/16938'de @leihuang-sketch tarafından dahili olarak işlenmesi</li>
+<li>[yayılma] https://github.com/sgl-project/sglang/pull/17678'de @niehen6174 tarafından sağlanan Qwen-Image, Çoklu GPU Z-Image ve Gelişmiş ComfyUI Entegrasyonunu destekler</li>
+<li>https://github.com/sgl-project/sglang/pull/17789'de @yhyang201 tarafından Kimi-K2.5 modeli desteği</li>
+<li>[HiCache][HA 1/N] https://github.com/sgl-project/sglang/pull/15892'de @alphabetc1 tarafından HiCache depolama çalışma zamanı ekleme/çıkarma desteği</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/17253'de @alphabetc1 tarafından yapılan api anahtar ara yazılımındaki bağlantı kesme olaylarını koruma</li>
+<li>[AMD] DSv3.2 AMD GPU belgelerini güncelleyin ve https://github.com/sgl-project/sglang/pull/17783'de @hubertlu-tw tarafından oluşturulan ROCm TileLang derlemesini birleştirin</li>
+<li>[Hata Düzeltmesi] https://github.com/sgl-project/sglang/pull/17065'de @laixinn tarafından Continue_final_message=true olduğunda akıl yürütme ayrıştırıcısını düzeltin</li>
+<li>[GLM-OCR] @zRzRzRzRzRzRzR tarafından https://github.com/sgl-project/sglang/pull/17582'de GLM-OCR Modelini destekler</li>
+<li>düzeltme (kuantizasyon): https://github.com/sgl-project/sglang/pull/17816'de @MikkoParkkola tarafından Blackwell GPU'larda FP4 nicelemesi için sgl_kernel geri dönüşü eklendi</li>
+<li>[Doc] @Fridge003 tarafından https://github.com/sgl-project/sglang/pull/17819'de derlenen meşaleyle ilgili açıklamayı güncelleyin</li>
+<li>[NPU] cann 8.5'yi uyarlayın: cann'dan sfa ve Lightning indexer op'u kullanın ve https://github.com/sgl-project/sglang/pull/17615'de @monkeyLoveding tarafından yapılan CI güncellemesini kullanın</li>
+<li>[DeepSeek] https://github.com/sgl-project/sglang/pull/17657'de @Fridge003 tarafından DeepSeek V3.2 NVFP4 kontrol noktası için testleri ve belgeyi güncelleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/17751'de @fsygd tarafından yapılan [Diffusion] dit-hassas refactor</li>
+<li>FlashMLA'nın üzerinde çalışmasını sağlayın: https://github.com/sgl-project/sglang/pull/17600'de @vincentzed tarafından yazılan Cu13, B300</li>
+<li>[hibrit model] @zminglei tarafından https://github.com/sgl-project/sglang/pull/17660'de RadixLinearAttention'daki gereksiz alanları temizleyin ve birleştirin</li>
+<li>Komut dosyasında belirtilen cihazları kapatmak için GPU kimliklerini iletin. @hnyls2002 tarafından https://github.com/sgl-project/sglang/pull/17840'de</li>
+<li>[AMD] ROCm 6.3 yapılarını kullanımdan kaldırın ve https://github.com/sgl-project/sglang/pull/17785'de @hubertlu-tw tarafından ROCm 7'de gfx942'yi standartlaştırın</li>
+<li>[Diffusion] glm-image, https://github.com/sgl-project/sglang/pull/17689'de @BBuf tarafından uygulanan flashinfer ipini uygular</li>
+<li>[yayılma] düzeltmesi: https://github.com/sgl-project/sglang/pull/17712'de @mickqian tarafından ana olmayan sıralarda hata günlüğünün bastırılması düzeltildi</li>
+<li>[difüzyon] özelliği: https://github.com/sgl-project/sglang/pull/17693'de @mickqian tarafından Layerwise-offload'da önceden getirilen katmanların sayısını kontrol etmek için bir bağımsız değişken ekleyin</li>
+<li>[difüzyon] https://github.com/sgl-project/sglang/pull/17611'de @yashikagandhi-google tarafından oluşturulan köşe noktası düzeltildi</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/17690'de @gongyisheng tarafından mm geri dönüş varyantı etkinleştirildiğinde önyargı eklenmesi</li>
+<li>[AMD] CI - https://github.com/sgl-project/sglang/pull/17633'de @yctseng0211 tarafından MI325-8gpu'da deepseekv3.2'yi etkinleştirin ve performans/doğruluk test paketlerini aşama b paketleriyle birleştirin</li>
+<li>[DSv32] https://github.com/sgl-project/sglang/pull/17688'de @zianglih tarafından yazılan örtüşme indeksleyici qk projeksiyonu ve aktivasyon niceliği</li>
+<li>[Dağıtım] https://github.com/sgl-project/sglang/pull/17278'de @BBuf tarafından sgl-çekirdek eski time_embedding çekirdeğini silin</li>
+<li>https://github.com/sgl-project/sglang/pull/17725'de @Kangyan-Zhou tarafından yapılan gecelik CUDA testleri için bir performans kontrol paneli sunucusu ve ön uç ekleyin</li>
+<li>[difüzyon] belgesi: https://github.com/sgl-project/sglang/pull/17856'de @mickqian tarafından yapılan yanlış docker çalıştırma komutunu düzeltin</li>
+<li>[JIT çekirdeği] Jit_kernel önbelleğini güncelleyin ve https://github.com/sgl-project/sglang/pull/17842'de @BBuf tarafından belge geliştirin</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/17523'de @michaelzhang-ai tarafından yapılan gecelik CI'ya Kimi-K2, DeepSeek-V3.2 testlerini ekleyin</li>
+<li>[difüzyon] rahatui: https://github.com/sgl-project/sglang/pull/17834'de @triple-mu tarafından yapılan içe aktarma yazım hatasını düzeltin</li>
+<li>[AMD][Kimi K2.5 0. Gün] ROCm: W4A16 MoE'yi Triton'a yönlendirin ve https://github.com/sgl-project/sglang/pull/17863'de @jhinpan tarafından paketlenmiş ağırlık yüklemesini düzeltin</li>
+<li>[MUSA][7/N] https://github.com/sgl-project/sglang/pull/17499'de @gingerXue tarafından MTLink bağlantı tespitini desteklemek için CUDA / PyNccl sarmalayıcıyı geliştirin</li>
+<li>[Perf] Tune Llama-4-Scout-17B-16E-https://github.com/sgl-project/sglang/pull/17891'de @zhendonghua tarafından kaynaştırılmış moe çekirdeğini öğret</li>
+<li>https://github.com/sgl-project/sglang/pull/17885'de @merrymercy tarafından logits_processor.py ve sampler.py'deki işlevleri daha modüler hale getirin</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/17704'de @CloudRipple tarafından sunulan MOVA modeli desteği</li>
+<li>[JIT Çekirdeği]https://github.com/sgl-project/sglang/pull/17677'de @HydraQYH tarafından JIT Çekirdeğinde fused_add_rmsnorm desteği</li>
+<li>[Düzeltme][trtllm-mha] https://github.com/sgl-project/sglang/pull/17732'de @xyjixyjixyji tarafından num_head = 1 olduğunda adımları kanonik hale getirin</li>
+<li>https://github.com/sgl-project/sglang/pull/17012'de @kkHuang-amd tarafından EP a2a veri iletişimi için mori arka uç entegrasyonu</li>
+<li>beceri: @joearedmond tarafından https://github.com/sgl-project/sglang/pull/17786'ye özel istek başlığı günlüğü kaydı ekleme</li>
+<li>https://github.com/sgl-project/sglang/pull/17741'de @amote-i tarafından hazırlanan yükseliş dokümanlarını güncelleyin</li>
+<li>[FIX] kimi_k2 muhakeme ayrıştırıcısı @JustinTong0323 tarafından https://github.com/sgl-project/sglang/pull/17901'de</li>
+<li>https://github.com/sgl-project/sglang/pull/17914'de @JustinTong0323 tarafından Kimi K2.5 modelinde yapılan hatalı araç çağrıları düzeltildi</li>
+<li>[MUSA][4/N] https://github.com/sgl-project/sglang/pull/17246'ye @yeahdongcn tarafından ortak cihaz yardımcı programları, dağıtılmış arka uç ve özel operasyon kablolaması eklendi</li>
+<li>[PD] https://github.com/sgl-project/sglang/pull/14626'de @maning00 tarafından MORI-IO ile KV aktarımını destekler</li>
+<li>[Diffusion][MOVA] düzeltmesi: zamanlayıcıdaki kitaplık uyumsuzluğunu giderin ve https://github.com/sgl-project/sglang/pull/17916'de @CloudRipple tarafından yük boşaltma yöntemi adını güncelleyin</li>
+<li>[difüzyon] modeli: tp_rmsnorm kontrolünü https://github.com/sgl-project/sglang/pull/17792'de @triple-mu tarafından WanTransformerBlock'a taşıyın</li>
+<li>https://github.com/sgl-project/sglang/pull/17735'de @kkHuang-amd tarafından gpt-oss mxfp4 modeline aiterbias moe desteği eklendi</li>
+<li>[difüzyon]: https://github.com/sgl-project/sglang/pull/16225'de @ZiguanWang tarafından yazılan sglang difüzyonu AMD pyproject_other.toml difüzyon bağımlılığını pyproject.toml ile hizalayın</li>
+<li>https://github.com/sgl-project/sglang/pull/17822'de @yhyang201 tarafından hazırlanan zImage ile [wip] senkronizasyonu</li>
+<li>https://github.com/sgl-project/sglang/pull/17449'de @zianglih tarafından çevrimiçi nicemleme, Triton yoğun doğrusal ve CUTLASS MoE için mxfp8 desteği eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/17806'de @shvmjndl tarafından LightOnOCR-2-1B desteği</li>
+<li>[difüzyon]: AttributeError'ı https://github.com/sgl-project/sglang/pull/17949'de @Ratish1 tarafından düzeltmek için sahte cihaz özelliği ekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/17951'de @harvenstar tarafından gecelik CI'da DeepSeek V3.2 için araç çağrı testleri eklendi</li>
+<li>[MUSA] https://github.com/sgl-project/sglang/pull/17923'de @yeahdongcn tarafından etiketleme yapılandırması eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/15682'de @EduardDurech tarafından PEP440 için <code>torch.__version__</code>'yi düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/17956'de @ch-wan tarafından pcg için Capture_sizes aralığı düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/17395'de @ch-wan tarafından yapılan yalnızca önceden doldurma istekleri için logprob_start_len işleme düzeltildi</li>
+<li>beceri: https://github.com/sgl-project/sglang/pull/17831'de @zhooooong tarafından ileri zaman aşımı eklenmesi</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/17950'de @yctseng0211 tarafından pip sglang sürümü düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/17963'de @Kangyan-Zhou tarafından hazırlanan koşucu kullanım raporuna eşzamanlılık takibi eklendi</li>
+<li>SGLang'da DeepSeek-OCR-2 desteği (OCR2 görüş hattı, tokenizasyon hizalaması ve ağırlık yükleme düzeltmeleri)#17833, https://github.com/sgl-project/sglang/pull/17897'de @baonudesifeizhai tarafından</li>
+<li>https://github.com/sgl-project/sglang/pull/12813'de @b8zhong tarafından Llama 4 için RMSNorm arayüzüne ağırlıksız qk normu eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/7839'de @wenchen76 tarafından GPTJForCausalLM Desteği</li>
+<li>[Düzeltme] https://github.com/sgl-project/sglang/pull/17975'de @Kangyan-Zhou tarafından gpt_j.py'de kullanılmayan Tür içe aktarımını kaldırın</li>
+<li>https://github.com/sgl-project/sglang/pull/17808'de @LHXuuu tarafından kefalet moe nextn ağırlıklarında eh_proj'un nicelendiği senaryoyu düzeltin</li>
+<li>[Intel GPU], https://github.com/sgl-project/sglang/pull/10021'de @polisettyvarma tarafından XPU'da DeepSeek-V2-Lite BF16'yı çalıştırmak için DeepseekScalingRotaryEmbedding'deki cihazı düzeltti</li>
+<li>https://github.com/sgl-project/sglang/pull/14592'de @gaopengff tarafından sunulan tezgah hizmetinin ön doldurma gecikme performansı düşüşünü düzeltin</li>
+<li>[Intel GPU] https://github.com/sgl-project/sglang/pull/10858'de @polisettyvarma tarafından XPU'da BF16 ile DeepSeek-V2-Lite modelini çalıştırmak için içe aktarma hatasını düzeltti</li>
+<li>[CPU] https://github.com/sgl-project/sglang/pull/12525'de @jianan-gu tarafından CPU'da Qwen3-sonraki modelini optimize edin</li>
+<li>[CPU] https://github.com/sgl-project/sglang/pull/15708'de @mingfeima tarafından flash_attn_varlen_func'u optimize etti</li>
+<li>[CPU][INT4] https://github.com/sgl-project/sglang/pull/8226'de @jianan-gu tarafından CPU için INT4 çekirdekleri eklendi</li>
+<li>düzeltme (karşılaştırma): https://github.com/sgl-project/sglang/pull/17974'de @cswuyg tarafından yapılan spekülatif kod çözme karşılaştırması için eksik argümanları ekleyin</li>
+<li>[NPU] https://github.com/sgl-project/sglang/pull/17480'de @McZyWu tarafından yazılan kimi-vl-a3b-instruct modelinin doğruluğunu artırır</li>
+<li>https://github.com/sgl-project/sglang/pull/17922'de @Hide-on-bushsh tarafından indirilen MODELSCOPE'u uyarlayın</li>
+<li>https://github.com/sgl-project/sglang/pull/17977'de @Kangyan-Zhou tarafından gb200 için kurulum bağımlılığı zaman aşımını artırın</li>
+<li>SGLang İzleme: https://github.com/sgl-project/sglang/pull/17008'de @zhanghaotong tarafından kök yayılma niteliklerini iyileştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/17836'de @ispobock tarafından önceden doldurma günlüğüne cuda grafiği durumu eklendi</li>
+<li>DP dikkatinde SHM işaretçisinin yeniden serileştirilmesi düzeltildi. @FlamingoPg tarafından https://github.com/sgl-project/sglang/pull/17930'de</li>
+<li>https://github.com/sgl-project/sglang/pull/17987'de @amote-i tarafından npu belgelerini güncelleyin</li>
+<li>[Model] https://github.com/sgl-project/sglang/pull/16294'de @xvyaward tarafından K-EXAONE model desteği eklendi</li>
+<li>[BUGFIX] https://github.com/sgl-project/sglang/pull/17624'de @zju-stu-lizheng tarafından qwen3 vl modeli için dp boyutu &gt; 1 düzeltildi</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/17982'de @BBuf tarafından yapılan lora varsayılan lora_scale hatasını düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/17094'de @samuellees tarafından yazılan Qwen3 Next için GDN kod çözümünü optimize edin</li>
+<li>[BugFix] https://github.com/sgl-project/sglang/pull/17585'de @SYChen123 tarafından req.grammar ve ngram spesifikasyonu etkinleştirildiğinde sunucunun çökmesini düzeltin</li>
+<li>[NPU], https://github.com/sgl-project/sglang/pull/17492'de @JiaruiChang5268 tarafından NPU için llama-3.2-11B-vision-instruct modunu destekler</li>
+<li>[sglang] https://github.com/sgl-project/sglang/pull/17781'de @bixue2010 tarafından mm belirteci dolgulu değerin metin belirteci kimliğiyle çakışmasını düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18014'de @wangtiance tarafından CANN sürümü için belge güncellemesi</li>
+<li>[NPU] npu.Docker dosyasındaki sgl-kernel-npu paketi url hatasını https://github.com/sgl-project/sglang/pull/18017'deki @22dimensions ile düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18018'de @kkHuang-amd tarafından yazılan rocm.Docker dosyasına ROCm + Mori docker oluşturma talimatlarını ekleyin</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/17988'de @BBuf tarafından yapılan FLUX.1-schnell zaman yerleştirme argümanı uyumsuzluğunu düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/17766'de @mmangkad tarafından cu12/cu13 paket adlandırma için cuBLAS &gt;=12.9 algılaması düzeltildi</li>
+<li>.gitignore'un https://github.com/sgl-project/sglang/pull/18021'de @yeahdongcn tarafından yazılan core_attention.py gibi dosyaları yok saymasına neden olabilecek düzeltme</li>
+<li>[Belgeler] 【NPU】https://github.com/sgl-project/sglang/pull/17940'de @husf1130 tarafından Ascend NPU için Uzman Paralellik belgelerini güncelleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18022'de @harvenstar tarafından yapılan araç çağrısı için Reasoning_tokens kullanım testini ekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/17747'de @hammersam tarafından daha iyi doluluk için topk çekirdeği paylaşılan belleğini 128 KB'den 32 KB'ye düşürün</li>
+<li>https://github.com/sgl-project/sglang/pull/17744'de @hsuchifeng tarafından yapılan dikte (ağırlıklar) materyalizasyonunu erteleyerek DeepSeek ağırlık yüklemesinde OOM'u düzeltin</li>
+<li>[EPD][Perf] https://github.com/sgl-project/sglang/pull/16487'de @ZhengWG tarafından kodlama sunucusu için ZMQ gönderimini paralel hale getirin</li>
+<li>[Düzeltme] https://github.com/sgl-project/sglang/pull/17965'de @b8zhong tarafından SwapAB ile Triton TP MoE Dpsk V3/Qwen3 Kodlayıcı</li>
+<li>https://github.com/sgl-project/sglang/pull/17967'de @merrymercy tarafından kilitlenme dökümüne launch_command ataması eklendi</li>
+<li>[difüzyon] yeniden düzenlemesi: https://github.com/sgl-project/sglang/pull/17820'de @mickqian tarafından Component_loader'ı bileşen bazında dosyalara bölün</li>
+<li>[Düzeltme] https://github.com/sgl-project/sglang/pull/17369'de @b8zhong tarafından CUTLASS <code>mm_fp4</code> arka ucu kullanımına geri dönülmesi</li>
+<li>[MUSA] 3. taraf dizinini https://github.com/sgl-project/sglang/pull/18035'de @yeahdongcn tarafından build/_deps olarak güncelleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/17861'de @ZailiWang tarafından [CPU] toml dosyası güncellemesi</li>
+<li>https://github.com/sgl-project/sglang/pull/18045'de @haojin2 tarafından python/sglang/README.md dosyasını güncelleyin</li>
+<li>[Performans] Mllama LayerNorm'u Optimize Et -&gt; https://github.com/sgl-project/sglang/pull/9725'de @vincentzed tarafından güncellendi</li>
+<li>Düzeltme: https://github.com/sgl-project/sglang/pull/17858'de @tianchongchong tarafından use_w4afp8 için yinelenen atamanın kaldırılması</li>
+<li>[Perf] https://github.com/sgl-project/sglang/pull/15514'de @b8zhong tarafından SwapAB Optimizasyonu için Flashinfer DeepGEMM SM90 eklendi</li>
+<li>beceri: https://github.com/sgl-project/sglang/pull/17598'de @acelyc111 tarafından sunucu argümanlarındaki ib aygıtlarını doğrulayın</li>
+<li>https://github.com/sgl-project/sglang/pull/18053'de @Kangyan-Zhou tarafından iki gecelik testlerde hata çıktısı iyileştirildi</li>
+<li>https://github.com/sgl-project/sglang/pull/18000'de @mattteochen tarafından sm100 ile ilgili uyarı atlandı</li>
+<li>https://github.com/sgl-project/sglang/pull/17960'de @Kangyan-Zhou tarafından birleştirilmiş taahhüt geçmişiyle yeniden çalıştırma aşaması komutunu düzeltin</li>
+<li>[BugFix] https://github.com/sgl-project/sglang/pull/17815'de @khalil2ji3mp6 tarafından belirtilen taslak model yapılandırma dosyasını düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/16802'de @Fridge003 tarafından pyproject.toml dosyasındaki meşale URL dizinini ayarlayın</li>
+<li>[metrik] @yinghai tarafından https://github.com/sgl-project/sglang/pull/18049'de isteğe bağlı ekstra metrik etiketleri</li>
+<li>[BugFix] https://github.com/sgl-project/sglang/pull/18013'de @zminglei tarafından parçalı cuda grafiği etkinleştirilirken gpt-oss doğruluğu sorunu düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/18039'de @ispobock tarafından yapılan swa kv önbellek tahsisini düzeltin</li>
+<li>Test_mla_int8_deepseek_v3.py'yi https://github.com/sgl-project/sglang/pull/18057'de @alisonshao tarafından geçici olarak devre dışı bırakın</li>
+<li>4-GPU/8-GPU iş akışı işlerini aşama-c'ye geçirin ve https://github.com/sgl-project/sglang/pull/17299'de @alisonshao tarafından CI kayıt defteri dekoratörleri ekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18050'de @Kangyan-Zhou tarafından H200 koşucuları için kurulum komut dosyası düzeltildi</li>
+<li>[Hata düzeltmesi] https://github.com/sgl-project/sglang/pull/17699'de @lingebeng tarafından görüntülenen görüntüleme hatasını (tutarsız bağlam) düzeltin</li>
+<li>[model] https://github.com/sgl-project/sglang/pull/9610'de @tc-mb tarafından MiniCPM-V 4.5 desteği</li>
+<li>Giriş yalnızca https://github.com/sgl-project/sglang/pull/16610'de @Kangyan-Zhou'ya ait metin içeriyorsa eksik giriş yapılarına izin verecek şekilde Yayılma İsteği Doğrulamasını düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/16483'de @rogeryoungh tarafından minimax_m2'de RMSNormTP'de all_reduce optimize ediliyor</li>
+<li>https://github.com/sgl-project/sglang/pull/17540'de @ZhenshengWu tarafından hazırlanan resmi CUDA 13.x görüntüsünde Mooncake'i içe aktarırken CUDA 12 bağımlılığını düzeltin</li>
+<li>[Özellik] https://github.com/sgl-project/sglang/pull/14490'de @ppraneth tarafından multimodal girişler için file:// URL formatı desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/14607'de @sleepcoo tarafından qwen3-next Eagle3 desteği</li>
+<li>ustalık: https://github.com/sgl-project/sglang/pull/15119'de @yefei12 tarafından Eagle3 için Ling Flash v2.0 desteği eklendi</li>
+<li>Silinen 8 GPU testlerini @alisonshao tarafından https://github.com/sgl-project/sglang/pull/18060'de test/kılavuz'a taşıyın</li>
+<li>https://github.com/sgl-project/sglang/pull/18059'de @ispobock tarafından geri çekildiğinde tahliye swa durumunu sıfırlayın</li>
+<li>https://github.com/sgl-project/sglang/pull/17811'de @Estrella-xx tarafından [NPU] disaggregation_decode_enable_fake_auto parametre uyarlaması</li>
+<li>[NPU], https://github.com/sgl-project/sglang/pull/17025'de @jiashaokun-1 tarafından geri dönüş yönlendirilmiş uzmanları etkinleştir seçeneğini destekler</li>
+<li>[VLM] https://github.com/sgl-project/sglang/pull/17420'de @yuan-luo tarafından get_rope_index'i GLM4v için optimize edin</li>
+<li>https://github.com/sgl-project/sglang/pull/17674'de @yuan-luo tarafından özel tüm azaltmayı optimize edin</li>
+<li>[BUGFIX]: Yalnızca dilin kullanılması, https://github.com/sgl-project/sglang/pull/18011'de @koush'un görüntü kodlayıcısı için yer ayırmamalıdır</li>
+<li>[TestFix] https://github.com/sgl-project/sglang/pull/18047'de @glenliu21 tarafından yapılan LoRA örtüşme yükleme testlerini yeniden yazın</li>
+<li>[Düzeltme] https://github.com/sgl-project/sglang/pull/18051'de @yuan-luo tarafından MiMo-V2-Flash'ta kullanılmayan kodun kaldırılması</li>
+<li>Düzeltme: https://github.com/sgl-project/sglang/pull/17991'de @yhyang201 tarafından VLM DP'de Çifte Azaltımdan Kaçının Dikkatine</li>
+<li>[difüzyon] cli: https://github.com/sgl-project/sglang/pull/18036'de @mickqian tarafından ServerArgs'ta genel dikkat arka uç yapılandırmasını tanıtın</li>
+<li>[yayılma] düzeltmesi: https://github.com/sgl-project/sglang/pull/18069'de @mickqian tarafından VAELoader için eksik bileşen adları düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/17430'de @Simon-Li tarafından PD ayrıştırmasında meta veri bozulmasını tespit etmek için bootstrap_room doğrulaması eklendi</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18076'de @yctseng0211 tarafından yazılan rocm görüntüsündeki aiter sürümünü düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/17986'de @ch-wan tarafından istek işleme için logprob mantığını iyileştirin</li>
+<li>[EPD][refactor]: https://github.com/sgl-project/sglang/pull/17921'de @liusy58 tarafından gRPC aktarım entegrasyonu için BaseMMReceiver'ı tanıtın</li>
+<li>https://github.com/sgl-project/sglang/pull/18054'de @Kangyan-Zhou tarafından sglang çekirdeği için Taahhüt Başına Test iş filtrelemesinin iyileştirilmesi</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/17929'de ana bilgisayar @RangerCD tarafından 0.0.0.0'yi dinlediğinde zmq_to_tokenizer kodlayıcı aktarımı</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/18024'de @Lollipop tarafından Qwen3-VL için ağırlık yükleme öneki eşlemesinin doğru yapılması</li>
+<li>[yayılım] CI: https://github.com/sgl-project/sglang/pull/18038'de @yingluosanqian tarafından CI'da WarmupRunner'ın kullanımdan kaldırılması</li>
+<li>[AMD] MoRI'nin https://github.com/sgl-project/sglang/pull/18101'de @HaiShaw tarafından yayınlanmasını ve her gece oluşturulmasını sağlar</li>
+<li>[Dağıtım] https://github.com/sgl-project/sglang/pull/18062'de @BBuf tarafından FA4 ile Halka Paralel hatası düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/16725'de @zhangxin81 tarafından per_token_quant_fp8 çekirdeğinde smem desteği</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/18026'de @RubiaCx tarafından cihaz eşlemesi için hızlandırma bağımlılığını kaldırın</li>
+<li>[NPU]mindspore modeli, https://github.com/sgl-project/sglang/pull/15363'de @zzzzzzzxh tarafından yazılan moe'yu destekliyor</li>
+<li>dokümanlar: deepseek_ocr'ı popüler model kullanımına taşıyın ve https://github.com/sgl-project/sglang/pull/18120'ye @sglang-bot tarafından yapılan yemek kitabı referansını ekleyin</li>
+<li>[NPU] https://github.com/sgl-project/sglang/pull/17952'de @Sugar920 tarafından yapılan gecelik testler güncellendi</li>
+<li>https://github.com/sgl-project/sglang/pull/18084'ye @yhyang201 tarafından Step-3.5-Flash model desteği eklendi</li>
+<li>[DeepSeek V3.2] https://github.com/sgl-project/sglang/pull/17076'de @xu-yfei tarafından cuda grafiği çalıştırılamadığında [DeepSeek V3.2] [Bugfix] dilim indeksleyici ve dolgu fa3</li>
+<li>[NPU] https://github.com/sgl-project/sglang/pull/17964'de @khalil2ji3mp6 tarafından yükselişte dsv32 radixcache'i destekliyor</li>
+<li>[MiMoV2Flash] [feat]: https://github.com/sgl-project/sglang/pull/17634'de @TZHelloWorld tarafından yapılan iki toplu örtüşmeyi destekler</li>
+<li>https://github.com/sgl-project/sglang/pull/17850'de @cctry tarafından req_to_token havuzundaki veri yarışı [Düzeltildi]</li>
+<li>https://github.com/sgl-project/sglang/pull/18123'de @alisonshao tarafından yapılan HF token düzeltmesinden sonra test_mla_int8_deepseek_v3.py'yi yeniden etkinleştirin</li>
+<li>özellik: https://github.com/sgl-project/sglang/pull/18134'de @dougyster tarafından yapılan gpt-oss 120b gecelik testinin eklenmesi</li>
+<li>[Performans] https://github.com/sgl-project/sglang/pull/14339'de @YiXR tarafından radix önbellek çıkarma performansını optimize edin</li>
+<li>[Diffsuion &amp; JIT_kernel] https://github.com/sgl-project/sglang/pull/18073'de @BBuf tarafından hazırlanan QKNorm çapraz başlı çekirdek</li>
+<li>[HiCache]: https://github.com/sgl-project/sglang/pull/17415'de @hzh0425 tarafından DeepSeek v32 işlemci boşaltma desteği</li>
+<li>[yayılma] UX: https://github.com/sgl-project/sglang/pull/18122'de @mickqian tarafından yapılan günlük kaydının iyileştirilmesi</li>
+<li>[Sgl-çekirdek çekirdeğini JIT'e taşıyın] https://github.com/sgl-project/sglang/pull/17889'de @celve tarafından JIT concat MLA çekirdekleri ekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18091'de @HanHan009527 tarafından GLM-4.7-FP8 tp8 H20 H20-3e için triton_fused_moe yapılandırmasını ekleyin</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/18109'de @BBuf tarafından image_edit giriş görüntüsü alma hatası sunumu düzeltildi</li>
+<li>MoE Refactor: https://github.com/sgl-project/sglang/pull/16685'de @b8zhong tarafından Refactor <code>modelopt_quant.py</code> -&gt; <code>flashinfer_trllm.py</code></li>
+<li>https://github.com/sgl-project/sglang/pull/18131'de @klhhhhh tarafından Aşağı Yönde Entegrasyon için Markdown/Dizüstü Bilgisayar Dostu Belgelerin Dışa Aktarımı Desteği</li>
+<li>[TestFix] https://github.com/sgl-project/sglang/pull/18140'de @glenliu21 tarafından yapılan LoRA örtüşme yükleme testleri için birim testlerini kullanın</li>
+<li>[NVIDIA] https://github.com/sgl-project/sglang/pull/18025'de @kaixih tarafından run_eval.py dosyasına --top-k argümanı eklendi</li>
+<li>Gigachat 3 araç ayrıştırıcısı ve https://github.com/sgl-project/sglang/pull/14765'de @ajpqs tarafından yapılan testler</li>
+<li>[HiCache] düzeltmesi: https://github.com/sgl-project/sglang/pull/17265'de @00fish0 tarafından Mooncake Batch_exists'te extra_backend_tag uygulayın</li>
+<li>[Perf] https://github.com/sgl-project/sglang/pull/18124'de @mmangkad tarafından çok iş parçacığı yükleyicide <code>load_file</code> emniyet tensörlerini kullanın</li>
+<li>[Docker] Sabit kodlanmış <code>America/Los_Angeles</code> saat dilimini kaldırın, https://github.com/sgl-project/sglang/pull/18121'de @mmangkad tarafından varsayılan olarak UTC olarak ayarlandı</li>
+<li>https://github.com/sgl-project/sglang/pull/17183'de @Lzy17 tarafından yazılan AMD PD/D PR ci</li>
+<li>https://github.com/sgl-project/sglang/pull/17198'de @xiaoweiw-nv tarafından dinamik parça boyutlandırma için ön doldurma gecikmesinin profilini oluşturmadan önce ısınma</li>
+<li>[PD] becerisi: https://github.com/sgl-project/sglang/pull/17866'de @TTThanos tarafından yapılan mooncake düğüm içi nvlink kv aktarımını destekler</li>
+<li>[Hata düzeltmesi] Mistral Large 3 NVFP4 TRTLLM MoE'nin https://github.com/sgl-project/sglang/pull/18065'de @elvischenv tarafından düzeltilmesi</li>
+<li>düzeltme: @ishandhanani tarafından https://github.com/sgl-project/sglang/pull/18192'deki sürümümüze cu13 dev kapsayıcısı eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/18193'de @Kangyan-Zhou'nun yol filtresindeki bozuk sgl_kernel hariç tutma modellerini geri alın</li>
+<li>https://github.com/sgl-project/sglang/pull/11712'de @DiweiSun tarafından xpu cihazları için ut testini etkinleştirin</li>
+<li>[HiCache] becerisi: https://github.com/sgl-project/sglang/pull/17648'de @vladnosiv tarafından yazılan <code>sglext</code>'deki HiCache ve Prometheus ölçümleri için ayrıntılı önbellek isabet dökümü ekleyin</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/15592'de @yeahdongcn tarafından yalnızca özel op cuda yolundaki (SiluAndMul ve RMSNorm) sgl_kernel'i içe aktarın</li>
+<li>[difüzyon] donanımı: https://github.com/sgl-project/sglang/pull/17318'de @yeahdongcn tarafından MTGPU (çoklu GPU, 5/N) üzerinde dağıtım modellerini destekler</li>
+<li>[difüzyon] donanımı: @yeahdongcn tarafından https://github.com/sgl-project/sglang/pull/17346'de MTGPU (doc, 6/N) üzerinde difüzyon modellerini destekler</li>
+<li>https://github.com/sgl-project/sglang/pull/18097'de @harvenstar tarafından akışlı paralel araç çağrısı test senaryosu eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/17535'de @satyamk7054 tarafından Qwen3 Yerleştirmeleri için ağırlık yeniden adlandırma kontrolünü güncelleyin</li>
+<li>düzeltme: Gecelik whl'lerin https://github.com/sgl-project/sglang/pull/18204'de @dougyster tarafından yapılan son işlemle etiketlenmesinin sağlanması</li>
+<li>[yayılma] https://github.com/sgl-project/sglang/pull/17140'de @nono-Sang'ın sürekli dinamik istekleri altında sunucu önbellek düzenleme hatasını düzeltin</li>
+<li>[Docs] https://github.com/sgl-project/sglang/pull/18207'de @kuafou tarafından yazılan benioku yazım hatasını düzeltti</li>
+<li>Multimodal için Oturumu düzeltin ve https://github.com/sgl-project/sglang/pull/18152'de @aurickq tarafından Motor aracılığıyla kullanıma açın</li>
+<li>qkvbfg doğrusalını bir gemm'e ve f_b g_b'yi toplu gemm'e birleştirin. @strgrb tarafından https://github.com/sgl-project/sglang/pull/17801'de</li>
+<li>düzeltme: @dougyster tarafından https://github.com/sgl-project/sglang/pull/18212'de gecelik whl sürümünün yükseltilmesi</li>
+<li>https://github.com/sgl-project/sglang/pull/18223'de @klhhhhh tarafından Aşağı Akış Entegrasyonu için Markdown/Notebook Dostu Belge Dışa Aktarımı desteği (tüm işaretleme ve ilk dosyaları kopyalayın)</li>
+<li>[difüzyon] çekirdek füzyonu: Qwen-Image, WAN ve Hunyuan için kapılı artık katman normu ölçek kaydırma ve katman normu ölçek kaydırma çekirdek füzyonu Video https://github.com/sgl-project/sglang/pull/14717'de @jianyingzhu tarafından hazırlanmıştır</li>
+<li>[DeepGemm] https://github.com/sgl-project/sglang/pull/18111'ye @Fridge003 tarafından hızlı ısınma için bir bayrak ekleyin</li>
+<li>[RadixTree][5/N Refactor]: https://github.com/sgl-project/sglang/pull/18147'de @hzh0425 tarafından anahtar eşleştirme için ön ve son işleme yöntemlerini tanıtın</li>
+<li>https://github.com/sgl-project/sglang/pull/18200'de @ch-wan tarafından _alloc_extend_naive npu ayırıcıdan taşınıyor</li>
+<li>https://github.com/sgl-project/sglang/pull/18247'de @BBuf tarafından [Diffusion] güncelleme kodu sahibi</li>
+<li>[Dağıtım] Bilgi istemi günlüğünü bilgiden hata ayıklamaya düşürün. @Evrard-Nil tarafından https://github.com/sgl-project/sglang/pull/17813'de</li>
+<li>https://github.com/sgl-project/sglang/pull/18129'de @nvcastet tarafından dp dolgusu olmadan symm belleğini her zaman devre dışı bıraktığımızdan emin olun.</li>
+<li>@BJWang-ant tarafından https://github.com/sgl-project/sglang/pull/16043'de get k ve k_scale triton çekirdeğini birleştirerek get_topk_ragged'i optimize edin</li>
+<li>[diffusion][mova] @CloudRipple tarafından https://github.com/sgl-project/sglang/pull/18107'de temiz kodlar</li>
+<li>[yayılma] https://github.com/sgl-project/sglang/pull/18221'de @nono-Sang tarafından GPU-0'da yedek bellek kullanımıyla ilgili hata düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/17939'de @RunningLeon tarafından istek başına space_between_special_tokens geçişi desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/18145'de @RunningLeon tarafından interns1-pro desteği</li>
+<li>[difüzyon] yeniden düzenlemesi: model_stages'i https://github.com/sgl-project/sglang/pull/18248'de @mickqian tarafından yazılan aşamalar klasörüne taşıyın</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/17895'ye @michaelzhang-ai tarafından yapılan kimi mi35x gece testi, klasör organizasyonu ve çeşitli kararlılık düzeltmeleri eklendi</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/18240'de @zack041 tarafından yapılan dikkat testlerinde MockModelRunner'ı düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18195'de @mmangkad tarafından H100 TP=2'de Qwen3-Coder-Next-FP8 için MoE sigortalı yapılandırma eklendi</li>
+<li>[Hata düzeltmesi] https://github.com/sgl-project/sglang/pull/18254'de @lingebeng tarafından yapılan bariz bir mantık hatasını düzeltti</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/18225'de @zwang86 tarafından yayın-docs iş akışına SGLANG_IS_IN_CI env var eklenmesi</li>
+<li>https://github.com/sgl-project/sglang/pull/18064'de @cicirori tarafından kimi k2.5'in moe gemm config init'i düzeltildi</li>
+<li>[yayılma] görevi: https://github.com/sgl-project/sglang/pull/18249'de @mickqian'ın yazdığı Çince karakterleri yasakla</li>
+<li>[PD] https://github.com/sgl-project/sglang/pull/18163'de @Ch3ngY1 ile farklı tp boyutuna sahip MHA modeli için kv ofset hesaplamasını geliştirdi</li>
+<li>[PD] belgesi: SGLANG_MOONCAKE_CUSTOM_MEM_POOL belgesi ve https://github.com/sgl-project/sglang/pull/18259'de @stmatengss tarafından desteklenen değerler</li>
+<li>[belgeler] https://github.com/sgl-project/sglang/pull/18276'de @app/ tarafından yazım hatalarını ve yazım hatalarını düzeltir</li>
+<li>Aşağı Akış Entegrasyonu için Markdown/Dizüstü Bilgisayar Dostu Belge Dışa Aktarımı desteği (fare dosyalarını md dosyalarına dönüştürün ve kaydedin) https://github.com/sgl-project/sglang/pull/18278'de @klhhhhh tarafından</li>
+<li>test_return_routed_experts'i https://github.com/sgl-project/sglang/pull/18274'de @alisonshao tarafından yanıt düzeyinde sglext kullanacak şekilde düzeltin</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/18272'de @BBuf tarafından mova için katman bazında boşaltma desteği</li>
+<li>[XPU] https://github.com/sgl-project/sglang/pull/13561'de @airMeng tarafından MoE'yi entegre edin ve XPU dikkat arka ucundaki küçük iyileştirmeleri yapın</li>
+<li>[DÜZELTME] https://github.com/sgl-project/sglang/pull/17300'de @danielafrimi tarafından FP4 Gemm için TP &gt; 4'ü her zaman destekleyin</li>
+<li>[parçalı grafik]: https://github.com/sgl-project/sglang/pull/18217'de @hzh0425 tarafından MiniMax-M2 desteği</li>
+<li>[PD] https://github.com/sgl-project/sglang/pull/18279'de @ShangmingCai tarafından ay keki arka ucu için küçük kod temizliği</li>
+<li>docker: https://github.com/sgl-project/sglang/pull/18298'de @ishandhanani tarafından GPU derin zaman aşımını artırmak için yama ekleyin</li>
+<li>[yayılma] [düzeltme] https://github.com/sgl-project/sglang/pull/18296'de @yingluosanqian tarafından yazılan PR 14717'nin neden olduğu doğruluk hatasını düzeltir</li>
+<li>[Çekirdek] https://github.com/sgl-project/sglang/pull/18155'ye @pansicheng tarafından JIT application_rope_with_cos_sin_cache_inplace ekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18046'de @glenliu21 tarafından eklenen_tokens ile bağdaştırıcı varsa hata oluştu</li>
+<li>[difüzyon] becerisi: T5'in TP Grubunun https://github.com/sgl-project/sglang/pull/17818'de @nono-Sang tarafından transformatörün SP Grubunu yeniden kullanmasına izin ver</li>
+<li>https://github.com/sgl-project/sglang/pull/17654'de @ovidiusm tarafından NixlKVManager optimizasyonları</li>
+<li>https://github.com/sgl-project/sglang/pull/18285'de @alisonshao tarafından hazırlanan deterministik tohumları kullanarak pul pul test_frequency_penalty_reduces_word_repetition'ı düzeltin</li>
+<li>Refactor(qwen3-vl), https://github.com/sgl-project/sglang/pull/16781'de @aaaandychen tarafından konum kodlama enterpolasyonunu optimize eder</li>
+<li>[Doc] https://github.com/sgl-project/sglang/pull/18321'de @alphabetc1 tarafından SpecV2/STANDALONE/NGRAM için spesifikasyon kod çözme belgelerini hassaslaştırın</li>
+<li>[Doc] https://github.com/sgl-project/sglang/pull/18323'de @alphabetc1 tarafından yazılan spesifik kod çözme belgesi için bir özet bölümü ekleyin</li>
+<li>[Çekirdek] GPTQ-Marlin GEMM çekirdeğini https://github.com/sgl-project/sglang/pull/18067'de @celve tarafından JIT'e taşıyın</li>
+<li>https://github.com/sgl-project/sglang/pull/18330'de @amote-i tarafından npu en iyi uygulaması düzeltildi</li>
+<li>[yayılma] [düzeltme] https://github.com/sgl-project/sglang/pull/18336'de @yingluosanqian tarafından torch._dynamo.disable'ın neden olduğu torch.compile grafik bozulmasını düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/17847'de @XucSh tarafından yapılan hicache jit testini ekleyin</li>
+<li>[yayılma] düzeltmesi: @xiaoyewww tarafından https://github.com/sgl-project/sglang/pull/18317'de görüntü kodlama aşamasında metin kodlayıcı modelinin yükünü boşaltma</li>
+<li>@shaharmor98 tarafından https://github.com/sgl-project/sglang/pull/18119'ye Nemotron 3 Nano testleri eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/18377'ye @Fridge003 tarafından Shunkangz, dongjiyingdjy, samuellees için CI izni eklendi</li>
+<li>[Belgeler] Falcon H1, Hunyuan-Large, Qwen3-Omni desteğini ekleyin ve https://github.com/sgl-project/sglang/pull/17888'de @pokymono tarafından Difüzyon kullanımını güncelleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/16229'de @nealvaidya tarafından NIXL konektörüne hibrit model PD ekleyin</li>
+<li>Stage-c-test-large-4-gpu süitlerini https://github.com/sgl-project/sglang/pull/18325'de @alisonshao tarafından bölümlenmiş süitlerle birleştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/18385'de @Fridge003 tarafından yazılan &quot;[Build] Enable full kernel in aarch64 wheel&quot; ifadesini geri alın</li>
+<li>[Qwen3Next] https://github.com/sgl-project/sglang/pull/18271'de @hlu1 tarafından fused_sigmoid_gating_delta_rule_update_kernel'i optimize edin</li>
+<li>https://github.com/sgl-project/sglang/pull/18390'de @zhaochenyang20 tarafından env var desteği için executive_shell_command desteği</li>
+<li>[NPU] npu belgesini https://github.com/sgl-project/sglang/pull/18344'de @Hexq0210 tarafından güncellendi</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/18257'de @BBuf tarafından MOVA'ya fused_norm_scale_shift'i uygulayın</li>
+<li>[Doc] https://github.com/sgl-project/sglang/pull/18404'de @mmangkad tarafından fener kurulumu için CUDA 13 kurulum kılavuzunu güncelleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18382'de @haojin2 tarafından yazılan GLM-Image dits'ten gereksiz norm_type argümanını kaldırın</li>
+<li>[Doc] https://github.com/sgl-project/sglang/pull/18350'de @mmangkad tarafından hazırlanan güncel olmayan <code>--fp4-gemm-backend</code> belgelerini düzeltin</li>
+<li>[difüzyon] düzeltmesi: https://github.com/sgl-project/sglang/pull/18386'de @mickqian'ın dist_timeout seçeneğine saygı gösterilmesi</li>
+<li>[difüzyon] özelliği: https://github.com/sgl-project/sglang/pull/18253'de @nono-Sang tarafından yapılan tensör aktarımının yükünü önlemek için videoları doğrudan sunucuya kaydetme desteği</li>
+<li>[Kimi-K2.5] https://github.com/sgl-project/sglang/pull/18370'de @mmangkad tarafından hazırlanan NVFP4 Kimi-K2.5 ağırlık eşlemesi ve hariç tutma listesi düzeltildi</li>
+<li>[NPU][difüzyon] modeli: https://github.com/sgl-project/sglang/pull/13662'de @Makcum888e tarafından Ascend'de WAN/FLUX/Qwen-Image/Qwen-Image-edit desteği</li>
+<li>[Düzeltme] https://github.com/sgl-project/sglang/pull/18364'de @DarkSharpness tarafından yapılan flashinfer sürüm güncellemesinden sonra arka uç seçimini düzeltin</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/18394'de @zack041 tarafından FP8 KV önbelleği algılandığında server_args.kv_cache_dtype senkronizasyonu</li>
+<li>[difüzyon] özelliği: @nono-Sang'ın https://github.com/sgl-project/sglang/pull/18161'deki verimli dizi parçasını destekleme</li>
+<li>[ModelOpt] https://github.com/sgl-project/sglang/pull/18189'de @vincentzed tarafından başlatılan bozuk Qwen3-235B-A22B-Instruct-2507-NVFP4 lansmanı düzeltildi</li>
+<li>[diffusion] refactor: https://github.com/sgl-project/sglang/pull/18438'de @mickqian tarafından bileşen_loaders/ dizini altında bileşen yükleyicileri gruplandırın</li>
+<li>https://github.com/sgl-project/sglang/pull/18396'de @debo3 tarafından BMM1'deki BF16 KV önbelleğe k_scale uygulayan TRT-LLM MLA arka ucu düzeltildi</li>
+<li>[yayılma] işi: süreç başlığını @mickqian tarafından https://github.com/sgl-project/sglang/pull/18446'de revize edin</li>
+<li>https://github.com/sgl-project/sglang/pull/17777'de @tugot17 tarafından LFM2 ShortConv katmanlarına tensör paralelliği desteği eklendi</li>
+<li>[Kimi-K2.5] https://github.com/sgl-project/sglang/pull/18440'de @mmangkad tarafından <code>KimiK25</code>'de eksik <code>quant_config</code> düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/18453'de @merrymercy tarafından pyproject.toml dosyasındaki yazar bilgilerini güncelleyin</li>
+<li>[ModelOPT] @vincentzed tarafından https://github.com/sgl-project/sglang/pull/18224'de Qwen 3 Next Coder NVFP4'ü destekleyin</li>
+<li>Mooncake TE @ShangmingCai tarafından https://github.com/sgl-project/sglang/pull/17810'de paylaşılan dağıtılmış bir bileşen olarak yeniden düzenleniyor</li>
+<li>[BugFix][PD]https://github.com/sgl-project/sglang/pull/17483'de @ZhengWG tarafından PD'de iptal edildiğinde metadata_buffer_index sızıntısı düzeltildi</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/18105'de @acelyc111 tarafından yapılan taslak model çalıştırıcısının yanlış dönüş değeri tipini düzeltin</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/18455'de @harvenstar tarafından yapılan insan değerlendirme kurulumu için --no-build-isolation kullanımı</li>
+<li>[AMD] @bingxche tarafından https://github.com/sgl-project/sglang/pull/18423'de v0.1.10.post2'ye güncellendi</li>
+<li>[AMD] CI - https://github.com/sgl-project/sglang/pull/18452'de @yctseng0211 tarafından AMD'nin günlük görüntü yayınını ve yükleme bağımlılığını düzeltin</li>
+<li>[DLLM] https://github.com/sgl-project/sglang/pull/18171'de @edwardzjl tarafından ortak M2T ve T2T kod çözme için JointThreshold algoritması eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/17828'de @LHXuuu tarafından sıkıştırılmış tensörler MoE'lerin yok sayılan katmanları desteklemesini sağlayın</li>
+<li>https://github.com/sgl-project/sglang/pull/18471'de @Fridge003 tarafından yazılan &quot;get_topk_ragged'i get k ve k_scale triton çekirdeğini birleştirerek optimize et&quot; ifadesini geri alın</li>
+<li>feat: https://github.com/sgl-project/sglang/pull/17924'de @yrk111222 tarafından multimodal_gen modelleri için ModelScope desteği eklendi</li>
+<li>[yayılma] işi: https://github.com/sgl-project/sglang/pull/18477'de @mickqian tarafından kirli kapatma ve kaynak sızıntılarını düzeltin</li>
+<li>[Özellik] https://github.com/sgl-project/sglang/pull/10707'de @zzhbrr tarafından Gemma-3 için çift yönlü dikkat desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/18273'de @klshuster tarafından <code>quantize_config</code>'yi <code>_initialize_model</code>'ye iletin</li>
+<li>https://github.com/sgl-project/sglang/pull/18486'de @JustinTong0323 tarafından verileri otomatik olarak indirmek ve yol sorununu çözmek için MMLU karşılaştırmasını düzeltin</li>
+<li>[MODEL] https://github.com/sgl-project/sglang/pull/18489'de @zju-stu-lizheng tarafından Qwen3.5 Modelleri için Destek Ekleniyor</li>
+<li>[AMD] @bingxche tarafından https://github.com/sgl-project/sglang/pull/17476'ye amd ci monitörü eklendi</li>
+<li>feat(kv-events): https://github.com/sgl-project/sglang/pull/18205'de @ishandhanani tarafından depolama katmanı takibi için KV olay türlerine orta alan eklendi</li>
+<li>belgeler: https://github.com/sgl-project/sglang/pull/18479'de @zack041 tarafından modelopt belgelerini genişletin ve güncelleyin</li>
+<li>Cache_config_info metriğini ekleyin. @kartikx tarafından https://github.com/sgl-project/sglang/pull/17273'de</li>
+<li>[HiCache][PP] https://github.com/sgl-project/sglang/pull/16395'de @stmatengss tarafından uyumluluk için test senaryosu eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/18379'de @Qiaolin-Yu tarafından spesifikasyon v2'deki boşta kalan toplu tahmin tipini düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18512'de @maocheng23 tarafından bench_one_batch_server'ı daha fazla arka uç için uyumlu hale getirin</li>
+<li>[EPD] Sunucu askısını düzeltmek ve https://github.com/sgl-project/sglang/pull/18229'de @liusy58 tarafından zaman aşımı env değişkenini eklemek için bildirim mekanizması eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/18297'de @JustinTong0323 tarafından sağlanan transformatörler v5 ile Deepseekv32 uyumluluğu</li>
+<li>https://github.com/sgl-project/sglang/pull/18521'de @JustinTong0323 tarafından GlmMoeDsaForCausalLM'yi destekleyin</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18425'de @yctseng0211 tarafından aiter-prebuild'i açın</li>
+<li>[HiCache] düzeltmesi: StorageMetricsCollector, https://github.com/sgl-project/sglang/pull/18354'de @alphabetc1 tarafından iki kez başlatıldı</li>
+<li>[DLLM] Temel dLLM planlama stratejisi ve @ClawSeven tarafından https://github.com/sgl-project/sglang/pull/17484'de uygulanması</li>
+<li>[difüzyon] özelliği: https://github.com/sgl-project/sglang/pull/18179'de @nono-Sang tarafından paralel wan-vae kod çözme desteği</li>
+<li>[NPU] [CI] https://github.com/sgl-project/sglang/pull/18523'de @Makcum888e tarafından yalnızca multimodal_gen'de değişiklik yapıldığında multimodal NPU CI çalıştırmayı etkinleştir</li>
+<li>[difüzyon] düzeltmesi: https://github.com/sgl-project/sglang/pull/18187'de @mickqian tarafından fsdp düzeltildi</li>
+<li>[sgl-kernel] deepgemm'i https://github.com/sgl-project/sglang/pull/18362'de @BBuf tarafından yükseltin</li>
+<li>[NPU][belgeler] https://github.com/sgl-project/sglang/pull/18360'de @husf1130 tarafından Ascend NPU'ya ilişkin En İyi Uygulamaya ilişkin dokümanlar iyileştirildi</li>
+<li>[NPU] npu belgesini https://github.com/sgl-project/sglang/pull/18474'de @Hexq0210 tarafından güncellendi</li>
+<li>fix(config): https://github.com/sgl-project/sglang/pull/18532'de @zju-stu-lizheng tarafından yapılan yapılandırma dosyası aracılığıyla Mamba durum tipinin ayarlanması desteği</li>
+<li>[NPU][docs] https://github.com/sgl-project/sglang/pull/18561'de @husf1130 tarafından npu'yu yükseltmeye yönelik en iyi uygulama için köprü bağlantısıyla ilgili hatayı düzeltti</li>
+<li>https://github.com/sgl-project/sglang/pull/18562'de @Fridge003 tarafından yapılan &quot;[sgl-kernel] yükseltme deepgemm&quot; işlemini geri alın</li>
+<li>https://github.com/sgl-project/sglang/pull/18488'de @1am9trash tarafından dsv32 mi355 için Tilelang seyrek kod çözme ileri akışı</li>
+<li>https://github.com/sgl-project/sglang/pull/16521'de @ycchen-tw tarafından oluşturulan jetonları çoklu dönüşe (regresyon) dahil edecek şekilde radix önbellek anahtarını düzeltin</li>
+<li>Yanlış ön doldurma günlüğünü düzeltin. @hnyls2002 tarafından https://github.com/sgl-project/sglang/pull/18570'de</li>
+<li>[Doc] Kapsamlı Kılavuz: https://github.com/sgl-project/sglang/pull/18096'de @zhaohaidao tarafından hazırlanan DP, DPA ve SMG En İyi Uygulamalarında Gezinme</li>
+<li>https://github.com/sgl-project/sglang/pull/18588'de @zhaochenyang20'nin sunduğu RL kullanıma sunma sistemleri avantajlarıyla SMG kılavuzunu geliştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/18566'ye @hnyls2002 tarafından önbellek isabet oranı UT eklendi</li>
+<li>[AMD] Janus-Pro çökmesini düzeltin ve https://github.com/sgl-project/sglang/pull/18269'de @michaelzhang-ai tarafından yapılan Kimi-K2.5 gece testini ekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18553'de @BourneSun0527 tarafından dsv3.2'deki Hata düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/18528'de @1am9trash tarafından Fp8 ön doldurma attn çekirdek entegrasyonu</li>
+<li>https://github.com/sgl-project/sglang/pull/17756'de @wangfakang tarafından symm hafızalı cp-atten-allgather tamponlarını kaydedin</li>
+<li>[NPU] @McZyWu tarafından https://github.com/sgl-project/sglang/pull/16947'de sunulan skywork-reward-gemma2-2-27B-v0.2 modelini destekler</li>
+<li>[V3.2] https://github.com/sgl-project/sglang/pull/18613'de @Fridge003 tarafından varsayılan CP token bölme yöntemini <code>--round-robin-split</code> olarak değiştirin</li>
+<li>@vedantjh2 tarafından https://github.com/sgl-project/sglang/pull/17780'ye modellerin yerleştirilmesiyle lora'yı etkinleştirmek için destek eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/18632'de @ispobock tarafından dllm için önceden doldurma istatistiklerini düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/17997'ye @tugot17 tarafından LMF2 MoE model mimarisi eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/18531'de @merrymercy tarafından gürültülü başlangıç günlüğü mesajlarını ve refactor loader.py'yi temizleyin</li>
+<li>[yayılım] dokümanları: https://github.com/sgl-project/sglang/pull/18095'de @qianyue76 tarafından hazırlanan dağıtım dokümantasyonunu dokümanlar halinde birleştirin</li>
+<li>[PCG] https://github.com/sgl-project/sglang/pull/18405'de @Oasis-Git tarafından sağlanan GPT OSS Triton Çekirdek Desteği</li>
+<li>[Hata düzeltmesi] https://github.com/sgl-project/sglang/pull/18535'de @1195343015 tarafından PR #18273'ün neden olduğu yapılandırma hatası düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/16186'de @vincentzed tarafından hazırlanan kimi doğrusal akış senkronizasyonundan kaçının</li>
+<li>https://github.com/sgl-project/sglang/pull/18494'de @Chen-0210 tarafından Chen-0210 için CI izni eklendi</li>
+<li>glm5 md @liupeng374 tarafından https://github.com/sgl-project/sglang/pull/18655'de</li>
+<li>[difüzyon] düzeltmesi: webui, https://github.com/sgl-project/sglang/pull/18473'de @yeahdongcn tarafından wan2.2 kullanılarak oluşturulan videoyu doğru şekilde görüntüleyemiyor</li>
+<li>https://github.com/sgl-project/sglang/pull/18650'de @hnyls2002 tarafından <code>pr-test</code> için daha fazla CI çalışmasını listeleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18657'de @xiaobaicxy tarafından npu'da glm5 benioku güncellemesi</li>
+<li>https://github.com/sgl-project/sglang/pull/18658'de @hnyls2002 tarafından <code>/rerun-stage</code> için maksimum paraleli düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/13919'de @Edwardf0t1 tarafından yapılan modelopt niceleme yapılandırma ayrıştırmasını güncelleyin</li>
+<li>[Mamba] https://github.com/sgl-project/sglang/pull/18444'de @danielafrimi tarafından SSM önbellek tipi için float16 desteği eklendi</li>
+<li>Maunally tetiklenen test için maksimum paraleli tekrar düzeltmeyi deneyin. @hnyls2002 tarafından https://github.com/sgl-project/sglang/pull/18686'de</li>
+<li>https://github.com/sgl-project/sglang/pull/18693'de ci iznini @ispobock tarafından güncelleyin</li>
+<li>[AMD] rocm 7.2 görüntü yayını, PR testi, https://github.com/sgl-project/sglang/pull/17799'de @yctseng0211 tarafından yapılan Gece Testi</li>
+<li>[Flashinfer Otomatik Ayarlama] https://github.com/sgl-project/sglang/pull/18500'de @YAMY1234 tarafından gizli_durumlar_ölçekindeki yanlış düzleştirmeyi kaldırarak FlashInfer FP4 MoE otomatik ayarlama çökmesini düzeltin</li>
+<li>[Qwen3_5] https://github.com/sgl-project/sglang/pull/18538'de @zju-stu-lizheng tarafından yapılan <code>Qwen3_5ForCausalLMMTP</code> sınıf uygulamasını yeniden düzenleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18557'de @wplf tarafından model yolu seçeneğini içerecek şekilde README komutlarını güncelleyin</li>
+<li>düzeltme: /metrics uç noktası, https://github.com/sgl-project/sglang/pull/18552'de @2JooYeon tarafından PD ayrıştırma modunda her zaman motor_tipi = &quot;birleştirilmiş&quot; raporunu verir</li>
+<li>[Z-Image] https://github.com/sgl-project/sglang/pull/18560'de TextEncoderConfig'i @rootonchair tarafından Qwen3TextConfig ile değiştirin</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18698'de @akao-amd tarafından ROCm 7.2.0 için yayın görüntüsü oluşturmayı etkinleştirin</li>
+<li>[Yüksel]https://github.com/sgl-project/sglang/pull/18544'de @chenxu214 tarafından qwen3.5 desteği</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18707'de @yctseng0211 kadar AMD görüntü yayınlanma süresini sıfırlar ve CI kuyruk süresini azaltır</li>
+<li>[AMD] TP4 dsv3 modelini https://github.com/sgl-project/sglang/pull/18607'de @1am9trash tarafından mtp ile çalıştırırken oluşan doğruluk sorunu düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/18302'de @harvenstar tarafından tool_choice=auto nightly test senaryosunu ekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18720'de @Kangyan-Zhou tarafından çatallanmış PR için PR tabanlı docker ve pypi iş akışının çalışmasını sağlayın</li>
+<li>https://github.com/sgl-project/sglang/pull/18380'de @alisonshao tarafından yapılan etki karşılaştırması için daha yüksek sıcaklık kullanarak kesintili ceza testlerini düzeltin</li>
+<li>@scottjlee tarafından https://github.com/sgl-project/sglang/pull/18332'ye <code>spec_accept_histogram</code> istek istatistiği eklendi</li>
+<li>yeniden düzenleme: yerel protokol derlemesini https://github.com/sgl-project/sglang/pull/18682'de @slin1237 tarafından yazılan smg-grpc-proto paketiyle değiştirin</li>
+<li>[BUGFIX] https://github.com/sgl-project/sglang/pull/18723'de @yizhang2077 tarafından server_args'da mamba radix önbelleğinin tanıtılmasındaki hata düzeltildi</li>
+<li>B200 kurulum sorununu @Kangyan-Zhou tarafından https://github.com/sgl-project/sglang/pull/18725'de düzeltin</li>
+<li>yeniden düzenleme: gRPC client'i https://github.com/sgl-project/sglang/pull/18730'de @slin1237 tarafından paylaşılan kasa bağımlılığında birleştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/18586'de @BBuf tarafından sgl-çekirdek derlemesini hızlandırın</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/18735'de @dougyster tarafından pypi pr iş akışındaki görüntü sürümü</li>
+<li>yeniden düzenleme: https://github.com/sgl-project/sglang/pull/18737'de @slin1237 tarafından lib.rs'den sandık yeniden dışa aktarma takma adlarını kaldırın</li>
+<li>https://github.com/sgl-project/sglang/pull/18460'de @ShangmingCai tarafından mooncake mağazasında başlatılan transfer motorunu yeniden kullanın</li>
+<li>@HaiShaw tarafından https://github.com/sgl-project/sglang/pull/18741'de en son AITER v0.1.10.post3 ile ROCm7.2 Görüntüsü oluşturun</li>
+<li>[Diffüzyon] [HATA] https://github.com/sgl-project/sglang/pull/18704'de @haojin2 tarafından GLM-Image metin kodlayıcı yapılandırmasının eksik başlatılması düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/18757'de @alisonshao tarafından glm_image.py dosyasındaki geçersiz içe aktarma yollarını düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18759'de @merrymercy tarafındanweight_utils.py dosyasında yapılan değişiklikleri geri alın</li>
+<li>beceri: https://github.com/sgl-project/sglang/pull/18450'de @alphabetc1 tarafından yapılan sürüm aramasını destekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18768'de @BourneSun0527 tarafından npu'daki glm5 benioku dosyasını değiştirin</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18716'de @bingxche tarafından Multimodal Test 1 GPU'yu düzeltin</li>
+<li>[difüzyon]Oluşturulan görsellerin/videoların istekler aracılığıyla kalite ayarına izin verir. @IPostYellow tarafından https://github.com/sgl-project/sglang/pull/17937'de</li>
+<li>[HATA] https://github.com/sgl-project/sglang/pull/18687'de @blazingbhavneek tarafından yapılan multimodal üretim testinde yerel model yükleme sorunu düzeltildi</li>
+<li>[Çekirdek] https://github.com/sgl-project/sglang/pull/17934'ye @pansicheng tarafından JIT rotary_embedding_kernel eklendi</li>
+<li>[Spec] Eagle v1 filtre uyumsuzluğunu https://github.com/sgl-project/sglang/pull/18760'de @hnyls2002 tarafından düzeltmek için doğrulamadan önce zaman aşımını ileri taşıyın</li>
+<li>[difüzyon] özelliği: @xiaoyewww tarafından https://github.com/sgl-project/sglang/pull/18619'de qwen-image-edit-2511 için tp desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/18766'de @hnyls2002 tarafından bekleme/çalıştırma aşamaları için istek zaman aşımı ortamı değişkenlerini yeniden adlandırın</li>
+<li>[Hata düzeltmesi] https://github.com/sgl-project/sglang/pull/18727'de @ShangmingCai tarafından PD modülünde NSA indeksleyici önbellek indeksi uyumsuzluğu olduğunda uyarı eklendi</li>
+<li>@ant-yy tarafından https://github.com/sgl-project/sglang/pull/18598'de LingV2_5 modeli desteği</li>
+<li>[difüzyon] özelliği: https://github.com/sgl-project/sglang/pull/17507'de @tie-pilot-qxw tarafından sunulan SparseVideoGen2 dikkat arka ucunu destekleyin</li>
+<li>[program] https://github.com/sgl-project/sglang/pull/18654'de @yinghai tarafından özelleştirilmiş_info'nun akış dönüşünü düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18788'de kullanılmayan yeniden çalıştırma aşamalarını @ispobock tarafından temizleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18786'de mamba önbellek tahsisini @ispobock tarafından ayarlayın</li>
+<li>https://github.com/sgl-project/sglang/pull/18791'de @ispobock tarafından yapılan gsm8k testi geliştirildi</li>
+<li>https://github.com/sgl-project/sglang/pull/18793'de @ispobock tarafından hazırlanan Ring modeli için hata ayıklama günlüğü temizleme</li>
+<li>https://github.com/sgl-project/sglang/pull/18480'ye @mattteochen tarafından cuda kullanılabilirlik koruması eklendi</li>
+<li>[diffusion] refactor: https://github.com/sgl-project/sglang/pull/18789'de @mickqian tarafından FSDP yükleyicide gereksiz default_dtype ve param_dtype parametrelerini birleştirin</li>
+<li>[yayılma] düzeltmesi: https://github.com/sgl-project/sglang/pull/18462'de @yeahdongcn tarafından yapılan webui görev_tipi kontrolü</li>
+<li>[difüzyon] https://github.com/sgl-project/sglang/pull/18790'de @triple-mu tarafından yapılan yazım hatasını düzeltti</li>
+<li>[difüzyon] işi: https://github.com/sgl-project/sglang/pull/18728'de @mickqian tarafından VAE paralel kod çözmede toplu P2P operasyonlarını kullanın</li>
+<li>[Çekirdek Zayıflaması] GPTQ-Marlin yeniden paketleme çekirdeğini https://github.com/sgl-project/sglang/pull/18543'de @celve tarafından JIT'e taşıyın</li>
+<li>@dongjiyingdjy tarafından https://github.com/sgl-project/sglang/pull/17213'de yeniden düzenleme bağlamı paralel durumu</li>
+<li>[bugfix] https://github.com/sgl-project/sglang/pull/16067'de @kuafou tarafından yazılan radix önbellek (#15840) ile planlama başarısız olduğunda mamba yuvası sızıntısını düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18694'de @JD-ETH tarafından önceden tamamlanmış ve ön alım sırasında serbest bırakılmış istekler için çift boş kv önbelleği düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/18817'de @Kangyan-Zhou tarafından post_ci_failures_to_slack.py dosyasındaki bildirim alan kullanıcıyı güncelleyin</li>
+<li>[FlashInfer] @mmangkad tarafından https://github.com/sgl-project/sglang/pull/18448'de 0.6.2'den 0.6.3'ye FlashInfer sürümünün yükseltilmesi</li>
+<li>https://github.com/sgl-project/sglang/pull/18824'de @Kangyan-Zhou tarafından yapılan gece testleri için performans kontrol panelini güncelleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/17613'de @zminglei tarafından Qwen3-Next'in [Perf] refactor parçalı cuda grafik desteği</li>
+<li>beceri: @YazhiGao tarafından https://github.com/sgl-project/sglang/pull/18743'ye SGLANG_DISTRIBUTED_INIT_METHOD_OVERRIDE env var ekleyin</li>
+<li>[PD-Disagg] Önceden oluşturulmuş parti iptal edildiğinde çift serbest kalma sorunu düzeltildi. @hnyls2002 tarafından https://github.com/sgl-project/sglang/pull/18822'de</li>
+<li>Normal/kartal için zaman aşımı iptal kitleri ekleyin. @hnyls2002 tarafından https://github.com/sgl-project/sglang/pull/18815'de</li>
+<li>[Env] https://github.com/sgl-project/sglang/pull/17204'de @alphabetc1 tarafından environ.py dosyasındaki hıçkırık değişkenlerini merkezileştirme</li>
+<li>https://github.com/sgl-project/sglang/pull/18705'de @qmzznbxhl tarafından disagg kod çözme ön tahsis kuyruğunda geri çekilen istekler için iptal işlemini gerçekleştirin</li>
+<li>[yayılma] [MUSA] düzeltmesi: https://github.com/sgl-project/sglang/pull/18456'de @yeahdongcn tarafından yazılan PR #13662'nin neden olduğu MUSA platformu kırılması</li>
+<li>https://github.com/sgl-project/sglang/pull/17610'de @JD-ETH tarafından bekleme kuyruğundaki eksik meta verileri düzeltme/kısmi oluşturma</li>
+<li>[VLM][LLM] @yuan-luo tarafından https://github.com/sgl-project/sglang/pull/18782'de fused_moe triton kernel tma'yı optimize edin</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18836'de @bingxche tarafından yazılan ROCm Docker Sürümündeki sgl-model-gateway Oluşturma Hatalarını düzeltin</li>
+<li>Çekirdek: https://github.com/sgl-project/sglang/pull/17554'de @Johnsonms tarafından birleştirilmiş çekirdeklerle NSA çok spesifikasyonlu arka uçtaki kod çözme meta verilerini optimize edin</li>
+<li>https://github.com/sgl-project/sglang/pull/18126'de dsv32 encode_messages'ı @whybeyoung tarafından düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18829'de @ispobock'un halka modeli için ci testi ekleyin</li>
+<li>beceri: https://github.com/sgl-project/sglang/pull/13313'de @raayandhar tarafından <code>rope_type: &quot;yarn&quot;</code> ile <code>mrope_section</code>'yi destekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18719'de @Kangyan-Zhou tarafından yapılan gecelik spekülatif kod çözme testleri için SGLANG_ENABLE_SPEC_V2'yi etkinleştirin</li>
+<li>[çekirdek zayıflaması] Fast_hadamard_transform'u https://github.com/sgl-project/sglang/pull/18475'de @BBuf tarafından jit_kernel'e taşıyın</li>
+<li>[Diffusion] https://github.com/sgl-project/sglang/pull/18540'de @BBuf tarafından <code>channels_last_3d</code> ile opt vae kod çözme</li>
+<li>https://github.com/sgl-project/sglang/pull/18847'de @mmangkad tarafından CI izinleri eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/16907'de @bingps tarafından DeepSeek-V3.2-AWQ için model yükleme düzeltildi</li>
+<li>[Doc] Spekülatif kod çözme not defterini https://github.com/sgl-project/sglang/pull/18395'de @alphabetc1 tarafından markdow'a dönüştürün</li>
+<li>Model: https://github.com/sgl-project/sglang/pull/18040'de @blazingbhavneek tarafından sunulan IBM Granite (Yoğun/Mamba + MoE) desteği</li>
+<li>[DÜZELTME] Eski sürücü meta verilerine sahip daha yeni GPU'larda JIT çekirdek derlemesini düzeltin. @muse-coder tarafından https://github.com/sgl-project/sglang/pull/18496'de</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18753'de @andyluo7 tarafından düzeltilen/qwen3 5 amd halat kesimleri geri dönüşü</li>
+<li>[Perf] https://github.com/sgl-project/sglang/pull/18851'de @zhendonghua tarafından H100 GPU'da MiniMax M2 kaynaştırılmış moe çekirdeğini ayarlayın</li>
+<li>mükemmel: https://github.com/sgl-project/sglang/pull/18833'de @zhangxiaolei123456 tarafından h20 için minimax-2.5 fused_moe ayarlama yapılandırmasını ekleyin</li>
+<li>[difüzyon]: https://github.com/sgl-project/sglang/pull/18840'de @Ratish1 tarafından UlyssesAttention için torch.compile'ı etkinleştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/18604'de @haowen-han tarafından dp2 tp4 yapıldığında kimi2.5'teki hata düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/18857'de @fzyzcjy tarafından kullanılan damper ve ön dolum geciktirici testlerini çıkarın</li>
+<li>https://github.com/sgl-project/sglang/pull/18859'de @fzyzcjy tarafından yapılan eksik damper testlerini ekleyin</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18761'de @michaelzhang-ai tarafından yapılan gecelik 1 GPU test hatalarını ve bench_serving regresyonunu düzeltin</li>
+<li>[difüzyon] quant: https://github.com/sgl-project/sglang/pull/18549'de @mickqian tarafından svdquant ve nunchaku desteği eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/18835'de npu.docker dosyasını @chenxu214 ile değiştirin</li>
+<li>[difüzyon]: https://github.com/sgl-project/sglang/pull/18611'de @Ratish1 tarafından katman bazında yük boşaltma arabelleğinin yeniden kullanımı ve paylaşılan depolama yönetimi geliştirildi</li>
+<li>özellik: https://github.com/sgl-project/sglang/pull/18853'de @dougyster tarafından sgl çekirdek iş akışına yapı taahhüdünün eklenmesi</li>
+<li>https://github.com/sgl-project/sglang/pull/18823'de @alisonshao tarafından soğuk önbellek zaman aşımlarını önlemek için CI'da DeepGemm hızlı ısınmayı etkinleştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/18860'de @SoluMilken tarafından ön işleme yapılandırmasını güncelleyin</li>
+<li>düzeltme: Blackwell günlük/hata mesajlarını https://github.com/sgl-project/sglang/pull/18751'ye @blake-snc tarafından yazılan SM12x'i içerecek şekilde güncelleyin</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/18787'de @WiwilZ tarafından yapılan Blackwell yetenek kontrolüne SM110 (Jetson AGX Thor) eklendi</li>
+<li>test: https://github.com/sgl-project/sglang/pull/18463'de @zack041 tarafından SM90'da Modelopt FP8 için test eklendi</li>
+<li>fix_get_quant_method_in_fused_moe_condition @tom-zju tarafından https://github.com/sgl-project/sglang/pull/18459'de</li>
+<li>https://github.com/sgl-project/sglang/pull/18009'de @chanh tarafından get_free_port() aracılığıyla geçici nccl bağlantı noktasını kullanın</li>
+<li>beceri: Python yönlendiricideki tutarlı_hashing politikasını ortaya çıkarın CLI argümanları https://github.com/sgl-project/sglang/pull/17972'de @bledden tarafından</li>
+<li>https://github.com/sgl-project/sglang/pull/16991'de @akhilg-nv tarafından bench_serving için profil oluşturma seçeneklerini iyileştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/15355'de @QiuMike tarafından libnuma.so'nun mevcut olmaması düzeltildi</li>
+<li>düzeltme (sgl-kernel): https://github.com/sgl-project/sglang/pull/18747'de @blake-snc tarafından DGX Spark için CUDA 13 çalışma zamanı önyüklemesini destekler</li>
+<li>fix(sgl-kernel): https://github.com/sgl-project/sglang/pull/18750'de @blake-snc tarafından SM12x CUDA çekirdek gönderimi için &gt;= 120 kullanın</li>
+<li>https://github.com/sgl-project/sglang/pull/18864'de @chenxu214 tarafından gain_npu_qwen3_5_examples.md dosyasını oluşturun</li>
+<li>https://github.com/sgl-project/sglang/pull/18868'de @chenxu214 tarafından gain_npu_support.rst'yi güncelleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18855'de @BBuf tarafından sgl-kernel ve jit-kernel için Claude becerileri eklendi</li>
+<li>https://github.com/sgl-project/sglang/pull/18389'de @rainj-me tarafından Deepseek v3.2 NVFP4 ile Nsa trtllm mla seyrek fp8 desteği</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/18873'de @dougyster tarafından yapılan gecelik whl geliştirme tarihi son eki</li>
+<li>[VLM] @yuan-luo tarafından https://github.com/sgl-project/sglang/pull/18856'de Ernie4.5-VL döner yerleştirmeyi kaynaştırılmış triton çekirdeği ile optimize edin</li>
+<li>[yayılma] düzeltmesi: https://github.com/sgl-project/sglang/pull/18867'de @mickqian tarafından yapılan ısınma istekleri için çıktıyı kaydetmekten kaçının</li>
+<li>[difüzyon] yeniden düzenleme: sunucu_args refactor, https://github.com/sgl-project/sglang/pull/18863'de @mickqian tarafından mantıkları ayarlar ve doğrular</li>
+<li>[Diff]: https://github.com/sgl-project/sglang/pull/18454'de @Johnsonms tarafından profil oluşturucu günlük dizini için SGLANG_TORCH_PROFILER_DIR ortam değişkenini destekler</li>
+<li>[AMD] @Duyi-Wang tarafından https://github.com/sgl-project/sglang/pull/18437'de MORI-EP çekirdekler arası tip anahtarı</li>
+<li>Varsayılan olarak devre dışı bırakmak için Damper'ı çevirin ve https://github.com/sgl-project/sglang/pull/18878'de @fzyzcjy tarafından ortam işlemeyi yeniden düzenleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18879'de @fzyzcjy tarafından değer ve meta verilerle dikte edilecek döküm çıktı formatını değiştirin</li>
+<li>Çıktıyı https://github.com/sgl-project/sglang/pull/18880'de @fzyzcjy tarafından boşaltmak için üst düzey meta verileri toplayın</li>
+<li>https://github.com/sgl-project/sglang/pull/18881'de @fzyzcjy tarafından boşaltma degradelerini, parametrelerini ve tembel değerlerini destekleyin</li>
+<li>düzeltme: @dougyster tarafından https://github.com/sgl-project/sglang/pull/18814'de docker görüntü oluşturma hattının birleştirilmesi</li>
+<li>düzeltme: https://github.com/sgl-project/sglang/pull/18023'de @dougyster tarafından gecelik dağıtım için performans günlüğünün eklenmesi</li>
+<li>Test_lora_qwen3'ün gecelik hatasını düzeltin: adaptörü https://github.com/sgl-project/sglang/pull/18884'de @alisonshao tarafından eklenen_tokens ile değiştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/18888'de @realray808 tarafından gain_npu_qwen3_5_examples.md dosyasını güncelleyin</li>
+<li>[Diffusion] https://github.com/sgl-project/sglang/pull/18883'de @ChangyiYang tarafından yapılan birleştirme işlemindeki LoRA ağırlıklı anlık görüntü takma adı düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/18885'de @alisonshao tarafından glm_ocr kullanılamadığında GLM-4V işlemci kaydını düzeltin</li>
+<li>[JIT çekirdeği] hd=512,1024, JIT QK normunda (cta tabanlı) @vincentzed tarafından https://github.com/sgl-project/sglang/pull/17515'de</li>
+<li>[yayılma] günlük kaydı: https://github.com/sgl-project/sglang/pull/18865'de @mickqian tarafından en yüksek vram günlük kaydının iyileştirilmesi</li>
+<li>https://github.com/sgl-project/sglang/pull/18866'de @mickqian tarafından yazılan &quot;[difüzyon]: Katman düzeyinde yük boşaltma arabelleğinin yeniden kullanımını ve paylaşılan depolama kullanımını geliştirin&quot; ifadesini geri alın</li>
+<li>[Model] Qwen3ForRewardModel'i ekleyin ve https://github.com/sgl-project/sglang/pull/17992'de @shvmjndl tarafından Qwen3ForSequenceClassification'ı düzeltin</li>
+<li>[Perf] https://github.com/sgl-project/sglang/pull/18858'de @mmangkad tarafından ~9,5 kat daha hızlı Blackwell MXFP4 MoE ağırlık yüklemesi</li>
+<li>[difüzyon][Wan]: https://github.com/sgl-project/sglang/pull/17596'de @Ratish1 tarafından çapraz dikkat için uygulanan seyrek dikkat arka uçları düzeltildi</li>
+<li>FAKE aktarım arka ucunu yeniden düzenleyin ve https://github.com/sgl-project/sglang/pull/18345'de @Estrella-xx tarafından --disaggregation-decode-enable-fake-auto parametresini kaldırın</li>
+<li>[2/N] Niceleme Yeniden Faktörü: https://github.com/sgl-project/sglang/pull/17503'de @TamirBaydasov tarafından hazırlanan sıkıştırılmış tensörler MoE şemaları</li>
+<li>https://github.com/sgl-project/sglang/pull/18447'de @danielafrimi tarafından yapılan modelopt FP8 ağırlık oluşturma sorununu düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18804'de @FrankMinions tarafından GLM-5 kaynaştırılmış paylaşılan uzman düzeltildi</li>
+<li>[difüzyon]: https://github.com/sgl-project/sglang/pull/17890'de @Ratish1 tarafından beklenmeyen kare sayılarına sahip ZMQ mesajlarındaki zamanlayıcı çökmesini düzeltin</li>
+<li>Transformers için Qwen2Model._update_causal_mask'ı uyarlayın==4.57.1 @pansicheng tarafından https://github.com/sgl-project/sglang/pull/18774'de</li>
+<li>[difüzyon] operatörü: https://github.com/sgl-project/sglang/pull/18164'de @triple-mu tarafından yapılan döner yerleştirme uygulamasını birleştirin</li>
+<li>[çeşitli] https://github.com/sgl-project/sglang/pull/18821'de @happierpig tarafından UpdateWeightFromDiskReqInput'a meta veri alanı eklenmesi</li>
+<li>https://github.com/sgl-project/sglang/pull/18889'de @alisonshao tarafından yazılan Mistral için hatalı test_tool_choice_required_non_streaming'i atlayın</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18903'de @michaelzhang-ai tarafından AMD/ROCm'de RotaryEmbedding çökmesi düzeltildi (#17934'ten gerileme)</li>
+<li>[TBO] https://github.com/sgl-project/sglang/pull/18320'de @billishyahao tarafından yapılan cuda grafiğinin aralıklı olarak devre dışı bırakılması hatası düzeltildi</li>
+<li>[Diffusion] [NPU] [Doc] https://github.com/sgl-project/sglang/pull/18894'de @Makcum888e tarafından sglang-difüzyon için NPU belgelerini ekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18922'de @HaiShaw tarafından yazılan &quot;[AMD] AMD/ROCm'de RotaryEmbedding çökmesini düzeltin (#17934'ten gerileme)&quot; ifadesini geri alın</li>
+<li>[difüzyon]: https://github.com/sgl-project/sglang/pull/18900'de @Ratish1 tarafından çapraz dikkat için uygulanan seyrek video gen 2 arka ucunun düzeltilmesi</li>
+<li>[Dağıtım] https://github.com/sgl-project/sglang/pull/18918'de @Makcum888e tarafından model yerel yolu &quot;/&quot; ile bittiğinde model adının alınması düzeltildi</li>
+<li>ROCm, https://github.com/sgl-project/sglang/pull/18920'de @HaiShaw tarafından sgl-kernel'den rotary_embedding'i kullanıyor</li>
+<li>[Diffusion] [NPU] @Makcum888e tarafından https://github.com/sgl-project/sglang/pull/18921'de çalıştırılan CI'yi düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18929'de @mickqian tarafından yazılan &quot;[difüzyon] operatörü: unify rotary gömme impl&quot; ifadesini geri alın</li>
+<li>[PCG] @zminglei'nin https://github.com/sgl-project/sglang/pull/18849'deki kimi-doğrusal modeli için parçalı cuda grafiğini destekler</li>
+<li>[difüzyon]: https://github.com/sgl-project/sglang/pull/18914'de @triple-mu tarafından seçilen MOVA torch.compile</li>
+<li>[gRPC] https://github.com/sgl-project/sglang/pull/18933'de @slin1237 tarafından bağlam paralel yeniden düzenlemesi nedeniyle bozulan zamanlayıcı başlangıcını düzeltin</li>
+<li>[difüzyon] https://github.com/sgl-project/sglang/pull/18495'de @ping1jing2 tarafından kod sahibi güncellendi</li>
+<li>[3/N] Niceleme Yeniden Faktörü: https://github.com/sgl-project/sglang/pull/17993'de @TamirBaydasov tarafından hazırlanan ModelSlim MoE şemaları</li>
+<li>düzeltme(glm-image): tek GPU T5 yapılandırması + 4D latentler için SP desteği (https://github.com/sgl-project/sglang/pull/18739'de @Nickcp39 tarafından #18…</li>
+<li>https://github.com/sgl-project/sglang/pull/18769'de @Qiaolin-Yu tarafından oluşturulan paylaşılan önek bench_serving'i düzeltin</li>
+<li>Benchmark_sglang_fused_moe_triton.py'yi @satyamk7054 tarafından https://github.com/sgl-project/sglang/pull/18940'de düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18778'de @Ratish1 tarafından dp-attn ölçümlerini düzeltmek için ön doldurma ölçümlerinin günlüğe kaydedilmesi</li>
+<li>beceri: https://github.com/sgl-project/sglang/pull/18909'de @hnyls2002 tarafından yazılan cuda core dump CI warpper'ı ekleyin</li>
+<li>Refactor örnekleyici: https://github.com/sgl-project/sglang/pull/18915'de @merrymercy tarafından deterministik örnekleme ve problar/logproblar/logits örnekleme yolları için net gönderim için daha iyi bir karma işlevi kullanın</li>
+<li>https://github.com/sgl-project/sglang/pull/18886'de @alisonshao tarafından yapılan sunucu başlatma hatalarını yakalamayan değerlendirme testlerini düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18944'de @PeaBrane tarafından Engine.generate() ve Engine.async_generate()'deki öncelik parametresini gösterin</li>
+<li>feat: [Qwen3.5] https://github.com/sgl-project/sglang/pull/18926'de @zju-stu-lizheng tarafından blok bazında FP8 nicelemesi ve model uyarlaması desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/18956'de @hnyls2002 tarafından yazılan &quot;Oluşturulan-paylaşılan önek bench_serving'i düzelt&quot; işlemini geri alın</li>
+<li>beceri: https://github.com/sgl-project/sglang/pull/18939'de @nealvaidya tarafından nixl ile nsa ve swa disagg desteği ekleyin</li>
+<li>[feat] https://github.com/sgl-project/sglang/pull/18508'de @Aphoh tarafından oluşturulan eşlik için async_generate öğesine return_routed_experts parametresini ekleyin</li>
+<li>[Refactor] https://github.com/sgl-project/sglang/pull/18555'de @DarkSharpness tarafından testi düzeltin ve hıçkırık kodunu temizleyin</li>
+<li>[difüzyon] refactor: SamplingParams yapısını birleştirin ve https://github.com/sgl-project/sglang/pull/18928'de @mickqian tarafından DiffGenerator dönüş türlerini iyileştirin</li>
+<li>Akıl yürütme modelleri https://github.com/sgl-project/sglang/pull/18963'de @HaiShaw tarafından hazırlanan dokümanları düzeltir</li>
+<li>https://github.com/sgl-project/sglang/pull/18927'de @BBuf tarafından kullanılmayan hızlı hadamard dönüşümü PyTorch uzantı kaynaklarını kaldırın</li>
+<li>[Küçük düzeltme] https://github.com/sgl-project/sglang/pull/18964'de @BBuf tarafından yapılan süper küçük düzeltme mul_add saf ileri hatası</li>
+<li>Fa3 PDL'yi https://github.com/sgl-project/sglang/pull/18756'de @Qiaolin-Yu tarafından ilgili bayraklarla derleyerek etkinleştirin</li>
+<li>[AMD] ROCm7.2: https://github.com/sgl-project/sglang/pull/18972'de @HaiShaw tarafından PYTHONPATH'e /sgl-workspace/aiter eklendi</li>
+<li>[BUG] https://github.com/sgl-project/sglang/pull/18948'de @zijiexia tarafından multimodal nesil için kıyaslama fonksiyonunda görev çözümleme mantığını yeniden düzenleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18689'de @yhyang201 tarafından Kimi K2.5 için DP ViT desteği eklendi</li>
+<li>[Düzeltme] https://github.com/sgl-project/sglang/pull/18634'ye @yushengsu-thu tarafından lora bağlı lm kafa desteği eklendi (Qwen2.5, Gemma, vb. model ihtiyaçları için)</li>
+<li>[4/N] Kuantizasyon Yeniden Faktörü: https://github.com/sgl-project/sglang/pull/18252'de @TamirBaydasov tarafından hazırlanan Quark MoE şemaları</li>
+<li>[Özellik] SGLang-D için update_weights_from_disk'i uygulayın (Diffusion… @dreamyang-liu tarafından https://github.com/sgl-project/sglang/pull/18306'de</li>
+<li>[Doc] https://github.com/sgl-project/sglang/pull/18982'de @mmangkad tarafından <code>flashinfer_deepgemm</code>'yi <code>--fp8-gemm-backend</code>'ye ekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18910'de @alisonshao tarafından yapılan mamba yuvası yayınını geri alarak, sorunlu Qwen3-Next KL sapma testlerini düzeltin</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/18978'de @bingxche tarafından mi35x dsv32 mtp'yi her gece düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/18850'de @hxieustc tarafından NIXL arka ucuna toplu sıfır kopya eklendi</li>
+<li>[Qwen3.5] https://github.com/sgl-project/sglang/pull/18937'de @hlu1 tarafından nvfp4 kontrol noktasını etkinleştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/17739'de @Oasis-Git tarafından PCG MoE Hatası düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/18070'de @shaharmor98 tarafından yapılan fi seçmeli durum güncelleme çekirdek çağrısını gerçekleştirin/ekleyin</li>
+<li>[RadixTree][4/N Refactor]: https://github.com/sgl-project/sglang/pull/17852'de @pansicheng tarafından kullanılabilir_and_evictable_str'yi bireysel radix önbellek sınıflarına taşıyın</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/18966'de @BBuf tarafından hazırlanan refactor difüzyon triton çekirdekleri</li>
+<li>[Düzeltme] https://github.com/sgl-project/sglang/pull/18975'de @Prozac614 tarafından etkinleştirme_cfg_parallel yanlış olduğunda paralel yürütücüde kullanılan sıralama düzeltildi</li>
+<li>[Diffüzyon] [NPU] https://github.com/sgl-project/sglang/pull/17807'de @Makcum888e tarafından NPU'da profil oluşturucuyu etkinleştirin</li>
+<li>Lora istek doğrulamasını https://github.com/sgl-project/sglang/pull/18962'de @satyamk7054 tarafından sunucudan tokenizer_manager'a taşıyın</li>
+<li>[yayılma] işi: https://github.com/sgl-project/sglang/pull/18997'de @mickqian tarafından tüketici düzeyinde GPU'da bellek kullanımını iyileştirin</li>
+<li>[difüzyon] CI: https://github.com/sgl-project/sglang/pull/19010'de @mickqian tarafından varsayılan olarak ısınmayı etkinleştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/18318'ye @chengshuang18 tarafından SDAR modeli desteği eklendi</li>
+<li>[spec v2]https://github.com/sgl-project/sglang/pull/18958'de @hnyls2002 tarafından gelecek endekslerin meşale gc'sini düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/19032'de @ch-wan tarafından yazılan &quot;SDAR modeli desteği ekle&quot; seçeneğini geri alın</li>
+<li>https://github.com/sgl-project/sglang/pull/18643'de @nvcastet tarafından qwen için simetrik belleğe sahip tensörleri kaydedin</li>
+<li>https://github.com/sgl-project/sglang/pull/18250'de @ch-wan tarafından Triton tensör limiti aşıldığında torç yerel API'lere geri dönerek uzun istemli KV tahsisini düzeltin</li>
+<li>Flashinfer otomatik ayarını https://github.com/sgl-project/sglang/pull/19004'de @ch-wan tarafından yalnızca run_once() işlevini sarmalayacak şekilde düzeltin</li>
+<li>Damperdeki önceki dökümlerin https://github.com/sgl-project/sglang/pull/19013'de @fzyzcjy tarafından temizlenmesini destekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/19014'de @fzyzcjy tarafından damperde kısmi derecelerle yanlış bir şekilde yürütüldüğünde kullanıcılara ipucu verin</li>
+<li>https://github.com/sgl-project/sglang/pull/19017'de @fzyzcjy tarafından yakalanan döküm çıkışını ve damperde konsol çıkış kontrolünü destekleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/19018'de @fzyzcjy tarafından damperdeki etiketleri filtreleme desteği</li>
+<li>Damper'da yapılandırma ve env ayrıştırmayı https://github.com/sgl-project/sglang/pull/19034'de @fzyzcjy tarafından geliştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/19046'de @fzyzcjy tarafından dumper için HTTP uç noktalarının sıfırlanması ve geliştirilmesi desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/19038'de @fzyzcjy tarafından damperde SGLang bağlantı noktasının kullanılması desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/19044'de @chengshuang18 tarafından özellik/sdar desteği</li>
+<li>[Düzeltme][Qwen3.5] https://github.com/sgl-project/sglang/pull/19002'de @YAMY1234 tarafından ayrıştırma kod çözme yolunda max_mamba_cache_size'yi mamba havuzuna iletin</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/19007'de @Duyi-Wang tarafından yazılan MORI-IO'da msgpack'i msgspec ile değiştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/19052'de @ch-wan tarafından ana sayfadaki tüyler düzeltildi</li>
+<li>özellik: https://github.com/sgl-project/sglang/pull/19025'de @dougyster tarafından hazırlanan docker yaması iş akışı</li>
+<li>https://github.com/sgl-project/sglang/pull/19054'de @fzyzcjy tarafından ana sayfadaki tüylenme düzeltildi</li>
+<li>[difüzyon] günlüğü: https://github.com/sgl-project/sglang/pull/18998'de @mickqian tarafından hata ayıklama düzeyinde her aşama başladığında mevcut belleği günlüğe kaydedin</li>
+<li>[jit çekirdeği] https://github.com/sgl-project/sglang/pull/18905'de @yuan-luo tarafından per_token_group_quant_8bit jit çekirdeği desteği</li>
+<li>[difüzyon] özelliği: https://github.com/sgl-project/sglang/pull/18959'de @mickqian tarafından Z-Image-Turbo ve flux.1 (int4) için nunchaku desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/18931'de @mmangkad tarafından her iki-trtllm MHA tek atış için NSA FP8 KV önbellek yolunu düzeltin</li>
+<li>[Düzeltme] https://github.com/sgl-project/sglang/pull/19020'de @DarkSharpness tarafından dllm için save_kv_cache'i atlamayın</li>
+<li>[Düzeltme] https://github.com/sgl-project/sglang/pull/18987'de @nvcastet tarafından NCCL 2.29+ uyumluluğu için FlashInfer otomatik ayarını varsayılan olmayan akışta çalıştırın</li>
+<li>https://github.com/sgl-project/sglang/pull/19051'de @ch-wan tarafından ayar_num_token_non_padded_for_attn_tp'nin CPU tensörünü döndürmesi düzeltildi</li>
+<li>[AMD] @billishyahao'nun https://github.com/sgl-project/sglang/pull/17953'deki mori ep'si için iki partinin örtüşmesini destekliyor</li>
+<li>[feat] feat: https://github.com/sgl-project/sglang/pull/18970'de @LuYanFCP tarafından trtllm_mha'da swa desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/18986'de @Qiaolin-Yu tarafından bench_one_batch'e oluşturulan paylaşılan önek veri kümesini ekleyin</li>
+<li>[GPT-OSS] https://github.com/sgl-project/sglang/pull/18988'de @zminglei tarafından gpt-oss bf16 için fp8 çevrimiçi nicelemeyi destekler</li>
+<li>Grafik giriş arabelleklerini https://github.com/sgl-project/sglang/pull/18991'de @ch-wan tarafından yeniden düzenleyin</li>
+<li>[DSv32] https://github.com/sgl-project/sglang/pull/19062'de @vladnosiv tarafından MTP ve CP uyumluluğunu düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/19082'de @nvcastet tarafından symm mem ön tahsis varsayılanındaki hatayı düzeltin</li>
+<li>https://github.com/sgl-project/sglang/pull/19105'de @zhaochenyang20 tarafından basic_useage'daki hata dllm'sini ve difüzyon belgesini kaldırın</li>
+<li>[Kuantizasyon] Config.json niceleme_config formatını destekleyin, exclusion_modules eşleşmesini düzeltin ve https://github.com/sgl-project/sglang/pull/18546'de @danielafrimi tarafından Nemotron için KV önbellek ölçeği yüklemesini düzeltin</li>
+<li>[difüzyon] yeniden faktörü: fazlalığı azaltın ve https://github.com/sgl-project/sglang/pull/19060'de @mickqian tarafından api aşamasını iyileştirin</li>
+<li>[FEAT] @JustinTong0323 tarafından https://github.com/sgl-project/sglang/pull/18630'ye Antropik uyumlu API uç noktası eklendi</li>
+<li>[difüzyon] özelliği: https://github.com/sgl-project/sglang/pull/19108'de @mickqian tarafından sunucu değişkenleri aracılığıyla bileşen yolunun geçirilmesini destekleme</li>
+<li>[Özellik] halat çekirdeğini yeniden yazma; https://github.com/sgl-project/sglang/pull/18844'de @DarkSharpness tarafından flashinfer bağımlılıklarını kaldırın</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/19064'de @BBuf tarafından Difüzyon döner yerleştirmesini yeniden yapılandırın ve temizleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18996'de @JustinTong0323 tarafından OpenAIServingChat'te araç kullanımı düzeltildi</li>
+<li>https://github.com/sgl-project/sglang/pull/19120'de @JustinTong0323 tarafından yazılan re.DOTALL ile KimiK2Detector normal ifade kalıplarını düzeltin</li>
+<li>[sgl] görünümü hafızayı çok uzun süre tutabilir ve https://github.com/sgl-project/sglang/pull/19109'de @bixue2010 tarafından büyük hafızayı kullanıma sunabilir</li>
+<li>[FlashInfer] FlashInfer allreduce füzyonunu https://github.com/sgl-project/sglang/pull/18341'de @mmangkad tarafından birleşik API'ye değiştirin</li>
+<li>[Refactor] Karşılaştırma Aşaması 1: https://github.com/sgl-project/sglang/pull/19077'de @Ratish1 tarafından bench_serving'den kullanımları ve veri kümelerini çıkarın</li>
+<li>[Kıyaslama] https://github.com/sgl-project/sglang/pull/19130'de @hnyls2002 tarafından bench_serving.py'den yeniden dışa aktarmaları kaldırın</li>
+<li>https://github.com/sgl-project/sglang/pull/19131'de @hnyls2002 tarafından &quot;[jit kernel] Support per_token_group_quant_8bit jit kernel&quot; ifadesini geri alın</li>
+<li>https://github.com/sgl-project/sglang/pull/18947'de @Kangyan-Zhou tarafından yapılan docker sistem prune'unu ekleyerek dev Docker'nin ARM64 cu13'te OOM oluşturmasını düzeltin</li>
+<li>[Düzeltme] https://github.com/sgl-project/sglang/pull/19076'de @YAMY1234 tarafından Mooncakes'in send_kvcache_slice dosyasındaki int32 taşması için hızlı düzeltme</li>
+<li>[difüzyon] https://github.com/sgl-project/sglang/pull/17023'de @fy1214 tarafından FP8 doğrusalını sgld özelliğine (Rebase) uyarlayın</li>
+<li>[BUG] [DLLM] https://github.com/sgl-project/sglang/pull/18740'de @blazingbhavneek tarafından yapılan max_running_requests değeri eksik</li>
+<li>https://github.com/sgl-project/sglang/pull/19134'de @Qiaolin-Yu tarafından NSA arka ucundaki spesifik v2+dp dikkati düzeltildi</li>
+<li>[Qwen3-Sonraki] https://github.com/sgl-project/sglang/pull/18917'de @YAMY1234 tarafından önceden doldurma için fused_qkvzba_split_reshape_cat'i de etkinleştirin</li>
+<li>[PD] https://github.com/sgl-project/sglang/pull/19141'de @ShangmingCai tarafından bootstrap_room meta veri tipini int64'ten uint64'e değiştirin</li>
+<li>Damper'ı yeniden düzenleyin ve https://github.com/sgl-project/sglang/pull/19065'de @fzyzcjy tarafından on_forward_pass_start API'yi değiştirin</li>
+<li>https://github.com/sgl-project/sglang/pull/19068'de @fzyzcjy tarafından damperli kamyona müdahalesiz boşaltma desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/19069'de @fzyzcjy tarafından damperde kısmi müdahalesiz boşaltmanın etkinleştirilmesi desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/19071'de @fzyzcjy tarafından damperdeki içeriğe otomatik açıklama ekleme</li>
+<li>https://github.com/sgl-project/sglang/pull/19072'de @fzyzcjy tarafından damperdeki çerçeve eklentilerini çıkarın</li>
+<li>https://github.com/sgl-project/sglang/pull/19073'de @fzyzcjy tarafından damperdeki kanca mekanizmasının geliştirilmesi</li>
+<li>https://github.com/sgl-project/sglang/pull/19093'de @fzyzcjy tarafından ana SGLang mantığında dumper'ı yapılandırın ve çağırın</li>
+<li>https://github.com/sgl-project/sglang/pull/19094'de @fzyzcjy tarafından yapılan exp temizleme, argparse yapılandırması adlı çoklu bir arada bulunan damper desteği</li>
+<li>https://github.com/sgl-project/sglang/pull/19095'de @fzyzcjy tarafından damperdeki sıfırlamayı, durumları, http'yi geliştirin</li>
+<li>Yanlış büyük dökümlü dosyayı düzeltin ve https://github.com/sgl-project/sglang/pull/19124'de @fzyzcjy tarafından damperde müdahaleci olmayan kanca sıfırlama işlemini gerçekleştirin</li>
+<li>[DSv32] [GLM5] https://github.com/sgl-project/sglang/pull/19041'de @zianglih tarafından <code>weights_proj</code>'de FP32 Hassasiyet Kaybını Önleyerek Model Kalitesini Artırın</li>
+<li>https://github.com/sgl-project/sglang/pull/19138'de @fzyzcjy tarafından damperde kwargs ve megatron çekirdek tensör ayrıştırma desteği</li>
+<li>[yayılma] işi: https://github.com/sgl-project/sglang/pull/19123'de @mickqian tarafından yapılan küçük temizlikler</li>
+<li>[difüzyon] CI: https://github.com/sgl-project/sglang/pull/19154'de @mickqian tarafından yapılan mükemmel kontrol eşiğini gevşetin</li>
+<li>https://github.com/sgl-project/sglang/pull/19011'de @talorabr tarafından eşzamanlı yazma nedeniyle bozuk JSONL ölçüm dosyası düzeltildi</li>
+<li>[difüzyon] yeniden düzenlemesi: nicelenmiş model yolu sunucusu değişkenini https://github.com/sgl-project/sglang/pull/19142'de @mickqian tarafından yeniden adlandırın</li>
+<li>https://github.com/sgl-project/sglang/pull/19161'de @Fridge003 tarafından yazılan &quot;[AMD] mori ep #17953 için iki toplu örtüşmeyi destekliyor&quot; ifadesini geri döndürün</li>
+<li>düzeltme (yayılma): https://github.com/sgl-project/sglang/pull/14825'de @Ratish1 tarafından T2V için katı girdi_referans doğrulamasının uygulanması</li>
+<li>https://github.com/sgl-project/sglang/pull/19173'de @Fridge003 tarafından yazılan &quot;Grafik giriş arabelleklerini (#18991) yeniden düzenleme&quot; işlemini geri alın</li>
+<li>https://github.com/sgl-project/sglang/pull/19091'de @clintg6 tarafından QuickReduce Başlatma için amdsmi'yi yüklemek üzere rocm7.2 Docker dosyasını güncelleyin</li>
+<li>Yazdırma ifadelerini @Qiaolin-Yu tarafından https://github.com/sgl-project/sglang/pull/19175'ye taşıyarak bench_one_batch_server'ı düzeltin</li>
+<li>[AMD] https://github.com/sgl-project/sglang/pull/19176'de @HaiShaw tarafından ENV Bayraklarının ayarlanması ve temizlenmesi</li>
+<li>[Diffüzyon] https://github.com/sgl-project/sglang/pull/19170'de @ChangyiYang tarafından bileşen_yollarından Flux2 özel VAE yolunu tespit edin</li>
+<li>[ROCm] https://github.com/sgl-project/sglang/pull/19162'de @zyzshishui tarafından CUDA grafiği yakalama sırasında özel tümünü azaltma için unreg yolunu kullanın</li>
+<li>https://github.com/sgl-project/sglang/pull/16945'de @ocss884 tarafından kodu temizlemek ve mantıksal uzmanları ortaya çıkarmak için topk mantığını yeniden düzenleyin</li>
+<li>https://github.com/sgl-project/sglang/pull/18985'de @Qiaolin-Yu tarafından kod çözme performansını optimize etmek için FA'de kısa q_len için tek mma çözgü grubu kullanın</li>
+<li>[NPU] https://github.com/sgl-project/sglang/pull/19178'de @iforgetmyname tarafından sgl-kernel-npu'yu 2026.02.01.post2'ye yükselt</li>
+<li>[Refactor] rotary_embedding.py'yi https://github.com/sgl-project/sglang/pull/19144'de @BBuf tarafından modüler bir pakete bölün</li>
+<li>[Diffusion] https://github.com/sgl-project/sglang/pull/19179'de @BBuf'un rotary_embedding modül adı stilini eşleştirin</li>
+<li>[Çekirdek Zayıflaması] AWQ marlin repack çekirdeğini https://github.com/sgl-project/sglang/pull/18949'de @celve tarafından JIT'e taşıyın</li>
+<li>[PD-Disagg] Önyükleme sunucusundan sorgu dp sıralamasını destekler. @hnyls2002 tarafından https://github.com/sgl-project/sglang/pull/19168'de</li>
+<li>https://github.com/sgl-project/sglang/pull/19133'ye @narutolhy tarafından yeni ci kullanıcısı eklendi</li>
+</ul>
+<h2>Yeni Katkıda Bulunanlar</h2>
+<ul>
+<li>@00fish0 https://github.com/sgl-project/sglang/pull/17265'ye ilk katkısını yaptı</li>
+<li>@1195343015 https://github.com/sgl-project/sglang/pull/18535'ye ilk katkısını yaptı</li>
+<li>@1am9trash https://github.com/sgl-project/sglang/pull/18488'ye ilk katkısını yaptı</li>
+<li>@22dimensions ilk katkısını https://github.com/sgl-project/sglang/pull/18017'de yaptı</li>
+<li>@2JooYeon https://github.com/sgl-project/sglang/pull/18552'ye ilk katkısını yaptı</li>
+<li>@Aphoh ilk katkısını https://github.com/sgl-project/sglang/pull/18508'de yaptı</li>
+<li>@BJWang-ant https://github.com/sgl-project/sglang/pull/16043'ye ilk katkısını yaptı</li>
+<li>@BourneSun0527 https://github.com/sgl-project/sglang/pull/18553'ye ilk katkısını yaptı</li>
+<li>@Ch3ngY1 ilk katkısını https://github.com/sgl-project/sglang/pull/18163'de yaptı</li>
+<li>@ChangyiYang https://github.com/sgl-project/sglang/pull/18883'ye ilk katkısını yaptı</li>
+<li>@CloudRipple https://github.com/sgl-project/sglang/pull/17704'ye ilk katkısını yaptı</li>
+<li>@DiweiSun ilk katkısını https://github.com/sgl-project/sglang/pull/11712'de yaptı</li>
+<li>@DotSlash-A https://github.com/sgl-project/sglang/pull/16969'ye ilk katkısını yaptı</li>
+<li>@Duyi-Wang https://github.com/sgl-project/sglang/pull/18437'ye ilk katkısını yaptı</li>
+<li>@EduardDurech https://github.com/sgl-project/sglang/pull/15682'ye ilk katkısını yaptı</li>
+<li>@Estrella-xx https://github.com/sgl-project/sglang/pull/17811'ye ilk katkısını yaptı</li>
+<li>@Evrard-Nil ilk katkısını https://github.com/sgl-project/sglang/pull/17813'de yaptı</li>
+<li>@FrankMinions ilk katkısını https://github.com/sgl-project/sglang/pull/18804'de yaptı</li>
+<li>@HaiShaw https://github.com/sgl-project/sglang/pull/18101'ye ilk katkısını yaptı</li>
+<li>@HanHan009527 https://github.com/sgl-project/sglang/pull/18091'ye ilk katkısını yaptı</li>
+<li>@HandH1998 https://github.com/sgl-project/sglang/pull/16892'ye ilk katkısını yaptı</li>
+<li>@Hide-on-bushsh ilk katkısını https://github.com/sgl-project/sglang/pull/17922'de yaptı</li>
+<li>@JD-ETH, https://github.com/sgl-project/sglang/pull/18694'ye ilk katkısını yaptı</li>
+<li>@JiaruiChang5268 https://github.com/sgl-project/sglang/pull/17007'ye ilk katkısını yaptı</li>
+<li>@Lollipop ilk katkısını https://github.com/sgl-project/sglang/pull/18024'de yaptı</li>
+<li>@LuYanFCP https://github.com/sgl-project/sglang/pull/18970'ye ilk katkısını yaptı</li>
+<li>@Lzy17 https://github.com/sgl-project/sglang/pull/17183'ye ilk katkısını yaptı</li>
+<li>@Mahdi-CV ilk katkısını https://github.com/sgl-project/sglang/pull/17040'de yaptı</li>
+<li>@Makcum888e ilk katkısını https://github.com/sgl-project/sglang/pull/17584'de yaptı</li>
+<li>@McZyWu https://github.com/sgl-project/sglang/pull/16866'ye ilk katkısını yaptı</li>
+<li>@MikkoParkkola https://github.com/sgl-project/sglang/pull/17816'ye ilk katkısını yaptı</li>
+<li>@Nickcp39 https://github.com/sgl-project/sglang/pull/18739'ye ilk katkısını yaptı</li>
+<li>@PeaBrane https://github.com/sgl-project/sglang/pull/18944'ye ilk katkısını yaptı</li>
+<li>@RangerCD ilk katkısını https://github.com/sgl-project/sglang/pull/17929'ye yaptı</li>
+<li>@RubiaCx ilk katkısını https://github.com/sgl-project/sglang/pull/18026'ye yaptı</li>
+<li>@RunningLeon ilk katkısını https://github.com/sgl-project/sglang/pull/17939'de yaptı</li>
+<li>@Simon-Li ilk katkısını https://github.com/sgl-project/sglang/pull/17430'de yaptı</li>
+<li>@SoluMilken https://github.com/sgl-project/sglang/pull/18860'ye ilk katkısını yaptı</li>
+<li>@Sugar920 ilk katkısını https://github.com/sgl-project/sglang/pull/17952'de yaptı</li>
+<li>@TTThanos ilk katkısını https://github.com/sgl-project/sglang/pull/17866'de yaptı</li>
+<li>@TamirBaydasov https://github.com/sgl-project/sglang/pull/17503'ye ilk katkısını yaptı</li>
+<li>@WiwilZ https://github.com/sgl-project/sglang/pull/18787'ye ilk katkısını yaptı</li>
+<li>@YazhiGao ilk katkısını https://github.com/sgl-project/sglang/pull/18743'de yaptı</li>
+<li>@ZhenshengWu https://github.com/sgl-project/sglang/pull/17540'ye ilk katkısını yaptı</li>
+<li>@ZiguanWang https://github.com/sgl-project/sglang/pull/16225'ye ilk katkısını yaptı</li>
+<li>@aaaandychen https://github.com/sgl-project/sglang/pull/16781'ye ilk katkısını yaptı</li>
+<li>@airMeng ilk katkısını https://github.com/sgl-project/sglang/pull/13561'ye yaptı</li>
+<li>@ajpqs ilk katkısını https://github.com/sgl-project/sglang/pull/14765'de yaptı</li>
+<li>@akao-amd ilk katkısını https://github.com/sgl-project/sglang/pull/18698'de yaptı</li>
+<li>@akhilg-nv ilk katkısını https://github.com/sgl-project/sglang/pull/16758'de yaptı</li>
+<li>@amote-i ilk katkısını https://github.com/sgl-project/sglang/pull/17573'de yaptı</li>
+<li>@andyluo7 https://github.com/sgl-project/sglang/pull/18753'ye ilk katkısını yaptı</li>
+<li>@ant-yy ilk katkısını https://github.com/sgl-project/sglang/pull/18598'ye yaptı</li>
+<li>@aurickq ilk katkısını https://github.com/sgl-project/sglang/pull/18152'de yaptı</li>
+<li>@billishyahao ilk katkısını https://github.com/sgl-project/sglang/pull/18320'de yaptı</li>
+<li>@bingps ilk katkısını https://github.com/sgl-project/sglang/pull/16907'de yaptı</li>
+<li>@bixue2010 ilk katkısını https://github.com/sgl-project/sglang/pull/17781'de yaptı</li>
+<li>@blake-snc ilk katkısını https://github.com/sgl-project/sglang/pull/18751'de yaptı</li>
+<li>@blazingbhavneek https://github.com/sgl-project/sglang/pull/18687'ye ilk katkısını yaptı</li>
+<li>@bledden https://github.com/sgl-project/sglang/pull/17972'ye ilk katkısını yaptı</li>
+<li>@cctry https://github.com/sgl-project/sglang/pull/17850'ye ilk katkısını yaptı</li>
+<li>@celve ilk katkısını https://github.com/sgl-project/sglang/pull/17889'de yaptı</li>
+<li>@chanh ilk katkısını https://github.com/sgl-project/sglang/pull/18009'de yaptı</li>
+<li>@chengshuang18 https://github.com/sgl-project/sglang/pull/18318'ye ilk katkısını yaptı</li>
+<li>@chenxu214 https://github.com/sgl-project/sglang/pull/17511'ye ilk katkısını yaptı</li>
+<li>@cicirori ilk katkısını https://github.com/sgl-project/sglang/pull/18064'de yaptı</li>
+<li>@clintg6 https://github.com/sgl-project/sglang/pull/19091'ye ilk katkısını yaptı</li>
+<li>@cswuyg https://github.com/sgl-project/sglang/pull/17974'ye ilk katkısını yaptı</li>
+<li>@debo3 https://github.com/sgl-project/sglang/pull/18396'ye ilk katkısını yaptı</li>
+<li>@dongjiyingdjy ilk katkısını https://github.com/sgl-project/sglang/pull/17213'de yaptı</li>
+<li>@dreamyang-liu https://github.com/sgl-project/sglang/pull/18306'ye ilk katkısını yaptı</li>
+<li>@dutsc https://github.com/sgl-project/sglang/pull/17301'ye ilk katkısını yaptı</li>
+<li>@edwardzjl ilk katkısını https://github.com/sgl-project/sglang/pull/18171'de yaptı</li>
+<li>@fsygd ilk katkısını https://github.com/sgl-project/sglang/pull/17751'de yaptı</li>
+<li>@fy1214 https://github.com/sgl-project/sglang/pull/17023'ye ilk katkısını yaptı</li>
+<li>@gaopengff https://github.com/sgl-project/sglang/pull/14592'ye ilk katkısını yaptı</li>
+<li>@gingerXue ilk katkısını https://github.com/sgl-project/sglang/pull/17499'de yaptı</li>
+<li>@glenliu21 https://github.com/sgl-project/sglang/pull/17464'ye ilk katkısını yaptı</li>
+<li>@gongyisheng https://github.com/sgl-project/sglang/pull/17690'ye ilk katkısını yaptı</li>
+<li>@hammersam ilk katkısını https://github.com/sgl-project/sglang/pull/17747'de yaptı</li>
+<li>@haojin2 https://github.com/sgl-project/sglang/pull/18045'ye ilk katkısını yaptı</li>
+<li>@haowen-han https://github.com/sgl-project/sglang/pull/18604'ye ilk katkısını yaptı</li>
+<li>@happierpig https://github.com/sgl-project/sglang/pull/18821'ye ilk katkısını yaptı</li>
+<li>@hsuchifeng https://github.com/sgl-project/sglang/pull/17744'ye ilk katkısını yaptı</li>
+<li>@hxieustc https://github.com/sgl-project/sglang/pull/18850'ye ilk katkısını yaptı</li>
+<li>@jhinpan ilk katkısını https://github.com/sgl-project/sglang/pull/17863'de yaptı</li>
+<li>@jianyingzhu https://github.com/sgl-project/sglang/pull/14717'ye ilk katkısını yaptı</li>
+<li>@jiashaokun-1 https://github.com/sgl-project/sglang/pull/17025'ye ilk katkısını yaptı</li>
+<li>@joearedmond https://github.com/sgl-project/sglang/pull/17786'ye ilk katkısını yaptı</li>
+<li>@kaixih https://github.com/sgl-project/sglang/pull/18025'ye ilk katkısını yaptı</li>
+<li>@kartikx ilk katkısını https://github.com/sgl-project/sglang/pull/17273'de yaptı</li>
+<li>@klhhhh ilk katkısını https://github.com/sgl-project/sglang/pull/18131'ye yaptı</li>
+<li>@klshuster ilk katkısını https://github.com/sgl-project/sglang/pull/18273'de yaptı</li>
+<li>@koush https://github.com/sgl-project/sglang/pull/18011'ye ilk katkısını yaptı</li>
+<li>@kuafou ilk katkısını https://github.com/sgl-project/sglang/pull/18207'de yaptı</li>
+<li>@laixinn ilk katkısını https://github.com/sgl-project/sglang/pull/17065'de yaptı</li>
+<li>@lawtherWu https://github.com/sgl-project/sglang/pull/15381'ye ilk katkısını yaptı</li>
+<li>@lingebeng https://github.com/sgl-project/sglang/pull/17699'ye ilk katkısını yaptı</li>
+<li>@luke396 https://github.com/sgl-project/sglang/pull/17118'ye ilk katkısını yaptı</li>
+<li>@maning00 https://github.com/sgl-project/sglang/pull/14626'ye ilk katkısını yaptı</li>
+<li>@mansoor-s ilk katkısını https://github.com/sgl-project/sglang/pull/17434'de yaptı</li>
+<li>@maocheng23 https://github.com/sgl-project/sglang/pull/18512'ye ilk katkısını yaptı</li>
+<li>@mattteochen https://github.com/sgl-project/sglang/pull/18000'ye ilk katkısını yaptı</li>
+<li>@mengchengTang https://github.com/sgl-project/sglang/pull/17545'ye ilk katkısını yaptı</li>
+<li>@michaelzhang-ai https://github.com/sgl-project/sglang/pull/17523'ye ilk katkısını yaptı</li>
+<li>@mmangkad ilk katkısını https://github.com/sgl-project/sglang/pull/17662'de yaptı</li>
+<li>@muse-coder ilk katkısını https://github.com/sgl-project/sglang/pull/18496'de yaptı</li>
+<li>@nanjiangwill ilk katkısını https://github.com/sgl-project/sglang/pull/17286'de yaptı</li>
+<li>@nono-Sang https://github.com/sgl-project/sglang/pull/17140'ye ilk katkısını yaptı</li>
+<li>@nvcastet ilk katkısını https://github.com/sgl-project/sglang/pull/17089'de yaptı</li>
+<li>@ovidiusm ilk katkısını https://github.com/sgl-project/sglang/pull/17654'de yaptı</li>
+<li>@pansicheng https://github.com/sgl-project/sglang/pull/18155'ye ilk katkısını yaptı</li>
+<li>@ping1jing2 ilk katkısını https://github.com/sgl-project/sglang/pull/18495'de yaptı</li>
+<li>@pokymono https://github.com/sgl-project/sglang/pull/17888'ye ilk katkısını yaptı</li>
+<li>@polisettyvarma https://github.com/sgl-project/sglang/pull/10021'ye ilk katkısını yaptı</li>
+<li>@qianyue76 https://github.com/sgl-project/sglang/pull/18095'ye ilk katkısını yaptı</li>
+<li>@qmzznbxhl https://github.com/sgl-project/sglang/pull/18705'ye ilk katkısını yaptı</li>
+<li>@raayandhar https://github.com/sgl-project/sglang/pull/13313'ye ilk katkısını yaptı</li>
+<li>@realray808 ilk katkısını https://github.com/sgl-project/sglang/pull/18888'de yaptı</li>
+<li>@rootonchair https://github.com/sgl-project/sglang/pull/18560'ye ilk katkısını yaptı</li>
+<li>@shaharmor98 https://github.com/sgl-project/sglang/pull/17700'ye ilk katkısını yaptı</li>
+<li>@shvmjndl ilk katkısını https://github.com/sgl-project/sglang/pull/17806'de yaptı</li>
+<li>@sleepcoo https://github.com/sgl-project/sglang/pull/14607'ye ilk katkısını yaptı</li>
+<li>@sogalin https://github.com/sgl-project/sglang/pull/17656'ye ilk katkısını yaptı</li>
+<li>@strgrb ilk katkısını https://github.com/sgl-project/sglang/pull/17508'de yaptı</li>
+<li>@talorabr ilk katkısını https://github.com/sgl-project/sglang/pull/19011'de yaptı</li>
+<li>@tc-mb https://github.com/sgl-project/sglang/pull/9610'ye ilk katkısını yaptı</li>
+<li>@tianchongchong https://github.com/sgl-project/sglang/pull/17858'ye ilk katkısını yaptı</li>
+<li>@tie-pilot-qxw https://github.com/sgl-project/sglang/pull/17507'ye ilk katkısını yaptı</li>
+<li>@tom-zju https://github.com/sgl-project/sglang/pull/18459'ye ilk katkısını yaptı</li>
+<li>@triple-mu https://github.com/sgl-project/sglang/pull/17834'ye ilk katkısını yaptı</li>
+<li>@tugot17 https://github.com/sgl-project/sglang/pull/17777'ye ilk katkısını yaptı</li>
+<li>@vedantjh2 ilk katkısını https://github.com/sgl-project/sglang/pull/17780'de yaptı</li>
+<li>@wangfakang https://github.com/sgl-project/sglang/pull/17756'ye ilk katkısını yaptı</li>
+<li>@wenchen76 https://github.com/sgl-project/sglang/pull/7839'ye ilk katkısını yaptı</li>
+<li>@xiaobaicxy https://github.com/sgl-project/sglang/pull/18657'ye ilk katkısını yaptı</li>
+<li>@xiaoweiw-nv https://github.com/sgl-project/sglang/pull/17198'ye ilk katkısını yaptı</li>
+<li>@xiaoyewww https://github.com/sgl-project/sglang/pull/18317'ye ilk katkısını yaptı</li>
+<li>@xu-yfei https://github.com/sgl-project/sglang/pull/17076'ye ilk katkısını yaptı</li>
+<li>@xvyaward ilk katkısını https://github.com/sgl-project/sglang/pull/16294'de yaptı</li>
+<li>@xyjixyjixyji https://github.com/sgl-project/sglang/pull/17347'ye ilk katkısını yaptı</li>
+<li>@ycchen-tw https://github.com/sgl-project/sglang/pull/16521'ye ilk katkısını yaptı</li>
+<li>@yefei12 https://github.com/sgl-project/sglang/pull/15119'ye ilk katkısını yaptı</li>
+<li>@yingluosanqian https://github.com/sgl-project/sglang/pull/18038'ye ilk katkısını yaptı</li>
+<li>@yunkchen https://github.com/sgl-project/sglang/pull/17129'ye ilk katkısını yaptı</li>
+<li>@zack041 ilk katkısını https://github.com/sgl-project/sglang/pull/18240'de yaptı</li>
+<li>@zackyoray ilk katkısını https://github.com/sgl-project/sglang/pull/17146'de yaptı</li>
+<li>@zhangxiaolei123456 https://github.com/sgl-project/sglang/pull/18833'ye ilk katkısını yaptı</li>
+<li>@zhangxin81 https://github.com/sgl-project/sglang/pull/16725'ye ilk katkısını yaptı</li>
+<li>@zhaochenyang20 https://github.com/sgl-project/sglang/pull/18390'ye ilk katkısını yaptı</li>
+<li>@zhaohaidao ilk katkısını https://github.com/sgl-project/sglang/pull/18096'de yaptı</li>
+<li>@zhendonghua https://github.com/sgl-project/sglang/pull/17891'ye ilk katkısını yaptı</li>
+<li>@zianglih ilk katkısını https://github.com/sgl-project/sglang/pull/17688'de yaptı</li>
+<li>@zijiexia https://github.com/sgl-project/sglang/pull/17663'ye ilk katkısını yaptı</li>
+<li>@zju-stu-lizheng https://github.com/sgl-project/sglang/pull/17624'ye ilk katkısını yaptı</li>
+<li>@zwang86 https://github.com/sgl-project/sglang/pull/18225'ye ilk katkısını yaptı</li>
+<li>@zzhbrr ilk katkısını https://github.com/sgl-project/sglang/pull/10707'de yaptı</li>
+<li>@zzzzzzzxh https://github.com/sgl-project/sglang/pull/15363'ye ilk katkısını yaptı
+<strong>Tam Changelog</strong>: https://github.com/sgl-project/sglang/compare/v0.5.8...v0.5.9</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/sgl-project/sglang">sgl-project/sglang</a> · <code>v0.5.9</code> · 2026-02-24 · <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.9">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/sglang/0.5.10"> <span class="k">← Sonraki</span> <span class="t">v0.5.10</span> </a> <a href="/releases/sglang/0.5.8"> <span class="k">Öncesi →</span> <span class="t">v0.5.8</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.9" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener"> <span>sgl-project/sglang</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Yeni Model Desteği</a><a href="#" class>SGLang-Difüzyon</a><a href="#" class>Performans</a><a href="#" class>Önceden Doldurma-Kod Çözme Ayrıştırma</a><a href="#" class>Difüzyon LLM (dLLM)</a><a href="#" class>Spekülatif Kod Çözme</a><a href="#" class>Bağımlılıklar</a><a href="#" class>AMD Donanımı</a><a href="#" class>NPU/Yükseliş</a><a href="#" class>CPU Arka Uç</a><a href="#" class>Çekirdek Zayıflama</a><a href="#" class>Belgeler</a><a href="#" class>Yeni Katkıda Bulunanlar</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/sglang/0.5.23"> <span class="v">v0.5.23</span> <span class="d">26-11-02</span> </a> </li><li> <a href="/releases/sglang/0.5.22"> <span class="v">v0.5.22</span> <span class="d">26-10-19</span> </a> </li><li> <a href="/releases/sglang/0.5.21"> <span class="v">v0.5.21</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/sglang/0.5.20"> <span class="v">v0.5.20</span> <span class="d">26-09-18</span> </a> </li><li> <a href="/releases/sglang/0.5.19"> <span class="v">v0.5.19</span> <span class="d">26-09-05</span> </a> </li><li> <a href="/releases/sglang/0.5.18"> <span class="v">v0.5.18</span> <span class="d">26-08-22</span> </a> </li><li> <a href="/releases/sglang/0.5.17"> <span class="v">v0.5.17</span> <span class="d">26-08-08</span> </a> </li><li> <a href="/releases/sglang/0.5.16"> <span class="v">v0.5.16</span> <span class="d">26-07-25</span> </a> </li> </ul> <a href="/tr/releases/sglang" class="mono rail-all"> View all 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

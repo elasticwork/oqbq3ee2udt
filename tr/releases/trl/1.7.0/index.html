@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.7.0 — STAGS NextStack</title><meta name="description" content="The flip announced in v1.6 has landed. Setting loss_type is optional, and the default now resolves to 'chunked_nll' — giving every SFTTrainer run 30% less peak VRAM on average (up to 50% on large-vocab models) with…"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/trl/1.7.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.7.0 — STAGS NextStack"><meta property="og:description" content="The flip announced in v1.6 has landed. Setting loss_type is optional, and the default now resolves to 'chunked_nll' — giving every SFTTrainer run 30% less peak VRAM on average (up to 50% on large-vocab models) with…"><meta property="og:url" content="https://www.stags.cn/tr/releases/trl/1.7.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/trl/1.7.0/#article","headline":"trl v1.7.0 release notes","datePublished":"2026-06-25","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/trl/1.7.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.7.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/trl/1.7.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/trl/1.7.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/trl/1.7.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/trl/1.7.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/trl/1.7.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/trl/1.7.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/trl/1.7.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/trl/1.7.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/trl/1.7.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/trl/1.7.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/trl/1.7.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/trl/1.7.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/trl/1.7.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/trl/1.7.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/trl/1.7.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/trl/1.7.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/trl/1.7.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/trl/1.7.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/trl/1.7.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/trl/1.7.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/trl/1.7.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/trl/1.7.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/trl/1.7.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/trl/1.7.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/trl/1.7.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/trl/1.7.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/trl/1.7.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/trl/1.7.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/trl/1.7.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/trl/1.7.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/trl/1.7.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/trl/1.7.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/trl/1.7.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/trl">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.7.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>2584 kelimeler · 12 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>25 Haz 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span class="k">Kaynak</span>huggingface/trl </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/trl/1.7.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/trl/1.7.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>trl v1.7.0</h1>
+<h2>Özellikler</h2>
+<h3>SFT varsayılanı <code>loss_type</code> artık <code>&quot;chunked_nll&quot;</code>'dir</h3>
+<p>v1.6'de duyurulan kapak yere indi. <code>loss_type</code>'nin ayarlanması isteğe bağlıdır ve varsayılan değer artık <code>&quot;chunked_nll&quot;</code>'ye çözümlenmektedir; duvar saati nötr veya biraz daha hızlıyken her <code>SFTTrainer</code> çalıştırmasında <strong>~%30 daha az tepe VRAM (geniş kelime haznesi modellerinde ~%50'ye kadar)</strong> sağlar. Hiçbir eyleme gerek yok.
+<code>use_liger_kernel=True</code> olduğunda otomatik çözümleme <code>&quot;nll&quot;</code>'ye geri döner (iki yol uyumsuzdur). Eski davranışı istiyorsanız - ör. özel kafalar için - açıkça sabitleyin:</p>
+<pre><code class="language-python">SFTConfig(loss_type=&quot;nll&quot;)
+</code></pre>
+<p>@qgallouedec tarafından https://github.com/huggingface/trl/pull/5846'de</p>
+<h3>GRPO / RLOO / AsyncGRPO'da MoE yardımcı kaybı</h3>
+<p>Eğitim sonrası MoE modelleri artık modelin kendi referansı ve <code>SFTTrainer</code> ile eşleşen yönlendirici yük dengeleme yardımcı kaybını doğru bir şekilde içeriyor. <code>model_init_kwargs</code> aracılığıyla etkinleştirin:</p>
+<pre><code class="language-python">GRPOConfig(
+    ...,
+    model_init_kwargs={&quot;output_router_logits&quot;: True, &quot;router_aux_loss_coef&quot;: 0.001},
+)
+</code></pre>
+<p><code>_get_per_token_logps_and_entropies</code> aracılığıyla sağlandı (artık <code>aux_loss</code> dahil 3'lü bir grup döndürüyor), eğitmen başına eşleşen kademeli birikimli ölçeklendirme ile politika kaybına katlandı ve <code>aux_loss</code> olarak günlüğe kaydedildi. AsyncGRPO, onu parçalanmış LM kafası yolunda (SFT'nin parçalanmış yolu ile aynı) <code>load_balancing_loss_func</code> aracılığıyla yeniden hesaplar.
+@AmineDiro tarafından https://github.com/huggingface/trl/pull/6083,'de artı <code>router_aux_loss_coef</code> yapılandırma kablolaması @qgallouedec tarafından https://github.com/huggingface/trl/pull/6085'de</p>
+<h3>Yeni deneysel GMPO eğitmeni</h3>
+<p><a href="https://huggingface.co/papers/2507.20673">Geometrik Ortalama Politika Optimizasyonu</a> deneysel bir eğitmen olarak geliyor. GRPO'nun jeton başına aritmetik ortalama önem oranlarını <strong>dizi düzeyinde geometrik ortalama</strong> (clipped log oranlarının ortalaması, ardından <code>exp</code>) ile değiştirir; clipping, avantaj işaretine göre tek taraflıdır ve günlük alanında uygulanır. Kağıt başına varsayılan <code>epsilon=0.4</code>.</p>
+<pre><code class="language-python">from trl.experimental.gmpo import GMPOConfig, GMPOTrainer
+
+trainer = GMPOTrainer(
+    model=&quot;Qwen/Qwen3-4B&quot;,
+    args=GMPOConfig(epsilon=0.4),
+    reward_funcs=accuracy_reward,
+    train_dataset=dataset,
+)
+</code></pre>
+<p>@raghulchandramouli tarafından https://github.com/huggingface/trl/pull/6078'de</p>
+<h3>Transformers'ın GRPO / RLOO'da sürekli gruplaması</h3>
+<p><code>use_transformers_paged</code>, v1.4'de kullanımdan kaldırıldı; artık uygun <a href="https://huggingface.co/docs/transformers/main/en/main_classes/text_generation#transformers.GenerationMixin.generate_batch">transformatörlerin sürekli gruplaması</a> ile değiştirildi. Eski dal, önem örneklemesi düzeltmesini (<code>logprobs = None</code>) sessizce atladı; yeni yol, <code>output.logprobs</code>'den logprob'ları yakalar ve KV önbellek ayarlaması için bir <code>ContinuousBatchingConfig</code>'yi açığa çıkarır.</p>
+<pre><code class="language-python">GRPOConfig(
+    ...,
+    use_transformers_continuous_batching=True,
+    transformers_continuous_batching_config={
+        &quot;use_cuda_graph&quot;: False,
+        &quot;max_memory_percent&quot;: 0.4,  # leave headroom for training
+    },
+)
+</code></pre>
+<p>Karşılaştırma (Llama-3.2-1B-Instruct, A100 80 GB, GSM8K): Varsayılan <code>generate()</code>'ye kıyasla <strong>-16 GB en yüksek VRAM</strong> ile <strong>N=64 nesilde 1.25 kat daha hızlı</strong>. Değişken tamamlama uzunluklarıyla N ≥ 32 olduğunda kullanın.
+<code>use_transformers_paged=True</code> hala çalışıyor ve <code>FutureWarning</code> ile yeni bayrağa iletiyor. <code>transformers&gt;=5.8.0</code> gerektirir.
+@sergiopaniego tarafından https://github.com/huggingface/trl/pull/5765'de</p>
+<h3>AsyncGRPO: vLLM ≥ 0.22.0 ile yerel ağırlık senkronizasyonu</h3>
+<p><code>WeightTransferClient</code> artık eski 2 çağrı akışı yerine vLLM'nin yerel <a href="https://docs.vllm.ai/en/latest/training/weight_transfer/">4 fazlı RL ağırlık aktarımı API</a>'yi kullanıyor: <code>pause(mode=&quot;keep&quot;)</code> → <code>start_weight_update</code> → dişli <code>update_weights</code> + NCCL yayını → <code>finish_weight_update</code> → <code>resume</code>. Tek düğüm, FSDP2×4 + TP=4 ve 2 düğümlü FSDP2×4 + DP=2×TP=4 (ağırlık senkronizasyon süresi ≈ 0.18-0.8 s) boyunca H100'de uçtan uca doğrulandı.
+@AmineDiro tarafından https://github.com/huggingface/trl/pull/5892'de</p>
+<h3>AsyncGRPO'da dolgusuz eğitim</h3>
+<p>AsyncGRPO artık SFT'nin zaten sahip olduğu aynı dolgusuz yolu destekliyor. Toplu işi düzleştirir ve en uzun sırayı sağa doldurmak yerine <code>position_ids</code> tabanlı belge sınırlarını kullanır; heterojen uzunluktaki iş yüklerinde anlamlı hızlanma ve bellek tasarrufu sağlar.
+@qgallouedec tarafından https://github.com/huggingface/trl/pull/5854'de</p>
+<h3>Experimental Harbor entegrasyonu</h3>
+<p>Yeni bir <code>trl.experimental.harbor</code> adaptörü, <a href="https://www.harborframework.com">Harbor</a> aracı görev paketlerini <code>environment_factory</code> aracılığıyla <code>GRPOTrainer</code>'ye bağlar. OpenReward entegrasyonuyla aynı model — bir özellik, üç eğitmen yuvasının tümünü bağlar:</p>
+<pre><code class="language-python">from trl import GRPOConfig, GRPOTrainer
+from trl.experimental.harbor import HarborSpec
+
+spec = HarborSpec(&quot;AdithyaSK/data_agent_rl_environment_train&quot;, agent=&quot;bash&quot;, num_tasks=64)
+
+trainer = GRPOTrainer(
+    model=&quot;Qwen/Qwen3-4B&quot;,
+    args=GRPOConfig(num_generations=8, max_steps=50, max_tool_calling_iterations=25),
+    train_dataset=spec.train_dataset,
+    environment_factory=spec.environment_factory,
+    reward_funcs=spec.reward_funcs,
+)
+</code></pre>
+<p>Dahili <code>bash</code> kablo demeti ve ayrıca <code>jupyter</code> ve <code>terminal_notes</code> örnek kablo demeti. Yeni <code>trl[harbor]</code> ekstra tarafından kapılanmıştır.
+@adithya-s-k tarafından https://github.com/huggingface/trl/pull/6018'de</p>
+<h3>Eğitmen yapılandırmalarında <code>trust_remote_code</code></h3>
+<p>Eğitmen yapılandırmalarındaki tek bir <code>trust_remote_code: bool = False</code> alanı artık kullanıcıları birkaç bağımsız kwarg deyimi üzerinden geçirmeye zorlamak yerine <strong>tüm yük yüzeyini</strong> (model, işlemci/tokenizer, referans modeli, ödül modeli, ödül tokenizer, öğretmen) kapsıyor.</p>
+<pre><code class="language-python">SFTConfig(trust_remote_code=True)
+</code></pre>
+<p>Veri sınıflarını birleştirirken <code>--trust_remote_code</code>'nin kopyalanmasını önlemek için <code>ModelConfig.trust_remote_code</code> kaldırıldı; CLI davranışı değişmedi.
+@qgallouedec tarafından https://github.com/huggingface/trl/pull/5802'de</p>
+<h3>KTO ↔ DPO hizalaması: testler, değerlendirme, senkronizasyon_ref_modeli</h3>
+<p>Mezuniyetten önceki son hizalama döngüsü: KTO artık <code>pad_to_multiple_of</code>, <code>sync_ref_model</code>, <code>evaluate()</code>'de DPO ile eşliğe, yöntem sırası/imzaya, metrik yerleştirmeye (hepsi <code>_compute_loss</code>'ye taşınmıştır) ve gerçek metin + VLM (çoklu görüntü dahil) test paketine sahiptir.
+PR'lerin tamamı @albertvillanova'dan: #6029, #6030, #6033, #6034, #6035, #6080, #6093, #6148, #6149, #6150, #6152, #6160, #6163.</p>
+<h3>GRPO / RLOO'da LFM2-VL multimodal girişler</h3>
+<p>GRPO ve RLOO artık <a href="https://huggingface.co/LiquidAI/LFM2-VL-1.6B">LFM2-VL</a> multimodal girişleri uçtan uca desteklemektedir.
+@zwischenraum tarafından https://github.com/huggingface/trl/pull/6114'de</p>
+<h3>Yeni yerleşik ödül yardımcıları</h3>
+<ul>
+<li><code>get_repetition_penalty_reward</code> @qgallouedec tarafından https://github.com/huggingface/trl/pull/6058'de</li>
+<li><code>get_cosine_scaled_reward</code> @qgallouedec tarafından https://github.com/huggingface/trl/pull/6066'de</li>
+</ul>
+<h3>SFT yeniden faktörü: veri kümesi hazırlığı sırasında etiketler oluşturun</h3>
+<p>Etiket oluşturma, harmanlayıcıdan çıkıp veri kümesi hazırlığına geçer, böylece &quot;eğitilebilir olan&quot; tam olarak tek bir yerde tanımlanır. Tek bir toplu <code>map</code>, uygulanabilir her maske 1 olduğunda her jetonun kimliğini koruduğu bir <code>labels</code> sütunu üretir, aksi halde <code>-100</code>. Düz LM, depolama açısından nötr kalır; Maske sütunlarına sahip önceden belirtilmiş veri kümeleri artık aynı yoldan geçiyor. #3927'yi düzeltmeye yönelik 1. adım.
+@0xadvait tarafından https://github.com/huggingface/trl/pull/6037'de</p>
+<h3>Idefics3 sohbet şablonu</h3>
+<p>Idefics3 için <code>assistant_only_loss=True</code>'yi etkinleştiren <code>{% generation %}</code> işaretleyici eğitim şablonu.
+@aazizyan tarafından https://github.com/huggingface/trl/pull/5871'de</p>
+<h3>vLLM sürüm taraması</h3>
+<ul>
+<li>https://github.com/huggingface/trl/pull/6107'de @qgallouedec tarafından vLLM 0.19.1 desteği</li>
+<li>https://github.com/huggingface/trl/pull/6108'de @qgallouedec tarafından vLLM 0.20.0 desteği</li>
+<li>https://github.com/huggingface/trl/pull/6119'de @qgallouedec tarafından vLLM 0.22.1 desteği</li>
+<li>https://github.com/huggingface/trl/pull/6153'de @qgallouedec tarafından vLLM 0.23.0 desteği</li>
+<li>https://github.com/huggingface/trl/pull/6109'de @qgallouedec tarafından vLLM 0.12'yi bırakın</li>
+<li>https://github.com/huggingface/trl/pull/6154'de @qgallouedec tarafından vLLM 0.13'yi bırakın</li>
+</ul>
+<h3>Diğer</h3>
+<ul>
+<li>https://github.com/huggingface/trl/pull/6006'de @behroozazarkhalili tarafından yapılan gradyan birikimi için JSD damıtma kaybını <code>num_items_in_batch</code> ile normalleştirin</li>
+<li><code>[AsyncGRPO]</code> Kullanıma sunma çalışanı: aiohttp sınırını https://github.com/huggingface/trl/pull/5861'de @ggcr tarafından <code>max(100, max_inflight_tasks)</code> olarak ayarlayın</li>
+<li>SDPO'yu GRPO/RLOO ile hizalayın: https://github.com/huggingface/trl/pull/6055'de @anshulkulhari7 tarafından kaydedilen ölçümlerin ortalamasını alırken NaN değerlerini düşürün</li>
+<li>https://github.com/huggingface/trl/pull/6116'de @qgallouedec tarafından <code>evaluate()</code>'nin eğitmenle aynı veri kümesi türlerini kabul etmesini sağlayın</li>
+<li>@albertvillanova tarafından https://github.com/huggingface/trl/pull/6161'de <code>unpair_preference_dataset</code>'de ekstra sütunlar bulundurun</li>
+<li>https://github.com/huggingface/trl/pull/6042'de @discobot tarafından sıra düzeyinde önem örneklemesi belirteç toplamlı kayıp türüyle birleştirildiğinde uyar</li>
+<li><code>fix(profiling)</code>: https://github.com/huggingface/trl/pull/5979'de @Anai-Guo tarafından <code>ProfilingContext</code> ölçümlerini Trackio arka ucuna kaydedin</li>
+<li>Deneysel örnek komut dosyalarını https://github.com/huggingface/trl/pull/6141'de @sergiopaniego tarafından paketlenmiş ağaçtan çıkarın</li>
+<li>https://github.com/huggingface/trl/pull/6045 ve https://github.com/huggingface/trl/pull/6046'de @qgallouedec tarafından yapılan gereksiz <code>.contiguous()</code> çağrılarını kaldırın</li>
+<li>Kaydedici içe aktarmalarını https://github.com/huggingface/trl/pull/6142'de @qgallouedec tarafından uyumlu hale getirin</li>
+</ul>
+<h2>Düzeltmeler</h2>
+<ul>
+<li><strong>Bellekte kopyalamak yerine dondurulmuş katmanları referans modelle paylaşın</strong> — <code>num_shared_layers</code> ile <code>create_reference_model</code>, &quot;paylaşılan&quot; dondurulmuş katmanları iki kez atadı çünkü döngü <code>_ref_param</code>'yi hiçbir zaman geri atamadı. Artık öyle oluyor, yani paylaşılan katmanlar bir kez tutuluyor. @behroozazarkhalili tarafından https://github.com/huggingface/trl/pull/6053'de</li>
+<li><strong>https://github.com/huggingface/trl/pull/6065'de @albertvillanova tarafından FSDP2 + PEFT altında <code>chunked_nll</code> karışık Tensor/DTensor hatası düzeltildi</strong></li>
+<li><strong>FSDP2 + <code>chunked_nll</code> altında parça başına <code>lm_head.weight</code> tüm toplayıcıları düzeltin</strong> https://github.com/huggingface/trl/pull/6077'de @albertvillanova tarafından</li>
+<li><strong>https://github.com/huggingface/trl/pull/6091'de @albertvillanova tarafından yapılan temel eğitmenler ve https://github.com/huggingface/trl/pull/6093'de @albertvillanova tarafından yapılan KTO için ZeRO-3 + PEFT karışık tip hatasını düzeltin</strong></li>
+<li>LoRA yapılandırması, https://github.com/huggingface/trl/pull/6043'de @discobot tarafından <code>target_parameters</code> kullanıldığında ref bağdaştırıcısı oluşturma sorununu düzeltin</li>
+<li><code>use_liger_kernel</code>, https://github.com/huggingface/trl/pull/5977'de @akshansh47 tarafından <code>lm_head</code> üzerinde bir PEFT adaptörüyle birleştirildiğinde yükseltin</li>
+<li><code>[fix]</code> GLM-4-MoE şablonu: https://github.com/huggingface/trl/pull/6044'de @qgallouedec tarafından dönüşün kendisine giden dönüş sonlandırma jetonu</li>
+<li><code>unpair_preference_dataset</code>'nin https://github.com/huggingface/trl/pull/6059'de @albertvillanova tarafından yazılan ekstra sütunları düşürmesi düzeltildi</li>
+<li><code>fix(gold)</code>: https://github.com/huggingface/trl/pull/6063'de @he-yufeng'in vllm istemi özel belirteçlerini koruyun</li>
+<li><code>fix(sft)</code>: @he-yufeng tarafından https://github.com/huggingface/trl/pull/6054'de hazırlanırken dönüştürülmüş veri kümelerini reddet</li>
+<li>https://github.com/huggingface/trl/pull/6112'de @strickvl tarafından README'deki bozuk ışık modu banner görüntüsünü düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6117'de @burtenshaw tarafından TarayıcıGym OpenEnv örnek bağımlılığı ve görev kablolaması düzeltildi</li>
+<li>https://github.com/huggingface/trl/pull/6062'de @albertvillanova'nın <code>_unpair_row</code> imzasını düzeltin</li>
+<li>Sessizce yok sayılan W&amp;B/Hub alanlarını GOLD'dan ve Damıtma yapılandırmalarını https://github.com/huggingface/trl/pull/6023'de @DaoyuanLi2816 tarafından kaldırın</li>
+</ul>
+<h2>Belgeler ve Örnekler</h2>
+<ul>
+<li>dokümanlar: https://github.com/huggingface/trl/pull/6011'de @DaoyuanLi2816 tarafından hazırlanan <code>__init__</code> imzalarıyla deneysel eğitmen docstring'lerini senkronize edin</li>
+<li>dokümanlar: https://github.com/huggingface/trl/pull/6015'de @DaoyuanLi2816 tarafından yapılan yapılandırma dokümanlarındaki eski varsayılan değerleri düzeltin</li>
+<li>belgeler: https://github.com/huggingface/trl/pull/6022'de @DaoyuanLi2816 tarafından imzalarından sapan işlev belge dizelerini düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6070'de @DaoyuanLi2816 tarafından <code>paper_index</code>'deki bozuk belge bağlantıları düzeltildi (deneysel sayfa bölünmüştü)</li>
+<li>https://github.com/huggingface/trl/pull/6073'de @DaoyuanLi2816 tarafından yazılan GOLD eğitici belgelerindeki bozuk içe aktarma düzeltildi (GOLD deneyseldir)</li>
+<li>https://github.com/huggingface/trl/pull/6071'de @DaoyuanLi2816 tarafından belgelerdeki bozuk bölüm bağlantılarını düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6084'de @DaoyuanLi2816 tarafından yazılan BCO eğitmen belgelerindeki bozuk örnek bağlantıyı düzeltin</li>
+<li><code>docs(rloo)</code>: https://github.com/huggingface/trl/pull/6096'de @abderahmane-ai tarafından KL ceza formülünün GRPO'dan farklılığı hakkında açıklayıcı yorum eklendi</li>
+<li>https://github.com/huggingface/trl/pull/6101'de @sergiopaniego tarafından <code>vllm&gt;=0.22.0</code> gerektirecek eşzamansız GRPO belgelerini düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6131'de @ShamSaleem tarafından MiniLLM belgelerindeki GKD Trainer'a bozuk dahili belge bağlantısı düzeltildi</li>
+<li>https://github.com/huggingface/trl/pull/6014'de @qgallouedec tarafından yazılan <code>epsilon</code> yardım/belge dizesi ifadelerini hizalayın</li>
+<li>https://github.com/huggingface/trl/pull/6081'de @albertvillanova tarafından belge dizilerindeki isteğe bağlı parametrelerin stili düzeltildi</li>
+<li>https://github.com/huggingface/trl/pull/6147'de @albertvillanova tarafından hazırlanan docstring'lerdeki kod örneklerinin formatını hizalayın</li>
+<li>https://github.com/huggingface/trl/pull/6104'de @qgallouedec tarafından Harbour örneklerine lisans eklendi</li>
+</ul>
+<h2>CI</h2>
+<ul>
+<li>https://github.com/huggingface/trl/pull/6033'de @albertvillanova tarafından VLM testlerini temel eğitmenler için özel sınıflara çıkarın</li>
+<li>https://github.com/huggingface/trl/pull/6026'de @albertvillanova tarafından DPO ve SFT için görüntü veri kümesi ve metin modeliyle yükseltme testi ekleme</li>
+<li>https://github.com/huggingface/trl/pull/6004'de @albertvillanova tarafından <code>VLLMGeneration</code>'deki <code>_push_param_to_vllm</code> yardımcısını çıkarın</li>
+<li>https://github.com/huggingface/trl/pull/6012'de @qgallouedec tarafından yapılan <code>trl/experimental</code>'nin geri kalanını eşleştirmek için <code>async_grpo</code>'deki göreceli içe aktarmaları kullanın</li>
+<li>AsyncGRPO'yu GRPO ile hizalayın: <code>num_completions_to_print</code>, <code>epsilon_high</code> geri dönüş, <code>logging_steps</code> docstring, kayıp değişken adları, https://github.com/huggingface/trl/pull/6020, https://github.com/huggingface/trl/pull/6019, https://github.com/huggingface/trl/pull/6016, https://github.com/huggingface/trl/pull/6013 ve https://github.com/huggingface/trl/pull/6021'de @qgallouedec tarafından yapılan clip oranı ölçümleri</li>
+<li>https://github.com/huggingface/trl/pull/6106'de @qgallouedec tarafından Idefics3 test parametresine görüş gereksinimi işaretçisi eklendi</li>
+<li>https://github.com/huggingface/trl/pull/6074'de @albertvillanova tarafından varsayılan <code>chunked_nll</code> kaybından sonra dağıtılan SFT testini güncelleyin</li>
+<li><code>test</code>: https://github.com/huggingface/trl/pull/6103'de @behroozazarkhalili tarafından paylaşılan koşucularda OOM'u önlemek için <code>test_gkd_trainer_with_liger</code>'ye bağlı bellek</li>
+<li>https://github.com/huggingface/trl/pull/6069'de @qgallouedec tarafından yapılan <code>sft_fa2</code> değişmez testini düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6097, https://github.com/huggingface/trl/pull/6098, https://github.com/huggingface/trl/pull/6099 ve https://github.com/huggingface/trl/pull/6100'de @albertvillanova tarafından CI <code>actions/checkout</code> / <code>astral-sh/setup-uv</code> / <code>actions/setup-python</code> / <code>pre-commit/action</code> için sürüm etiketi yerine SHA'yı sabitleyin</li>
+<li>https://github.com/huggingface/trl/pull/6164'de <code>parse_version</code>'yi @albertvillanova tarafından <code>Version</code> ile değiştirin</li>
+<li>Düzeltme CI: <code>deepspeed &lt; 0.19.2</code>'yi @albertvillanova tarafından geçici olarak https://github.com/huggingface/trl/pull/6090'ye sabitleyin</li>
+<li><code>chore</code>: https://github.com/huggingface/trl/pull/6051'de @hf-security-analiz[bot] tarafından <code>tests_transformers_branch.yml</code>'yi güncelleyin</li>
+<li><code>chore</code>: https://github.com/huggingface/trl/pull/6047'de @hf-security-analiz[bot] tarafından <code>clear_cache.yml</code>'yi güncelleyin</li>
+<li><code>chore</code>: https://github.com/huggingface/trl/pull/6048'de @hf-security-analiz[bot] tarafından <code>docker-build.yml</code>'yi güncelleyin</li>
+<li>https://github.com/huggingface/trl/pull/6082'de @albertvillanova tarafından yazılan CI <code>pr_style_bot</code> iş akışını silin</li>
+<li>https://github.com/huggingface/trl/pull/6052'de @qgallouedec tarafından sorun etiketleyicisini kaldırın</li>
+<li>https://github.com/huggingface/trl/pull/6041'de @dependabot[bot] tarafından yapılan 4 güncellemeyle eylemler grubunu güçlendirin</li>
+<li><code>_get_train_sampler</code> yorumunu, https://github.com/huggingface/trl/pull/6125'de @anidoesdev tarafından yazılan <code>num_iterations &gt; 1</code>'den bahsedecek şekilde değiştirin</li>
+</ul>
+<h2>Yeni Katkıda Bulunanlar</h2>
+<ul>
+<li>@Anai-Guo https://github.com/huggingface/trl/pull/5979'ye ilk katkısını yaptı</li>
+<li>@ggcr ilk katkısını https://github.com/huggingface/trl/pull/5861'de yaptı</li>
+<li>@he-yufeng https://github.com/huggingface/trl/pull/6063'ye ilk katkısını yaptı</li>
+<li>@discobot https://github.com/huggingface/trl/pull/6043'ye ilk katkısını yaptı</li>
+<li>@anshulkulhari7 https://github.com/huggingface/trl/pull/6055'ye ilk katkısını yaptı</li>
+<li>@abderahmane-ai ilk katkısını https://github.com/huggingface/trl/pull/6096'de yaptı</li>
+<li>@akshansh47 ilk katkısını https://github.com/huggingface/trl/pull/5977'de yaptı</li>
+<li>@strickvl ilk katkısını https://github.com/huggingface/trl/pull/6112'de yaptı</li>
+<li>@ShamSaleem https://github.com/huggingface/trl/pull/6131'ye ilk katkısını yaptı</li>
+<li>@0xadvait ilk katkısını https://github.com/huggingface/trl/pull/6037'de yaptı</li>
+<li>@anidoesdev ilk katkısını https://github.com/huggingface/trl/pull/6125'de yaptı</li>
+<li>@zwischenraum https://github.com/huggingface/trl/pull/6114'ye ilk katkısını yaptı</li>
+</ul>
+<h2>Neler Değişti</h2>
+<ul>
+<li>⬆️ https://github.com/huggingface/trl/pull/6010'de @qgallouedec tarafından geliştirilmiş geliştirme sürümü</li>
+<li>dokümanlar: https://github.com/huggingface/trl/pull/6011'de @DaoyuanLi2816 tarafından hazırlanan deneysel eğitmen doküman dizelerini <strong>init</strong> imzalarıyla senkronize edin</li>
+<li>dokümanlar: https://github.com/huggingface/trl/pull/6015'de @DaoyuanLi2816 tarafından yapılan yapılandırma dokümanlarındaki eski varsayılan değerleri düzeltin</li>
+<li>düzeltme (profil oluşturma): https://github.com/huggingface/trl/pull/5979'de @Anai-Guo tarafından ProfilingContext ölçümlerini Trackio arka ucuna kaydedin</li>
+<li>belgeler: https://github.com/huggingface/trl/pull/6022'de @DaoyuanLi2816 tarafından imzalarından sapan işlev belge dizelerini düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6026'de @albertvillanova tarafından DPO ve SFT için görüntü veri kümesi ve metin modeliyle yükseltme testi ekleme</li>
+<li>KTO'yu DPO ile hizalayın: https://github.com/huggingface/trl/pull/6029'de @albertvillanova tarafından _tokenize'de salt metin verileri için VLM toplu boyutunu açın</li>
+<li>https://github.com/huggingface/trl/pull/6033'de @albertvillanova tarafından VLM testlerini temel eğitmenler için özel sınıflara çıkarın</li>
+<li>https://github.com/huggingface/trl/pull/6004'de @albertvillanova tarafından VLLMGeneration'daki _push_param_to_vllm yardımcısını çıkarın</li>
+<li>KTO'yu DPO ile hizalayın: https://github.com/huggingface/trl/pull/6034'de @albertvillanova tarafından yapılan metin veri harmanlayıcı için testler ekleyin</li>
+<li>KTO'yu DPO ile hizalayın: https://github.com/huggingface/trl/pull/6035'de @albertvillanova tarafından pad_to_multiple_of desteği</li>
+<li>KTO'yu DPO ile hizalayın: https://github.com/huggingface/trl/pull/6030'ye @albertvillanova tarafından yapılan VLM testlerini ekleyin</li>
+<li>https://github.com/huggingface/trl/pull/6006'de @behroozazarkhalili tarafından yapılan gradyan birikimi için JSD damıtma kaybını num_items_in_batch ile normalleştirin</li>
+<li>https://github.com/huggingface/trl/pull/6041'de @dependabot[bot] tarafından yapılan 4 güncellemeyle eylemler grubunu güçlendirin</li>
+<li>[düzeltme] GLM-4-MoE şablonu: https://github.com/huggingface/trl/pull/6044'de @qgallouedec tarafından dönüşün kendisine dönüş sonlandırma jetonu</li>
+<li>düzeltme: https://github.com/huggingface/trl/pull/6053'de @behroozazarkhalili tarafından bellekte kopyalamak yerine donmuş katmanları referans modelle paylaşın</li>
+<li>https://github.com/huggingface/trl/pull/5846'de @qgallouedec tarafından chunked_nll'ye varsayılan SFT kaybı</li>
+<li>https://github.com/huggingface/trl/pull/6045'de @qgallouedec tarafından yapılan gereksiz <code>.contiguous()</code> çağrılarını kaldırın</li>
+<li>Sessizce yok sayılan W&amp;B/Hub alanlarını GOLD'dan ve Damıtma yapılandırmalarını https://github.com/huggingface/trl/pull/6023'de @DaoyuanLi2816 tarafından kaldırın</li>
+<li>[AsyncGRPO] Kullanıma sunma çalışanı: https://github.com/huggingface/trl/pull/5861'de @ggcr tarafından aiohttp limitini max(100, max_inflight_tasks) olarak ayarlayın</li>
+<li>https://github.com/huggingface/trl/pull/5892'de @AmineDiro tarafından vllm&gt;=0.22.0 ile eşzamansız grpo yerel ağırlık senkronizasyonu</li>
+<li><code>unpair_preference_dataset</code>'nin https://github.com/huggingface/trl/pull/6059'de @albertvillanova tarafından yazılan ekstra sütunları düşürmesi düzeltildi</li>
+<li>düzeltme (altın): https://github.com/huggingface/trl/pull/6063'de @he-yufeng tarafından yapılan vllm istemi özel belirteçlerini koruyun</li>
+<li>https://github.com/huggingface/trl/pull/6070'de @DaoyuanLi2816 tarafından paper_index'teki (deneysel sayfa bölünmüş) bozuk belge bağlantılarını düzeltin</li>
+<li>görev: https://github.com/huggingface/trl/pull/6051'de testler_transformers_branch.yml'yi @hf-security-analytics[bot] tarafından güncelleyin</li>
+<li>https://github.com/huggingface/trl/pull/6065'de @albertvillanova tarafından FSDP2 + PEFT altında chunked_nll karışık Tensor/DTensor hatası düzeltildi</li>
+<li>https://github.com/huggingface/trl/pull/6062'de @albertvillanova'nın _unpair_row imzasını düzeltin</li>
+<li>düzeltme (sft): @he-yufeng tarafından https://github.com/huggingface/trl/pull/6054'de hazırlanırken dönüştürülmüş veri kümelerini reddet</li>
+<li>https://github.com/huggingface/trl/pull/6073'de @DaoyuanLi2816 tarafından yazılan GOLD eğitici belgelerindeki hatalı içe aktarma düzeltildi (GOLD deneyseldir)</li>
+<li>https://github.com/huggingface/trl/pull/6071'de @DaoyuanLi2816 tarafından dokümanlardaki bozuk bölüm bağlantılarını (bilgi uyumsuzlukları, yeniden adlandırılan/kaldırılan bölümler) düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6074'de @albertvillanova tarafından varsayılan chunked_nll kaybından sonra dağıtılan SFT testini güncelleyin</li>
+<li>@raghulchandramouli tarafından https://github.com/huggingface/trl/pull/6078'ye GMPO (Geometrik Ortalama Politika Optimizasyonu) deneysel eğiticisini ekleyin</li>
+<li>https://github.com/huggingface/trl/pull/6081'de @albertvillanova tarafından belge dizilerindeki isteğe bağlı parametrelerin stili düzeltildi</li>
+<li>KTO'yu DPO ile hizalayın: @albertvillanova tarafından https://github.com/huggingface/trl/pull/6080'de config pad_to_multiple_of desteği</li>
+<li>görev: https://github.com/huggingface/trl/pull/6047'de clear_cache.yml'yi @hf-security-analytics[bot] tarafından güncelleyin</li>
+<li>görev: https://github.com/huggingface/trl/pull/6048'de @hf-security-analytics[bot] tarafından docker-build.yml'yi güncelleyin</li>
+<li>https://github.com/huggingface/trl/pull/5854'de @qgallouedec tarafından AsyncGRPO'da dolgusuz eğitim</li>
+<li>https://github.com/huggingface/trl/pull/6082'de @albertvillanova tarafından yazılan CI pr_style_bot iş akışını silin</li>
+<li>https://github.com/huggingface/trl/pull/6084'de @DaoyuanLi2816 tarafından yazılan BCO eğitmen belgelerindeki bozuk örnek bağlantıyı düzeltin</li>
+<li>Düzeltme CI: Deepspeed &lt; 0.19.2'yi @albertvillanova tarafından https://github.com/huggingface/trl/pull/6090'ye geçici olarak sabitleyin</li>
+<li>https://github.com/huggingface/trl/pull/6083'de @AmineDiro tarafından GRPO, RLOO ve AsyncGRPO eğiticilerine MoE yardımcı kaybı eklendi</li>
+<li>https://github.com/huggingface/trl/pull/6018'de @adithya-s-k tarafından GRPO ortam eğitimi için deneysel Harbor entegrasyonu eklendi</li>
+<li>https://github.com/huggingface/trl/pull/6069'de @qgallouedec tarafından yapılan <code>sft_fa2</code> değişmez testini düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6012'de @qgallouedec tarafından yapılan trl/experimental`in geri kalanıyla eşleştirmek için async_grpo'da göreli içe aktarmaları kullanın</li>
+<li>LoRA yapılandırması, https://github.com/huggingface/trl/pull/6043'de @discobot tarafından <code>target_parameters</code> kullanıldığında ref bağdaştırıcısı oluşturma sorununu düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6052'de @qgallouedec tarafından sorun etiketleyicisini kaldırın</li>
+<li>https://github.com/huggingface/trl/pull/5871'de @aazizyan tarafından hazırlanan nesil işaretleyicileri içeren Idefics3 orijinal ve eğitim sohbet şablonunu ekleyin</li>
+<li>SDPO'yu GRPO/RLOO ile hizalayın: https://github.com/huggingface/trl/pull/6055'de @anshulkulhari7 tarafından kaydedilen ölçümlerin ortalamasını alırken NaN değerlerini düşürün</li>
+<li>docs(rloo): @abderahmane-ai tarafından https://github.com/huggingface/trl/pull/6096'de KL ceza formülünün GRPO'dan farklılığı hakkında açıklayıcı yorum ekleyin</li>
+<li>feat(grpo): kullanımdan kaldırılan <code>use_transformers_paged</code>'yi, https://github.com/huggingface/trl/pull/5765'de @sergiopaniego tarafından transformatörlerin sürekli gruplaması ile değiştirin</li>
+<li>test: https://github.com/huggingface/trl/pull/6103'de @behroozazarkhalili tarafından paylaşılan koşucularda OOM'u önlemek için test_gkd_trainer_with_liger'de bağlı bellek</li>
+<li>https://github.com/huggingface/trl/pull/6106'de @qgallouedec tarafından Idefics3 test parametresine görüş gereksinimi işaretçisi eklendi</li>
+<li>https://github.com/huggingface/trl/pull/6097'de @albertvillanova tarafından yapılan CI eylemleri/ödeme işlemi için sürüm etiketi yerine SHA'yı sabitleyin</li>
+<li>https://github.com/huggingface/trl/pull/6098'de @albertvillanova tarafından CI astral-sh/setup-uv için sürüm etiketi yerine SHA'yı sabitleyin</li>
+<li>https://github.com/huggingface/trl/pull/6099'de @albertvillanova tarafından CI eylemleri/setup-python için sürüm etiketi yerine SHA'yı sabitleyin</li>
+<li>https://github.com/huggingface/trl/pull/6100'de @albertvillanova tarafından CI ön işleme/eylem için sürüm etiketi yerine SHA'yı sabitleyin</li>
+<li>https://github.com/huggingface/trl/pull/6091'de @albertvillanova tarafından temel eğitmenler için ZeRO-3 + PEFT karışık tip hatası düzeltildi</li>
+<li>KTO'yu DPO ile hizalayın: https://github.com/huggingface/trl/pull/6093'de @albertvillanova tarafından nicelenmemiş modeller için ZeRO-3 + PEFT tipi uyumsuzluğunu düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6077'de @albertvillanova tarafından FSDP2 + chunked_nll altındaki parça başına lm_head.weight all-gather'ları düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/5977'de @akshansh47 tarafından use_liger_kernel lm_head üzerinde bir PEFT adaptörüyle birleştirildiğinde yükseltin</li>
+<li>https://github.com/huggingface/trl/pull/6014'de @qgallouedec tarafından yazılan <code>epsilon</code> yardım/belge dizesi ifadelerini hizalayın</li>
+<li>https://github.com/huggingface/trl/pull/6112'de @strickvl tarafından README'deki bozuk ışık modu banner görüntüsünü düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6109'de @qgallouedec tarafından sağlanan vLLM 0.12 desteğini bırakın</li>
+<li>https://github.com/huggingface/trl/pull/6085'ye @qgallouedec tarafından <code>router_aux_loss_coef</code> eklendi</li>
+<li>https://github.com/huggingface/trl/pull/6107'de @qgallouedec tarafından vLLM 0.19.1 desteği eklendi</li>
+<li>https://github.com/huggingface/trl/pull/6104'de @qgallouedec tarafından Harbour örneklerine lisans eklendi</li>
+<li>https://github.com/huggingface/trl/pull/6046'de @qgallouedec tarafından gereksiz <code>.contiguous()</code>'yi kaydırma logitleri/etiketler deseninden kaldırın</li>
+<li>https://github.com/huggingface/trl/pull/6117'de @burtenshaw tarafından TarayıcıGym OpenEnv örnek bağımlılığı ve görev kablolaması düzeltildi</li>
+<li>Zaman uyumsuz GRPO belgelerini https://github.com/huggingface/trl/pull/6101'de @sergiopaniego tarafından vllm&gt;=0.22.0 gerektirecek şekilde düzeltin</li>
+<li>https://github.com/huggingface/trl/pull/6058'ye @qgallouedec tarafından <code>get_repetition_penalty_reward</code> eklendi</li>
+<li>https://github.com/huggingface/trl/pull/5802'de @qgallouedec tarafından eğitici yapılandırmalarına <code>trust_remote_code</code> ekleyin</li>
+<li>AsyncGRPO num_completions_to_print'i https://github.com/huggingface/trl/pull/6020'de @qgallouedec tarafından GRPO (int | Yok) ile hizalayın</li>
+<li>https://github.com/huggingface/trl/pull/6019'de @qgallouedec tarafından AsyncGRPO epsilon_high'ı GRPO (epsilon'a geri dönüş yok) ile hizalayın</li>
+<li>https://github.com/huggingface/trl/pull/6016'de @qgallouedec tarafından AsyncGRPOConfig belgesinde belirtilen logging_steps varsayılanını düzeltin</li>
+<li>Zaman uyumsuz GRPO kaybı değişken adlarını https://github.com/huggingface/trl/pull/6013'de @qgallouedec tarafından GRPOTrainer ile hizalayın</li>
+<li><code>evaluate()</code>'nin, https://github.com/huggingface/trl/pull/6116'deki @qgallouedec tarafından eğiticiyle aynı veri kümesi türlerini kabul etmesini sağlayın</li>
+<li>https://github.com/huggingface/trl/pull/6108'de @qgallouedec tarafından vLLM 0.20.0 desteği eklendi</li>
+<li>https://github.com/huggingface/trl/pull/6119'de @qgallouedec tarafından vLLM 0.22.1 desteği eklendi</li>
+<li>https://github.com/huggingface/trl/pull/6131'de @ShamSaleem tarafından MiniLLM belgelerindeki GKD Trainer'a bozuk dahili belge bağlantısı düzeltildi</li>
+<li>AsyncGRPO clip oranı ölçümlerini https://github.com/huggingface/trl/pull/6021'de @qgallouedec tarafından hazırlanan GRPOTrainer ile hizalayın</li>
+<li>https://github.com/huggingface/trl/pull/6066'ye @qgallouedec tarafından <code>get_cosine_scaled_reward</code> eklendi</li>
+<li>Deneysel örnek komut dosyalarını https://github.com/huggingface/trl/pull/6141'de @sergiopaniego tarafından paketlenmiş ağaçtan çıkarın</li>
+<li>Kaydedici içe aktarmalarını https://github.com/huggingface/trl/pull/6142'de @qgallouedec tarafından uyumlu hale getirin</li>
+<li>refactor(sft): https://github.com/huggingface/trl/pull/6037'de @0xadvait tarafından harmanlama yerine veri kümesi hazırlığı sırasında etiketler oluşturun</li>
+<li>https://github.com/huggingface/trl/pull/6153'de @qgallouedec tarafından vLLM 0.23.0 desteği eklendi</li>
+<li><code>_get_train_sampler</code> yorumunu, https://github.com/huggingface/trl/pull/6125'de @anidoesdev tarafından yazılan <code>num_iterations &gt; 1</code>'den bahsedecek şekilde değiştirin</li>
+<li>https://github.com/huggingface/trl/pull/6042'de @discobot tarafından sıra düzeyinde önem örneklemesi belirteç toplamlı kayıp türüyle birleştirildiğinde uyar</li>
+<li>https://github.com/huggingface/trl/pull/6154'de @qgallouedec tarafından sağlanan vLLM 0.13 desteğini bırakın</li>
+<li>KTO'yu DPO ile hizalayın: https://github.com/huggingface/trl/pull/6148'ye @albertvillanova tarafından değerlendirme() geçersiz kılma eklendi</li>
+<li>KTO'yu DPO ile hizalayın: https://github.com/huggingface/trl/pull/6149'de @albertvillanova tarafından yöntemlerin sırasını ve imzasını hizalayın</li>
+<li>KTO'yu DPO ile hizalayın: Tüm ölçüm hesaplamalarını günlükten https://github.com/huggingface/trl/pull/6150'de @albertvillanova tarafından _compute_loss'a taşıyın</li>
+<li>KTO'yu DPO ile hizalayın: https://github.com/huggingface/trl/pull/6152'de @albertvillanova tarafından sağlanan sink_ref_modelini destekleyin</li>
+<li>https://github.com/huggingface/trl/pull/6164'de ayrıştırma_versiyonunu @albertvillanova'nın Versiyonu ile değiştirin</li>
+<li>https://github.com/huggingface/trl/pull/6161'de @albertvillanova tarafından unpair_preference_dataset'te ekstra sütunlar bulundurun</li>
+<li>KTO'yu DPO ile hizalayın: https://github.com/huggingface/trl/pull/6160'ye @albertvillanova tarafından yapılan testler ekleyin</li>
+<li>https://github.com/huggingface/trl/pull/6147'de @albertvillanova tarafından hazırlanan docstring'lerdeki kod örneklerinin formatını hizalayın</li>
+<li>KTO'yu DPO ile hizalayın: https://github.com/huggingface/trl/pull/6163'ye @albertvillanova tarafından yapılan VLM çoklu görüntü testini ekleyin</li>
+<li>https://github.com/huggingface/trl/pull/6114'de @zwischenraum tarafından GRPO ve RLOO'da LFM2-VL multimodal girişleri destekleyin
+<strong>Tam Changelog</strong>: https://github.com/huggingface/trl/compare/v1.6.0...v1.7.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/huggingface/trl">huggingface/trl</a> · <code>v1.7.0</code> · 2026-06-25 · <a href="https://github.com/huggingface/trl/releases/tag/v1.7.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/trl/1.7.1"> <span class="k">← Sonraki</span> <span class="t">v1.7.1</span> </a> <span></span> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.7.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Özellikler</a><a href="#" class="lv3">SFT varsayılanı losstype artık &quot;chunkednll&quot;&#39;dir</a><a href="#" class="lv3">GRPO / RLOO / AsyncGRPO&#39;da MoE yardımcı kaybı</a><a href="#" class="lv3">Yeni deneysel GMPO eğitmeni</a><a href="#" class="lv3">Transformers&#39;ın GRPO / RLOO&#39;da sürekli gruplaması</a><a href="#" class="lv3">AsyncGRPO: vLLM ≥ 0.22.0 ile yerel ağırlık senkronizasyonu</a><a href="#" class="lv3">AsyncGRPO&#39;da dolgusuz eğitim</a><a href="#" class="lv3">Experimental Harbor entegrasyonu</a><a href="#" class="lv3">Eğitmen yapılandırmalarında trustremotecode</a><a href="#" class="lv3">KTO ↔ DPO hizalaması: testler, değerlendirme, senkronizasyonrefmodeli</a><a href="#" class="lv3">GRPO / RLOO&#39;da LFM2-VL multimodal girişler</a><a href="#" class="lv3">Yeni yerleşik ödül yardımcıları</a><a href="#" class="lv3">SFT yeniden faktörü: veri kümesi hazırlığı sırasında etiketler oluşturun</a><a href="#" class="lv3">Idefics3 sohbet şablonu</a><a href="#" class="lv3">vLLM sürüm taraması</a><a href="#" class="lv3">Diğer</a><a href="#" class>Düzeltmeler</a><a href="#" class>Belgeler ve Örnekler</a><a href="#" class>CI</a><a href="#" class>Yeni Katkıda Bulunanlar</a><a href="#" class>Neler Değişti</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/trl/1.18.2"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/trl/1.18.1"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/trl/1.18.0"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/trl/1.17.1"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/trl/1.17.0"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/trl/1.16.0"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/trl/1.15.0"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/trl/1.14.2"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/tr/releases/trl" class="mono rail-all"> View all 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,661 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tokenspeed v0.1.0 — STAGS NextStack</title><meta name="description" content="Use CUDA routing gemm for LongCat · Update README · Add PyTorch index-url for rocm.txt requirements · [AMD]Avoid Exceeding LDS Limit"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/tokenspeed/0.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="tokenspeed v0.1.0 — STAGS NextStack"><meta property="og:description" content="Use CUDA routing gemm for LongCat · Update README · Add PyTorch index-url for rocm.txt requirements · [AMD]Avoid Exceeding LDS Limit"><meta property="og:url" content="https://www.stags.cn/tr/releases/tokenspeed/0.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/tokenspeed/0.1.0/#article","headline":"tokenspeed v0.1.0 release notes","datePublished":"2026-07-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/lightseekorg/tokenspeed"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/tokenspeed/0.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/tokenspeed/tokenspeed_v0.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tokenspeed/0.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tokenspeed/0.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tokenspeed/0.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tokenspeed/0.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tokenspeed/0.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tokenspeed/0.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tokenspeed/0.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tokenspeed/0.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tokenspeed/0.1.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tokenspeed/0.1.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tokenspeed/0.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tokenspeed/0.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tokenspeed/0.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tokenspeed/0.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tokenspeed/0.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tokenspeed/0.1.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tokenspeed/0.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tokenspeed/0.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tokenspeed/0.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tokenspeed/0.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tokenspeed/0.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tokenspeed/0.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tokenspeed/0.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tokenspeed/0.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tokenspeed/0.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tokenspeed/0.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tokenspeed/0.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tokenspeed/0.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tokenspeed/0.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tokenspeed/0.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tokenspeed/0.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tokenspeed/0.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tokenspeed/0.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/tokenspeed">tokenspeed</a> </nav> <h1 class="detail-title"> <span class="p">tokenspeed</span> v0.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>6180 kelimeler · 29 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>24 Tem 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener"> <span class="k">Kaynak</span>lightseekorg/tokenspeed </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tokenspeed/0.1.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/tokenspeed/0.1.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>jeton hızı v0.1.0</h1>
+<h2>Neler Değişti</h2>
+<ul>
+<li>https://github.com/lightseekorg/tokenspeed/pull/1'de @zhyncs tarafından LongCat için CUDA yönlendirme gemm'i kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/2'de @lightseek-bot tarafından README'yi güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/3'de @antiagainst tarafından rocm.txt gereksinimleri için PyTorch index-url'sini ekleyin</li>
+<li>[AMD]https://github.com/lightseekorg/tokenspeed/pull/4'de @knwng tarafından yazılan LDS Limitini Aşmaktan Kaçının</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/5'de @antiagainst tarafından B300 (SM 10.3) üzerinde FA4 kaydını atlayın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/9'de @yubofredwang tarafından hazırlanan yeni giriş ve performans şemasıyla README'yi güncelleyin</li>
+<li>düzeltme: https://github.com/lightseekorg/tokenspeed/pull/17'de @syuoni tarafından Agentic_bench.sh dosyasında PID ile sunucuyu sonlandır</li>
+<li>düzeltme: https://github.com/lightseekorg/tokenspeed/pull/12'de @huangzhilin-hzl tarafından atlanan MLA ref kontrolleri nedeniyle büyük FP32 başlatma işleminden kaçının</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/19'de @zhyncs tarafından EvalScope kutu tablosu puanı ayrıştırma desteği</li>
+<li>decoder_layer: Python 3.10 uyumluluğu (PEP 695 jeneriklerini TypeVar/Generic ile değiştirin) https://github.com/lightseekorg/tokenspeed/pull/23'de @andyluo7 tarafından</li>
+<li>feat(PD): https://github.com/lightseekorg/tokenspeed/pull/14'de @XucSh tarafından mamba önbelleğini destekler</li>
+<li>platform: sabit kodlu MI300/MI350 LDS boyutu; https://github.com/lightseekorg/tokenspeed/pull/25'de @andyluo7 tarafından xGMI topolojisi için probe /sys/class/kfd</li>
+<li>perf(K2.5): yavaş tokenleştirmeyi düzeltin ve https://github.com/lightseekorg/tokenspeed/pull/31'de @syuoni tarafından yazılan ajan tezgahı için ısınma ekleyin</li>
+<li>perf(K2.5): https://github.com/lightseekorg/tokenspeed/pull/33'de @syuoni tarafından router_gemm ve fused_a_gemm için num_tokens'ı ayarlayın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/29'de @zhyncs tarafından Kimi K2.5 ajansal mükemmel CI görevi eklendi</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/34'de @zhyncs tarafından etkili mükemmel CI tetikleyicileri düzeltildi</li>
+<li>[AMD] https://github.com/lightseekorg/tokenspeed/pull/36'de @borontion tarafından mi355'e eval ci ekleyin ve kv mağaza adresini düzeltin</li>
+<li>[AMD]https://github.com/lightseekorg/tokenspeed/pull/38'de @knwng tarafından Iris Communication Ops'u Varsayılan Olarak Kullan</li>
+<li>perf: https://github.com/lightseekorg/tokenspeed/pull/35'de @LorrinWWW tarafından FP32 cuBLAS (yönlendirici GEMM'ler) için varsayılan TF32 açık</li>
+<li>düzeltme: @tuanzhangCS tarafından https://github.com/lightseekorg/tokenspeed/pull/15'de mamba önek önbelleği</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/40'de @zhyncs tarafından spekülatif kod çözme varsayılanlarını ayarlayın</li>
+<li>feat(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/30'de @dongjiyingdjy tarafından mega_moe ve sıkıştırılmış KV perf yolunu ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/42'de @zhyncs tarafından GPT-OSS MXFP4 ölçek tipini düzeltin</li>
+<li>perf: https://github.com/lightseekorg/tokenspeed/pull/32'de @minedec tarafından qwen3.5 çalışma zamanı hazırlama maliyetini optimize edin</li>
+<li>[AMD]triton_kernels Paketini https://github.com/lightseekorg/tokenspeed/pull/37'de @knwng tarafından yükseltin</li>
+<li>düzeltme (zamanlayıcı): https://github.com/lightseekorg/tokenspeed/pull/41'de @roycho96 tarafından ileri FSM durumları boyunca host_node_ref'i canlı tutun</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/10'de @FlamingoPg tarafından MiniMax-M2 H100 FP8 optimizasyonları</li>
+<li>perf(eviction): https://github.com/lightseekorg/tokenspeed/pull/18'de @qywu tarafından ayarlanan kalıcı LRU aracılığıyla O(k log N) tahliyesi</li>
+<li>Karşılaştırma komut dosyalarını https://github.com/lightseekorg/tokenspeed/pull/44'de @zhyncs tarafından yapılan çalışma zamanı testleri altına taşıyın</li>
+<li>perf: https://github.com/lightseekorg/tokenspeed/pull/45'de @LorrinWWW tarafından trtllm mha için çakışmayı geri yüklemek üzere meta verileri genişletirken GPU senkronizasyonundan kaçının</li>
+<li>[metrikler] 1/N: https://github.com/lightseekorg/tokenspeed/pull/7'de @yubofredwang tarafından yazılan toplayıcıları yeniden adlandırın ve ölü kodu temizleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/46'de @zhyncs tarafından tokenspeed-kernel FlashInfer'ı güncellemek için iş akışı ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/48'de @zhyncs tarafından FlashInfer güncelleme iş akışı şubesi gönderimi düzeltildi</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/49'de @lightseek-bot tarafından tokenspeed-kernel FlashInfer'ı 0.6.11'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/50'de @zhyncs tarafından yazılan FlashAttention JIT önbellek hata ayıklama günlüklerini bastırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/52'de @zhyncs tarafından nicelenmemiş olarak varsayılan spekülatif taslak niceleme</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/53'de @zhyncs tarafından varsayılan ön doldurma token bütçeleri 8 bin olarak ayarlandı</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/54'de @zhyncs'in spekülatif yapılandırma belirteci adımlarını hizalayın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/55'de @zhyncs tarafından JIT önbelleği için FlashInfer tekerlek indeksini kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/56'de @zhyncs tarafından tokenspeed-fa4 bağımlılığı güncellendi</li>
+<li>eval: https://github.com/lightseekorg/tokenspeed/pull/43'ye @minedec tarafından yazılan qwen3.5 aim25 eval'ı ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/59'de @zhyncs tarafından çalışma zamanı kesici DSL bağımlılığını kaldırın</li>
+<li>Nvtx bağımlılığını https://github.com/lightseekorg/tokenspeed/pull/60'de @zhyncs tarafından tokenspeed-kernel'e taşıyın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/61'de @zhyncs tarafından gönderilen temsilci bağımlılığı rehberini güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/62'de @zhyncs tarafından yapılan gürültülü CUTLASS DSL uyarılarını bastırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/63'de @zhyncs tarafından TensorRT-LLM INFO başlangıç günlüklerini bastırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/64'de @zhyncs tarafından MTP spekülatif yapılandırma CLI eşlikini test edin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/65'de @zhyncs tarafından yapılan varsayılan değerlendirme ön doldurma değişkenlerini kaldırın</li>
+<li>test: https://github.com/lightseekorg/tokenspeed/pull/66'de @zhyncs tarafından kullanılan tensör paralel takma adlarını kapsar</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/67'de @zhyncs tarafından yapılan değerlendirme yapılandırmalarında tp takma adını kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/68'de @zhyncs tarafından paketlenmiş tokenspeed-triton-kernels bağımlılığını kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/70'de @zhyncs tarafından paketlenmiş tokenspeed-iris bağımlılığını kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/71'de @zhyncs tarafından FlashInfer JIT önbellek gereksinimini kaldırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/73'de @zhyncs tarafından FA4 ön doldurma başlığı dim 256'yı etkinleştirin</li>
+<li>eval: temp, aim25 eşiğini https://github.com/lightseekorg/tokenspeed/pull/75'de @minedec tarafından 0.86'ye ayarladı</li>
+<li>perf(K2.5): https://github.com/lightseekorg/tokenspeed/pull/78'de @syuoni tarafından yazılan MLA Eagle3'teki sigorta yerleştirmeleri ve gizli norm</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/79'de @borontion tarafından tokenspeed proton içe aktarımı düzeltildi</li>
+<li>feat(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/51'de @SimonCqk tarafından zamanlayıcı tarafından yönetilen kayan pencere önbellek grupları ekleyin</li>
+<li>düzeltme(qwen3): https://github.com/lightseekorg/tokenspeed/pull/80'de @qywu tarafından MLP katmanları aracılığıyla tensör paralel bilgisini çek</li>
+<li>düzeltme: runtime_stats.py -&gt; runtime_states.py, @raayandhar tarafından https://github.com/lightseekorg/tokenspeed/pull/82'de</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/84'de @lightseek-bot tarafından yapılan üçüncü taraf atıf bildirimlerini hassaslaştırın</li>
+<li>beceri: https://github.com/lightseekorg/tokenspeed/pull/85'de @dishengbin tarafından TokenSpeed MLA kod çözme için num_heads = 64 desteği</li>
+<li>KV önbellek etkinliklerini https://github.com/lightseekorg/tokenspeed/pull/8'de @Aphoh tarafından zamanlayıcıya ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/91'de @borontion tarafından alt işlem pip'indeki paketleri ortaya çıkarmak için Python kurulum yollarını yenileyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/90'de @borontion tarafından attn çekirdek seçimiyle attn arka ucunu entegre edin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/92'de @zhyncs tarafından --model için --model-path takma adını ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/87'de @Aphoh tarafından KV önbellek olayı ana karma performansının düzeltilmesi</li>
+<li>perf(K2.5): https://github.com/lightseekorg/tokenspeed/pull/94'de @syuoni tarafından yazılan TP yerleştirmeyi devre dışı bırakın ve EAGEL3 drafter döngüsü için concat'ı atlayın</li>
+<li>feat(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/93'de @dongjiyingdjy tarafından yazılan hızlı dikkat yollarını güçlendirin</li>
+<li>perf: https://github.com/lightseekorg/tokenspeed/pull/77'de @minedec tarafından mamba öneki önbellek performansını optimize edin</li>
+<li>feat(cli): ts serve — smg ağ geçidi + gRPC motoru, @lite-keke tarafından https://github.com/lightseekorg/tokenspeed/pull/97'de</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/99'de @zhyncs tarafından whl indeksinden smg deps'i yükleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/100'de @zhyncs tarafından smg kurulum deps'ini pinleyin</li>
+<li>görev: https://github.com/lightseekorg/tokenspeed/pull/98'de @LorrinWWW tarafından eski sunucuyu ve ayrıştırıcıları kaldırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/101'de @zhyncs tarafından SMG paketi pinlerini güncelleyin</li>
+<li>fix(ci): https://github.com/lightseekorg/tokenspeed/pull/102'de @LorrinWWW tarafından ci için akıl yürütme ayrıştırıcısını düzeltin</li>
+<li>Tokenspeed-mla ikili nesnelerini @zhyncs tarafından https://github.com/lightseekorg/tokenspeed/pull/104'de paketleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/106'de @zhyncs tarafından platforma özgü MLA ikili nesnelerini çözümleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/107'de @zhyncs tarafından tokenspeed-mla sürüm güncelleme iş akışını ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/108'de @lightseek-bot tarafından tokenspeed-mla'yı 0.1.2'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/109'de @zhyncs tarafından tokenspeed-kernel MLA güncelleme iş akışını ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/110'de @lightseek-bot tarafından tokenspeed-kernel MLA'yı 0.1.2'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/111'de @zhyncs tarafından tokenspeed-mla ikili ön doldurmasını test edin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/112'de @zhyncs tarafından hazırlanan tokenspeed-mla görselleri için ham bağlantıları kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/114'de @zhyncs tarafından varsayılan SMG hizmet bağlantı noktası 8000'e çıkarıldı</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/115'de @zhyncs tarafından varsayılan SMG muhakeme ayrıştırıcısı sıfır olarak ayarlandı</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/116'de @zhyncs tarafından yapılan gereksiz değerlendirme muhakemesi ayrıştırıcısını kaldırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/117'de @zhyncs tarafından yapılan eski sunucu başlatma referanslarını temizleyin</li>
+<li>test: https://github.com/lightseekorg/tokenspeed/pull/118'de @dishengbin tarafından tokenspeed mla testleri ekleyin</li>
+<li>[düzeltme] https://github.com/lightseekorg/tokenspeed/pull/119'de gfx950 LDS boyutunu @benenzhu tarafından 160 KB olarak düzeltin</li>
+<li>düzeltme: https://github.com/lightseekorg/tokenspeed/pull/76'de @tuanzhangCS tarafından Mamba durumu önbelleğini işlevsel tutarken KV önek önbelleğinin devre dışı bırakılması desteği</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/125'de @roycho96 tarafından belirtilen kod çözme topk page_table arabellekleri için max_num_pages kullanılmasına yönelik düzeltme</li>
+<li>perf(K2.5): AR-Norm füzyonunu etkinleştirin ve https://github.com/lightseekorg/tokenspeed/pull/124'de @syuoni tarafından MLA Eagle3 için kaynaştırılmış FP8 kod çözümünü etkinleştirin</li>
+<li>mükemmel: https://github.com/lightseekorg/tokenspeed/pull/105'de @syuoni tarafından flashinfer örnekleme arka ucunu optimize edin</li>
+<li>perf(K2.5): https://github.com/lightseekorg/tokenspeed/pull/126'de lm_head'i @yweng0828 ile optimize edin</li>
+<li>feat(cli): https://github.com/lightseekorg/tokenspeed/pull/127'de @zhyncs tarafından <code>ts serve</code> başlangıcında TokenSpeed banner'ını yazdır</li>
+<li>ci(cli): https://github.com/lightseekorg/tokenspeed/pull/129'de @zhyncs tarafından <code>ut-runtime-1gpu</code>'de CLI birim testlerini çalıştırın</li>
+<li>feat(cli): https://github.com/lightseekorg/tokenspeed/pull/128'de @zhyncs tarafından <code>ts serve</code>'deki konumsal model argümanını kabul edin</li>
+<li>feat(cli): smg devre kesiciyi devre dışı bırakın ve https://github.com/lightseekorg/tokenspeed/pull/130'de @zhyncs tarafından varsayılan olarak yeniden dener</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/131'de @zhyncs tarafından yapılan üçüncü taraf atıf bildirimlerini hassaslaştırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/135'de @zhyncs tarafından NVIDIA olmayan platformlarda örnekleme arka uç varsayılanı düzeltildi</li>
+<li>feat(cli): https://github.com/lightseekorg/tokenspeed/pull/136'de @zhyncs tarafından uyarılacak varsayılan smg ağ geçidi günlük düzeyi</li>
+<li>görev: https://github.com/lightseekorg/tokenspeed/pull/137'de @zhyncs tarafından hazırlanan eski Agentic_benchmark ağacını bırakın</li>
+<li>chore(ci): https://github.com/lightseekorg/tokenspeed/pull/139'de @zhyncs tarafından yapılan gpt-oss gpqa değerlendirmesinden <code>--stream</code>'yi ve Generation-config'i bırakın</li>
+<li>düzeltme: https://github.com/lightseekorg/tokenspeed/pull/141'de @LorrinWWW tarafından varsayılan maksimum yeni belirteçlerin ayarının kaldırılması</li>
+<li>[AMD] https://github.com/lightseekorg/tokenspeed/pull/143'de @borontion tarafından smg'den örnekleme arka ucu düzeltildi</li>
+<li>deps: https://github.com/lightseekorg/tokenspeed/pull/144'de @zhyncs tarafından SMG ağ geçidi paketlerini <code>tokenspeed-smg</code>'ye değiştirin</li>
+<li>feat(xgrammar): json'yi desteklemek için xgrammar'ın yapısal etiketlerini https://github.com/lightseekorg/tokenspeed/pull/138'de @LorrinWWW tarafından yapılan mantıkla geri getirin</li>
+<li>feat(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/122'de @dongjiyingdjy tarafından yapılan karışık önceden doldurma/kod çözme gruplarını destekler</li>
+<li>görev: @zhyncs tarafından https://github.com/lightseekorg/tokenspeed/pull/147'de noqa temizliği</li>
+<li>düzeltme(cli): https://github.com/lightseekorg/tokenspeed/pull/148'de @zhyncs tarafından smg ağ geçidini başlatmadan önce HF tokenizer önbelleğinin ön ısıtılması</li>
+<li>perf(K2.5): @syuoni tarafından https://github.com/lightseekorg/tokenspeed/pull/142'de EAGEL3 drafter döngüsündeki küçük çekirdekleri optimize edin</li>
+<li>düzeltme (tezgah): https://github.com/lightseekorg/tokenspeed/pull/134'de @jasl tarafından yapılan toplamanın engelini kaldırmak için akış sock_read + istek başına zaman aşımlarını ekleyin</li>
+<li>beceri (modeller): https://github.com/lightseekorg/tokenspeed/pull/39'de @qywu tarafından Qwen2 / Qwen2.5 yoğun LM desteği ekleyin</li>
+<li>perf: https://github.com/lightseekorg/tokenspeed/pull/150'de @LorrinWWW tarafından katman başına h2d kopyası için ızgarayı sınırlayın</li>
+<li>düzeltme(cli): https://github.com/lightseekorg/tokenspeed/pull/151'de @zhyncs tarafından smg prometheus bağlantı noktasını varsayılan olarak 8413'e sabitle</li>
+<li>ci(boru hattı): https://github.com/lightseekorg/tokenspeed/pull/152'de @zhyncs tarafından eski süreç temizliğinde pkill <code>smg::router</code></li>
+<li>düzeltme (spec-decode): başlangıçta @elwhyjay tarafından https://github.com/lightseekorg/tokenspeed/pull/155'de speculative_eagle_topk &gt; 1'i reddet</li>
+<li>görev: https://github.com/lightseekorg/tokenspeed/pull/157'de @syuoni tarafından DSv4'te StreamFork'u kullanın</li>
+<li>fix(server-args): --speculative-eagle-topk'u https://github.com/lightseekorg/tokenspeed/pull/158'de @zhyncs tarafından 1 ile sınırlandır</li>
+<li>perf: tokenizer önbelleğini varsayılan olarak açar. @LorrinWWW tarafından https://github.com/lightseekorg/tokenspeed/pull/160'de</li>
+<li>dokümanlar: https://github.com/lightseekorg/tokenspeed/pull/163'de @mmangkad tarafından ayrıştırıcı başlatma örneklerini güncelleyin</li>
+<li>düzeltme (çalışma zamanı): https://github.com/lightseekorg/tokenspeed/pull/161'de @FlamingoPg tarafından BF16 CUTLASS MoE otomatik ayar aralığının genişletilmesi</li>
+<li>[AMD] https://github.com/lightseekorg/tokenspeed/pull/154'de @knwng tarafından hazırlanan a-fp8-w-mxfp4 gpt-oss-120b modelini destekler</li>
+<li>yeniden düzenleme: https://github.com/lightseekorg/tokenspeed/pull/164'de @syuoni tarafından ileri mod birleştirme</li>
+<li>düzeltme(önbellek): https://github.com/lightseekorg/tokenspeed/pull/166'de @roycho96 tarafından yazılan her match_prefix'i değil, yalnızca sıfırlama sırasında AllBlocksCleeared'ı yayınla</li>
+<li>perf(cache): https://github.com/lightseekorg/tokenspeed/pull/167'de @roycho96 tarafından yazılan free_group_end aracılığıyla sayfa kimliği tensörlerini GPU'da tutun</li>
+<li>perf(örnekleme): https://github.com/lightseekorg/tokenspeed/pull/156'de @elwhyjay tarafından flashinfer tam arka uçta sigorta min-p renorm</li>
+<li>feat(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/172'de @dongjiyingdjy tarafından kalıcı topk yolu ekleyin</li>
+<li>perf: https://github.com/lightseekorg/tokenspeed/pull/165'de @borontion tarafından gluon fp16 ön doldurma çekirdeğini ekleyin</li>
+<li>fix(deepseek-v4): önbellek kapasitesini tahmin etmek için profil oluşturma düzeltildi.  @SimonCqk tarafından https://github.com/lightseekorg/tokenspeed/pull/173'de</li>
+<li>test: https://github.com/lightseekorg/tokenspeed/pull/175'de @antiagainst tarafından hem mi350x/mi355x'i kastetmek için mi350 platformunu kullanın</li>
+<li>düzeltme (sunucu-args): https://github.com/lightseekorg/tokenspeed/pull/177'de @zhyncs tarafından tp4 gpu_memory_utilization'ı 0.95'ye yükseltin</li>
+<li>perf(qwen3): https://github.com/lightseekorg/tokenspeed/pull/81'de @qywu tarafından yazılan kaynaştırılmış adım farkındalığına sahip çekirdeklerle H100 kod çözme çekirdek süresini -%8 azaltın</li>
+<li>Mükemmel[Qwen3.5]: MTP hedefindeki Mamba ara durum memcpy'sini ortadan kaldırın; https://github.com/lightseekorg/tokenspeed/pull/159'de @tuanzhangCS tarafından doğrulayın</li>
+<li>feat(mla): ikili dosyaya varsayılan önceden doldurma arka ucu, https://github.com/lightseekorg/tokenspeed/pull/180'de @zhyncs tarafından 0.1.3'ye çarpılır</li>
+<li>görev: https://github.com/lightseekorg/tokenspeed/pull/185'de @wtsung tarafından yinelenen LayerDoneCounte'u kaldırın</li>
+<li>feat(qwen3): https://github.com/lightseekorg/tokenspeed/pull/181'de @qywu tarafından Qwen3 MoE nedensel LM desteğini ekleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/186'de @zhyncs tarafından tokenspeed-smg* pyproject pinlerini artırmak için iş akışı ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/187'de @lightseek-bot tarafından tokenspeed-smg* pinlerini 1.4.1.post20260519 / 0.4.7.post20260519 / 0.5.3.post20260519 olarak güncelleyin</li>
+<li>chore(cli): @zhyncs tarafından https://github.com/lightseekorg/tokenspeed/pull/188'de _overwrite_sampling_backend smg geçici çözümünü bırakın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/182'de @curious-whq tarafından yapılan zamanlayıcı istek havuz taşıma ataması sızıntısı düzeltildi</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/189'de @qywu tarafından Qwen3 FP8 MoE etkinleştirme ölçeği düzeni düzeltildi</li>
+<li>test(inline-detokenizer): https://github.com/lightseekorg/tokenspeed/pull/190'de @qywu tarafından çoklu ref ROUGE-L aracılığıyla donanım değişkeni referans çıkışlarını kabul edin</li>
+<li>beceri: https://github.com/lightseekorg/tokenspeed/pull/178'de @borontion tarafından mha arka ucunda önek önbelleği için bölünmüş ön doldurma kullanın</li>
+<li>feat(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/192'de @dongjiyingdjy tarafından örtüşen yönlendirilmiş ve paylaşılan MoE uzmanları</li>
+<li>beceri: https://github.com/lightseekorg/tokenspeed/pull/193'de @dongjiyingdjy tarafından DeepSeek V4 ayrıştırıcı desteği eklendi</li>
+<li>perf(K2.5): https://github.com/lightseekorg/tokenspeed/pull/184'de @yweng0828 tarafından top_k_renorm_prob + top_p_renorm_prob'u optimize edin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/197'de @dishengbin tarafından Tokenspeed MLA ön dolum çekirdek performansı optimizasyonu</li>
+<li>chore(mla): https://github.com/lightseekorg/tokenspeed/pull/201'de @zhyncs tarafından varsayılan ön doldurma arka ucu Cutedsl'ye geri döndü</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/202'de @lightseek-bot tarafından tokenspeed-kernel MLA'yı 0.1.3'ye güncelleyin</li>
+<li>feat(deepseek-v4): v4 hibrit önbellek için cihaz tarafı uygulama öneki önbelleğe alma. @SimonCqk tarafından https://github.com/lightseekorg/tokenspeed/pull/146'de</li>
+<li>refactor(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/203'de @dongjiyingdjy tarafından yardımcı ve çekirdek yollarını temizleyin</li>
+<li>perf: https://github.com/lightseekorg/tokenspeed/pull/191'de @borontion tarafından gluon fp16 kod çözme çekirdeğini ekleyin</li>
+<li>düzeltme: kv önbellek havuzu boyutunun çok küçük olması sorununu düzeltin. @tuanzhangCS tarafından https://github.com/lightseekorg/tokenspeed/pull/194'de</li>
+<li>PR CI'de FlashInfer önbelleğini https://github.com/lightseekorg/tokenspeed/pull/209'de @zhyncs tarafından temizlemekten kaçının</li>
+<li>perf(qwen3.5): q/k GemmaRMSNorm'u https://github.com/lightseekorg/tokenspeed/pull/196'de @elwhyjay tarafından başlatılan tek bir tritonla birleştirin</li>
+<li>chore(ci): https://github.com/lightseekorg/tokenspeed/pull/211'de @zhyncs tarafından Agentic perf'i b300-4gpu'ya yönlendir</li>
+<li>feat(kernel): @borontion tarafından https://github.com/lightseekorg/tokenspeed/pull/208'ye halat çekirdeği api ekleyin</li>
+<li>düzeltme (deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/213'de @dongjiyingdjy tarafından önbellek boyutlandırmasını ve paylaşılan uzman iletişimini hassaslaştırın</li>
+<li>perf: https://github.com/lightseekorg/tokenspeed/pull/212'de @dishengbin tarafından num_heads=16 için TokenSpeed MLA kod çözme çekirdek optimizasyonu</li>
+<li>perf(K2.5): Cutesl argmax'ı @yweng0828 tarafından https://github.com/lightseekorg/tokenspeed/pull/210'ye entegre edin</li>
+<li>perf(K2.5): deterministik topk'u destekler ve https://github.com/lightseekorg/tokenspeed/pull/206'de @yweng0828 tarafından yapılan Maybe_broadcast'i kaldırır</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/214'de @lightseek-bot tarafından tokenspeed-mla'yı 0.1.4'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/215'de @lightseek-bot tarafından tokenspeed-kernel MLA'yı 0.1.4'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/218'de @zhyncs tarafından yazılan &quot;Tokenspeed-kernel MLA'yı 0.1.4 (#215)'ye güncelle&quot; işlemini geri alın</li>
+<li>NFC: MoE referans çekirdeklerini https://github.com/lightseekorg/tokenspeed/pull/219'de @antiagainst tarafından sayısal değerlere taşıyın</li>
+<li>NFC: NVFP4 SwiGLU GEMM sarıcısını https://github.com/lightseekorg/tokenspeed/pull/220'de @antiagainst tarafından sevimli_dsl'ye taşıyın</li>
+<li>feat(kernel): @borontion tarafından https://github.com/lightseekorg/tokenspeed/pull/216'ye nicemleme çekirdeği api ekleyin</li>
+<li>test(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/221'de @antiagainst tarafından genel API çekirdek seçimini kilitle</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/222'de @zhyncs tarafından yazılan &quot;perf: TokenSpeed MLA kod çözme çekirdek optimizasyonunu num_heads=16 (#212)&quot; geri döndürün</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/223'de @zhyncs tarafından kaynakları değiştiğinde ağaç içi tokenspeed-mla'yı test edin</li>
+<li>beceri: karışık önceden doldurma-kod çözme toplu işlemi (bölüm 3: MLA modelleri için spekülatif kod çözme ile uyumluluk) @syuoni tarafından https://github.com/lightseekorg/tokenspeed/pull/205'de</li>
+<li>perf(qwen3.5): sigorta attn_output_gate sigmoid+mul + dropgate yeniden şekillendirme kopyası @elwhyjay tarafından https://github.com/lightseekorg/tokenspeed/pull/198'de</li>
+<li>düzeltme (deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/224'de @syuoni tarafından CI üzerinde DeepSeek-V4 birim testlerini etkinleştirin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/225'de @lightseek-bot tarafından tokenspeed-mla'yı 0.1.5'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/226'de @lightseek-bot tarafından tokenspeed-kernel MLA'yı 0.1.5'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/195'de @minedec tarafından qwen3.5-397b-a17b nvfp4 perf CI görevini ekleyin</li>
+<li>Perf[Qwen3.5]: bazı çekirdek sigorta optimizasyonları. @tuanzhangCS tarafından https://github.com/lightseekorg/tokenspeed/pull/228'de</li>
+<li>fix(hf_transformers_utils): mimari çözünürlüğü merkezileştirin; https://github.com/lightseekorg/tokenspeed/pull/231'de @zhyncs tarafından güvenli değil</li>
+<li>ci(pr-test): HF_TOKEN'i https://github.com/lightseekorg/tokenspeed/pull/233'de @zhyncs tarafından yapılan birim test işlerine iletin</li>
+<li>feat(ci): https://github.com/lightseekorg/tokenspeed/pull/234'de @zhyncs tarafından yapılan yaml görevine isteğe bağlı öncelik alanı ekleyin</li>
+<li>perf[Qwen3.5]: MoE bloğundaki küçük çekirdekleri birleştirir. @tuanzhangCS tarafından https://github.com/lightseekorg/tokenspeed/pull/235'de</li>
+<li>perf(qwen3.5): https://github.com/lightseekorg/tokenspeed/pull/229'de @minedec tarafından yapılan ön doldurma memcpy senkronizasyonunu ve mamba güncelleme yükünü azaltın</li>
+<li>feat(ci): https://github.com/lightseekorg/tokenspeed/pull/237'de @zhyncs'in %'si ile performans referansı karşılaştırma tablosunu yazdır</li>
+<li>feat(kvstore): https://github.com/lightseekorg/tokenspeed/pull/162'de @XucSh tarafından yapılan mamba l2 önbellek aktarımlarını destekler</li>
+<li>düzeltme(env): eksik çalışma zamanı paketlerini https://github.com/lightseekorg/tokenspeed/pull/240'de @yurekami tarafından PACKAGE_LIST'e ekleyin</li>
+<li>refactor(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/242'de @dongjiyingdjy tarafından yazılan dikkat meta verilerini ve önbellek yardımcılarını temizleyin</li>
+<li>chore(qwen3.5): https://github.com/lightseekorg/tokenspeed/pull/241'de @minedec tarafından qwen perf tps eşiğini ayarlayın</li>
+<li>feat(runtime): @chenht2022 tarafından https://github.com/lightseekorg/tokenspeed/pull/236'de multimodal VLM'yi destekler</li>
+<li>ci(perf-qwen3.5-agentic): https://github.com/lightseekorg/tokenspeed/pull/245'de @zhyncs tarafından gb200-4gpu-perf runner'a rota</li>
+<li>düzeltme (çekirdek): Triton tarafından sağlanan CUDA'nın https://github.com/lightseekorg/tokenspeed/pull/247'de @zhyncs tarafından nvcc -I'den gelen yolu içermesini bırakın</li>
+<li>ci(perf): https://github.com/lightseekorg/tokenspeed/pull/250'de @zhyncs tarafından b200-8gpu'ya Qwen3.5-NVFP4 ajansal perf'i ekleyin</li>
+<li>düzeltme (logits): https://github.com/lightseekorg/tokenspeed/pull/183'de @elwhyjay tarafından yazılan kaynaştırılmış softcap'ta nan'dan kaçının</li>
+<li>görev (smg): post20260525'e kadar olan mesafeleri artırın + https://github.com/lightseekorg/tokenspeed/pull/252'de @zhyncs tarafından sağlanan doğrudan geçiş ayrıştırıcısını kullanın</li>
+<li>feat(moe): https://github.com/lightseekorg/tokenspeed/pull/244'de @qywu tarafından açıkça zorlandığında ep_size=1 üzerinde Fp8FlashinferCutlassBackend'e izin ver</li>
+<li>Düzeltme: tp sunucusundaki askıda kalma hatasını düzeltin. @tuanzhangCS tarafından https://github.com/lightseekorg/tokenspeed/pull/248'de</li>
+<li>düzeltme(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/254'de @dongjiyingdjy tarafından tensör-paralel &gt; 1 için parça attn_sink</li>
+<li>düzeltme(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/249'de @dongjiyingdjy tarafından eyalet ailesi disk belleğine alınmış önbellek grupları için aşırı kredi girişinin düzeltilmesi</li>
+<li>yeniden düzenleme: https://github.com/lightseekorg/tokenspeed/pull/267'de @borontion tarafından triton çekirdeği moe arka ucunu temizleyin</li>
+<li>ci(eval): https://github.com/lightseekorg/tokenspeed/pull/278'de @qywu tarafından gürültüyü bastırmak için gpt-oss-120b gpqa-diamond'da --repeats 3'ü kullanın</li>
+<li>düzeltme: https://github.com/lightseekorg/tokenspeed/pull/271'de @borontion tarafından attn extend kernel için eksik nedensel maske</li>
+<li>fix(kvstore): https://github.com/lightseekorg/tokenspeed/pull/279'de @XucSh tarafından yazma ve yürütme akışını ayır</li>
+<li>perf(örnekleme): https://github.com/lightseekorg/tokenspeed/pull/262'de @syuoni tarafından fp32'nin argmax veya softmax'a dönüştürülmesini sağlayan sigorta logları</li>
+<li>düzeltme (vlm): https://github.com/lightseekorg/tokenspeed/pull/265'de @chenht2022 tarafından embed_tokens taslağı öncesinde drafter'daki mm ped kimliklerini değiştirin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/283'de @lightseek-bot tarafından tokenspeed-smg* pinlerini 1.4.1.post20260527 / 0.4.8.post20260527 / 0.5.3.post20260527 olarak güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/230'de @antiagainst tarafından çekirdek seçimi için işlenen format imzalarını kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/289'de @antiagainst tarafından dtype rolü filtrelemesini açık hale getirin</li>
+<li>mükemmel: https://github.com/lightseekorg/tokenspeed/pull/281'de yalnızca @borontion tarafından kod çözme için sigorta kv yazma</li>
+<li>doc: https://github.com/lightseekorg/tokenspeed/pull/292'de @tuanzhangCS tarafından README.md'ye haber ekleyin</li>
+<li>fix(vlm): gpu_memory_utilization'ı koşullu olarak kelepçeleyin ve https://github.com/lightseekorg/tokenspeed/pull/266'de @chenht2022 tarafından --language-model-only ekleyin</li>
+<li>ci(eval): https://github.com/lightseekorg/tokenspeed/pull/253'de @zhyncs tarafından Kimi-K2.5-NVFP4 ocr_bench görevini ekleyin</li>
+<li>refactor(deepseek-v4): yerel deep_gemm FP8 GEMM + https://github.com/lightseekorg/tokenspeed/pull/288'de @dongjiyingdjy tarafından yapılan anlık görüntü düzeltmesi</li>
+<li>ci(perf): https://github.com/lightseekorg/tokenspeed/pull/264'de @minedec tarafından qwen3.5 için 1 m perf tezgah ekleyin</li>
+<li>perf(Spec Decode): https://github.com/lightseekorg/tokenspeed/pull/217'de @rjzhb tarafından yapılan taslak yakalama adımında (kod çözme) ölü konum hesaplamasını atlayın</li>
+<li>ci(eval): https://github.com/lightseekorg/tokenspeed/pull/299'de @chenht2022 tarafından kimi-k2.5 ocr-bench Score_threshold'u 0.9 olarak ayarlayın</li>
+<li>ci(perf): https://github.com/lightseekorg/tokenspeed/pull/257'ye @minedec tarafından yazılan qwen3.5 ajan perf ci bs16 kasasını ekleyin</li>
+<li>yeniden düzenleme: https://github.com/lightseekorg/tokenspeed/pull/307'de @borontion tarafından yapılan eski attn arka uçlarını bırakın</li>
+<li>refactor: https://github.com/lightseekorg/tokenspeed/pull/303'de @borontion tarafından mha arka ucundaki ileri meta verileri güncelleyin</li>
+<li>mükemmel: https://github.com/lightseekorg/tokenspeed/pull/295'de @syuoni tarafından logitleri toplayın ve kartal3 giriş projeksiyonunu paralelleştirin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/316'de @zhyncs tarafından eski GPU CI işlem gruplarını temizleyin</li>
+<li>beceriler: https://github.com/lightseekorg/tokenspeed/pull/322'de @antiagainst tarafından regresyonlar için triton salınımını ikiye bölmek için bir beceri ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/323'de @zhyncs tarafından tokenspeed-çekirdek arka uç rehberliğini belgeleyin</li>
+<li>deps(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/320'de @antiagainst tarafından tritonu 3.7.10.post20260505'ye sabitleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/324'de @zhyncs tarafından sağlanan belge bağımlılığı isteğe bağlılık kılavuzu</li>
+<li>deps(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/325'de @antiagainst tarafından triton'u 3.7.10.post20260531'ye güncelleyin</li>
+<li>Yukarı akışta üretilen girişleri yalnızca https://github.com/lightseekorg/tokenspeed/pull/327'de @wangbo981016 tarafından yazılan gridDepSync'ten sonra yükleyin</li>
+<li>test: https://github.com/lightseekorg/tokenspeed/pull/312'de @syuoni tarafından hazırlanan Agentic bench'i genişletin</li>
+<li>düzeltme: https://github.com/lightseekorg/tokenspeed/pull/334'de @borontion tarafından ileri moda dayalı olarak mha arka ucundaki karışık partiyi kontrol edin</li>
+<li>feat(entrypoints): https://github.com/lightseekorg/tokenspeed/pull/308'de @qywu tarafından smg ağ geçidinin yanına HTTP sunucusu sepeti ekleyin</li>
+<li>düzeltme (deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/207'de @Xiangyi1996 tarafından MTP kabul açığını kapatın</li>
+<li>düzeltme (dp): qwen 3.5 veri paralel hatasını düzeltin. @tuanzhangCS tarafından https://github.com/lightseekorg/tokenspeed/pull/309'de</li>
+<li>perf: https://github.com/lightseekorg/tokenspeed/pull/291'de @yweng0828 tarafından yinelemeler arası küçük işlemi optimize edin</li>
+<li>görev: https://github.com/lightseekorg/tokenspeed/pull/285'de @syuoni tarafından tokenspeed_kernel derlemesi için -O3 -use_fast_math kullanın</li>
+<li>düzeltme (PD): https://github.com/lightseekorg/tokenspeed/pull/286'de @XucSh tarafından PD spekülatif önyükleme girişi tohumlama sorununu düzeltin</li>
+<li>Düzeltme (özel kod çözme): https://github.com/lightseekorg/tokenspeed/pull/335'de @rjzhb tarafından yapılan düzeltme hatasını yakalayın</li>
+<li>perf(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/336'de @borontion tarafından kayan pencere kasası için mha çekirdeğini optimize edin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/340'de @zhyncs tarafından yapılan mükemmel referans hatası raporlamasını erteleyin</li>
+<li>perf(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/339'de @dongjiyingdjy tarafından yapılan dikkat optimizasyonlarının kodunu çözün</li>
+<li>perf: @knwng tarafından https://github.com/lightseekorg/tokenspeed/pull/314'ye GPT-OSS için Gluon MoE çekirdekleri eklendi</li>
+<li>beceri: https://github.com/lightseekorg/tokenspeed/pull/329'de @SimonCqk tarafından tekrar oynatmayla DeepSeek V4 önek durumu anlık görüntülerini azaltın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/347'de @lightseek-bot tarafından tokenspeed-kernel FlashInfer'ı 0.6.11.post3'ye güncelleyin</li>
+<li>[Perf] https://github.com/lightseekorg/tokenspeed/pull/313'de @Yu-Zhewen tarafından gfx950 fp16 kod çözme çekirdeğindeki yükleri optimize eder</li>
+<li>düzeltme: https://github.com/lightseekorg/tokenspeed/pull/341'de @tuanzhangCS tarafından yapılan sahte giriş/veri nedeniyle dp durumunda NAN hatası</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/350'de @lightseek-bot tarafından yapılan TokenSpeed kurulumundan var olmayan cuda_${SM} ekstrasını bırakın</li>
+<li>düzeltme (deepseek-v4): mega-MoE ısınmasını erteleyin ve https://github.com/lightseekorg/tokenspeed/pull/356'de @dongjiyingdjy tarafından MoE TP ağırlık yüklemesini düzeltin</li>
+<li>perf(gdn): https://github.com/lightseekorg/tokenspeed/pull/331'de @elwhyjay tarafından Qwen3.5 GDN için flashinfer sm100 ön doldurma çekirdeğini kullanın</li>
+<li>[Perf] https://github.com/lightseekorg/tokenspeed/pull/353'de @Yu-Zhewen tarafından mha_decode_fp16_gfx950 çekirdeğindeki split-k azaltımını paralel hale getirin</li>
+<li>chore(logits): https://github.com/lightseekorg/tokenspeed/pull/352'de @rjzhb tarafından LogitsProcessor'da önceden doldurma toplama_ids geri dönüşünü bırakın</li>
+<li>düzeltme(cute_dsl): https://github.com/lightseekorg/tokenspeed/pull/311'de @botieking98 tarafından H20 GPU'larda CuTe DSL argmax çekirdeğini atla</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/371'de @lightseek-bot tarafından tokenspeed-smg* pinlerini 1.4.1.post20260607 / 0.4.8.post20260607 / 0.5.3.post20260607 olarak güncelleyin</li>
+<li>feat(engine): https://github.com/lightseekorg/tokenspeed/pull/346'de @HJSang tarafından API zamanlayıcı kontrolünü duraklat/devam ettir</li>
+<li>perf(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/375'de @dongjiyingdjy tarafından çekirdek füzyonunun ve yönlendirme optimizasyonunun kodunu çözün</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/367'de satıcı çekirdek paketlerini @antiagainst'e göre ayırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/378'de @antiagainst tarafından yazılan &quot;Satıcı çekirdek paketlerini böl&quot; ayarını geri alın</li>
+<li>düzeltme (cudagraph): https://github.com/lightseekorg/tokenspeed/pull/369'de @tuanzhangCS tarafından hazırlanan MoE all-gather taslağı için yakalama sırasında ctx.global_bs'yi ayarlayın</li>
+<li>feat(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/361'de @SimonCqk tarafından MTP öneki önbelleğinin yeniden kullanımını destekler</li>
+<li>ci(eval): https://github.com/lightseekorg/tokenspeed/pull/344'de @dongjiyingdjy tarafından yazılan DeepSeek V4-Flash değerlendirme CI görevlerini ekleyin</li>
+<li>[AMD] moe: @panditsa tarafından https://github.com/lightseekorg/tokenspeed/pull/363'de küçük M kod çözme (gfx950) için birleşik tek çekirdekli Gluon yönlendirme hızlı yolu</li>
+<li>düzeltme: örnekleme için işlemci tampon yarışı. @LorrinWWW tarafından https://github.com/lightseekorg/tokenspeed/pull/376'de</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/384'de @lightseek-bot tarafından mini yük dengeleyiciyi kaldırın</li>
+<li>perf: https://github.com/lightseekorg/tokenspeed/pull/255'de @dishengbin tarafından num_heads=16 için TokenSpeed MLA kod çözme çekirdek optimizasyonu</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/385'de @lightseek-bot tarafından tokenspeed-mla'yı 0.1.6'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/386'de @lightseek-bot tarafından tokenspeed-kernel MLA'yı 0.1.6'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/387'de @lightseek-bot tarafından Tilelang'ı 0.1.11'ye güncelleyin</li>
+<li>düzeltme(ci): https://github.com/lightseekorg/tokenspeed/pull/388'de @LorrinWWW tarafından yapılan -use_fast_math yakın bağını tolere etmek için mm25 determinizm korumalarını gevşetin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/389'ye @lightseek-bot tarafından PD Qwen3.5 HTTP çalışanı eklendi</li>
+<li>düzeltme (zamanlayıcı): prune onu https://github.com/lightseekorg/tokenspeed/pull/357'de @tuanzhangCS tarafından serbest bırakmadan önce TreeNode'u mamba_leaves_'den kaldır</li>
+<li>feat(gdn): gdn'yi değiştirin h_track yolunu kullanın ve https://github.com/lightseekorg/tokenspeed/pull/377'de @minedec tarafından yazılan flashinfer ön doldurma gdn'sini kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/391'de @lightseek-bot tarafından tokenspeed ay keki bağımlılığı eklendi</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/379'ye @antiagainst tarafından AMD Gluon örnekleme argmax'ı ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/232'de @yubofredwang tarafından spesifik kod çözme için DP örnekleme desteği</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/396'de @lightseek-bot tarafından ROCm pip kurulumlarını yeniden deneyin</li>
+<li>düzeltme (mamba): https://github.com/lightseekorg/tokenspeed/pull/397'de @rucnyz tarafından spekülatif_algoritmada taslak başına jeton havuz bütçesi kapısı</li>
+<li>feat(pd): https://github.com/lightseekorg/tokenspeed/pull/345'de @XucSh tarafından heterojen TP desteği</li>
+<li>ci(qwen3.5): @minedec tarafından https://github.com/lightseekorg/tokenspeed/pull/400'ye qwen3.5 397b pd ci (1p1d) ekleyin</li>
+<li>Apache-tvm-ffi'yi https://github.com/lightseekorg/tokenspeed/pull/401'de @lightseek-bot tarafından 0.1.11 ile sınırlandırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/402'de @lightseek-bot tarafından CUDA gereksinimlerinde apache-tvm-ffi'yi sınırlayın</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/394'de @borontion tarafından mi350'ye gpt-oss perf ci'yi ekleyin</li>
+<li>ustalık: https://github.com/lightseekorg/tokenspeed/pull/373'de @borontion tarafından mla arka ucu ve çekirdekleri ekleyin</li>
+<li>perf(gdn): https://github.com/lightseekorg/tokenspeed/pull/380'de @elwhyjay tarafından GDN ön doldurması için birleştirilmiş QKV bölünmüş Triton çekirdeği</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/410'de @lightseek-bot tarafından tokenspeed-deepgemm'i 2.5.0.post20260604'ye güncelleyin</li>
+<li>[CI] https://github.com/lightseekorg/tokenspeed/pull/408'de @antiagainst tarafından gfx950 kıyaslama işleri için yeni etiket kullanın</li>
+<li>ci: AMD 2GPU koşucu etiketini https://github.com/lightseekorg/tokenspeed/pull/414'de @antiagainst olarak değiştirin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/403'de @panditsa tarafından GPT-OSS için küçük M Gluon çözgü kod çözme MoE yolunu ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/404'de @antiagainst tarafından AMD Gluon çekirdek paketini bölün</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/417'de @antiagainst tarafından ROCm CI AMD çekirdek kurulumunu düzeltin</li>
+<li>refactor(spec-decode): https://github.com/lightseekorg/tokenspeed/pull/390'de @rjzhb tarafından #217 (1/3) için Llama Eagle3 dikkat yolunu basitleştirin</li>
+<li>fix(moe): https://github.com/lightseekorg/tokenspeed/pull/415'de @rjzhb tarafından sıfır hatayı bölmeyi ve boş girişte nvfp4 flashinfer'ı ileri doğru korumayı düzeltin</li>
+<li>perf(gdn): https://github.com/lightseekorg/tokenspeed/pull/409'de @minedec tarafından yapılan gereksiz h_state kopyasını gdn ön doldurmasını kaldırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/420'de @lightseek-bot tarafından varsayılan CUDA kemerlerine sm103a eklendi</li>
+<li>düzeltme (çekirdek): https://github.com/lightseekorg/tokenspeed/pull/421'de @Max191 tarafından yapılan gluon MoE GEMM sayısal hatasını düzeltin</li>
+<li>perf(deepseek-v4): deep_gemm JIT çekirdeklerini başlangıçta @dongjiyingdjy tarafından https://github.com/lightseekorg/tokenspeed/pull/398'de önceden derleyin</li>
+<li>ci(gpt-oss): https://github.com/lightseekorg/tokenspeed/pull/422'de verimi çıkış verimine @borontion ile değiştirin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/424'de @lightseek-bot tarafından README durumunu güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/425'de @lightseek-bot tarafından sağlanan bağımlılıklarla env paket listesini senkronize edin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/426'ye @lightseek-bot tarafından Qwen3.5 PD AIME25 eval CI eklendi</li>
+<li>feat(kernel): https://github.com/lightseekorg/tokenspeed/pull/374'de @borontion tarafından birleşik moe çekirdeği api'yi tanıtın</li>
+<li>perf(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/427'de @dongjiyingdjy tarafından yapılan yoğun deep_gemm ısınma M-sweep + fp8_einsum kapsamı</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/428'de @lightseek-bot tarafından tokenspeed-smg bağımlılık pinlerini güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/430'de @lightseek-bot tarafından eksik olan tokenspeed telif hakkı başlıklarını ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/431'de @lightseek-bot tarafından kullanılmayan Python çalışma zamanı yardımcılarını kaldırın</li>
+<li>perf(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/432'de @borontion tarafından mha kayan pencere ön doldurma çekirdeğini optimize edin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/423'de @panditsa tarafından [AMD] warp_decode iyileştirmeleri</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/435'de @antiagainst tarafından yazılan AMD GPU bilgilerini göster</li>
+<li>düzeltme: https://github.com/lightseekorg/tokenspeed/pull/436'de @borontion tarafından moe planı için dahili aktivasyon dtype özelliğinin sınırlandırılması</li>
+<li>ci: AMD GPU çalıştırıcı etiketlerini https://github.com/lightseekorg/tokenspeed/pull/438'de @antiagainst ile güncelleyin</li>
+<li>düzeltme (çalışma zamanı hatası): MoE kolektif boyutlandırma ve heterojen TP altında yardımcı gizli yakalama, https://github.com/lightseekorg/tokenspeed/pull/419'de @rjzhb tarafından</li>
+<li>perf(qwen3.5): https://github.com/lightseekorg/tokenspeed/pull/433'de @minedec tarafından paylaşılan uzmanlarda nvfp4_gemm_swiglu_nvfp4_quant'ı kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/440'de @lightseek-bot tarafından transformatörleri 5.12.0'ye yükseltin</li>
+<li>perf(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/439'de @LorrinWWW tarafından eşzamanlı hesaplamanın yetersiz kalmasını önlemek için tüm katman KV geri yazma ızgarasını sınırlayın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/441'de @lightseek-bot tarafından xgrammar'ı 0.2.2'ye yükseltin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/442'de @lightseek-bot ile openai bağımlılığının alt sınırını gevşetin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/443'de @lightseek-bot tarafından kullanılmayantileng bağımlılığını kaldırın</li>
+<li>feat(moe): zZPH321ZZ'de @chenht2022 tarafından Kimi-K2.x için trtllm mxint4 (INT4 W4A16 grup-32) MoE yolunu ekleyin</li>
+<li>düzeltme (cudagraph): https://github.com/lightseekorg/tokenspeed/pull/446'de @rjzhb tarafından NAN'ı önlemek için seq_len'in tohum ısınması q_len'e</li>
+<li>feat(engine): Uyku / Uyanma API (release/resume_memory_occupation) @HJSang tarafından https://github.com/lightseekorg/tokenspeed/pull/393'de</li>
+<li>görev (lisans): https://github.com/lightseekorg/tokenspeed/pull/449'de @HJSang tarafından uyku/uyanıklık dosyalarında LightSeek başlığını kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/448'de @tuanzhangCS tarafından pd kod çözme TP4-&gt;DP4EP4 hatalarını düzeltin</li>
+<li>feat(mla): https://github.com/lightseekorg/tokenspeed/pull/364'de @RomaA2000 tarafından MLA kod çözme çekirdeğinde kod çözme-bağlam-paralel (DCP) desteği</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/451'de @lightseek-bot tarafından tokenspeed-mla'yı 0.1.7'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/452'de @lightseek-bot tarafından tokenspeed-kernel MLA'yı 0.1.7'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/418'ye @gongwei-130 tarafından InstantTensor ağırlık yükleyicisi (--load-format Instanttensor) eklendi</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/458'de @lightseek-bot tarafından tokenspeed-flashmla'yı 1.0.0.post20260615'ye güncelleyin</li>
+<li>belgeler: DeepSeek V4'ü https://github.com/lightseekorg/tokenspeed/pull/463'de @dongjiyingdjy tarafından hazırlanan model tariflere (Flash + Pro, MTP) taşıyın</li>
+<li>geri alma: https://github.com/lightseekorg/tokenspeed/pull/462'de @lightseek-bot tarafından anında algılayıcı yükleyiciyi kaldırın</li>
+<li>[AMD] @qedawkins tarafından https://github.com/lightseekorg/tokenspeed/pull/454'de sunulan Kimi K2.5 MXFP4 desteği</li>
+<li>beceri: https://github.com/lightseekorg/tokenspeed/pull/445'de @borontion tarafından mha arka ucunda trtllm arka uç özelliklerini destekleyin</li>
+<li>temizleme: https://github.com/lightseekorg/tokenspeed/pull/467'de @lightseek-bot tarafından kullanılmayan doğrusal dikkat yardımcılarını kaldırın</li>
+<li>refactor(spec-decode): https://github.com/lightseekorg/tokenspeed/pull/429'de @rjzhb tarafından #217 (2/3) için Qwen3.5 NextN dikkat yolunu basitleştirin</li>
+<li>beceri (çalışma zamanı): istek başına NaN'yi geliştirin, https://github.com/lightseekorg/tokenspeed/pull/434'de @LorrinWWW tarafından yapılan sayısal olarak bozuk istekleri tespit edin, temizleyin ve yalıtın</li>
+<li>chore(deps): smg paketlerini https://github.com/lightseekorg/tokenspeed/pull/471'de @lightseek-bot ile güncelleyin</li>
+<li>chore(deps): smg paketlerini https://github.com/lightseekorg/tokenspeed/pull/475'de @lightseek-bot ile güncelleyin</li>
+<li>beceri: mha arka ucunda https://github.com/lightseekorg/tokenspeed/pull/465'de @borontion tarafından trtllm tarzı spesifikasyon kod çözme api'yi benimseyin</li>
+<li>chore(deps): https://github.com/lightseekorg/tokenspeed/pull/481'de @lightseek-bot tarafından tokenspeed-fa4'ü güncelleyin</li>
+<li>feat(kernel): https://github.com/lightseekorg/tokenspeed/pull/474'de @lightseek-bot tarafından SM 103 için FA4'ü kaydedin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/479'de @borontion tarafından gpt-oss ci için varsayılan mha ve moe arka ucunu kullanın</li>
+<li>perf(Dağılımı Azalt): https://github.com/lightseekorg/tokenspeed/pull/457'de @rjzhb tarafından azaltılmış-dağılım CTA sayısını dinamik olarak ölçeklendirin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/482'de @lightseek-bot tarafından yapılan Kimi OCR değerlendirmesi için FA4 mm dikkatini kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/483'de @zhyncs tarafından zorunlu NCCL kayıt akışı geçersiz kılmayı kaldırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/484'de @zhyncs tarafından yazılan transformatör dtype yapılandırma alanını kullanın</li>
+<li>düzeltme (deepseek-v4): @dongjiyingdjy tarafından https://github.com/lightseekorg/tokenspeed/pull/460'de değiştirilen iç süreklilik durumu anlık görüntülerini yayınlayın</li>
+<li>perf(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/477'de @qimcis tarafından Kimi Vision FA4 QKV + RoPE'yi optimize edin</li>
+<li>perf(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/464'de @Max191 tarafından gfx950 için MoE önceden doldurulmuş GEMM'leri optimize edin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/485'de @zhyncs tarafından Qwen3.5 halat parametrelerini sterilize edin</li>
+<li>düzeltme (günlük): https://github.com/lightseekorg/tokenspeed/pull/486'de @LorrinWWW tarafından yüksek istek günlüğü hacmi altında günlük borusu geri basıncından kaynaklanan TP kilitlenmesini önleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/487'ye @antiagainst tarafından yazılan mi350 1gpu gpt-oss perf bench'i ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/488'de @lightseek-bot tarafından tokenspeed-smg pinlerini 20260620'ye güncelleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/489'de @antiagainst tarafından mi350/mi355 gpt-oss tezgahı yaml tekilleştirme</li>
+<li>fix(vlm): @chenht2022 tarafından https://github.com/lightseekorg/tokenspeed/pull/490'de compute_mrope_positions'da öğe başına ızgaraları birleştir</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/492'de @lightseek-bot tarafından tokenspeed-smg pinlerini 20260621'e güncelleyin</li>
+<li>feat(serve): varsayılan ts, https://github.com/lightseekorg/tokenspeed/pull/491'de @slin1237 tarafından smg geçiş yönlendirme politikasına hizmet eder</li>
+<li>düzeltme (cudagraph): https://github.com/lightseekorg/tokenspeed/pull/493'de @chenht2022 tarafından bs=0 yakalamasını max_num_seqs=1'e bırakın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/495'de @antiagainst tarafından gfx950 Gluon MoE önceden karıştırılmış W2 OOB erişimleri düzeltildi</li>
+<li>feat(logprobs): https://github.com/lightseekorg/tokenspeed/pull/337'de @HJSang tarafından vLLM ve SGLang formatlarında token logprob'larının çıktısı</li>
+<li>perf(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/470'de @panditsa tarafından orta toplu boyutlarda kod çözme</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/496'de @lightseek-bot tarafından eski güncelleme</li>
+<li>[Model] GLM-5 desteği: DSA seyrek dikkat, MTP spekülatif kod çözme, https://github.com/lightseekorg/tokenspeed/pull/348'de @FlamingoPg tarafından CUDA grafik kod çözme</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/497'de smg bağımlılıklarını @lightseek-bot ile güncelleyin</li>
+<li>görev: cuda arch'ı @LorrinWWW tarafından https://github.com/lightseekorg/tokenspeed/pull/498'de yapılandırılabilir hale getirin</li>
+<li>feat(video) Çok modlu çalışma zamanı desteğini genelleştirin ve https://github.com/lightseekorg/tokenspeed/pull/354'ye @yechank-nvidia tarafından hazırlanan Qwen3.5 videosunu ekleyin</li>
+<li>düzeltme (mla): BF16/FP16 kod çözme çekirdeğinde MTP nedensel maskesini https://github.com/lightseekorg/tokenspeed/pull/469'de @zcnrex tarafından uygulayın</li>
+<li>fix(mla): guard LSE, BF16'da return_lse=False olduğunda yazar, https://github.com/lightseekorg/tokenspeed/pull/468'de @zcnrex tarafından kod çözülür</li>
+<li>düzeltme (önbellek): https://github.com/lightseekorg/tokenspeed/pull/501'de @LorrinWWW tarafından int32 adresi taşmasını önlemek için MLA KV-buffer Triton çekirdeklerinde loc'u int64'e genişlet</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/504'de @lightseek-bot tarafından tokenspeed-mla'yı 0.1.8'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/505'de @lightseek-bot tarafından tokenspeed-kernel MLA'yı 0.1.8'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/507'de @lightseek-bot tarafından tokenspeed-kernel-amd sürüm iş akışını ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/508'de @lightseek-bot tarafından tokenspeed-kernel-amd yayınlama hedeflerini düzeltin</li>
+<li>düzeltme (spec): https://github.com/lightseekorg/tokenspeed/pull/503'de @Xiangyi1996 tarafından yapılan V4 MTP özel iletme modlarını kaldırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/511'de @zhyncs tarafından yapılan etiket geçersiz kılmalarıyla b200 runner ortam aramasını düzeltin</li>
+<li>feat(kernel): https://github.com/lightseekorg/tokenspeed/pull/480'de @Max191 ile ağırlık önişlemcilerini çekirdeklere bağlayın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/514'de @lightseek-bot tarafından GPQA Elmas değerlendirme eşiğini düşürün</li>
+<li>Düzeltme: https://github.com/lightseekorg/tokenspeed/pull/509'de @FlamingoPg tarafından yapılan GLM5 DSA MTP TP4 IMA Hatası</li>
+<li>düzeltme: https://github.com/lightseekorg/tokenspeed/pull/515'de @syuoni tarafından yazılan logits all-gather çalışma alanının yeniden kullanılması</li>
+<li>feat(dflash): https://github.com/lightseekorg/tokenspeed/pull/472'ye @yweng0828 tarafından DFlash desteği eklendi</li>
+<li>düzeltme (pd): https://github.com/lightseekorg/tokenspeed/pull/516'de @XucSh tarafından Mamba kontrol noktası aktarımını düzeltin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/517'de @lightseek-bot tarafından CODE_OF_CONDUCT oluşturun</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/518'de @torchspec-bot tarafından GÜVENLİK oluşturun</li>
+<li>perf(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/456'de @qimcis tarafından Qwen Vision QKV döner düzenini optimize edin</li>
+<li>README Haberlerini @lightseek-bot tarafından https://github.com/lightseekorg/tokenspeed/pull/523'de güncelleyin</li>
+<li>düzeltme (çekirdek): https://github.com/lightseekorg/tokenspeed/pull/522'de @borontion tarafından kv önbelleği için aralık dışı ofset</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/524'de @lightseek-bot tarafından yapılan eski eylem önbellek temizliği düzeltildi</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/525'de @lightseek-bot tarafından tokenspeed-kernel-amd'yi 0.1.1'ye yükseltin</li>
+<li>perf(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/529'de @dongjiyingdjy tarafından çapraz katman füzyonu için ertelenmiş durum MHC ileri</li>
+<li>düzeltme (dikkat): https://github.com/lightseekorg/tokenspeed/pull/530'de @raikonenfnu tarafından MHA Triton çekirdeklerinde int64 sayfalı-KV adreslemesini kullanın</li>
+<li>beceri: https://github.com/lightseekorg/tokenspeed/pull/519'de @syuoni tarafından EAGLE açgözlü örneklemesi için dağıtılmış argmax</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/476'de @qedawkins tarafından yapılan AMD Kimi MXFP4 CI işi eklendi</li>
+<li>düzeltme(glm5.2): https://github.com/lightseekorg/tokenspeed/pull/533'de @syuoni tarafından toplu uzun önceden doldurma IMA'sı için indexer_topk_prefil parametrelerini düzeltin</li>
+<li>düzeltme: https://github.com/lightseekorg/tokenspeed/pull/535'de @borontion tarafından PrecisionConfig'in tokenspeed-kernel-amd gluon moe'dan ayrıştırılması</li>
+<li>fix(quant): https://github.com/lightseekorg/tokenspeed/pull/527'de @jaywme tarafından MoE uzmanları için katman bazında niceleme hariç tutmayı onurlandırın</li>
+<li>düzeltme(dflash): dflash için sunucu kilitlenme sorununu düzeltin ve https://github.com/lightseekorg/tokenspeed/pull/531'ye @yweng0828 tarafından ci değerlendirmesini ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/537'de AMD ve NVIDIA PR CI'yı @lightseek-bot ile ayırın</li>
+<li>düzeltme (spec): https://github.com/lightseekorg/tokenspeed/pull/526'de @jaywme tarafından hazırlanan taslak yapılandırmadan EAGLE3 yardımcı yakalama katmanlarını çalıştır</li>
+<li>düzeltme (örnekleme): https://github.com/lightseekorg/tokenspeed/pull/536'de @jaywme tarafından IMA'ya neden olan fused_topk_topp PDL yarışı</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/538'de @antiagainst tarafından 1gpu ci için mi355-1gpu-bench kullanımına geçici olarak geçiş yapın</li>
+<li>ci: MI35x'i https://github.com/lightseekorg/tokenspeed/pull/540'de @antiagainst tarafından standart 1GPU CI'ye geri döndürün</li>
+<li>belgeler: blog ekleyin ve https://github.com/lightseekorg/tokenspeed/pull/541'de @lightseek-bot tarafından yazılan README bağlantısını konuşun</li>
+<li>feat(log): https://github.com/lightseekorg/tokenspeed/pull/512'de @LorrinWWW tarafından kaydedilen --log-request-stats istek başına istatistik kaydı ekleyin</li>
+<li>düzeltme(nvfp4): https://github.com/lightseekorg/tokenspeed/pull/543'de @jaywme tarafından trtllm kaynaştırılmış MoE için yarım kapı/yukarı küresel ölçekleri kullanın</li>
+<li>düzeltme: NaN girişleri için Cutesl argmax'ı düzeltin ve https://github.com/lightseekorg/tokenspeed/pull/552'de @syuoni tarafından artık yedekli olan korumaları kaldırın</li>
+<li>düzeltme (glm-5.2): https://github.com/lightseekorg/tokenspeed/pull/554'de @syuoni tarafından yazılan gereksiz DSA KV-önbelleğini ve flashmla DSA yolunu kaldırın</li>
+<li>düzeltme (çalışma zamanı): https://github.com/lightseekorg/tokenspeed/pull/506'de @tuanzhangCS tarafından yapılan NaN, taşma ve durum bozulmasına karşı MTP kod çözme yolunu sertleştirme</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/559'de @torchspec-bot tarafından KATKIDA BULUNMA oluşturun</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/561'de @lightseek-bot tarafından tokenspeed-smg bağımlılık pinlerini güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/564'de @lightseek-bot tarafından Yönetişim oluşturun</li>
+<li>düzeltme (zamanlayıcı): https://github.com/lightseekorg/tokenspeed/pull/562'de @dongjiyingdjy tarafından kabul edilen terminal durumu kontrol noktalarının hesabı</li>
+<li>görev (çekirdek): 0.6.13'ye flashinfer'ı artırın, https://github.com/lightseekorg/tokenspeed/pull/539'ye @jaywme tarafından dahil edilen &lt;cfloat&gt; ekleyin
+*https://github.com/lightseekorg/tokenspeed/pull/566'de @lightseek-bot tarafından C++ planlayıcısının paralelleştirilmesi</li>
+<li>düzeltme (zamanlayıcı): https://github.com/lightseekorg/tokenspeed/pull/565'de @khushgx tarafından OwnedP…'yi önlemek için hibrit TakeFirst sayfasını hizaladı</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/534'de @qedawkins tarafından Gluon MoE'de toplanan MXFP4 aktivasyon ölçekleri düzeltildi</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/567'de @lightseek-bot tarafından GB200 FlashInfer JIT önbellek senkronizasyonunu düzeltin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/569'ye @lightseek-bot tarafından GLM NVFP4 AIME26 CI eklendi</li>
+<li>düzeltme(ci): https://github.com/lightseekorg/tokenspeed/pull/570'de @minedec tarafından yapılan GB200 CI FlashInfer JIT önbellek hatasını çözdü</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/528'de @borontion tarafından amd'de ilk glm 5.2 desteği</li>
+<li>feat(glm-5.2): https://github.com/lightseekorg/tokenspeed/pull/572'de @syuoni tarafından DSA için hiyerarşik (ana bilgisayar/L2) KV önbelleğini destekler</li>
+<li>düzeltme (örnekleme): CuteDSL argmax, https://github.com/lightseekorg/tokenspeed/pull/545'de @rjzhb tarafından yapılan boş satır girişinde sunucuyu çökertiyor</li>
+<li>düzeltme (dikkat): @Yu-Zhewen tarafından https://github.com/lightseekorg/tokenspeed/pull/571'de gluon mha ön dolumundan doğal log LSE yayar</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/576'de @lightseek-bot tarafından yapılan zamanlayıcı derlemeleri için tokenspeed-spdlog'u kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/577'de @lightseek-bot tarafından LSE testi matematik içe aktarımına dikkat edilmesi düzeltildi</li>
+<li>[GLM] mükemmel: https://github.com/lightseekorg/tokenspeed/pull/573'de @FlamingoPg tarafından GLM DSA kod çözme üst k'sini optimize edin</li>
+<li>düzeltme (dikkat): window_left'i https://github.com/lightseekorg/tokenspeed/pull/578'de @Yu-Zhewen tarafından özel olarak ele al</li>
+<li>test: @syuoni tarafından https://github.com/lightseekorg/tokenspeed/pull/532'de glm-5.2 ajans tezgahı</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/574'de @tuanzhangCS tarafından DP önbellek boyutlandırması düzeltildi</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/280'de @FlamingoPg tarafından FlashInfer'ın yanına Triton örnekleme arka uçlarını ekleyin</li>
+<li>test: https://github.com/lightseekorg/tokenspeed/pull/453'de @tuanzhangCS tarafından CI'ya dp4ep4 vakası ekleyin</li>
+<li>test: @syuoni tarafından https://github.com/lightseekorg/tokenspeed/pull/581'de glm-5.2 ajan tezgahını düzeltin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/582'de @lightseek-bot tarafından qwen3.5 MTP drafter'da dağıtılmış_argmax'ı devre dışı bırakın</li>
+<li>perf(glm-5.2): tam topk yolunu ve hadamard dönüşümünü bırakın, https://github.com/lightseekorg/tokenspeed/pull/586'de @syuoni tarafından yazılan DSA kod çözme yolu için flashinfer LayerNorm'u kullanın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/588'de @lightseek-bot tarafından yapılan NVIDIA ARM PR testlerini ayırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/591'de @lightseek-bot tarafından yapılan SPDX kaynak niteliklerini ekleyin</li>
+<li>chore(glm-5.2): https://github.com/lightseekorg/tokenspeed/pull/590'de @syuoni tarafından DSA için bf16 index_k önbelleğini temizleme</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/593'de @lightseek-bot tarafından yapılan fırfır kontrolünü düzeltin</li>
+<li>perf(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/583'de @dongjiyingdjy tarafından disk belleği önbelleğiyle MTP çakışma zamanlamasını etkinleştirin</li>
+<li>düzeltme (perf): https://github.com/lightseekorg/tokenspeed/pull/594'de @minedec tarafından qwen3.5 tp8 ajansal ci performans regresyonunu düzeltin</li>
+<li>düzeltme (özellik): Kimi DP EAGLE3'ün @chenht2022 tarafından https://github.com/lightseekorg/tokenspeed/pull/596'de karışık adımlı takılması düzeltildi</li>
+<li>beceri (dikkat): https://github.com/lightseekorg/tokenspeed/pull/587'de @Yu-Zhewen tarafından gfx950 için gluon MHA genişletme çekirdeği ekleyin</li>
+<li>beceri: https://github.com/lightseekorg/tokenspeed/pull/597'de @nperrin-fr tarafından önceden doldurma için kırılabilir CUDA grafiği</li>
+<li>düzeltme(deepseek-v3): DeepSeek birleştirme durumunu https://github.com/lightseekorg/tokenspeed/pull/602'de @Max191 tarafından birleştirilmiş arka uç aracılığıyla yönlendir</li>
+<li>perf(glm-5.2): https://github.com/lightseekorg/tokenspeed/pull/599'de @syuoni tarafından yapılan DSA kod çözme yolu için seq_lens ve block_table'ın jeton başına genişletmesini kaldırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/606'de @lightseek-bot tarafından smg bağımlılık pinlerini güncelleyin</li>
+<li>düzeltme (çekirdek): https://github.com/lightseekorg/tokenspeed/pull/605'de @Max191 tarafından gluon MoE topk uygulamasında sınır dışı erişimleri düzeltin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/607'de CODEOWNERS'ı @lightseek-bot tarafından güncelleyin</li>
+<li>feat(gdn): https://github.com/lightseekorg/tokenspeed/pull/595'de @raikonenfnu tarafından çekirdek kayıt defteri aracılığıyla öbek ön doldurmasının yönlendirilmesi için ilk destek</li>
+<li>düzeltme (deepseek-v4): CUDA grafiğinin kayan pencereden tam pencereye yakalanması. @SimonCqk tarafından https://github.com/lightseekorg/tokenspeed/pull/613'de</li>
+<li>ustalık (ayrıştırma): https://github.com/lightseekorg/tokenspeed/pull/548'de @chenht2022 tarafından EPD kodlama hattını ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/603'de @qedawkins tarafından dinamik MXFP4 aktivasyonları için Gluon ile birleştirilmiş MoE desteği eklendi</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/615'de smg bağımlılıklarını @lightseek-bot ile güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/598'ye @antiagainst tarafından gfx950 Gluon yoğun16 GEMM ekleyin</li>
+<li>perf(deepseek-v4): https://github.com/lightseekorg/tokenspeed/pull/614'de @Xiangyi1996 tarafından SWA yuvası eşlemesini adım başına bir kez sterilize edin</li>
+<li>düzeltme (zamanlayıcı): https://github.com/lightseekorg/tokenspeed/pull/612'de @lightseek-bot tarafından hibrit mamba eşleşmesinin cihaz yolunda tutulması</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/619'de @lightseek-bot tarafından smg bağımlılık pinlerini güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/623'de @lightseek-bot tarafından yayınlanan PyPI planlayıcıyı ekleyin
+*https://github.com/lightseekorg/tokenspeed/pull/624'de @lightseek-bot tarafından planlayıcı PyPI tekerlek yayınlamasını düzeltin</li>
+<li>refactor(spec-decode): https://github.com/lightseekorg/tokenspeed/pull/544'de @rjzhb tarafından #217 (3/3) için deepseekV3/GLM dikkat yolunu basitleştirin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/629'de @antiagainst tarafından mi350-1gpu-bench'i bırakın</li>
+<li>ci: @lightseek-bot tarafından https://github.com/lightseekorg/tokenspeed/pull/628'de kapı tokenspeed-çekirdek yayınlama</li>
+<li>ustalık (dikkat): https://github.com/lightseekorg/tokenspeed/pull/625'de @Yu-Zhewen tarafından gfx950 gluon MHA çekirdeklerine fp8 desteği eklendi</li>
+<li>(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/626'de @panditsa tarafından GFX950 üzerinde BF16 MoE için Gluon çekirdeği</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/633'de @lightseek-bot tarafından yapılan en son ana işler başarısız oldu</li>
+<li>ci: mi350-1gpu-bench'i yeniden etkinleştirin ve https://github.com/lightseekorg/tokenspeed/pull/632'de @antiagainst tarafından yapılan isteğe bağlı işleri destekleyin</li>
+<li>yeniden düzenleme (dikkat): gfx950 gluon MHA düzenlerini https://github.com/lightseekorg/tokenspeed/pull/635'de @Yu-Zhewen tarafından paylaşılan yardımcıda birleştirin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/636'de @antiagainst tarafından tritonu &gt;= 3.8.10.post20260709 olarak güncelleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/637'de @lightseek-bot tarafından onaylanmış PR işlerini yeniden deneme başarısız oldu</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/638'de @lightseek-bot tarafından onaylanmış PR tekrarları için kuruluş üyeliği kapısını bırakın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/639'de @lightseek-bot tarafından hazırlanan yeniden deneme iş akışı özetlerini ekleyin</li>
+<li>KV-Cache Refactor Bölüm 1: Birleşik Blok Havuzunun https://github.com/lightseekorg/tokenspeed/pull/447'de @wangbo981016 tarafından tanıtılması</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/641'de @lightseek-bot tarafından tokenspeed-mla 0.1.9'yi yayınlayın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/647'de @wangbo981016 tarafından Heterojen blok_boyutu desteği</li>
+<li>feat(attention): trtllm arka ucu, https://github.com/lightseekorg/tokenspeed/pull/642'de @nperrin-fr tarafından hazırlanan grup başına düz KV-önbellek tablolarını tüketir</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/640'de @lightseek-bot tarafından CuTeDSL'i 4.6.0'ye yükseltin</li>
+<li>düzeltme (çekirdek): https://github.com/lightseekorg/tokenspeed/pull/644'de @lucifer1004 tarafından yazılan CUDA araç seti başlıklarını karıştırmaktan kaçının</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/650'de @lightseek-bot tarafından yapılan Düz KV önbellek testlerini temizleyin</li>
+<li>feat(spec): https://github.com/lightseekorg/tokenspeed/pull/649'de @nperrin-fr tarafından düz KV-önbellek yolunda EAGLE3/MTP spekülatif kod çözme</li>
+<li>düzeltme (çekirdek): https://github.com/lightseekorg/tokenspeed/pull/646'de @lucifer1004 tarafından SM120'de Triton FP8 nicelemesini kullanın</li>
+<li>build(deps): https://github.com/lightseekorg/tokenspeed/pull/653'de @lightseek-bot tarafından tokenspeed-deepgemm'i 2.5.0.post20260629'ye yükseltin</li>
+<li>Marka banner'ını https://github.com/lightseekorg/tokenspeed/pull/656'de @lightseek-bot tarafından yüksek çözünürlüklü şeffaf varlığa dönüştürün</li>
+<li>README'yi https://github.com/lightseekorg/tokenspeed/pull/657'de @lightseek-bot tarafından güncelleyin</li>
+<li>feat(multimodal): @chenht2022 tarafından https://github.com/lightseekorg/tokenspeed/pull/654'de ASR ve Omni thinker'ı destekleyin</li>
+<li>beceri: https://github.com/lightseekorg/tokenspeed/pull/611'de @nperrin-fr tarafından varsayılan olarak önceden doldurma CUDA grafiğini etkinleştirin</li>
+<li>[AMD] düzeltmesi(gluon): @raikonenfnu tarafından https://github.com/lightseekorg/tokenspeed/pull/658'de dinamik MXFP4 birleştirme K=256'yı destekler</li>
+<li>[GLM] mükemmel: https://github.com/lightseekorg/tokenspeed/pull/634'de @yweng0828 tarafından yazılan TRT-LLM Cutesl topk'u entegre edin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/663'de @lightseek-bot tarafından kullanılamayan koşucu etiketlerinin hariç tutulmasına izin ver</li>
+<li>düzeltme (çekirdek): https://github.com/lightseekorg/tokenspeed/pull/666'de @Max191 tarafından maske gluon MoE kuyruk-k ön yüklemeleri</li>
+<li>feat(rl): @qywu tarafından https://github.com/lightseekorg/tokenspeed/pull/546'de RL çevrimiçi ağırlık senkronizasyonu için ağırlık aktarım kontrol düzlemi</li>
+<li>feat(profile): https://github.com/lightseekorg/tokenspeed/pull/655'de @antiagainst tarafından Proton'u /start_profile kontrol düzlemi aracılığıyla sürün</li>
+<li>düzeltme (zamanlayıcı): https://github.com/lightseekorg/tokenspeed/pull/669'de @lightseek-bot tarafından gruplar arasındaki etkin sayfaları sayma
+*https://github.com/lightseekorg/tokenspeed/pull/673'de @lightseek-bot tarafından zamanlayıcı sürüm iş akışına düz KV-önbellek geçişi eklendi</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/674'de @lightseek-bot tarafından token hız planlayıcısını 0.1.1'ye yükseltin</li>
+<li>düzeltme (ön doldurma grafiği): https://github.com/lightseekorg/tokenspeed/pull/667'de @nperrin-fr tarafından düz KV önbellek yolunda yasa dışı bellek erişimi</li>
+<li>feat(kernel): https://github.com/lightseekorg/tokenspeed/pull/671'de @borontion tarafından önceden hesaplanan top-k için a4w4 gluon moe ekleyin</li>
+<li>Rota MLA RoPE KV, API'nin @qedawkins tarafından https://github.com/lightseekorg/tokenspeed/pull/643'ye yerleştirilmesi yoluyla yazar</li>
+<li>refactor(kernel): https://github.com/lightseekorg/tokenspeed/pull/675'de @lightseek-bot tarafından yapılan çalışma zamanı yönlendirici uzman sayımlarını kullanın</li>
+<li>yeniden düzenleme: https://github.com/lightseekorg/tokenspeed/pull/676'de @borontion tarafından is hip'in geçici kullanımını bırakın</li>
+<li>ci: yapılandırılmış depoların https://github.com/lightseekorg/tokenspeed/pull/677'de @lightseek-bot tarafından GPU iş akışlarını çalıştırmasına izin ver</li>
+<li>[AMD] https://github.com/lightseekorg/tokenspeed/pull/592'de @raikonenfnu tarafından AMD donanımında qwen3.5-397b-a17b-mxfp4 için ilk destek</li>
+<li>build(deps): tokenspeed-smg paketlerini @lightseek-bot tarafından https://github.com/lightseekorg/tokenspeed/pull/679'de post20260714'e aktarın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/680'de @lightseek-bot tarafından CUDA üçüncü taraf gereksinimlerine şarlatan çekirdekler eklendi</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/682'de @lightseek-bot tarafından MHA arka uç ölçek argümanları eklendi</li>
+<li>düzeltme (örnekleme): https://github.com/lightseekorg/tokenspeed/pull/683'de @nperrin-fr tarafından float4 verimini kaybetmeden fused_topk_topp yanlış hizalanmış adres çökmesini düzeltin</li>
+<li>perf: https://github.com/lightseekorg/tokenspeed/pull/681'de @nperrin-fr tarafından düz sayfa tablosu dışa aktarımı</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/684'de @lightseek-bot tarafından token hız planlayıcısını 0.1.2'ye yükseltin</li>
+<li>feat(kernel): https://github.com/lightseekorg/tokenspeed/pull/670'de @panditsa tarafından gfx950 Gluon mxfp4 MoE kod çözümünü ekleyin ve çekirdekleri önceden doldurun</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/685'ye @lightseek-bot tarafından NVIDIA ve AMD runner Docker dosyalarını ekleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/686'de AMD görüntü ad alanını @lightseek-bot ile düzeltin</li>
+<li>beceri: https://github.com/lightseekorg/tokenspeed/pull/510'de @minedec tarafından Qwen3.5 DFlash ve optimizasyonlarını destekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/687'de @lightseek-bot tarafından eksik telif hakkı başlıklarını ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/690'ye @lightseek-bot tarafından hazırlanan Inkling tariflerini ekleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/691'de @lightseek-bot tarafından Inkling bağlantısını güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/692'de @lightseek-bot tarafından hazırlanan Inkling 0. gün destek haberlerini ekleyin</li>
+<li>feat(kernel): https://github.com/lightseekorg/tokenspeed/pull/627'de @Max191 tarafından DSA için gluon çekirdeği ekleyin</li>
+<li>perf(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/698'de @panditsa tarafından Kimi-K2.5 için gfx950 A4W4 MXFP4 MoE'yi ayarlayın (kod çözme başlığı + ön doldurma döşemesi)</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/689'de @lightseek-bot tarafından TML Inkling desteği eklendi</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/704'de @borontion tarafından m2 kullanıcı arayüzünü kaldırın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/705'de @lightseek-bot tarafından SMG paketi pinlerini güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/707'de @lightseek-bot tarafından tokenspeed-mla'yı 0.2.0'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/708'de @lightseek-bot tarafından tokenspeed-kernel MLA'yı 0.2.0'ye güncelleyin</li>
+<li>feat(kernel): @qedawkins tarafından https://github.com/lightseekorg/tokenspeed/pull/668'ye toplu matmul API ekleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/703'de @borontion tarafından hazırlanan değerlendirme değerlendirme ci'sini ekleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/713'de @lightseek-bot tarafından FlashInfer'ı 0.6.15'ye güncelleyin</li>
+<li>düzeltme (mürekkepleme): başlangıçta @chenht2022 tarafından https://github.com/lightseekorg/tokenspeed/pull/712'de SMG ayrıştırıcıları gerekiyor</li>
+<li>fix(kvcache): negatif sayfaları https://github.com/lightseekorg/tokenspeed/pull/709'de @nperrin-fr tarafından düz_decode_locs'taki boş sayfaya yönlendir</li>
+<li>düzeltme: https://github.com/lightseekorg/tokenspeed/pull/716'de @lightseek-bot tarafından NVFP4 ertelenmiş rota ağırlıklarının bf16'ya dönüştürülmesi</li>
+<li>feat(kernel): https://github.com/lightseekorg/tokenspeed/pull/710'de @knwng tarafından gfx1250'ye mxfp MoE Gluon çekirdeği ekleyin</li>
+<li>beceri (çekirdek): https://github.com/lightseekorg/tokenspeed/pull/664'de @Yu-Zhewen tarafından gfx950 Gluon bf16 MLA kod çözümünü ekleyin ve çekirdekleri önceden doldurun</li>
+<li>[AMD] https://github.com/lightseekorg/tokenspeed/pull/719'de @lightseek-bot tarafından ardışık düzende GFX1250 Gluon MHA ön doldurması için ilk destek eklendi</li>
+<li>düzeltme (çalışma zamanı): https://github.com/lightseekorg/tokenspeed/pull/715'de @chenht2022 tarafından CI engelini kaldırmak için Qwen3.5 OCRBench doğruluğunu geri yükleyin</li>
+<li>ci(eval): @chenht2022 tarafından https://github.com/lightseekorg/tokenspeed/pull/549'ye Qwen3.5 toplamını ve EPD OCRBench kapsamını ekleyin</li>
+<li>perf(çekirdek): https://github.com/lightseekorg/tokenspeed/pull/717'de @Yu-Zhewen tarafından gfx950 gluon MHA genişletme çekirdeğini optimize edin</li>
+<li>düzeltme (profil): https://github.com/lightseekorg/tokenspeed/pull/722'de @antiagainst tarafından yazılan Proton /stop_profile'a yanıt vermeden önce TP eşlerini engelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/725'de @lightseek-bot tarafından B200 aracılı yürütmesini stabilize edin</li>
+<li>feat(profil): https://github.com/lightseekorg/tokenspeed/pull/662'de @antiagainst tarafından Proton ve VizTracer izlerini tek bir zaman çizelgesinde birleştirme</li>
+<li>derleme: https://github.com/lightseekorg/tokenspeed/pull/726'de @lightseek-bot'un yinelenen şarlatan çekirdek gereksinimini kaldırın</li>
+<li>görev: https://github.com/lightseekorg/tokenspeed/pull/727'ye @lightseek-bot tarafından yazılan tokenspeed-kernel-amd telif hakkı başlıklarını ekleyin</li>
+<li>derleme: https://github.com/lightseekorg/tokenspeed/pull/728'de @lightseek-bot tarafından tokenspeed çekirdek paketlerinin 0.1.2'ye yükseltilmesi</li>
+<li>derleme: pin tokenspeed-kernel-amd 0.1.2, https://github.com/lightseekorg/tokenspeed/pull/729'de @lightseek-bot tarafından</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/732'de @antiagainst tarafından mi355x'i yeniden etkinleştirin ve mi350x 1gpu tezgahını bırakın</li>
+<li>refactor(spec): çok katmanlı MTP'yi https://github.com/lightseekorg/tokenspeed/pull/730'de @syuoni tarafından Eagle'dan ayırın</li>
+<li>feat(multimodal): https://github.com/lightseekorg/tokenspeed/pull/731'de @chenht2022 tarafından öğe düzeyinde kodlayıcı veri paralelliği ekleyin</li>
+<li>test(çekirdek): platformlar arası çekirdek seçimini doğrulayın ve https://github.com/lightseekorg/tokenspeed/pull/659'de @antiagainst tarafından beklenen_kernel_name'i bırakın</li>
+<li>feat(profile): https://github.com/lightseekorg/tokenspeed/pull/734'de @antiagainst tarafından çok aşamalı iz birleştirme desteği eklendi</li>
+<li>görev: https://github.com/lightseekorg/tokenspeed/pull/739'de @syuoni tarafından yazılan eski spec_decode paketini ve ölü ScheduleBatch yolunu kaldırın</li>
+<li>refactor(epd): epd paketini tanıtın ve https://github.com/lightseekorg/tokenspeed/pull/743'de @FC-Li tarafından bölünmüş ay keki aktarım modülünü tanıtın</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/744'de @lightseek-bot tarafından tokenspeed-smg* pinlerini 1.8.0.post20260720 / 0.4.14.post20260720 / 0.7.0.post20260720 olarak güncelleyin</li>
+<li>[GLM] perf: https://github.com/lightseekorg/tokenspeed/pull/742'de @yweng0828 tarafından indeksleyici küçük çekirdeklerini optimize edin</li>
+<li>perf(gdn): https://github.com/lightseekorg/tokenspeed/pull/700'de @tuanzhangCS tarafından yazılan flashinfer kod çözme gdn çekirdeğini kullanın</li>
+<li>beceri: https://github.com/lightseekorg/tokenspeed/pull/733'de @FlamingoPg tarafından temel MiniMax M3 desteği eklendi</li>
+<li>feat(m3): https://github.com/lightseekorg/tokenspeed/pull/751'de @FlamingoPg tarafından hazırlanan Eagle3.1 taslak kontrol noktalarını destekleyin</li>
+<li>feat(m3): https://github.com/lightseekorg/tokenspeed/pull/749'de @syuoni tarafından NVFP4 karma hassasiyetli kontrol noktası desteği</li>
+<li>düzeltme (çekirdek): https://github.com/lightseekorg/tokenspeed/pull/748'de @Max191 tarafından birleştirilmiş RoPE KV triton çekirdek önbellek ofsetlerini i64'e genişletin</li>
+<li>düzeltme: @FlamingoPg tarafından https://github.com/lightseekorg/tokenspeed/pull/741'de yastıklı kırılabilir grafik aktarımlarının temizlenmesi</li>
+<li>deps: https://github.com/lightseekorg/tokenspeed/pull/753'de @antiagainst tarafından TokenSpeed Triton bağımlılıklarını güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/755'de @lightseek-bot tarafından tokenspeed-mla'yı 0.2.1'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/754'de @lightseek-bot tarafından tokenspeed-kernel MLA'yı 0.2.1'ye güncelleyin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/757'de @lightseek-bot tarafından FlashInfer'ı 0.6.15.post1'ye güncelleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/756'de @lightseek-bot tarafından tokenspeed-kernel-amd yayın yaşam döngüsü iş akışlarını ekleyin</li>
+<li>derleme: https://github.com/lightseekorg/tokenspeed/pull/760'de @lightseek-bot tarafından tokenspeed-kernel-amd'yi 0.1.3'ye güncelleyin</li>
+<li>derleme: tokenspeed-kernel'i https://github.com/lightseekorg/tokenspeed/pull/761'de @lightseek-bot tarafından AMD 0.1.3 ile senkronize edin</li>
+<li>feat(m3): @syuoni tarafından https://github.com/lightseekorg/tokenspeed/pull/759'de FP8 KV önbelleği desteği</li>
+<li>refactor(cache): BlockRef'i https://github.com/lightseekorg/tokenspeed/pull/762'de @wangbo981016 tarafından paylaşılan bir tanıtıcı yapın</li>
+<li>düzeltme(qwen3.5): https://github.com/lightseekorg/tokenspeed/pull/766'de @minedec tarafından Qwen3.5 FP8 ağırlık yüklemesi düzeltildi</li>
+<li>feat(m3): https://github.com/lightseekorg/tokenspeed/pull/764'de @syuoni tarafından SM100'de MiniMax MSA CuTe-DSL seyrek ön doldurma katılımını benimseyin</li>
+<li>düzeltme (mürekkep): https://github.com/lightseekorg/tokenspeed/pull/771'de @nperrin-fr tarafından dMel arama+toplamını bağlı ses kodlama belleğine birleştirin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/772'de @lightseek-bot tarafından token hız planlayıcısını 0.1.3'ye yükseltin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/773'de @lightseek-bot tarafından yazılan eski Docker sürüm dosyalarını kaldırın</li>
+<li>ci: @lightseek-bot'un https://github.com/lightseekorg/tokenspeed/pull/774'deki tarihli tokenspeed-kernel sürümlerini destekler</li>
+<li>perf(m3): https://github.com/lightseekorg/tokenspeed/pull/765'de @syuoni tarafından MXFP8 (1,32) yoğun GEMM için flashinfer sevimli dsl arka ucu</li>
+<li>perf(m3): CuTeDSL MSA blok puanı çekirdeklerini @syuoni tarafından https://github.com/lightseekorg/tokenspeed/pull/775'ye entegre edin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/776'de @minedec tarafından yazılan qwen3.5 eval/pd vakaları için düşünmeyi devre dışı bırakın ve daha uzun içeriğe izin verin</li>
+<li>https://github.com/lightseekorg/tokenspeed/pull/778'de @lightseek-bot tarafından tokenspeed-kernel çalışma zamanı bağımlılığı meta verilerini düzeltin</li>
+<li>perf(m3): @syuoni tarafından https://github.com/lightseekorg/tokenspeed/pull/779'de MiniMax M3 MoE ve MSA'yı optimize edin</li>
+<li>perf(m3): @syuoni tarafından https://github.com/lightseekorg/tokenspeed/pull/781'de MiniMax M3 dikkat modülünü optimize edin</li>
+<li>derleme: https://github.com/lightseekorg/tokenspeed/pull/783'de @lightseek-bot tarafından TokenSpeed çalışma zamanı bağımlılıklarını bildirin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/784'de @lightseek-bot tarafından PyPI için trusted yayınlamayı kullanın</li>
+<li>test(m3): MiniMax-M3 CI'yi etkinleştirin (M2.7'nin yerine) ve https://github.com/lightseekorg/tokenspeed/pull/785'de @syuoni tarafından yapılan aracı kıyaslama ekleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/788'de @lightseek-bot tarafından yayınlanan Docker sürümünü ekleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/787'de @borontion tarafından ROCm 7.2 tokenspeed-çekirdek sürüm iş akışını ekleyin</li>
+<li>ci: https://github.com/lightseekorg/tokenspeed/pull/792'de @lightseek-bot tarafından TokenSpeed yayın iş akışını ekleyin</li>
+</ul>
+<h2>Yeni Katkıda Bulunanlar</h2>
+<ul>
+<li>@zhyncs ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/1'de yaptı</li>
+<li>@antiagainst ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/3'de yaptı</li>
+<li>@knwng ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/4'de yaptı</li>
+<li>@yubofredwang https://github.com/lightseekorg/tokenspeed/pull/9'ye ilk katkısını yaptı</li>
+<li>@syuoni https://github.com/lightseekorg/tokenspeed/pull/17'ye ilk katkısını yaptı</li>
+<li>@huangzhilin-hzl ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/12'de yaptı</li>
+<li>@andyluo7 ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/23'de yaptı</li>
+<li>@XucSh ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/14'de yaptı</li>
+<li>@LorrinWWW https://github.com/lightseekorg/tokenspeed/pull/35'ye ilk katkısını yaptı</li>
+<li>@tuanzhangCS ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/15'de yaptı</li>
+<li>@dongjiyingdjy ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/30'de yaptı</li>
+<li>@minedec ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/32'de yaptı</li>
+<li>@roycho96 https://github.com/lightseekorg/tokenspeed/pull/41'ye ilk katkısını yaptı</li>
+<li>@FlamingoPg ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/10'ye yaptı</li>
+<li>@SimonCqk https://github.com/lightseekorg/tokenspeed/pull/51'ye ilk katkısını yaptı</li>
+<li>@raayandhar ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/82'de yaptı</li>
+<li>@Aphoh https://github.com/lightseekorg/tokenspeed/pull/8'ye ilk katkısını yaptı</li>
+<li>@lite-keke ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/97'de yaptı</li>
+<li>@benenzhu ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/119'de yaptı</li>
+<li>@yweng0828 https://github.com/lightseekorg/tokenspeed/pull/126'ye ilk katkısını yaptı</li>
+<li>@jasl ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/134'de yaptı</li>
+<li>@elwhyjay https://github.com/lightseekorg/tokenspeed/pull/155'ye ilk katkısını yaptı</li>
+<li>@mmangkad ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/163'de yaptı</li>
+<li>@wtsung https://github.com/lightseekorg/tokenspeed/pull/185'ye ilk katkısını yaptı</li>
+<li>@curious-whq https://github.com/lightseekorg/tokenspeed/pull/182'ye ilk katkısını yaptı</li>
+<li>@yurekami https://github.com/lightseekorg/tokenspeed/pull/240'ye ilk katkısını yaptı</li>
+<li>@rjzhb ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/217'de yaptı</li>
+<li>@wangbo981016 https://github.com/lightseekorg/tokenspeed/pull/327'ye ilk katkısını yaptı</li>
+<li>@Xiangyi1996 https://github.com/lightseekorg/tokenspeed/pull/207'ye ilk katkısını yaptı</li>
+<li>@Yu-Zhewen https://github.com/lightseekorg/tokenspeed/pull/313'ye ilk katkısını yaptı</li>
+<li>@botieking98 https://github.com/lightseekorg/tokenspeed/pull/311'ye ilk katkısını yaptı</li>
+<li>@HJSang https://github.com/lightseekorg/tokenspeed/pull/346'ye ilk katkısını yaptı</li>
+<li>@panditsa https://github.com/lightseekorg/tokenspeed/pull/363'ye ilk katkısını yaptı</li>
+<li>@rucnyz https://github.com/lightseekorg/tokenspeed/pull/397'ye ilk katkısını yaptı</li>
+<li>@Max191 ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/421'de yaptı</li>
+<li>@RomaA2000 https://github.com/lightseekorg/tokenspeed/pull/364'ye ilk katkısını yaptı</li>
+<li>@gongwei-130 https://github.com/lightseekorg/tokenspeed/pull/418'ye ilk katkısını yaptı</li>
+<li>@qedawkins https://github.com/lightseekorg/tokenspeed/pull/454'ye ilk katkısını yaptı</li>
+<li>@slin1237 https://github.com/lightseekorg/tokenspeed/pull/491'ye ilk katkısını yaptı</li>
+<li>@yechank-nvidia ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/354'de yaptı</li>
+<li>@zcnrex ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/469'de yaptı</li>
+<li>@torchspec-bot https://github.com/lightseekorg/tokenspeed/pull/518'ye ilk katkısını yaptı</li>
+<li>@jaywme https://github.com/lightseekorg/tokenspeed/pull/527'ye ilk katkısını yaptı</li>
+<li>@khushgx ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/565'de yaptı</li>
+<li>@nperrin-fr ilk katkısını https://github.com/lightseekorg/tokenspeed/pull/597'de yaptı</li>
+<li>@lucifer1004 https://github.com/lightseekorg/tokenspeed/pull/644'ye ilk katkısını yaptı</li>
+<li>@FC-Li https://github.com/lightseekorg/tokenspeed/pull/743'ye ilk katkısını yaptı
+<strong>Tam Changelog</strong>: https://github.com/lightseekorg/tokenspeed/commits/v0.1.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/lightseekorg/tokenspeed">lightseekorg/tokenspeed</a> · <code>v0.1.0</code> · 2026-07-24 · <a href="https://github.com/lightseekorg/tokenspeed/releases/tag/v0.1.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/tokenspeed/0.1.1"> <span class="k">← Sonraki</span> <span class="t">v0.1.1</span> </a> <span></span> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/lightseekorg/tokenspeed/releases/tag/v0.1.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener"> <span>lightseekorg/tokenspeed</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/tokenspeed/0.1.1"> <span class="v">v0.1.1</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/tokenspeed/0.1.0" aria-current="true"> <span class="v">v0.1.0</span> <span class="d">26-07-24</span> </a> </li> </ul> <a href="/tr/releases/tokenspeed" class="mono rail-all"> View all 2 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

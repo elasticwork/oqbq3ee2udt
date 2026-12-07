@@ -1,0 +1,590 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>duckdb v1.3.0 — STAGS NextStack</title><meta name="description" content="This release of DuckDB is named 'Ossivalis' after Bucephala Ossivalis, an ancestor of the Goldeneye duck that lived Millions of years ago."><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/duckdb/1.3.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="duckdb v1.3.0 — STAGS NextStack"><meta property="og:description" content="This release of DuckDB is named 'Ossivalis' after Bucephala Ossivalis, an ancestor of the Goldeneye duck that lived Millions of years ago."><meta property="og:url" content="https://www.stags.cn/tr/releases/duckdb/1.3.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/duckdb/1.3.0/#article","headline":"duckdb v1.3.0 release notes","datePublished":"2025-05-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/duckdb/duckdb"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/duckdb/1.3.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/duckdb/duckdb_v1.3.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/duckdb/1.3.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/duckdb/1.3.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/duckdb/1.3.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/duckdb/1.3.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/duckdb/1.3.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/duckdb/1.3.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/duckdb/1.3.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/duckdb/1.3.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/duckdb/1.3.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/duckdb/1.3.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/duckdb/1.3.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/duckdb/1.3.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/duckdb/1.3.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/duckdb/1.3.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/duckdb/1.3.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/duckdb/1.3.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/duckdb/1.3.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/duckdb/1.3.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/duckdb/1.3.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/duckdb/1.3.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/duckdb/1.3.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/duckdb/1.3.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/duckdb/1.3.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/duckdb/1.3.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/duckdb/1.3.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/duckdb/1.3.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/duckdb/1.3.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/duckdb/1.3.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/duckdb/1.3.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/duckdb/1.3.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/duckdb/1.3.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/duckdb/1.3.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/duckdb/1.3.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/duckdb">duckdb</a> </nav> <h1 class="detail-title"> <span class="p">duckdb</span> v1.3.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>6058 kelimeler · 28 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>21 May 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span class="k">Kaynak</span>duckdb/duckdb </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/duckdb/1.3.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/duckdb/1.3.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>ördekdb v1.3.0</h1>
+<p>DuckDB'nin bu sürümü, milyonlarca yıl önce yaşayan <a href="https://en.wikipedia.org/wiki/Common_goldeneye">Altıngöz ördeğinin</a> atası Bucephala Ossivalis'ten sonra &quot;Ossivalis&quot; olarak adlandırılmıştır.
+Lütfen duyuru blog gönderisine de bakın: https://duckdb.org/2025/05/21/announcing-duckdb-130</p>
+<h2>Neler Değişti</h2>
+<ul>
+<li>https://github.com/duckdb/duckdb/pull/16070'de @Mytherin tarafından V1.2 histrionicus</li>
+<li>V1.2 histrionicus @Mytherin tarafından https://github.com/duckdb/duckdb/pull/16072'de</li>
+<li>birim testleri: https://github.com/duckdb/duckdb/pull/16053'de @Mytherin tarafından yapılan her testten sonra test dizinini temizleyin</li>
+<li>Karşılaştırma koşucusu: hataları yakalayın ve günlüğe kaydedin + https://github.com/duckdb/duckdb/pull/16054'de @Mytherin tarafından <code>retry load N</code> sözdizimi desteği ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16009'de @Mytherin tarafından eşzamanlı döngüde desteklenmeyen komutlar kullanıldığında hata oluştu</li>
+<li>https://github.com/duckdb/duckdb/pull/15955'de @Mytherin tarafından tüm sistemin yeniden derlenmesini önlemek için uzantı tanımlarını kaldırın</li>
+<li>Şu anda seçili veritabanının şema bilgilerini yalnızca @ashwaniYDV tarafından https://github.com/duckdb/duckdb/pull/15815'de görüntüle</li>
+<li>Sayı #14366: https://github.com/duckdb/duckdb/pull/15864'de @hawkfish tarafından yazılan Ortalama Aralıklar</li>
+<li>Dahili #2176: https://github.com/duckdb/duckdb/pull/15661'de @hawkfish tarafından yapılan Geçici AVG</li>
+<li>tartışmalar #15981: https://github.com/duckdb/duckdb/pull/15984'de @komainu8 tarafından yazılan &quot;duckdb/tools/shell/shell.cpp&quot; dosyasındaki kafa karıştırıcı yorumu kaldırın</li>
+<li>https://github.com/duckdb/duckdb/pull/15484'de @ashwaniYDV tarafından hazırlanan açıklamada belirtilen sıraya göre #15466 Transform LIMIT veya OFFSET ilk önce düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/15623'de @arjenpdevries tarafından sağlanan bit paketleme modu bilgisi</li>
+<li>https://github.com/duckdb/duckdb/pull/15730'de @pdet tarafından CSV Dosyalarından Timestamp_TZ'yi kokla</li>
+<li>[no-op] https://github.com/duckdb/duckdb/pull/15937'de @dentiny tarafından dosya sistemi okuma davranışına ilişkin belgeler eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/15808'de @pdet tarafından tarih/zaman damgası formatı olarak &quot;Otomatik&quot;i kabul edin</li>
+<li>Parke Okuyucu Temizleme: ColumnReader'ları https://github.com/duckdb/duckdb/pull/16092'de @Mytherin tarafından ayrı dosyalara taşıyın</li>
+<li>Parke Okuyucu: Kod çözme mantığını https://github.com/duckdb/duckdb/pull/16100'de @Mytherin tarafından ayrı Kod Çözücü sınıflarına taşıyın</li>
+<li>BundleStaticLibs ayrıca https://github.com/duckdb/duckdb/pull/16107'de @carlopi tarafından InvokeCI tarafından tetiklenecek</li>
+<li>Parquet Reader: DeltaLengthByteArray kod çözücüyü DeltaByteArray'den ayırın ve dizeleri https://github.com/duckdb/duckdb/pull/16105'de @Mytherin tarafından akış şeklinde okuyun</li>
+<li>Parquet Dictionary okuyucu: https://github.com/duckdb/duckdb/pull/16106'de @Mytherin tarafından NULL değerlerini sözlükteki son değer olarak ayarlayın</li>
+<li>Parke Okuyucu: ResizeableBuffer'ları kod çözücüler arasında paylaşın ve https://github.com/duckdb/duckdb/pull/16113'de @Mytherin'in Plain/PlainReference'ını birleştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/16119'de @hannes tarafından oluşturulan Linux CLI için GitHub ARM çalıştırıcılarının kullanılması</li>
+<li>Parke Okuyucu: https://github.com/duckdb/duckdb/pull/16117'de @Mytherin tarafından özel Atlama yöntemini uygulayın</li>
+<li>Parke taramalarında https://github.com/duckdb/duckdb/pull/16126'de @Mytherin tarafından filtreleme yapmak için ColumnSegment::FilterSelection ve SelectionVector kullanın</li>
+<li>[Dev] Çıktının (uzun satırlar &gt; 333 karakter) https://github.com/duckdb/duckdb/pull/16128'de @Tishj tarafından kabukta kesilmesi düzeltildi</li>
+<li>Uyarlanabilir tablo filtresi: https://github.com/duckdb/duckdb/pull/16127'de @Mytherin tarafından yapılan sezgisel taramaya dayalı olarak filtre sırasını başlatın</li>
+<li>Özellik #16044: @hawkfish tarafından https://github.com/duckdb/duckdb/pull/16048'de Saat Dilimi Farkı Saniyeleri</li>
+<li>Yeni verilerin değiştirilmesine izin vermek için veritabanını EKLE VEYA DEĞİŞTİR. @xevix tarafından https://github.com/duckdb/duckdb/pull/15355'de</li>
+<li>[Dev] https://github.com/duckdb/duckdb/pull/15980'de @Tishj tarafından <code>upsert_conflict_in_different_chunk.test</code>'yi kaldırın</li>
+<li>[Dev] https://github.com/duckdb/duckdb/pull/15534'de @Tishj tarafından paketlenmemiş sütunlar ve NOT operatörüyle ilgili sorun düzeltildi</li>
+<li>[Julia] https://github.com/duckdb/duckdb/pull/15621'de @tqml tarafından hazırlanan ifadelerde adlandırılmış parametreler için destek eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/16133'de @Mytherin tarafından hazırlanan Parke okuyucuda Uyarlanabilir Filtreleri kullanın</li>
+<li>Parke okuyucu: Tablo filtrelerini https://github.com/duckdb/duckdb/pull/16136'de @Mytherin tarafından doğrudan sözlüklere aktarın</li>
+<li>Parke okuyucu: Düz şablonlar - CHECKED'i bir şablon parametresi yapın ve https://github.com/duckdb/duckdb/pull/16141'de @Mytherin tarafından tanımlamalar olmadan okurken/atlarken memcpy/toplu atlama kullanın</li>
+<li>Parke okuyucu: sözlükte yalnızca sütun https://github.com/duckdb/duckdb/pull/16144'de @Mytherin tarafından tanımlandığında geçersiz girişi ayarlayın</li>
+<li>Yorumlanan kıyaslama için uniq_ptr_cast ekleyin. @Tmonster tarafından https://github.com/duckdb/duckdb/pull/16151'de</li>
+<li>Umarım https://github.com/duckdb/duckdb/pull/16150'de @hannes tarafından yapılan ci çalıştırmaları düzeltilir</li>
+<li>https://github.com/duckdb/duckdb/pull/16155'de @hannes tarafından Ubuntu 18 kurulumunu kullanan son CI işi kaldırıldı</li>
+<li>Parke Okuyucu: <code>CreateReader</code>'yi iki ayrı aşamaya ayırın - https://github.com/duckdb/duckdb/pull/16161'de @Mytherin tarafından <code>ParseSchema</code> ve <code>CreateReader</code></li>
+<li>https://github.com/duckdb/duckdb/pull/16164'de @pdet tarafından CI üzerinde CSV Parellel testlerini tekrar yapın</li>
+<li>[Python][Dev] https://github.com/duckdb/duckdb/pull/16159'de @Tishj tarafından minimum pybind11 sürümünü <code>2.6</code>'den <code>2.9</code>'ye yükseltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16158'de @NiclasHaderer tarafından FatalExceptions'a StackTraces eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/16108'de @carlopi tarafından yapılan yeniden çalışma çağrısı</li>
+<li>https://github.com/duckdb/duckdb/pull/16115'de @NiclasHaderer tarafından DuckDB için ön optimizasyon kancaları eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/15935'de @kryonix tarafından <code>range</code>/<code>generate_series</code>'nin davranışını PostgreSQL ile birleştirin</li>
+<li>[CI] https://github.com/duckdb/duckdb/pull/16173'de @carlopi tarafından Linux CLI işlerinin hızlı bir şekilde başarısız olmasını önleyin</li>
+<li>Parke: Seçim vektörlerini https://github.com/duckdb/duckdb/pull/16174'de @Mytherin tarafından okunmaya itmek için kullanılabilecek özel Select yöntemini ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16176'de @m-kuhn tarafından satıcısız yoğun bakım ünitesi</li>
+<li>Parke okuyucu: https://github.com/duckdb/duckdb/pull/16185'de @Mytherin tarafından RLEBpDecoder'da tamponun mevcut olup olmadığını toplu olarak kontrol edin</li>
+<li>Parquet Reader: DeltaLengthByteArray kodlaması için, https://github.com/duckdb/duckdb/pull/16186'de @Mytherin tarafından kopyalamadan doğrudan bloktaki dizelere bakın</li>
+<li>https://github.com/duckdb/duckdb/pull/16179'de @hmeriann tarafından yapılan duckdb uzantıları için birleşik adlar</li>
+<li>Test dizinini yalnızca https://github.com/duckdb/duckdb/pull/16192'de @Mytherin tarafından <code>--test-temp-dir</code> belirtilmediğinde silin</li>
+<li>Düzeltme #16163: SÜTUNLAR, https://github.com/duckdb/duckdb/pull/16193'de @Mytherin tarafından tanımlayıcıları dize olarak değerlendirmemelidir</li>
+<li>Parke okuyucu: https://github.com/duckdb/duckdb/pull/16194'de @Mytherin tarafından sütunlar döküyorsak çiçek filtreleri uygulamaktan kaçının</li>
+<li>@pdet tarafından https://github.com/duckdb/duckdb/pull/16182'de güzel baskı algılayıcı değerleri</li>
+<li>https://github.com/duckdb/duckdb/pull/16191'de @Mytherin tarafından V1.2 histrionicus</li>
+<li>https://github.com/duckdb/duckdb/pull/16199'de @Mytherin tarafından Julia'ya çarpın</li>
+<li>Find_package'den sonra bağımlı hedeflerin mevcut olduğundan emin olun. @BillyONeal tarafından https://github.com/duckdb/duckdb/pull/16197'de</li>
+<li>https://github.com/duckdb/duckdb/pull/16201'de @hmeriann tarafından R ve Wasm için eşzamanlılık grupları</li>
+<li>Parquet Writer Temizleme: ColumnWriters'ı https://github.com/duckdb/duckdb/pull/16202'de @Mytherin tarafından ayrı dosyalara taşıyın</li>
+<li>[düzeltme] https://github.com/duckdb/duckdb/pull/16200'de @m-kuhn tarafından MSVC ile derleme yaparken bigobj kullanın</li>
+<li>https://github.com/duckdb/duckdb/pull/16210'de @Mytherin tarafından birden fazla listeyi tek seferde ayırmak için seçim vektörlerini kullanarak <code>UNNEST/UNPIVOT</code>'nin performansını artırın</li>
+<li>https://github.com/duckdb/duckdb/pull/15939'ye @Tishj tarafından yazılan <code>TRY</code> ifadesini ekleyin</li>
+<li>[Python][Dev] https://github.com/duckdb/duckdb/pull/16160'de @Tishj tarafından kapatıldığında varsayılan bağlantıyı değiştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/16198'de @dentiny tarafından profil oluşturucu için sabit saat kullanın</li>
+<li>https://github.com/duckdb/duckdb/pull/16172'de @hehezhou tarafından karma birleştirme tablosu oluştururken paralel memset ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16221'de @Mytherin tarafından UNNEST'teki UNPIVOT operatörünün giriş sütunlarını gereksiz yere yansıtmaktan kaçının</li>
+<li>https://github.com/duckdb/duckdb/pull/15881'de @Damon07 tarafından yazılan aşağı açılan optimizasyona soldan katıl</li>
+<li>https://github.com/duckdb/duckdb/pull/16224'de @pdet tarafından PyArrow'da In-Filter pushdown yapın</li>
+<li>https://github.com/duckdb/duckdb/pull/16235'de @cfis tarafından MSVC ile _win32'yi kullanın</li>
+<li>https://github.com/duckdb/duckdb/pull/16236'de @cfis tarafından Windows'ta Python 3 yürütülebilir adını düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16237'de -std=c++11 @cfis tarafından düzeltildi</li>
+<li>Sayı #8265: https://github.com/duckdb/duckdb/pull/16218'de @hawkfish tarafından yazılan AsOf Nested Loop</li>
+<li>https://github.com/duckdb/duckdb/pull/16255'de @mlafeldt tarafından libduckdb'ye extension_util.hpp'yi ekleyin</li>
+<li><code>rowid</code>'yi sanal sütunlar kavramı halinde genelleştirin ve <code>filename</code>'yi https://github.com/duckdb/duckdb/pull/16248'de @Mytherin tarafından Parquet/CSV/JSON okuyucularında sanal bir sütun haline getirin</li>
+<li>https://github.com/duckdb/duckdb/pull/16261'de @Mytherin tarafından test farklı platformlarda tutarsız olabileceğinden sınırları daha bulanık bir şekilde kontrol etmek için histogram testini değiştirin</li>
+<li>[Dev] <code>dictionary_expression</code> https://github.com/duckdb/duckdb/pull/16262'de @Tishj tarafından yapılan vektör doğrulamasıyla <code>TRY</code> ifadesindeki sorunu düzeltin</li>
+<li>[Python Dev] https://github.com/duckdb/duckdb/pull/16267'de @Tishj tarafından derleyiciye (MSVC veya değil) dayalı olarak <code>-std=c++11</code> bayrağının doğru varyantını ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16268'de @samansmink tarafından yapılan uzantı yükleme modunun null değerini düzeltin</li>
+<li>Küçük bir temizlik. @JasonPunyon tarafından https://github.com/duckdb/duckdb/pull/16028'de</li>
+<li>https://github.com/duckdb/duckdb/pull/16243'de @lnkuiper tarafından Parke yazıcı performansının iyileştirilmesi</li>
+<li>v1.2-histrionicus'yi @Mytherin tarafından https://github.com/duckdb/duckdb/pull/16284'de ana olarak birleştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/15825'de @taniabogatsch tarafından yapılan birçok depolama alanı düzeltmesi</li>
+<li><code>MinMaxN</code> için arena ayırıcısı ve https://github.com/duckdb/duckdb/pull/16246'de @lnkuiper tarafından numaralandırma oluştururken <code>NULL</code>'leri atlayın</li>
+<li>https://github.com/duckdb/duckdb/pull/16274'de @samansmink tarafından yapılan duckdb günlük depolama alanını kesmek için pragma ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16287'de @lnkuiper tarafından Parquet yazar performansında bazı iyileştirmeler daha yapıldı</li>
+<li>https://github.com/duckdb/duckdb/pull/16162'de @pdet tarafından ADBC'de pivot işlemini yürütebilmek için duckdb_extract_statements yapın</li>
+<li>[Geliştirme] VARCHAR'da kaçışların işlenmesini iyileştirin/ekleyin -&gt; liste/yapı/harita ve https://github.com/duckdb/duckdb/pull/15944'de @Tishj'nin davranışını hizalayın</li>
+<li>https://github.com/duckdb/duckdb/pull/16302'de @xuke-hat tarafından ValidityMask::RowIsValidUnsafe'in gerçekten güvensiz hale getirilmesi</li>
+<li>Çoklu Dosya Okuyucu Yeniden Çalışması: Tek dosya okuyucuyu sarmak için kullanılan <code>MultiFileReaderFunction</code>'yi ekleyin ve onu https://github.com/duckdb/duckdb/pull/16299'de @Mytherin tarafından hazırlanan Parke okuyucu için kullanın.</li>
+<li>[Python Dev] <code>.table(...)</code> yönteminde @Tishj tarafından https://github.com/duckdb/duckdb/pull/16291'de tam nitelikli referanslar için destek eklendi</li>
+<li>[Dev] MultiFileReader - https://github.com/duckdb/duckdb/pull/16311'de @Tishj tarafından <code>file_row_number</code> için <code>column_indexes</code>'ye ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16315'de @lnkuiper'in parke okuyucu performansı</li>
+<li>https://github.com/duckdb/duckdb/pull/16323'de @mbarbar tarafından hazırlanan Julia DifferentPointDecimals bağımlılık sürümünü artırın</li>
+<li>https://github.com/duckdb/duckdb/pull/16324'de @Mytherin tarafından V1.2 histrionicus'u ana ile birleştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/12430'ye @cryoEncryp tarafından hazırlanan yeni özyinelemeli anlambilim (<code>USING KEY</code>) eklendi</li>
+<li>düzeltme: https://github.com/duckdb/duckdb/pull/16326'ye @rustyconover tarafından StringStats::SetMaxStringLength eklenmesi</li>
+<li>https://github.com/duckdb/duckdb/pull/16330'de @kryonix tarafından yapılan YOUR USING KEY'in korelasyonu düzeltildi</li>
+<li>Sayı #16250: https://github.com/duckdb/duckdb/pull/16320'de @hawkfish'in Pencere Aralığı Performansı</li>
+<li><code>DeltaLengthByteArrayDecoder</code>'de UTF-8'i doğrulayın ve https://github.com/duckdb/duckdb/pull/16328'de @lnkuiper ile hızlandırın</li>
+<li>https://github.com/duckdb/duckdb/pull/16342'ye @Mytherin tarafından eksik dahil edilenleri ekleyin</li>
+<li>[görev] https://github.com/duckdb/duckdb/pull/16348'de @carlopi tarafından OSX Python için ccache yok</li>
+<li>Linux CLI: https://github.com/duckdb/duckdb/pull/16347'de @carlopi tarafından ARM manylinux için geçersiz kılma platformu</li>
+<li>belgeler: https://github.com/duckdb/duckdb/pull/13726'de @NickCrews tarafından eşit kardinalite girişleri için medyanın açıklamasında ince ayar yapıldı</li>
+<li>[parke] https://github.com/duckdb/duckdb/pull/16368'de @carlopi tarafından clang-tidy tarafından işaretlenen örtülü idx_t ile int64_t dönüşümünü düzeltin</li>
+<li>Yerel uzantının https://github.com/duckdb/duckdb/pull/16371'de @carlopi tarafından yüklenememesine ilişkin hata mesajı iyileştirildi</li>
+<li>MAIN_BRANCH_VERSIONING: https://github.com/duckdb/duckdb/pull/16366'de @carlopi tarafından v1.2.1-dev1234 yerine v1.3.0-dev1234 gibi tanımlayıcıları almak için ana dal</li>
+<li>Paralel HT Sıfırlama: entry_per_task'ı, https://github.com/duckdb/duckdb/pull/16301'de @gropaul tarafından yazılan iş parçacıklarından 4 kat daha fazla görev olacak şekilde ayarlayın</li>
+<li>Dahili #2176: https://github.com/duckdb/duckdb/pull/16095'de @hawkfish tarafından yazılan Zamansal Türleri ÖZETLEYİN</li>
+<li>[SwiftRelease CI] https://github.com/duckdb/duckdb/pull/16376'de @hmeriann tarafından aynı adda bir etiketin zaten olup olmadığını kontrol etmeden önce etiketleri getir</li>
+<li>https://github.com/duckdb/duckdb/pull/16356'de @Mytherin tarafından yapılan sorgu için gerekli olmayan dizilerin taranmasını önlemek için Select'i ArrayColumnData'ya itin</li>
+<li>https://github.com/duckdb/duckdb/pull/16374'de @carlopi tarafından yazılan &quot;Linux CLI: ARM manylinux için platformu geçersiz kıl&quot; ifadesini geri alın</li>
+<li>Yeniden Çalışma CSV Okuyucusu: https://github.com/duckdb/duckdb/pull/16349'de @Mytherin tarafından sunulan yeni MultiFileReaderFunction arayüzünü kullanın</li>
+<li>https://github.com/duckdb/duckdb/pull/16296'ye @samansmink tarafından bağlantı ve işlem tanımlayıcıları ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16378'ye @hannes tarafından parke 'bilinmeyen' mantıksal türü eklendi</li>
+<li>Dahili #4287: https://github.com/duckdb/duckdb/pull/16386'de @hawkfish tarafından INTERVAL Times DOUBLE</li>
+<li>https://github.com/duckdb/duckdb/pull/16066'de @peterboncz tarafından pb/sıkıştırılmış vektör serileştirmesi</li>
+<li>https://github.com/duckdb/duckdb/pull/16391'de @kryonix tarafından #16377 sorunu düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/16395'de @hannes tarafından yazılan Parke Float16 desteğini okuyun</li>
+<li>MAIN_BRANCH_VERSIONING: Python yapısı ve https://github.com/duckdb/duckdb/pull/16400'de @carlopi tarafından birleştirilmesi için de benimseyin</li>
+<li>Fuzzer Düzeltmesi: https://github.com/duckdb/duckdb/pull/16394'de @Tmonster tarafından yapılan NULL yayın için Ort. TIMESTAMP'a düzeltildi</li>
+<li>[FriendlySQL] https://github.com/duckdb/duckdb/pull/16290'de @Tishj tarafından Unpacked COLUMNS ifadesinin işlevselliğini genişletin</li>
+<li>Python Client: https://github.com/duckdb/duckdb/pull/16431'de @Mytherin tarafından Daha Hızlı Python Nesne Dönüştürme</li>
+<li>https://github.com/duckdb/duckdb/pull/16435'de @carlopi tarafından SETUPTOOLS_SCM_PRETEND_VERSION'ın doğru şekilde iletilmesiyle #16400 numaralı düzeltme</li>
+<li>Sayı #16250: @hawkfish'in https://github.com/duckdb/duckdb/pull/16438'deki Pencere Aralığı Performansı</li>
+<li>https://github.com/duckdb/duckdb/pull/16439'de @Mytherin tarafından v1.2-histrionicus'yi ana ile birleştirin</li>
+<li>MAIN_BRANCH_VERSIONING: https://github.com/duckdb/duckdb/pull/16441'ye @carlopi tarafından yazılan prefix_version'ı da ekleyin</li>
+<li>[işlem yok] https://github.com/duckdb/duckdb/pull/16440'de @dentiny tarafından kullanılmayan <code>GetValueRefUnsafe</code> fonksiyonunu kaldırın</li>
+<li>Filtre Birleştirici Temizleme: filtre aşağı itme işlevini ayrı işlevlere taşıyın, https://github.com/duckdb/duckdb/pull/16443'de @Mytherin tarafından yorumlanan eski kodu kaldırın</li>
+<li>[Python] SQLExpression yöntemini https://github.com/duckdb/duckdb/pull/16424'de @Tishj tarafından yazılan API İfadesine ekleyin</li>
+<li>[Dev] https://github.com/duckdb/duckdb/pull/16429'de @Tishj tarafından UNNEST BinderException'daki sorunlu türden bahsedin</li>
+<li>v1.2'yi https://github.com/duckdb/duckdb/pull/16447'de @Mytherin tarafından tekrar ana olarak birleştirin</li>
+<li>Filtre Birleştirici: https://github.com/duckdb/duckdb/pull/16450'de @Mytherin tarafından GİRİŞ/VEYA filtreleri için satır aşağı itmeye ve zamansal türler için aşağı itmeye izin verin</li>
+<li>Parke: @Mytherin tarafından https://github.com/duckdb/duckdb/pull/16457'de birden fazla dosya tarıyorsak her zaman maksimum iş parçacığını başlatın</li>
+<li>https://github.com/duckdb/duckdb/pull/16357'de @yiyuanliu tarafından C fonksiyonlarının belgeleri düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/16461'de @Mytherin tarafından tablo filtrelerinin yürütülmesi için bir TableFilterState ekleyin</li>
+<li>Tartışmaları https://github.com/duckdb/duckdb/pull/16464'de @szarnyasg tarafından dahili depoya yansıtın</li>
+<li>JSON Okuyucuyu Yeniden Çalışma: https://github.com/duckdb/duckdb/pull/16477'de @Mytherin tarafından sunulan yeni MultiFileReaderFunction arayüzünü kullanın</li>
+<li>https://github.com/duckdb/duckdb/pull/16484'de @Mytherin tarafından yapılan her yinelemede <code>memchr</code> kullanılarak hızlanma sağlanır</li>
+<li>https://github.com/duckdb/duckdb/pull/16494'de hata durumlarını @Y-- ile düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16430'de @lnkuiper tarafından harici birleştirmeleri (mümkünse) önleyin</li>
+<li>v1.2'yi @Mytherin tarafından https://github.com/duckdb/duckdb/pull/16517'de ana olarak birleştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/16508'de @lnkuiper tarafından FSST kod çözmeyi optimize edin</li>
+<li>https://github.com/duckdb/duckdb/pull/16226'de @dentiny tarafından alt sistemi ada göre çıkarın</li>
+<li>https://github.com/duckdb/duckdb/pull/16532'de @Mytherin tarafından ayarlanmayan istatistikler üzerinden sıkıştırılmış materyalleştirmeyi hesaplarken bir istisna (daha sonra yutulan) atmaktan kaçının</li>
+<li>https://github.com/duckdb/duckdb/pull/16505'de @lnkuiper tarafından sağlanan sağlama toplamı geriye dönük uyumluluk</li>
+<li>https://github.com/duckdb/duckdb/pull/16507'de @lnkuiper tarafından hazırlanan Parke sayfa başlığını önceden getir</li>
+<li>GitHub'nin *.test dosyalarını https://github.com/duckdb/duckdb/pull/16534'de @mlafeldt tarafından SQL olarak oluşturmasına izin verin</li>
+<li>https://github.com/duckdb/duckdb/pull/16526'de @CurtHagenlocher tarafından tablo ve şema adlarının doğru şekilde alıntılanması için ADBC'yi düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16536'de @Mytherin tarafından WAL yeniden oynatılırken katalog başlatma ve dizin bağlamayı ertelemek için <code>ClientContext</code>'yi iletin</li>
+<li>UNITTEST_ROOT_DIRECTORY'nin https://github.com/duckdb/duckdb/pull/16540'de @Mytherin tarafından CMake aracılığıyla yapılandırılmasına izin verin</li>
+<li>Dahili #4347: @hawkfish tarafından https://github.com/duckdb/duckdb/pull/16567'de ISO Yıl Haftası</li>
+<li>throw() -&gt; https://github.com/duckdb/duckdb/pull/16548'de @r-barnes tarafından yazılan atlama listesinde no Except</li>
+<li>https://github.com/duckdb/duckdb/pull/16538'de @hmeriann tarafından Linux CLI (arm64) CI'yı geçirmek için <code>test/sql/aggregate/aggregates/histogram_table_function.test</code>'yi düzeltin</li>
+<li>beceri: https://github.com/duckdb/duckdb/pull/16546'de @stephaniewang526 tarafından GRANT'ı ayrılmış anahtar kelimeden ayrılmamış anahtar kelimeye taşıyın</li>
+<li>Python test çalıştırıcısı: https://github.com/duckdb/duckdb/pull/16547'de @Flogex tarafından yeniden başlatma komutu yürütülürken profil oluşturmayı etkinleştirmekten kaçının</li>
+<li>https://github.com/duckdb/duckdb/pull/16541'ye @Tishj tarafından <code>duckdb_prepared_statements</code> eklendi</li>
+<li>[minor] https://github.com/duckdb/duckdb/pull/16575'de @dentiny tarafından bit türü kontrollerinin tutarlı olmasını sağlayın</li>
+<li>Destek TABLO OLARAK OLUŞTURUN ... https://github.com/duckdb/duckdb/pull/16586'de @hannes tarafından VERİ OLMADAN</li>
+<li>Parke FLOAT16 - https://github.com/duckdb/duckdb/pull/16580'de @hannes tarafından yapılan düzeltme düzeltmesi</li>
+<li>https://github.com/duckdb/duckdb/pull/16577'de @hamilton tarafından nanosaniye örneğinden geçersiz belirteçleri kaldırın</li>
+<li>CrossVersion.yml: v1.2.1, v1.2-histrionicus ve main'i @carlopi tarafından https://github.com/duckdb/duckdb/pull/16576'ye ekleyin</li>
+<li>Düzeltme #16524: DEPENDENT_JOIN, https://github.com/duckdb/duckdb/pull/16537'de @flashmouse tarafından düzleştirilmeyebilir</li>
+<li>[Julia] https://github.com/duckdb/duckdb/pull/16512'de @era127 tarafından duckdb Listesi türlerinin eklenmesi için destek eklendi</li>
+<li>[PySpark] - https://github.com/duckdb/duckdb/pull/16468'ye @mariotaddeucci tarafından <code>expr</code> işlevi eklendi</li>
+<li>regex_replace artık https://github.com/duckdb/duckdb/pull/16380'de @hannes tarafından yapılan normal ifade hatalarını yutmuyor</li>
+<li>Parke Yazarı Temizleme: <code>CreateWriterRecursive</code>'yi iki yönteme ayırın ve https://github.com/duckdb/duckdb/pull/16592'de @Mytherin tarafından <code>ParquetColumnData</code>'yi yazar için kullanın</li>
+<li>Julia'yı https://github.com/duckdb/duckdb/pull/16593'de @Mytherin tarafından 1.2.1'ye çarp</li>
+<li>https://github.com/duckdb/duckdb/pull/16599'de @NiclasHaderer tarafından geliştirilmiş ekleyici hata mesajı</li>
+<li>https://github.com/duckdb/duckdb/pull/16597'de @Y-- ile statik değişkenleri yığında olacak şekilde değiştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/16595'de @Mytherin tarafından https://github.com/duckdb/duckdb/pull/16595'ye <code>RETURN_STATS</code> desteği eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/16585'de @pdet tarafından CSV Tarayıcı için daha iyi hata mesajları</li>
+<li>https://github.com/duckdb/duckdb/pull/15710'de @pdet tarafından read_csv - Python'deki Enum türlerini destekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16610'de @pdet tarafından CI Tidy'yi düzeltin</li>
+<li>Bazı küçük yardımcı işlevler ekleyin (<code>QueryResultIterator::IsNull</code> ve https://github.com/duckdb/duckdb/pull/16611'de @Mytherin tarafından MultiFileList/Reader'a yayınlar)</li>
+<li>https://github.com/duckdb/duckdb/pull/16612'de @Mytherin tarafından dilbilgisine <code>ALTER TABLE tbl SET PARTITIONED BY (key1, key2, ...)</code> desteği eklendi</li>
+<li>Sorun şablonu: UI sorunlarını https://github.com/duckdb/duckdb/pull/16619'de @szarnyasg tarafından UI deposuna yönlendirin</li>
+<li>[Dev] <code>MultiFileReaderData</code>'deki çeşitli eşlemeleri https://github.com/duckdb/duckdb/pull/16596'de @Tishj tarafından yazım açısından güvenli hale getirin</li>
+<li>Mbedtl'leri 3.6.2'ye yükseltin ve https://github.com/duckdb/duckdb/pull/16485'de @hannes tarafından yazılan yamaları yeniden uygulayın</li>
+<li>https://github.com/duckdb/duckdb/pull/16385'de @pdet tarafından Ok Türlerinden Json Kompleksini Okuma ve Yazma</li>
+<li>https://github.com/duckdb/duckdb/pull/16549'de @mocusez tarafından uygun derleme komutlarıyla RISC-V CI için Docker desteği eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/16637'de @davlee1972 tarafından adbc_driver_duckdb.dbapi.connect() dosyasındaki eksik **kwargs düzeltildi</li>
+<li>[Dev] https://github.com/duckdb/duckdb/pull/16608'de @Tishj tarafından CGroup bellek/işlemci sınırı bulma mantığını temizleyin ve düzeltin</li>
+<li><code>Value::ToSQLString()</code>'yi C API'de @mt-caret tarafından https://github.com/duckdb/duckdb/pull/16471'de gösterin</li>
+<li>https://github.com/duckdb/duckdb/pull/16666'de @liznear tarafından json_serialize_sql için eksik bağlamayı ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16669'de @xuke-hat tarafından boş olmayan const vektörü için geçerlilik maskesi oluşturmayın</li>
+<li>Düzeltme #16665: https://github.com/duckdb/duckdb/pull/16677'de @flashmouse tarafından parke multi_reader Bloom_probe mantık hatası düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/16600'de @c-herrewijn tarafından kataloğa takma ad ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16545'de @taniabogatsch tarafından fiziksel operatör sahipliğinin operatörlerden ayrılması</li>
+<li>cmake: harici icu'yu https://github.com/duckdb/duckdb/pull/16676'de @autoantwort ile düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16653'de @hannes tarafından sunulan karakter uzunluğu ve tarih işlevleri</li>
+<li>[Dev] https://github.com/duckdb/duckdb/pull/16683'ye @Tishj tarafından yazılan <code>package_build.py</code> ile <code>third_party/mbedtls/VERSION</code>'yi eklemeye çalışmayın</li>
+<li>https://github.com/duckdb/duckdb/pull/16626'de @akx tarafından yazılan CLI yardım metnine <code>-ui</code> ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16686'de @Damon07 tarafından ChangeProjectionBindings'te kaybolan sütun referansının takma adını düzeltin</li>
+<li>v1.2-histrionicus'yi @Mytherin tarafından https://github.com/duckdb/duckdb/pull/16687'de ana olarak birleştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/16690'de @Mytherin tarafından GCC-4.8 için düzeltme</li>
+<li>JSON Okuyucu: read_position atomik yapın, böylece JSON dosyası @Mytherin tarafından https://github.com/duckdb/duckdb/pull/16692'de işlenirken bunun ilerleme çubuğu tarafından okunabilmesi sağlanır.</li>
+<li>[Julia] https://github.com/duckdb/duckdb/pull/16701'de @slwu89 tarafından vektörler için bağlama desteği</li>
+<li>Make CSV Parser strict_mode=True, yeni satır sınırlayıcıların bir karışımında başarısız olur. @pdet tarafından https://github.com/duckdb/duckdb/pull/15959'de</li>
+<li>[pypi] https://github.com/duckdb/duckdb/pull/16634'de @hmeriann tarafından birden çok dal için temizleme mantığını düzeltin</li>
+<li>Dilbilgisine https://github.com/duckdb/duckdb/pull/16714'de @Mytherin tarafından <code>ALTER TABLE tbl SET SORTED BY (key1 DESC, key2, ...)</code> desteği eklendi</li>
+<li>RETURN_STATS: footer_offset'i kaldırın ve https://github.com/duckdb/duckdb/pull/16715'de @Mytherin tarafından yazılan bölüm anahtarlarını yayınlayın</li>
+<li>Bir CSV grubunun tüm satırlarının hata olması durumunda, https://github.com/duckdb/duckdb/pull/16713'de @pdet tarafından işlemeye devam ederiz.</li>
+<li>httpfs ext'nin @samansmink tarafından https://github.com/duckdb/duckdb/pull/16722'ye yaması için geçici çözüm eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/15819'de @dentiny tarafından UUID v7'nin uygulanması</li>
+<li>https://github.com/duckdb/duckdb/pull/16304'de @Tishj tarafından dizili iç içe türlerin gidiş dönüşleri düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/16730'de @maiadegraaf tarafından Harici Depolara Bildirme İş Akışı eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/16696'de @joseph-isaacs tarafından C API'ye bir seçim vektörü ve Dilim yöntemi gösterin</li>
+<li>https://github.com/duckdb/duckdb/pull/16731'de @Mytherin tarafından RETURN_STATS'ta <code>column_size_bytes</code> ve <code>contains_nan</code>'nin izlenmesi için destek eklendi</li>
+<li><code>COPY</code>'ye <code>WRITE_EMPTY_FILE</code> seçeneği desteği eklendi - bu, https://github.com/duckdb/duckdb/pull/16737'de @Mytherin tarafından boş dosyaların yazılmasının atlanmasına olanak tanır</li>
+<li>Parquet Writer: https://github.com/duckdb/duckdb/pull/16736'de @Mytherin tarafından istatistik yazmaya çalışmak yerine, büyük dizeler için dize istatistiklerini kısaltın</li>
+<li>RLE sıkıştırması - https://github.com/duckdb/duckdb/pull/16735'de @Mytherin tarafından sayımlar hizalanırken memset hizalama baytları sıfıra</li>
+<li>UUID istatistiklerini Parquet dosyalarına yazın ve @Mytherin tarafından https://github.com/duckdb/duckdb/pull/16744'de uuid istatistiklerinin okunmasını destekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16602'de @maiadegraaf tarafından <code>list_reduce</code>'ye bir başlangıç değeri ekleyin</li>
+<li>kabuk: make -bail https://github.com/duckdb/duckdb/pull/16594'de @mlafeldt tarafından daha fazla hata için çalışır</li>
+<li>https://github.com/duckdb/duckdb/pull/16747'de @maiadegraaf tarafından Invoke CI'dan Harici Depoları Bildir'i arayın</li>
+<li>https://github.com/duckdb/duckdb/pull/16729'de @lnkuiper tarafından yapılan JSON hata düzeltmeleri</li>
+<li>Tablo işlevlerinde yürütme sonrasında dinamik olarak ekstra bilgi sağlamak için destek ekleyin ve bunu https://github.com/duckdb/duckdb/pull/16749'de @Mytherin tarafından MultiFileReader tarafından okunan toplam dosya sayısını yayınlamak için kullanın</li>
+<li>[Python Dev] https://github.com/duckdb/duckdb/pull/16739'de @Tishj tarafından yapılan gecelik python yapılarının sürümlendirmesini düzeltin</li>
+<li>kabuk: https://github.com/duckdb/duckdb/pull/16761'de @mlafeldt'in bazen başlatılmamış hatasını düzeltin</li>
+<li>Sayı #16250: https://github.com/duckdb/duckdb/pull/16765'de @hawkfish'in Pencere Aralığı Performansı</li>
+<li>https://github.com/duckdb/duckdb/pull/16769'de @carlopi tarafından Linux için de Python 3.7 tekerlekleri oluşturmaktan kaçının</li>
+<li>Pyodide 0.27.2: https://github.com/duckdb/duckdb/pull/16772'de @carlopi tarafından yapılan testleri koşullu olarak atla</li>
+<li>Katalog aramalarını https://github.com/duckdb/duckdb/pull/16764'de @Mytherin tarafından hazırlanan genişletilebilir EntryLookupInfo yapısı aracılığıyla iletin</li>
+<li>https://github.com/duckdb/duckdb/pull/16776'de @carlopi tarafından NotifyExternalRepositories / odbc ile ilgili iki küçük sorunu düzeltin</li>
+<li>@hmeriann tarafından https://github.com/duckdb/duckdb/pull/16775'de <code>Fix roundtripping of stringified nested types</code> PR ile getirilen değişiklikleri yansıtan beklenen sonuçların güncellenmesi</li>
+<li>https://github.com/duckdb/duckdb/pull/16751'de @pdet tarafından V1.2'yi birleştir -&gt; Ana</li>
+<li>https://github.com/duckdb/duckdb/pull/16774'de @Mytherin tarafından <code>FROM</code> maddesine zaman yolculuğu sözdizimi desteği eklendi</li>
+<li>Python belgeleri: https://github.com/duckdb/duckdb/pull/16789'de @szarnyasg tarafından yapılan tüm birleştirme türlerini listeleyin</li>
+<li>[görev] NotifyExternalRepositories.yml: https://github.com/duckdb/duckdb/pull/16793'de @carlopi tarafından pinglenecek uç noktayı düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16795'de @carlopi tarafından gecelik olarak oluşturulan uzantılardan (ana şubeye kıyasla) deltayı kaldırın</li>
+<li>OSX.yml ve Windows.yml: zaten https://github.com/duckdb/duckdb/pull/16796'de @carlopi tarafından InvokeCI tarafından işlenen repository_dispatch'i kaldırın</li>
+<li>Uzantıların https://github.com/duckdb/duckdb/pull/16726'de @JAicewizard tarafından duckdb'ye özel olarak bağlanmasını sağlayın</li>
+<li>https://github.com/duckdb/duckdb/pull/16801'de @lnkuiper tarafından <code>TemporaryMemoryManager</code>'de onaylama hatasını önlemek için ek yinelemeler ekleyin</li>
+<li>Şablon türünün boyutunu kullanmak için STANDARD_MASK_SIZE hesaplamasını değiştirin. @sebastiaan-dev tarafından https://github.com/duckdb/duckdb/pull/16807'de</li>
+<li>https://github.com/duckdb/duckdb/pull/16811'de @Tmonster tarafından gecelik tablo örnek hatasını düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16805'de @pdet tarafından düzenliliği düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/15654'de @c-herrewijn tarafından hazırlanan işlev kataloğundaki 'kategoriler' etiketini destekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16822'de @c-herrewijn tarafından işlev başlıklarını yeniden oluşturun</li>
+<li>Dahili #4490: https://github.com/duckdb/duckdb/pull/16816'de @hawkfish tarafından Pencere Atlama Sıfırlaması</li>
+<li>Regression.yml: https://github.com/duckdb/duckdb/pull/16824'de @carlopi tarafından yapılan uygun base.sha işlemini kontrol edin</li>
+<li>düzeltme: https://github.com/duckdb/duckdb/pull/16808'de @yihong0618 tarafından yapılan işe yaramaz python içe aktarma işleminin bırakılması</li>
+<li>NightlyTests.yml: https://github.com/duckdb/duckdb/pull/16817'de @carlopi'nin derleme komutuna satır içi env değişkenleri</li>
+<li>https://github.com/duckdb/duckdb/pull/16759'de @hmeriann tarafından yapılan kıyaslama koşucusu özeti</li>
+<li>https://github.com/duckdb/duckdb/pull/16800'de @carlopi tarafından 1.3.0 sürümü için Storage_version 66'yı ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16834'de @Mytherin tarafından yapılan &quot;düzeltme: işe yaramaz python içe aktarmayı bırak&quot; işlemini geri alın</li>
+<li>[MultiFileReader] https://github.com/duckdb/duckdb/pull/16630'de @Tishj'nin İfadelerini kullanmak için <code>MultiFileReader::FinalizeChunk</code>'yi yeniden çalışın</li>
+<li>v1.2'yi @Mytherin tarafından https://github.com/duckdb/duckdb/pull/16832'de ana olarak birleştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/16825'de @xuke-hat tarafından yapılan mark join işleminde NULL anahtar kullanımını düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16648'de @peterboncz tarafından sıkıştırılmış vektör serileştirme düzeltmeleri</li>
+<li>https://github.com/duckdb/duckdb/pull/16840'de @peterboncz tarafından bunun için gerçekten üzgünüm</li>
+<li>https://github.com/duckdb/duckdb/pull/16845'de @szarnyasg tarafından benzersiz olan Python docstring'lerini düzeltin</li>
+<li>[MultiFileReader] https://github.com/duckdb/duckdb/pull/16838'de @Tishj tarafından temel okuyuculara verilecek &quot;yerel&quot; filtreler oluşturun</li>
+<li>https://github.com/duckdb/duckdb/pull/16860'de @Mytherin tarafından yazılan &quot;Regression.yml: Aslında uygun base.sha taahhüdünü kontrol edin&quot; ifadesini geri alın</li>
+<li>[ART] https://github.com/duckdb/duckdb/pull/16727'de @taniabogatsch tarafından yazılan boş sabit boyutlu arabellekleri hemen silin</li>
+<li>https://github.com/duckdb/duckdb/pull/16867'de @Mytherin tarafından bir Projeksiyona basarak (ekin kendisinde yürütmek yerine) varsayılanları ve sütun dizini haritasını çözün</li>
+<li>https://github.com/duckdb/duckdb/pull/16873'de @hmeriann tarafından yazılan en son geliştirme sürümlerini PyPi'de tutmak için pypi_cleanup.py komut dosyasındaki geliştirme sürümlerini sıralamayla ilgili sorun düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/16871'de @lnkuiper tarafından hazırlanan projeksiyon haritaları varsa, filtrelerin birleştirmeler aracılığıyla iletilmesine izin ver</li>
+<li>Create secret'ta @samansmink tarafından https://github.com/duckdb/duckdb/pull/15801'de ifadeler</li>
+<li>Python - https://github.com/duckdb/duckdb/pull/16821'de @pdet tarafından from_arrow'da Arrow IPC desteği</li>
+<li>[ART] Yeni bir ARTScanner'ı tanıtın ve https://github.com/duckdb/duckdb/pull/16861'de @taniabogatsch tarafından InitMerge ve Vacuum yinelemeli hale getirin</li>
+<li>Bağlamaların https://github.com/duckdb/duckdb/pull/16880'de @Damon07 tarafından yapılan sol birleştirmenin yalnızca sağ tarafıyla eşleştiği aşağı açılan filtreleri kullanmayın</li>
+<li>MultiFileReader Yeniden Çalışması (bölüm 17) - <code>MultiFileReaderData</code>'yi kaldırın - ve https://github.com/duckdb/duckdb/pull/16882'deki @Mytherin tarafından dosya okuyucularından mümkün olduğunca dışarı taşıyın</li>
+<li>ICU: https://github.com/duckdb/duckdb/pull/16887'de @Mytherin tarafından TimeZone erişim kodunu birleştirin</li>
+<li>Zaman damgasına dönüştürmek için YBÜ yaş hesaplamasını yeniden çalışın ve https://github.com/duckdb/duckdb/pull/16889'de @Mytherin tarafından yapılan normal aralık yaş hesaplamasını kullanın</li>
+<li>https://github.com/duckdb/duckdb/pull/16849'de @lnkuiper tarafından yapılan toplamalar sırasında tahsisleri azaltın</li>
+<li>CI: https://github.com/duckdb/duckdb/pull/16903'de @szarnyasg tarafından 'eski değil' etiketi varsa sorunların 'eski' olarak işaretlenmesini önleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16862'de @jsbali tarafından yazılan Parke spesifikasyonunda başarısız olan günlük satırına alan adı eklendi</li>
+<li>Dahili #4490: https://github.com/duckdb/duckdb/pull/16879'de @hawkfish tarafından yapılan Pencere Diş Açma Temizleme</li>
+<li>https://github.com/duckdb/duckdb/pull/16116'ye @hannes tarafından linux/osx kurulum betiği için kabuğun gzip sürümü eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/16906'de @kryonix'in ANAHTAR KULLANMA referans hatasını düzeltin</li>
+<li>[Yuvalanmış] https://github.com/duckdb/duckdb/pull/16870'de @maiadegraaf tarafından <code>LIST_CONCAT</code>'de Varargs'ı etkinleştirin</li>
+<li>Vsize=2 ile ilgili çeşitli sorunları düzeltin ve vsize=2 testlerini https://github.com/duckdb/duckdb/pull/16918'de @Mytherin tarafından <code>Main.yml</code>'ye taşıyın</li>
+<li>C API yorumları: https://github.com/duckdb/duckdb/pull/16925'de @szarnyasg tarafından yapılan bir yazım hatasını düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16928'de @lnkuiper tarafından hazırlanan Parke yazıcısında <code>FILE_SIZE_BYTES</code>/<code>ROW_GROUPS_PER_FILE</code> ile kilitlemeyi azaltın</li>
+<li>[Python] <code>join</code>'deki <code>condition</code> bağımsız değişkeninin ek açıklamasını, https://github.com/duckdb/duckdb/pull/16933'de @MarcoGorelli tarafından yazılan <code>Expression</code>'yi kabul edecek şekilde düzeltin</li>
+<li>GCC 4.8'yi düzeltin ve @Mytherin tarafından https://github.com/duckdb/duckdb/pull/16937'de <code>Main</code> iş akışına geri ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16939'de @Mytherin tarafından v1.2'yi tekrar ana ile birleştirin</li>
+<li>MultiFileReader - https://github.com/duckdb/duckdb/pull/16941'de @Mytherin tarafından yapılan yayınlara güvenmek yerine alan dizinlerinin iç içe yeniden eşlenmesini gerçekleştirin</li>
+<li>Dahili #4552: https://github.com/duckdb/duckdb/pull/16931'de @hawkfish tarafından Kısa Devre CSE'si</li>
+<li>https://github.com/duckdb/duckdb/pull/16944'de @carlopi tarafından manylinux uzantılarını geri ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16945'de @Mytherin tarafından birleştirme grubunda CI'yı çalıştırın</li>
+<li>Dahili #4516: https://github.com/duckdb/duckdb/pull/16904'de @hawkfish tarafından yazılan Interval BIGINT Varyantları</li>
+<li>https://github.com/duckdb/duckdb/pull/16955'de @Mytherin tarafından yapılan çok ifadeli sorgular için sorgu dizesini bölme</li>
+<li>Vektör Doğrulaması: <code>DUCKDB_DEBUG_VERIFY_VECTOR</code> env değişkenine dayalı olarak çalıştırmak ve https://github.com/duckdb/duckdb/pull/16957'de @Mytherin tarafından <code>Main.yml</code>'ye geçmek için yeniden çalışın</li>
+<li>Hiçbir dize satır içi/alternatif doğrulama iş akışını https://github.com/duckdb/duckdb/pull/16958'de @Mytherin tarafından Main.yml'ye taşıyın</li>
+<li>[Python] https://github.com/duckdb/duckdb/pull/16948'de @MarcoGorelli tarafından yazılan &quot;<code>shape`` and ``columns</code>&quot; üzerindeki tür ek açıklamalarını sıkılaştırın</li>
+<li>CMAKE_POLICY_VERSION_MINIMUM'u iletin ve https://github.com/duckdb/duckdb/pull/16953'de @carlopi tarafından yerel kalkınma için düzeltme yapın</li>
+<li>[ART] @taniabogatsch tarafından https://github.com/duckdb/duckdb/pull/16946'de VerifyAllocations için ARTScanner'ı kullanın (yinelemeli yapın)</li>
+<li>ThreadSanitizer testini gece testinden Ana teste taşıyın ve https://github.com/duckdb/duckdb/pull/16960'de @Mytherin tarafından kilitleme sorununu düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16961'de @Mytherin tarafından PR'lerde çalışacak iş akışlarını yeniden etkinleştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/16962'de @Mytherin tarafından Parke dosyalarından NaN değerlerinin seçilmesiyle ilgili düzeltme</li>
+<li>LateStorage testlerini NightlyRelease'e taşıyın ve taşma dizisi bloklarının https://github.com/duckdb/duckdb/pull/16972'de @Mytherin tarafından doğru şekilde temizlenmemesiyle ilgili sorunu düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16911'de @taniabogatsch tarafından arenaya tahsis edilen fiziksel operatörler</li>
+<li><code>file_row_number</code>'yi sanal bir sütun haline getirin ve MultiFileReader'da @Mytherin tarafından https://github.com/duckdb/duckdb/pull/16979'de dosya başına sanal sütunları destekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16973'de @Mytherin tarafından arka plan iş parçacıklarında görevlerin kısmi zamanlamasına izin veren bir <code>scheduler_process_partial</code> ayarı ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16988'de @Mytherin tarafından format komut dosyasını temizleyin, tüm dosyaları toplayın ve dizin başına aynı anda çalıştırmak yerine eşzamanlı olarak çalıştırın</li>
+<li>https://github.com/duckdb/duckdb/pull/17003'de @Mytherin tarafından yapı sütunlarının değiştirilmesi (alan ekleme, alan bırakma, alanları yeniden adlandırma) desteği eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/16994'de @pdet tarafından yapılan CSV fuzzer testlerini düzeltin</li>
+<li>[Düzeltme] https://github.com/duckdb/duckdb/pull/17020'de @taniabogatsch tarafından yapılan alt sorgularla makro + lambda'lar için orijinal ifadeyi koruyun</li>
+<li>https://github.com/duckdb/duckdb/pull/17018'de @Mytherin tarafından tabloların ne zaman bırakıldığını veya değiştirildiğini tespit edin ve bu senaryoda silmeleri önleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16999'de @szarnyasg tarafından duckdb.org'a işaret eden bağlantıları güncelleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/16965'de @nickzoic tarafından #16901 kayan sütunlara katılma düzeltmesi</li>
+<li>düzeltme: https://github.com/duckdb/duckdb/pull/17023'de @rustyconover tarafından kullanılmayan akış yapısı üyesini ArrowScanLocalState'ten kaldırın</li>
+<li>[Dev] https://github.com/duckdb/duckdb/pull/16974'de @Tishj tarafından <code>UpdateSegment::Update</code>'de düzleştirilmiş <code>Vector</code> yerine <code>UnifiedVectorFormat</code> kullanın</li>
+<li>https://github.com/duckdb/duckdb/pull/17027'de @pdet tarafından Arrow Extenson'ı çekirdek uzantılardan kaldırın</li>
+<li>ClientContext'i https://github.com/duckdb/duckdb/pull/17026'de @ywelsch tarafından TaskExecutor'a doğru şekilde yayın</li>
+<li>Sayı #17001: https://github.com/duckdb/duckdb/pull/17028'de @hawkfish tarafından Bellek Yönetimi AsOf</li>
+<li>[MultiFileReader] Çoklu dosya okuyucunun https://github.com/duckdb/duckdb/pull/17032'de @Tishj tarafından <code>BaseFileReader</code>'ye bir <code>DeleteFilter</code> eklemesini mümkün kılın</li>
+<li>https://github.com/duckdb/duckdb/pull/17035'de @lnkuiper tarafından isteğe bağlı <code>OVERRIDE_NEW_DELETE</code> derleme parametresi eklendi</li>
+<li>Sanal sütunları temizleyin ve https://github.com/duckdb/duckdb/pull/17038'de @Mytherin tarafından MultiFileReader::InitializeReader'ı sanal hale getirin</li>
+<li>Her zaman https://github.com/duckdb/duckdb/pull/17039'de @Mytherin tarafından yazılan COLUMN_IDENTIFIER_ROW_ID olduğunu varsaymak yerine, bir tablonun silme/güncelleme için kendi satır kimliği sütunlarını tanımlamasına izin verin</li>
+<li>https://github.com/duckdb/duckdb/pull/17031'de @EnricoMi tarafından sıkıştırılmış boş DataPage v2 ile Parquet'i kullanın</li>
+<li>https://github.com/duckdb/duckdb/pull/17036'de @lnkuiper tarafından hazırlanan Parke yazıcısında küçük sıra gruplarını birleştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/17037'de @carlopi tarafından v1.2.2'yi ana öğeyle birleştir</li>
+<li>uygulama fonksiyonu böylece https://github.com/duckdb/duckdb/pull/17048'de @lnkuiper tarafından httpfs'ye bir yama gönderebilirim</li>
+<li>FORCE_ASYNC_SINK_SOURCE: https://github.com/duckdb/duckdb/pull/17053'de @carlopi tarafından birim test cihazına da iletilir</li>
+<li>Tüm CSV lehçesi adaylarında Maksimum Satır Boyutu Hatası meydana gelirse, maksimum satır boyutu hatası verin. @pdet tarafından https://github.com/duckdb/duckdb/pull/16935'de</li>
+<li>https://github.com/duckdb/duckdb/pull/17060'de @Mytherin tarafından BindExtraColumns'un genel bir işlev olarak gösterilmesi</li>
+<li>https://github.com/duckdb/duckdb/pull/16949'de @hmeriann tarafından yazılan harici depodan .github/workflows/NightlyBuildsCheck.yml dosyasını tetikleyin</li>
+<li>Küçük parke kripto temizliği: altbilgi anahtarının doğrudan aktarılmasına izin verin ve anahtarın https://github.com/duckdb/duckdb/pull/17070'de @Mytherin tarafından yapılan yapılandırmadan sürekli olarak yeniden okunmasından kaçının</li>
+<li>Julia'yı https://github.com/duckdb/duckdb/pull/17074'de @Maxxen tarafından v1.2.2'ye güncelleyin</li>
+<li>MultiFileReader Yeniden Çalışması (bölüm 18): https://github.com/duckdb/duckdb/pull/17071'de dosya yolunu @Mytherin tarafından <code>OpenFileInfo</code> yapısıyla değiştirin</li>
+<li>Httpfs yamalarını düzeltin: https://github.com/duckdb/duckdb/pull/17075'de @carlopi tarafından yazılan temizlenmemiş <code>error</code> sözcüğü içerebileceğinden <code>git log</code>'den kaçının</li>
+<li>https://github.com/duckdb/duckdb/pull/17072'de @Tishj tarafından çekirdekte Avro'yu yeniden etkinleştirin</li>
+<li>[Yuvalanmış] Liste Türünü <code>list_value</code>'de @maiadegraaf tarafından https://github.com/duckdb/duckdb/pull/17063'de Optimize Et</li>
+<li>https://github.com/duckdb/duckdb/pull/17061'de @lnkuiper tarafından yazılan Parke yazarında dize sözlüğünü dinamik olarak büyütün</li>
+<li>Genişletilmiş dosya bilgilerini OpenFileInfo'ya ekleyin ve bunu, şifreleme anahtarlarını ve alt bilgi boyutunu https://github.com/duckdb/duckdb/pull/17085'de @Mytherin tarafından Parquet okuyucuya aktarmak için kullanın</li>
+<li>[Dev] https://github.com/duckdb/duckdb/pull/17087'de @Tishj tarafından zaten tüketilen bir sonuçta <code>__arrow_c_stream__</code> çağrıldığında otomatik olarak yeniden çalıştır</li>
+<li>fsst: https://github.com/duckdb/duckdb/pull/17094'de @carlopi tarafından FSST_UNALIGNED_STORE'da hizalama bilgisini yaymaktan kaçının</li>
+<li>sqlite3 api sarmalayıcı bağlantısını düzeltin + R-CMD kontrolünü kaldırın + https://github.com/duckdb/duckdb/pull/17095'de @carlopi tarafından daha fazla gece testi ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17064'de @joseph-isaacs tarafından C API'de büyük sözlük değeri ve sabit vektör oluşturma desteği</li>
+<li>Eksik kilidi UpdateSegment::FetchRow'a ekleyin ve https://github.com/duckdb/duckdb/pull/17100'de @Mytherin tarafından kilit kullanılmasını gerektirecek şekilde API'yi temizleyin.</li>
+<li>Valgrind, https://github.com/duckdb/duckdb/pull/17101'de @carlopi tarafından tpch gerektirir</li>
+<li>https://github.com/duckdb/duckdb/pull/16956'de @hannes tarafından manylinux_2_28'e geçin</li>
+<li>https://github.com/duckdb/duckdb/pull/16196'de @ccfelius tarafından API mbedtls şifrelemesi değiştiriliyor</li>
+<li>https://github.com/duckdb/duckdb/pull/17102'de @Mytherin tarafından OpenFileExtished'i açıcı ve sanal dosya sistemi katmanları boyunca çekin</li>
+<li>https://github.com/duckdb/duckdb/pull/17109'de yerel ekleme durumunun @Mytherin tarafından doğru şekilde temizlenmediği upsert'lerdeki sorunu düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/17106'de @lnkuiper tarafından yapılan <code>read_json</code> şema algılamasını her zaman paralelleştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/17034'de @taniabogatsch tarafından işlem temizliğini işlem kilidinin dışına taşıyın</li>
+<li>Artık https://github.com/duckdb/duckdb/pull/17127'de @carlopi tarafından duckdb/duckdb-r repo tarafından işlenen R_CMD_CHECK.yml'yi kaldırın</li>
+<li>JSON https://github.com/duckdb/duckdb/pull/17119'de @lnkuiper tarafından yapılan hata düzeltmeleri</li>
+<li>Refactor relassert, https://github.com/duckdb/duckdb/pull/17104'de @carlopi tarafından derleyiciye/statik olarak bağlantılı uzantılara bazı varyasyonlar ekleyerek çalışır</li>
+<li>extension-upload-from-nightly.sh: https://github.com/duckdb/duckdb/pull/17120'ye @carlopi tarafından --region eklendi</li>
+<li>MultiFileReader: https://github.com/duckdb/duckdb/pull/17123'de @Mytherin tarafından sanal sütun işleme için çeşitli düzeltmeler yapıldı ve sanal sütun işleme genişletilebilir hale getirildi</li>
+<li>https://github.com/duckdb/duckdb/pull/17125'de @taniabogatsch'ın veri tablosundaki yanıltıcı kilit yorumunu kaldırın</li>
+<li>[Dev] <code>vcpkg.json</code>'ye &quot;kayıtlar&quot; ekleyin, kayıt defteri paketlerini listelemek için komut dosyası ekleyin. @Tishj tarafından https://github.com/duckdb/duckdb/pull/17124'de</li>
+<li>https://github.com/duckdb/duckdb/pull/16463'de @lnkuiper tarafından hazırlanan Harici Dosya Önbelleği</li>
+<li>https://github.com/duckdb/duckdb/pull/17108'de @hmeriann tarafından gecelik yapım durumunu bildir</li>
+<li>@lnkuiper tarafından https://github.com/duckdb/duckdb/pull/17138'de katı UUID kullanımı</li>
+<li>Dosyaya Kopyala: https://github.com/duckdb/duckdb/pull/17142'de @Mytherin tarafından herhangi bir satır yazılmamış iş parçacıkları için Combine'ı çağırmaktan kaçının</li>
+<li>https://github.com/duckdb/duckdb/pull/17144'de @Mytherin tarafından okunan dosyanın dosya indeksini döndüren çoklu dosya okuyucuya file_index sanal sütunu ekleyin</li>
+<li>MultiFileReader: sürekli işlemeyi basitleştirin ve çoklu dosya okuyucusu tarafından döndürülen sanal sütunların https://github.com/duckdb/duckdb/pull/17149'de @Mytherin tarafından sabit olmasına izin verin</li>
+<li>Haritaları değiştirme konusunda daha esnek hale getirmek için kodlamalarda yapılan değişiklikler. @pdet tarafından https://github.com/duckdb/duckdb/pull/17146'de</li>
+<li>https://github.com/duckdb/duckdb/pull/17141'de @lnkuiper tarafından yapılan büyük İlk N sorgularını optimize edin</li>
+<li>Yalnızca TopN yeniden yazma tetikleyicisi tablo boyutuna göre nispeten küçük sınırlara sahiptir.  @Tmonster tarafından https://github.com/duckdb/duckdb/pull/17140'de</li>
+<li>platform.hpp: DUCKDB_EXPLICIT_PLATFORM'u yayınlayın, https://github.com/duckdb/duckdb/pull/17137'de @carlopi'nin erken geri dönüşünü önleyin</li>
+<li>NULL değerlerini kaldırmayan filtreleri @Damon07 tarafından https://github.com/duckdb/duckdb/pull/17045'de tutmak</li>
+<li>https://github.com/duckdb/duckdb/pull/16893'de @dentiny tarafından unix platformunda <code>FileSync</code> çağrısını iyileştirin</li>
+<li>BENİ OKU: @szarnyasg tarafından https://github.com/duckdb/duckdb/pull/17161'de bina bağlantısı düzeltildi</li>
+<li>[InvokeCI] https://github.com/duckdb/duckdb/pull/17163'de @hmeriann tarafından verilen talimatları çalıştırmak için eksik boruyu ekleyin</li>
+<li>Dahili #4667: https://github.com/duckdb/duckdb/pull/17160'de @hawkfish tarafından sağlanan 2025b Zaman Dilimi Verileri</li>
+<li>İşlev listesini @c-herrewijn tarafından https://github.com/duckdb/duckdb/pull/17168'de birleştirin</li>
+<li>[Dev] https://github.com/duckdb/duckdb/pull/17183'de @Tishj tarafından sabit kodlamak yerine <code>EXTENSION_SECRET_TYPES</code>'yi oluşturun</li>
+<li>https://github.com/duckdb/duckdb/pull/17181'de @handstuyennn tarafından aralık türüyle gruplandırma özelliği düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/17166'de @marcoslot tarafından GZIP akışına dosya adı ekleme hatası</li>
+<li>Sayı #17115: https://github.com/duckdb/duckdb/pull/17162'de @hawkfish tarafından yazılan TimeTZ Yaklaşık Kantil</li>
+<li>Sayı #17046: https://github.com/duckdb/duckdb/pull/17159'de @hawkfish tarafından yazılan Sol Tahminler</li>
+<li>[Düzeltme] https://github.com/duckdb/duckdb/pull/17176'de @taniabogatsch tarafından yapılan güncellemeleri gerçekleştirirken silme dizinlerini geçirme</li>
+<li>Python.yml: https://github.com/duckdb/duckdb/pull/17107'de @carlopi tarafından Python 3.10 üzerinde hızlı arıza gerçekleştirmek için geri mantık ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17099'de @staticlibs tarafından Vendor.yml iş akışını çalıştırması için JDBC deposuna bildirimde bulunun</li>
+<li>Sayı #17049: https://github.com/duckdb/duckdb/pull/17067'de @hawkfish tarafından YBÜ Tarihi Yayını</li>
+<li>TableFunction'abind_operator geri çağırma özelliği eklendi - tablo fonksiyonlarının https://github.com/duckdb/duckdb/pull/17196'de @Mytherin tarafından doğrudan bir LogicalOperator göndermesine olanak tanıdı</li>
+<li>[ŞİFRELEME] https://github.com/duckdb/duckdb/pull/17118'de @ccfelius tarafından blok başlığı boyutunu uyarlanabilir hale getirin</li>
+<li>Sayı #16839: https://github.com/duckdb/duckdb/pull/16899'de @hawkfish tarafından yapılan TIMESTAMP Yayınlarını devre dışı bırakın</li>
+<li>https://github.com/duckdb/duckdb/pull/17199'de @Mytherin tarafından dosyaya kopyalamak için açık bir PRESERVE_ORDER bayrağı desteği eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/17164'de @lnkuiper tarafından profil oluşturucuya <code>SYSTEM_PEAK_BUFFER_MANAGER_MEMORY</code> ve <code>SYSTEM_PEAK_TEMP_DIRECTORY_SIZE</code> ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17212'de @hmeriann tarafından [InvokeCI / NotifyExternalRepository] beklenmeyen 'true' değeri düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/17209'de @Mytherin tarafından bir ifadeden başka bir sütunun türüne dönüşüm oluşturulmasına olanak tanıyan cast_to_type işlevi için destek eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/17139'de @lnkuiper tarafından eşitsizlik birleştirmeleri/gruplandırılmış toplamalar için daha iyi kardinalite tahminleri</li>
+<li>https://github.com/duckdb/duckdb/pull/17205'de @lnkuiper tarafından <code>ExtendedOpenFileInfo</code> için seçenek olarak <code>ExternalFileCache</code> doğrulaması eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/17214'de @Mytherin tarafından sonlandırırken, <code>PhysicalBatchInsert</code>'deki yerel iyimser yazıcıyı açıkça temizleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17213'de @Mytherin tarafından yapılan taramalarda rastgele ifadeleri aşağıya doğru itin</li>
+<li>Düzeltme #17170: OR ifadesindeki seçim sonucunu https://github.com/duckdb/duckdb/pull/17180'de @flashmouse ile sıralayın</li>
+<li>[Dev] Iceberg'i, Bump Avro'yu yeniden etkinleştirin, https://github.com/duckdb/duckdb/pull/17204'de @Tishj tarafından yapılan uzantılar arasındaki bağımlılıklar için <code>generate_extension_functions.py</code>'yi düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/17208'de @pdet tarafından Geçersiz Unicode Hatasını Geçersiz Kodlama olarak değiştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/17219'de @lnkuiper tarafından geçici dosyalar için doğrudan IO</li>
+<li>Düzeltme [InvokeCI / NotifyExternalRepository] GitHub Actions, işinizi çalıştırırken dahili bir hatayla karşılaştı. @hmeriann tarafından https://github.com/duckdb/duckdb/pull/17218'de</li>
+<li>https://github.com/duckdb/duckdb/pull/17220'de @pdet tarafından CSV Reader'a &quot;binlerce&quot; seçeneği eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/17227'de @jraymakers tarafından harita ve birleşim değerleri oluşturmak için capi işlevlerini ekleyin</li>
+<li>Yalnızca https://github.com/duckdb/duckdb/pull/17233'de @staticlibs tarafından yapılan tüm çalıştırmalar başarılı olduğunda JDBC'ye bildirimde bulunun</li>
+<li>https://github.com/duckdb/duckdb/pull/17248'de @hfrifkin tarafından Friendlier SQL link.md'yi güncelleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17255'de @lnkuiper tarafından birleştirilmiş GZIP üyelerinin okunmasını uygulayın</li>
+<li>Yok edilmiş bir <code>BlockHandle</code>'yi @lnkuiper tarafından https://github.com/duckdb/duckdb/pull/17249'ye yükledikten sonra geçersiz <code>BufferHandle</code>'yi döndür</li>
+<li>Dahili #4772: https://github.com/duckdb/duckdb/pull/17283'de @hawkfish tarafından yazılan Zaman Damgası Hatası Parametresi</li>
+<li>HATA DÜZELTME: https://github.com/duckdb/duckdb/pull/17259'de @Tmonster tarafından yapılan birden fazla gruplama kümesinin varlığında kullanılmayan sütun optimizasyonunu gerçekleştirmeyin</li>
+<li>Dahili #4532: https://github.com/duckdb/duckdb/pull/17303'de @hawkfish tarafından 13 Aylık Aralıklar</li>
+<li>Depolama türü zaten @Maxxen tarafından https://github.com/duckdb/duckdb/pull/17241'de kayıtlıysa uzantıyı yüklemeye çalışmayın</li>
+<li>https://github.com/duckdb/duckdb/pull/17236'de @lnkuiper tarafından yazılan HyperLogLog'u kullanarak toplama sırasında karma tablosunun boyutunu uyarlayın</li>
+<li>https://github.com/duckdb/duckdb/pull/17242'de @J-Meyers tarafından kullanılan dizi yerine her zaman liste tanımlayıcıyı kullanmaya geçiş yapın</li>
+<li>https://github.com/duckdb/duckdb/pull/17271'de @carlopi tarafından TransformInterval'a kökün query_location'ını da ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17276'de @hmeriann tarafından yapılan histogram tablosu fonksiyon testi</li>
+<li>https://github.com/duckdb/duckdb/pull/17300'de @lnkuiper tarafından Parke altbilgi boyutunu tahmin edin</li>
+<li>Sayı #16563: https://github.com/duckdb/duckdb/pull/17302'de @hawkfish tarafından FLOAT to DECIMAL</li>
+<li>Özellik #15873: https://github.com/duckdb/duckdb/pull/17304'de @hawkfish tarafından pencereli ORDER BY'ler</li>
+<li>https://github.com/duckdb/duckdb/pull/17294'de @kryonix'in sunduğu Aşağıdan Yukarıya Yukarıdan Aşağıya Dekorelasyon Stratejisine geçiş</li>
+<li>https://github.com/duckdb/duckdb/pull/17309'de @ccfelius tarafından anahtarsız mbedtl'ler için rastgele veriler üretiliyor</li>
+<li>https://github.com/duckdb/duckdb/pull/17319'de @Mytherin tarafından CI'yi düzeltin</li>
+<li>[Ok] https://github.com/duckdb/duckdb/pull/17314'de @pdet tarafından Ondalık 32 ve 64'ün tüketilmesi ve üretilmesi için uygulama desteği</li>
+<li>sütun kimliklerini mantıksal get'den alın, LogicalGet'e gerek yok… Yazan: @Tishj, https://github.com/duckdb/duckdb/pull/17315'de</li>
+<li>https://github.com/duckdb/duckdb/pull/17316'de @samansmink tarafından harici erişim izin verilenler listesine sahip uzantıların yüklenmesine izin ver</li>
+<li>https://github.com/duckdb/duckdb/pull/17243'de özyinelemeli ART birleştirme algoritmasını @taniabogatsch ile değiştirerek ARTMerger'ı uygulayın</li>
+<li>https://github.com/duckdb/duckdb/pull/17234'de @iceTTTT tarafından sabit boş değişken vektörüyle boş maskeyi paylaşın</li>
+<li>Düzeltme #17311: https://github.com/duckdb/duckdb/pull/17320'de @Mytherin tarafından transformatörde özyinelemeli anahtarların varlığının doğru şekilde kontrol edilmesi</li>
+<li>[CSV Okuyucu] Alıntı/Kaçış algılama kodunu basitleştirin, daha sağlam hale getirin ve yorum ile skip_rows seçeneğini ayırın. @pdet tarafından https://github.com/duckdb/duckdb/pull/17284'de</li>
+<li>https://github.com/duckdb/duckdb/pull/17322'de @lnkuiper tarafından <code>try_cast</code>'yi NaN <code>double</code>'den <code>decimal</code>'ye düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/17321'de @Mytherin tarafından yeni TableColumn türü için serileştirme eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/17297'de @lnkuiper tarafından yapılan indeks taraması için VE iç içe bağlaçtan ifadeleri çıkarın</li>
+<li>Parke okuyucuda geç materyalleştirmeyi destekleyin ve https://github.com/duckdb/duckdb/pull/17325'de @Mytherin tarafından <code>COUNT(*)</code>'yi doğrudan çoklu dosya okuyucuda kullanın</li>
+<li>https://github.com/duckdb/duckdb/pull/17327'de Lookup ve özyinelemeli Insert yerine @taniabogatsch'ın yerine ARTOperator'ı uygulayın</li>
+<li>Dahili #4723: https://github.com/duckdb/duckdb/pull/17317'de @hawkfish tarafından yapılan Eşitsizlik Koşulu Aşağılama</li>
+<li>https://github.com/duckdb/duckdb/pull/17331'de @lnkuiper tarafından JSON hataları atıldığında dizeleri düzgün şekilde biçimlendirin</li>
+<li>https://github.com/duckdb/duckdb/pull/17340'de @npt-1707 ile potansiyel güvenlik açığına sahip klonlanmış işlevi düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/17339'de @npt-1707 ile olası güvenlik açığı bulunan klonlanmış işlevi düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/17342'de @carlopi tarafından yazılan &quot;MinGW'yi atla, şu anda ana bağlantıda başarısız&quot; ifadesini geri alın</li>
+<li>https://github.com/duckdb/duckdb/pull/17334'de @Mytherin tarafından Önbelleğe Alınmış Dosya Sistemi önbellek geçersiz kılma işlemiyle Parquet Meta Veri önbellek geçersiz kılma mantığını birleştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/17332'de @kryonix tarafından boş aralıklarla ilgili sorun düzeltildi</li>
+<li>Dahili #4797: https://github.com/duckdb/duckdb/pull/17330'de @hawkfish tarafından yazılan Zaman Damgası Aralığı Kardinalitesi</li>
+<li>https://github.com/duckdb/duckdb/pull/17337'de @szarnyasg tarafından yapılan bazı ayrıntı düzeltmeleri</li>
+<li>Sayı #17299: https://github.com/duckdb/duckdb/pull/17328'de @hawkfish tarafından yapılan Tamsayı Yuvarlama</li>
+<li>Parquet Reader: meta verileri önbelleğe alan tüm dosyalar için bölüm istatistiklerini yayınlar ve https://github.com/duckdb/duckdb/pull/17344'de @Mytherin tarafından küreselleştirilen dosyalara ekstra bilgi ekleyen <code>ListFilesExtended</code>'yi uygular</li>
+<li>Dosya Adı Kalıbına UUID v7 desteği ekleyin - ve https://github.com/duckdb/duckdb/pull/17345'de @Mytherin tarafından hazırlanan kompozit kalıpları doğru şekilde destekleyecek şekilde temizleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17346'de @Mytherin tarafından bölümlenmiş dosyaların kovan tarzı dizin yapısına yazılmadan yazılmasına olanak tanıyan HIVE_FILE_PATTERN seçeneği için destek eklendi</li>
+<li>Kullanıcı https://github.com/duckdb/duckdb/pull/17347'de @Mytherin tarafından bir kataloğu çıkardığında tetiklenen kataloğa bir OnDetach geri araması ekleyin</li>
+<li>Taahhüt kimliğini https://github.com/duckdb/duckdb/pull/17333'de @staticlibs tarafından NotifyExternalRepositories.yml'ye iletin</li>
+<li>Kıyaslama koşucusu kök dizinini değiştirmek için BENCHMARK_ROOT_DIRECTORY cmake seçeneği için destek ekleyin ve https://github.com/duckdb/duckdb/pull/17355'de @Mytherin tarafından DuckDB olmayan veritabanları için daha iyi önbelleğe alma sağlamak üzere önbellek_dosyası ve yeniden yükleme seçenekleri için destek ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17354'de @Mytherin tarafından format.py dosyasında --directories seçeneği desteklenir</li>
+<li>https://github.com/duckdb/duckdb/pull/17357'de @carlopi tarafından seçenek olarak iletilen ENCRYPTION_KEY ve STORAGE_VERSION öğelerinin ikisini de yönetin</li>
+<li>https://github.com/duckdb/duckdb/pull/17359'de @Tishj tarafından <code>optional_idx query_id;</code>'ye geçersiz dizin atanmasından kaynaklanan dahili istisna düzeltildi</li>
+<li>Düzeltme birleştirme: reqlen yalnızca https://github.com/duckdb/duckdb/pull/17361'de @carlopi tarafından etkinleştirilen iddiayla kullanılır</li>
+<li>md5_number: @szarnyasg tarafından https://github.com/duckdb/duckdb/pull/17336'de UHUGEINT'i döndür</li>
+<li>https://github.com/duckdb/duckdb/pull/17365'de @Mytherin tarafından dosya bilgisinde &quot;has_deletes&quot; ayarlandıysa bölüm istatistiklerini yayınlamayı atla</li>
+<li>Karşılaştırma koşucusu: <code>argument</code>, <code>include</code> ve <code>load_only</code> seçeneklerini ekleyin - ve ClickBench'in, https://github.com/duckdb/duckdb/pull/17367'de @Mytherin tarafından oluşturulan bir alt küme yerine orijinal karşılaştırmayı çalıştırmasını sağlayın</li>
+<li>https://github.com/duckdb/duckdb/pull/17373'de @JelteF tarafından aralık ve created_series satır tahmininde iki ayrı hatayı düzeltin</li>
+<li>[Yuvalanmış] Düzeltme: 16489 - https://github.com/duckdb/duckdb/pull/17080'de @maiadegraaf tarafından yapılan <code>list_position</code>'yi kullanarak listelerde <code>NULL</code>'leri bulun</li>
+<li>düzeltme #17258: https://github.com/duckdb/duckdb/pull/17375'de @jjballano tarafından cli içinde veritabanının salt okunur modda açılmasına izin ver</li>
+<li>Karma Tablo Problama Optimizasyonuna Katılın: https://github.com/duckdb/duckdb/pull/17062'de @gropaul tarafından sunulan İsteğe Bağlı Problama Seçim Vektörü</li>
+<li>Python tekerleklerinde birlikte verilen TPCH ve TPCDS'yi @carlopi tarafından https://github.com/duckdb/duckdb/pull/15923'de çıkarın</li>
+<li>[Sıkıştırma] https://github.com/duckdb/duckdb/pull/15637'de @Tishj tarafından <code>DICT_FSST</code> sıkıştırma yöntemini tanıtın</li>
+<li>Lambda okunu (-&gt;) kullanımdan kaldırın ve https://github.com/duckdb/duckdb/pull/17235'de @taniabogatsch tarafından LAMBDA x : x + 1 ile değiştirin</li>
+<li>Map_extract https://github.com/duckdb/duckdb/pull/17379'de @Maxxen tarafından null değeri döndürüldüğünde iç içe geçerliliğin ayarlanmaması düzeltildi</li>
+<li>Fonksiyon zincirleme: https://github.com/duckdb/duckdb/pull/17383'de @Mytherin tarafından fonksiyon mevcutsa, eksik fonksiyon yerine eksik sütunu bildirin</li>
+<li>https://github.com/duckdb/duckdb/pull/17384'de @Mytherin tarafından yapılan UPDATE ... SET'teki hata mesajlarını iyileştirin</li>
+<li>COLUMNS normal ifadesi https://github.com/duckdb/duckdb/pull/17385'de @Mytherin tarafından yazılan herhangi bir sütunla eşleşmediğinde aday önerisi ekleyin</li>
+<li><code>No space left on device</code>'yi @hmeriann tarafından https://github.com/duckdb/duckdb/pull/17390'de düzeltmek için disk alanını temizleme adımını ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17388'de @Mytherin tarafından dize -&gt; ondalık sayılar ve üslerle büyük int dönüşümündeki sorun düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/17382'de @Mytherin tarafından yapılan yayın hataları için hata mesajı raporlamasını iyileştirin</li>
+<li>Python CI'yi düzeltin: virtualenv'i https://github.com/duckdb/duckdb/pull/17386'de @Mytherin tarafından önceki sürüme sabitleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17397'de @Mytherin tarafından eksik nitelikli sütunlar için hata raporlaması geliştirildi</li>
+<li>Sayı #17266: https://github.com/duckdb/duckdb/pull/17391'de @hawkfish tarafından yazılan Ön Gecikme Sıfırları</li>
+<li>Düzeltme #17266: https://github.com/duckdb/duckdb/pull/17268'de @ditdb tarafından ofset boş olduğunda delik/öncülük sonucu</li>
+<li>https://github.com/duckdb/duckdb/pull/17393'de @carlopi'nin davranışını özelleştirmeye olanak tanıyan VirtualFileSystem bir giriş alır</li>
+<li>[Dev] <code>QualifiedName::ParseComponents</code> ekleyin, https://github.com/duckdb/duckdb/pull/17403'de @Tishj tarafından yazılan hata mesajlarına girdi ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17402'de @Mytherin tarafından OOM hatalarına ilişkin öneriler ve belgelere bir bağlantı sağlayın</li>
+<li>[Dev] En üst seviye https://github.com/duckdb/duckdb/pull/17387'de @Tishj tarafından hazırlanan bir FLAT vektörü olduğunda, daha derindeki alt vektörleri düzleştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/17405'de @Mytherin tarafından CLI için küçük düzeltmeler</li>
+<li>https://github.com/duckdb/duckdb/pull/17404'de @Mytherin tarafından CREATE OR REPLACE TYPE, CREATE TYPE IF NOT EXISTS ve CREATE GEÇİCİ TÜR için destek eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/17389'de @taniabogatsch tarafından yazılan Value::MAP'te bir kampanya siparişi koruma haritası kullanın</li>
+<li>https://github.com/duckdb/duckdb/pull/17406'de @lnkuiper tarafından <code>json_each</code>/<code>json_tree</code>'nin uygulanması</li>
+<li>16552 numaralı düzeltme: https://github.com/duckdb/duckdb/pull/16943'de @flashmouse ile birleştirme koşulu sırasını ayarlayın</li>
+<li>https://github.com/duckdb/duckdb/pull/17409'de @taniabogatsch tarafından yapılan WAL tekrar oynatma dizini düzeltmeleri</li>
+<li>ZSTD: https://github.com/duckdb/duckdb/pull/17412'de @Mytherin tarafından kuvvet sıkıştırmasının çalışmasına izin vermek için sıkıştırmayı devre dışı bırakmak yerine minimum boyut aşıldığında yüksek bir ceza kullanın</li>
+<li>Dahili #4723: https://github.com/duckdb/duckdb/pull/17400'de @hawkfish tarafından PWMJ Eşitsizliğinin Aşağıya Çekilmesi</li>
+<li>Tüm httplib kodunu https://github.com/duckdb/duckdb/pull/17420'de @Mytherin tarafından HTTPUtil sınıfına taşıyın</li>
+<li>https://github.com/duckdb/duckdb/pull/17408'de @Mytherin tarafından hazırlanan geçici katalogda varsayılan görünümler ve makrolar oluşturmaktan kaçının</li>
+<li>birimtest: @Mytherin tarafından https://github.com/duckdb/duckdb/pull/17419'de <code>--force-restart</code> testlerini çalıştırıp çalıştıramayacağımızın tespitini iyileştirin</li>
+<li>https://github.com/duckdb/duckdb/pull/17421'de görevlere @Mytherin adını taşıyan bir <code>TaskType</code> verin</li>
+<li>https://github.com/duckdb/duckdb/pull/17360'de @adsharma tarafından yazılan scripts/format.py dosyasında argparse kullanın</li>
+<li>https://github.com/duckdb/duckdb/pull/17424'de @szarnyasg tarafından eksik virgüller eklendi</li>
+<li>Dahili #4830: https://github.com/duckdb/duckdb/pull/17422'de @hawkfish tarafından yapılan IEJoin Inequality Pushdown</li>
+<li>https://github.com/duckdb/duckdb/pull/16927'ye @nickzoic tarafından conn.query_progress() yöntemi eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/17425'de @Damon07 tarafından aynı filtre tarafından güncellenen istatistikleri kullanan filtre budama düzeltmeleri</li>
+<li>https://github.com/duckdb/duckdb/pull/17434'de @staticlibs tarafından Ubuntu 22.04'deki JSON uzantı derlemesini düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/16685'de @Flogex tarafından yapılan SQLLogic Python test çalıştırıcısında pytest'i kullanın</li>
+<li>KOPYALAMA ŞEKLİ/FROM'unda ciltleme sırasında formatı kontrol edin. @pdet tarafından https://github.com/duckdb/duckdb/pull/17381'de</li>
+<li>HATA DÜZELTME: DELIM_JOINS, https://github.com/duckdb/duckdb/pull/16910'de @Tmonster tarafından yapılan DELIM_GETS ile birleştirmelerdeki NULL filtreleme koşullarının işlevselliğini yansıtmalıdır.</li>
+<li>Parquet/CSV/JSON dosyalarının @Mytherin tarafından https://github.com/duckdb/duckdb/pull/17415'ye doğrudan eklenmesine izin verin</li>
+<li>https://github.com/duckdb/duckdb/pull/17427'de @pdet tarafından satırları olabildiğince erken denerken hataları zorlayın</li>
+<li>https://github.com/duckdb/duckdb/pull/17407'de @lnkuiper tarafından varsayılan olarak <code>SYSTEM_PEAK_BUFFER_MEMORY</code> ve <code>SYSTEM_PEAK_TEMP_DIR_SIZE</code> profil oluşturmayı etkinleştirin</li>
+<li>[C API] https://github.com/duckdb/duckdb/pull/17449'de @taniabogatsch tarafından client bağlamını, bağlantı kimliğini ve skaler işlev bağlama verilerini ortaya çıkarın</li>
+<li>[CSV Sniffer] https://github.com/duckdb/duckdb/pull/17447'de @pdet tarafından yalnızca başlık dosyalarında doğru tür değişimi</li>
+<li><code>remap_struct</code> ve https://github.com/duckdb/duckdb/pull/17448'de @Tishj tarafından hazırlanan MFR ColumnMapper ile <code>MAP</code> ve <code>LIST</code>'ye yineleme</li>
+<li>Düzeltme: pyproject.toml, https://github.com/duckdb/duckdb/pull/17443'de @YUKI2eN3e tarafından yazılan tool.setuptools_scm bölümünü içermiyor</li>
+<li>[Düzeltme] list_has_all'da bilinmeyen parametrelerle makro bağlama ve diğer bazı kodların https://github.com/duckdb/duckdb/pull/17450'de @taniabogatsch tarafından düzenlenmesi</li>
+<li>HTTP arayüzünü genelleştirin ve https://github.com/duckdb/duckdb/pull/17464'de @Mytherin tarafından <code>httpfs</code>'deki yeni HTTP arayüzünü kullanın</li>
+<li>[Düzeltme] https://github.com/duckdb/duckdb/pull/17465'de @taniabogatsch tarafından C API'de sabit ve düz vektör arasında geçiş yapın</li>
+<li>https://github.com/duckdb/duckdb/pull/17468'de @szarnyasg tarafından yapılan örnekte TIMETZ yayınını düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/17476'de @emmanuel-ferdman tarafından yapılan yinelenen ok getirme testini kaldırın</li>
+<li>Çoklu Dosya Okuyucunun Yeniden Çalışması (Bölüm 19): <code>MultiFileReaderInterface</code>'yi sanal hale getirin ve okuma yöntemlerini https://github.com/duckdb/duckdb/pull/17475'de @Mytherin tarafından <code>BaseFileReader</code>'ye taşıyın</li>
+<li>https://github.com/duckdb/duckdb/pull/17428'de @maiadegraaf tarafından yapılan [Serileştirici] Lambda Uyumluluk Düzeltmesi</li>
+<li>JSON'deki bool değerlerinin https://github.com/duckdb/duckdb/pull/17460'de @ccfelius tarafından ayrıştırılması düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/17471'de @OmidAfroozeh tarafından hizalanmamış başlangıç indeksine sahip sözlük vektörleri yayınlayın</li>
+<li>https://github.com/duckdb/duckdb/pull/17479'ye @hannes tarafından yayınlanan sürüm eklendi</li>
+<li>Nitelikli tablo adlarını GetTableNames'te gösterin ve https://github.com/duckdb/duckdb/pull/17472'de @taniabogatsch tarafından C API'ye duckdb_get_table_names ekleyin</li>
+<li>@Mytherin tarafından https://github.com/duckdb/duckdb/pull/17482'de avro, httpfs, mysql, postgres ve sqlite'yi artırın</li>
+<li>https://github.com/duckdb/duckdb/pull/17481'de @Maxxen tarafından GeoParquet ExpressionColumnReader şeması düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/17485'de @hmeriann tarafından <code>regression/test_runner.py</code>'ye regression_threshold_seconds argümanı eklendi</li>
+<li>Eksik girişin DROP'u, https://github.com/duckdb/duckdb/pull/17474'de @jeewonhh tarafından bağlanmada başarısız olmalıdır</li>
+<li>HTTPFS Parametreleri https://github.com/duckdb/duckdb/pull/17486'de @Mytherin tarafından düzeltildi</li>
+<li>HTTPUtil Düzeltmesi: https://github.com/duckdb/duckdb/pull/17494'de @Mytherin tarafından on_retry'nin doğru şekilde iletilmesi</li>
+<li>https://github.com/duckdb/duckdb/pull/17492'de @Maxxen tarafından uzamsal ve vss'yi artırın</li>
+<li><code>LIST</code> ve <code>MAP</code> sütunlarının içindeki yapıları değiştirmek (bırakma, ekleme, alanı yeniden adlandırma) için destek eklendi. @Tishj tarafından https://github.com/duckdb/duckdb/pull/17462'de</li>
+<li>[Python Dev] https://github.com/duckdb/duckdb/pull/17490'de @Tishj tarafından <code>currentframe</code> nesnesiyle etkileşimde bulunulurken python istisnalarına karşı koruma</li>
+<li>İstatistiklerden farklı sayım 0 ise, bunu https://github.com/duckdb/duckdb/pull/17466'de @Tmonster tarafından hazırlanan Katılın Sipariş Optimize Edici'de kullanmayın.</li>
+<li>Kodlama uzantısını çekirdek uzantı haline getirin ve otomatik olarak yüklenebilir hale getirin. @pdet tarafından https://github.com/duckdb/duckdb/pull/17206'de</li>
+<li>https://github.com/duckdb/duckdb/pull/17501'de @carlopi tarafından OVERRIDE_GIT_DESCRIBE aracılığıyla rc tarzı sürümün aktarılmasına da izin verilir</li>
+<li>DUCKDB_EXPLICIT_VERSION'ın https://github.com/duckdb/duckdb/pull/17498'de @carlopi tarafından yayılmasına izin ver</li>
+<li>https://github.com/duckdb/duckdb/pull/17500'de @Mytherin tarafından yapılan küçük gecelik düzeltmeler</li>
+<li>FileSystem::TryRemoveFile Ekle - bu, yalnızca https://github.com/duckdb/duckdb/pull/17502'de @Mytherin tarafından mevcut olması durumunda bir dosyayı kaldırır</li>
+<li>https://github.com/duckdb/duckdb/pull/17503'de @Mytherin tarafından bir işlem hattı tamamlandıktan sonra çağrılan OperatorFinalize geri çağrısını operatörlere ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17504'de @Mytherin tarafından mevcut TopN düğümlerine de TopN iyileştiricinin dinamik filtre aşağı itmesini uygulayın</li>
+<li>Düzeltme: https://github.com/duckdb/duckdb/pull/17505'de @gropaul tarafından İsteğe Bağlı Prob Seçimi</li>
+<li>https://github.com/duckdb/duckdb/pull/16758'de @samansmink tarafından FileHandle Günlüğü Kaydı</li>
+<li>https://github.com/duckdb/duckdb/pull/17478'de @szarnyasg tarafından yazılan yazım hatalarını düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/17509'de @carlopi tarafından OSX Relassert'ten mekansal kaldırma</li>
+<li>https://github.com/duckdb/duckdb/pull/17510'de @Maxxen tarafından yazılan daha fazla uzantıyı güncelleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17511'de @Mytherin tarafından HTTPFS'yi tekrar yükseltin</li>
+<li>beceri: https://github.com/duckdb/duckdb/pull/17512'de @rustyconover tarafından işlev serileştirmesine katalog ve şema adlarını dahil edin</li>
+<li>https://github.com/duckdb/duckdb/pull/17514'de @carlopi tarafından yapılan kodlamaları düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/17515'de @Tishj tarafından oluşturulan python'nin gecelik yapısı düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/17520'de @pdet tarafından yapılan kodlama uzantısı için Catalog::TryAutoLoad'ı kullanın</li>
+<li>[Python Dev] <code>reinterpret_steal</code>'nin kullanılması, https://github.com/duckdb/duckdb/pull/17525'de @Tishj tarafından iletilen nesnenin yeniden sayımını keser</li>
+<li>https://github.com/duckdb/duckdb/pull/17527'de @carlopi tarafından yapılan güncelleme uzantılarını düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/17528'de @carlopi tarafından istisna hata mesajlarında küçük düzeltmeler yapıldı</li>
+<li>[Python Dev] https://github.com/duckdb/duckdb/pull/17529'de @Tishj tarafından yapılan Python SQLLogicTester için başarısız testleri düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/17516'de @kurtmckee tarafından gönderilen GitHub iş akışı <code>set-output</code> kullanımdan kaldırma uyarılarını çözümleyin</li>
+<li>[CSV Okuyucu] Şema birleştirme için SQLNULL türlerini tespit edin, csv ilişkilerinde şema birleştirmeyi kullanın, files_to_sniff seçeneğini ekleyin.  @pdet tarafından https://github.com/duckdb/duckdb/pull/17467'de</li>
+<li>https://github.com/duckdb/duckdb/pull/17536'de @carlopi tarafından yapılan uzatma testini düzeltin</li>
+<li>[Dev] https://github.com/duckdb/duckdb/pull/17544'de @Tishj tarafından sanal sütunlu bir tablo açıklanırken oluşan çökme düzeltildi</li>
+<li>[HTTPUtil] <code>HTTPUtil</code> arayüzü aracılığıyla yapılan isteklerin URI'leri şemasız olarak kabul etmesine izin verin. @Tishj tarafından https://github.com/duckdb/duckdb/pull/17545'de</li>
+<li>Veritabanı türünü https://github.com/duckdb/duckdb/pull/17546'de @Mytherin tarafından ayarladıktan sonra ekleyin</li>
+<li>https://github.com/duckdb/duckdb/pull/17553'de @Mytherin tarafından hevesle ilk dosyayı almak yerine MultiFileGlobalState'i InitializeReader'a iletin ve dosya listesini CreateMapping'e iletin</li>
+<li>[Dev] https://github.com/duckdb/duckdb/pull/17548'de @Tishj tarafından <code>allowed_directories</code> çökmesi düzeltildi</li>
+<li>https://github.com/duckdb/duckdb/pull/17547'de @taniabogatsch tarafından indeks taramaları sırasında yinelenen filtreler [Düzeltildi]</li>
+<li>https://github.com/duckdb/duckdb/pull/17539'de @Tmonster tarafından adım adım tpch sf100 için veri oluşturun</li>
+<li>Sayı #17537: https://github.com/duckdb/duckdb/pull/17556'de @hawkfish tarafından Kesirli İkinci Dolgu</li>
+<li>MultiFileList yapın::https://github.com/duckdb/duckdb/pull/17566'de @Mytherin tarafından sanal bir yöntem kopyalayın</li>
+<li>[Dev] <code>USING COMPRESSION</code>, https://github.com/duckdb/duckdb/pull/17542'de @Tishj tarafından kullanımdan kaldırılan sıkıştırma türüyle kullanılamaz</li>
+<li>https://github.com/duckdb/duckdb/pull/17563'de @NiclasHaderer tarafından ExtraOperatorInfo için serileştirme (de) serileştirme eklendi</li>
+<li>https://github.com/duckdb/duckdb/pull/17567'de veriler @lnkuiper tarafından çıkarıldığında <code>ExternalFileCache</code> ile ilgili sorun düzeltildi</li>
+<li>Uzaktan Okumalar: https://github.com/duckdb/duckdb/pull/17557'de @Mytherin tarafından önceden getirme için doğru arabellek boyutunu tahsis edin</li>
+<li>https://github.com/duckdb/duckdb/pull/17558'de @carlopi tarafından yazılan yamayı kaldırın ve httpfs'leri yükseltin</li>
+<li>[Dev] https://github.com/duckdb/duckdb/pull/17573'de @Tishj tarafından Ok'un sabit boyutlu ikili okumasını düzeltin</li>
+<li>https://github.com/duckdb/duckdb/pull/17580'de @carlopi tarafından yazılan OVERRIDE_GIT_DESCRIBE'yi doğru şekilde işlemek için setup.py'yi düzeltin
+<strong>Tam Changelog</strong>: https://github.com/duckdb/duckdb/compare/v1.2.2...v1.3.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/duckdb/duckdb">duckdb/duckdb</a> · <code>v1.3.0</code> · 2025-05-21 · <a href="https://github.com/duckdb/duckdb/releases/tag/v1.3.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/duckdb/1.3.1"> <span class="k">← Sonraki</span> <span class="t">v1.3.1</span> </a> <a href="/releases/duckdb/1.2.2"> <span class="k">Öncesi →</span> <span class="t">v1.2.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/duckdb/duckdb/releases/tag/v1.3.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span>duckdb/duckdb</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/duckdb/2.0.1"> <span class="v">v2.0.1</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/duckdb/2.0.0"> <span class="v">v2.0.0</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/duckdb/1.5.6"> <span class="v">v1.5.6</span> <span class="d">26-09-28</span> </a> </li><li> <a href="/releases/duckdb/1.5.5"> <span class="v">v1.5.5</span> <span class="d">26-07-22</span> </a> </li><li> <a href="/releases/duckdb/1.5.4"> <span class="v">v1.5.4</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.4.5"> <span class="v">v1.4.5</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.5.3"> <span class="v">v1.5.3</span> <span class="d">26-05-20</span> </a> </li><li> <a href="/releases/duckdb/1.5.2"> <span class="v">v1.5.2</span> <span class="d">26-04-13</span> </a> </li> </ul> <a href="/tr/releases/duckdb" class="mono rail-all"> View all 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

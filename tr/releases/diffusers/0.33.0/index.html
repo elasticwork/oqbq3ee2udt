@@ -1,0 +1,793 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>diffusers v0.33.0 — STAGS NextStack</title><meta name="description" content="Wan2.1 is a comprehensive and open suite of video foundation models that pushes the boundaries of video generation. The model release includes 4 different model variants and three different pipelines for Text to Video…"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/diffusers/0.33.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="diffusers v0.33.0 — STAGS NextStack"><meta property="og:description" content="Wan2.1 is a comprehensive and open suite of video foundation models that pushes the boundaries of video generation. The model release includes 4 different model variants and three different pipelines for Text to Video…"><meta property="og:url" content="https://www.stags.cn/tr/releases/diffusers/0.33.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/diffusers/0.33.0/#article","headline":"diffusers v0.33.0 release notes","datePublished":"2025-04-09","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/diffusers"},"opinion":"要新视频图像管道或低显存的可升并注意 VAE 外传；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/diffusers/0.33.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/diffusers/diffusers_v0.33.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/diffusers/0.33.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/diffusers/0.33.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/diffusers/0.33.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/diffusers/0.33.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/diffusers/0.33.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/diffusers/0.33.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/diffusers/0.33.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/diffusers/0.33.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/diffusers/0.33.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/diffusers/0.33.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/diffusers/0.33.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/diffusers/0.33.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/diffusers/0.33.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/diffusers/0.33.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/diffusers/0.33.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/diffusers/0.33.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/diffusers/0.33.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/diffusers/0.33.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/diffusers/0.33.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/diffusers/0.33.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/diffusers/0.33.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/diffusers/0.33.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/diffusers/0.33.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/diffusers/0.33.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/diffusers/0.33.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/diffusers/0.33.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/diffusers/0.33.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/diffusers/0.33.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/diffusers/0.33.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/diffusers/0.33.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/diffusers/0.33.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/diffusers/0.33.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/diffusers/0.33.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/diffusers">diffusers</a> </nav> <h1 class="detail-title"> <span class="p">diffusers</span> v0.33.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>5646 kelimeler · 26 dk okuma</span>  <span class="by-mode mode-analysis">STAG analizi</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>9 Nis 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener"> <span class="k">Kaynak</span>huggingface/diffusers </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/diffusers/0.33.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/diffusers/0.33.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAG ANALİZİ</p> <div class="verdict-hd"> <h2 id="verdict-h">Upgrade verdict</h2> <span class="verdict-level level-upgrade">Önerilen yükseltme</span> </div> <p class="verdict-text">要新视频图像管道或低显存的可升并注意 VAE 外传；其余可等</p> <div class="verdict-row"> <span class="verdict-k">Kim umursamalı</span> <span class="verdict-tags"> <span class="tag">(Wan/LTX)视频</span><span class="tag">低显存</span><span class="tag">缓存</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk notu</span> <span>远程 VAE 会外传推理数据</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Kanıt</span> <span class="verdict-links"> <a href="https://github.com/huggingface/diffusers/pull/10626" target="_blank" rel="noopener">Kanıt 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>difüzörler v0.33.0</h1>
+<h2>Öne Çıkanlar</h2>
+<ul>
+<li><strong>Yeni video ve görüntü ardışık düzenleri</strong> — Wan 2.1 metinden videoya, görüntüden videoya ve videodan videoya destek ekler; <code>LTXConditionPipeline</code> ve <code>LTXVideoCondition</code> aracılığıyla LTX Video 0.9.5 ana kare animasyonu ve uzantısı; MLLM koşullu Hunyuan görüntüden videoya; Sana-Sprint'in 1-4 adımlı metinden resme dönüştürme teknolojisi; LoRA desteğiyle Apache 2.0 Lumina2; OmniGen; ve CogView4. Bu, mevcut modelleri ve iş akışlarını önemli ölçüde genişletir.</li>
+<li><strong>Düşük VRAM çıkarım seçenekleri</strong> — Katmanlı döküm, ağırlıkları <code>torch.float8_e4m3fn</code> veya <code>torch.float8_e5m2</code>'de depolar ve ileri geçiş sırasında yukarı yayınları depolar ve potansiyel olarak VRAM ağırlığını yaklaşık %50 azaltır. Grup boşaltma, hız için isteğe bağlı CUDA akışı önceden getirme özelliğiyle model düzeyinde ve sıralı boşaltmayı dengeler; <code>use_stream=True</code>, <code>low_cpu_mem_usage=True</code> etkinleştirilmediği sürece CPU RAM'inde model boyutunun kabaca 2 katı kadarını gerektirebilir. Yeni <code>QuantoConfig</code> arka ucu aynı zamanda <code>float8</code>, <code>int8</code>, <code>int4</code> ve <code>int2</code> nicemlemesini de destekler.</li>
+<li><strong>Kaliteli bir değişimle daha hızlı DiT çıkarımı</strong> — <code>PyramidAttentionBroadcastConfig</code> ve <code>FasterCacheConfig</code>, <code>transformer.enable_cache(config)</code> aracılığıyla önbelleğe almayı etkinleştirerek zaman adımlarında gereksiz gürültü giderme hesaplamalarını azaltır. Verim iyileştirmeleri için yükseltme yapın, ancak çıktı kalitesinde hafif bir düşüş bekleyin ve bunu kalite gereksinimlerinize göre değerlendirin.</li>
+<li><strong>Deneysel uzaktan VAE kod çözme</strong> — Başlangıç ​​uç noktaları Stable Diffusion v1, Stable Diffusion XL, <code>black-forest-labs/FLUX.1-schnell</code> ve HunyuanVideo'yu destekler. Çıkarım, <code>output_type=&quot;latent&quot;</code> ve ayarlanmamış bir <code>vae</code> ile yerel olarak latentler üretir, ardından <code>remote_decode</code> kod çözme işlemini uzaktan gerçekleştirir; ağa bağımlılık pahasına yerel belleği azaltır ve çıkarım verilerini harici bir hizmete gönderir.</li>
+<li><strong>Yükseltme kılavuzu ve son değişiklikler</strong> — Bu, yeniden etiketleme veya yalnızca meta veri güncellemesi değil, önemli bir ek sürümdür. Birlikte verilen changelog'de hiçbir açık değişiklik veya zorunlu geçiş adımı belirtilmemiştir; yeni desteklenen modellerin, bellek optimizasyonlarının veya önbelleğe almanın kullanıcılarının yükseltme yapması gerekirken, mevcut işlem hatlarından memnun olan kullanıcılar bu işlemi güvenle atlayabilir.</li>
+</ul>
+<h2>Video Üretimi için Yeni İşlem Hatları</h2>
+<h3>Wan 2.1</h3>
+<p>Wan2.1, video oluşturmanın sınırlarını zorlayan kapsamlı ve açık bir video temel modelleri paketidir. Model sürümü, 4 farklı model varyantını ve Metinden Videoya, Görüntüden Videoya ve Videodan Videoya için üç farklı işlem hattını içerir.
+-<code>Wan-AI/Wan2.1-T2V-1.3B-Diffusers</code>
+-<code>Wan-AI/Wan2.1-T2V-14B-Diffusers</code>
+-<code>Wan-AI/Wan2.1-I2V-14B-480P-Diffusers</code>
+-<code>Wan-AI/Wan2.1-I2V-14B-720P-Diffusers</code>
+Daha fazla bilgi edinmek için <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/wan">buradaki</a> dokümanlara göz atın.</p>
+<h3>LTX Videosu 0.9.5</h3>
+<p>LTX Video 0.9.5, süper hızlı LTX Video model serisinin güncellenmiş sürümüdür. En son model, ana kare tabanlı animasyon ve video uzantısı (hem ileri hem de geri) gibi ek koşullandırma seçeneklerini sunar.
+Bu ek koşullandırma girişlerini desteklemek için <code>LTXConditionPipeline</code> ve <code>LTXVideoCondition</code> nesnesini tanıttık.
+Kullanım hakkında daha fazla bilgi edinmek için <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/ltx_video">buradaki</a> dokümanlara göz atın.</p>
+<h3>Hunyuan Görüntüsünden Videoya</h3>
+<p>Hunyuan, metin kodlayıcı olarak Yalnızca Kod Çözücü mimarisiyle önceden eğitilmiş Çok Modlu Büyük Dil Modeli'ni (MLLM) kullanır.  Giriş görüntüsü, anlamsal görüntü belirteçleri oluşturmak için MLLM tarafından işlenir. Bu belirteçler daha sonra gizli video belirteçleriyle birleştirilir, böylece birleştirilmiş veriler üzerinde kapsamlı ve dikkatli hesaplama yapılmasına olanak sağlanır ve hem görüntüden hem de ilgili altyazıdan gelen bilgiler sorunsuz bir şekilde entegre edilir.
+Daha fazla bilgi edinmek için <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/hunyuan_video">buradaki</a> dokümanlara göz atın.</p>
+<h3>Diğerleri</h3>
+<ul>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/easyanimate">EasyAnimateV5</a> (<a href="https://github.com/huggingface/diffusers/pull/10626">bu PR</a>'de buna katkıda bulunduğu için @bubbliiiiing'e teşekkürler))</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/using-diffusers/consisid">ConsisID</a> (<a href="https://github.com/huggingface/diffusers/pull/10140">bu PR'ye</a> katkıda bulunduğu için @SHYuanBest'e teşekkürler))</li>
+</ul>
+<h2>Görüntü Oluşturma için Yeni İşlem Hatları</h2>
+<h3>Sana-Sprint</h3>
+<p>SANA-Sprint, ultra hızlı metin-görüntü üretimi için etkili bir yayılma modelidir. SANA-Sprint, önceden eğitilmiş bir temel model üzerine inşa edilmiştir ve hibrit damıtma ile zenginleştirilmiştir; çıkarım adımlarını 20'den 1-4'e önemli ölçüde azaltarak Flux gibi modellerin kalitesine rakip olur.
+<a href="https://github.com/huggingface/diffusers/pull/11074">Bu PR</a> ile ilgili yardımları ve rehberlikleri için @lawrence-cj'e teşekkür ederiz.
+Daha fazla bilgi edinmek için SANA-Sprint'in <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/sana_sprint">boru hattı belgelerine</a> göz atın.</p>
+<h3>Lumina2</h3>
+<p>Lumina-Image-2.0, Apache 2.0 lisansı altında yayımlanan, metinden görüntüye dönüştürmeye yönelik 2B parametreli akış tabanlı bir difüzyon transformatörüdür.
+Daha fazla bilgi edinmek için <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/lumina2">belgelere</a> göz atın. <a href="https://github.com/huggingface/diffusers/pull/10642">Bu PR</a> aracılığıyla buna katkıda bulunduğu için @zhuole1025'e teşekkür ederiz.
+Ayrıca Apach2.0 lisansının avantajlarından yararlanarak LoRA'nın Lumina2'ye ince ayarı yapılabilir. Daha fazla ayrıntı için <a href="https://github.com/huggingface/diffusers/blob/main/examples/dreambooth/README_lumina2.md">kılavuz</a>'a göz atın.</p>
+<h3>Omnigen</h3>
+<p>OmniGen, metinden görüntüye dönüştürme, görüntü düzenleme, konuya dayalı oluşturma ve çeşitli bilgisayarla görme görevleri dahil olmak üzere birden fazla görevi tek bir çerçevede gerçekleştirebilen birleşik bir görüntü oluşturma modelidir. Model, bir VAE ve metin ve görüntü kodlamanın yanı sıra difüzyon sürecini de yöneten Phi-3 tabanlı tek bir transformatörden oluşur.
+OmniGen hakkında daha fazla bilgi edinmek için <a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/omnigen">belgelere</a> göz atın. <a href="https://github.com/huggingface/diffusers/pull/10148">Bu PR</a>'de OmniGen'e katkıda bulunduğu için @staoxiao'ya teşekkür ederiz.</p>
+<h3>Diğerleri</h3>
+<ul>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/cogview4">CogView4</a> (<a href="https://github.com/huggingface/diffusers/pull/10649">bu PR</a>'de CogView4'e katkıda bulunduğu için @zRzRzRzRzRzRzR'ye teşekkürler))</li>
+</ul>
+<h2>Yeni Bellek Optimizasyonları</h2>
+<h3>Katmanlı Döküm</h3>
+<p>PyTorch, <code>dtypes</code> ağırlık depolaması olarak <code>torch.float8_e4m3fn</code> ve <code>torch.float8_e5m2</code>'yi destekler, ancak uygulanmamış çekirdek desteği nedeniyle birçok cihazda hesaplama için kullanılamazlar.
+Bununla birlikte, bu <code>dtypes</code>'yi model ağırlıklarını FP8 hassasiyetinde depolamak için kullanmaya devam edebilir ve katmanlar ileri geçişte kullanıldığında bunları anında <code>torch.float16</code> veya <code>torch.bfloat16</code> gibi yaygın olarak desteklenen bir dtype'e yükseltebilirsiniz. Bu, katman bazında ağırlık dökümü olarak bilinir. Bu, potansiyel olarak bir modelin VRAM gereksinimlerini %50 oranında azaltabilir.   
+&lt;detaylar&gt;</p>
+&lt;summary&gt;Kod&lt;/summary&gt;
+```py
+import torch
+from diffusers import CogVideoXPipeline, CogVideoXTransformer3DModel
+from diffusers.utils import export_to_video
+<p>model_id = &quot;THUDM/CogVideoX-5b&quot;</p>
+<h1>Load the model in bfloat16 and enable layerwise casting</h1>
+<p>transformer = CogVideoXTransformer3DModel.from_pretrained(model_id, subfolder=&quot;transformer&quot;, torch_dtype=torch.bfloat16)
+transformer.enable_layerwise_casting(storage_dtype=torch.float8_e4m3fn, compute_dtype=torch.bfloat16)</p>
+<h1>Load the pipeline</h1>
+<p>pipe = CogVideoXPipeline.from_pretrained(model_id, transformer=transformer, torch_dtype=torch.bfloat16)
+pipe.to(&quot;cuda&quot;)</p>
+<p>prompt = (
+&quot;A panda, dressed in a small, red jacket and a tiny hat, sits on a wooden stool in a serene bamboo forest. &quot;
+&quot;The panda's fluffy paws strum a miniature acoustic guitar, producing soft, melodic tunes. Nearby, a few other &quot;
+&quot;pandas gather, watching curiously and some clapping in rhythm. Sunlight filters through the tall bamboo, &quot;
+&quot;casting a gentle glow on the scene. The panda's face is expressive, showing concentration and joy as it plays. &quot;
+&quot;The background includes a small, flowing stream and vibrant green foliage, enhancing the peaceful and magical &quot;
+&quot;atmosphere of this unique musical performance.&quot;
+)
+video = pipe(prompt=prompt, guidance_scale=6, num_inference_steps=50).frames[0]
+export_to_video(video, &quot;output.mp4&quot;, fps=8)</p>
+<pre><code>&lt;/detaylar&gt;
+### Grup Boşaltma
+Grup boşaltma, sıralı ve model boşaltma arasındaki orta yoldur. Model düzeyinde boşaltmaya göre daha az bellek kullanan dahili katman gruplarının (`torch.nn.ModuleList` veya `torch.nn.Sequential`) yükünü boşaltarak çalışır. Ayrıca cihaz senkronizasyonlarının sayısı azaldığı için sıralı düzey boşaltmadan daha hızlıdır. 
+CUDA cihazlarında, [CUDA Streams](https://pytorch.org/docs/stable/generated/torch.cuda.Stream.html) ile katman önceden getirmeyi etkinleştirme seçeneğimiz de vardır. Yürütülecek bir sonraki katman, mevcut katman yürütülürken hızlandırıcı cihaza yüklenir; bu, VRAM gereksinimlerini hala çok düşük tutarken, çıkarımı önemli ölçüde daha hızlı hale getirir. Bununla, hesaplamanın veri aktarımıyla örtüşmesi fikrini ortaya atıyoruz.
+Unutulmaması gereken bir nokta da CUDA akışlarının kullanılmasının CPU RAM kullanımında önemli bir artışa neden olabileceğidir. `use_stream=True`'yi ayarlamayı seçerseniz lütfen mevcut CPU RAM'inin model boyutunun 2 katı olduğundan emin olun. `low_cpu_mem_usage=True`'yi ayarlayarak CPU RAM kullanımını azaltabilirsiniz. Bu, kullanılan CPU RAM'ini kabaca modelin boyutuyla aynı olacak şekilde sınırlamalıdır, ancak çıkarım sürecinde hafif bir gecikmeye neden olacaktır.
+Biraz artan bellek kullanımı pahasına daha fazla hızlanma elde etmek için `use_stream=True` kullanırken `record_stream=True`'yi de kullanabilirsiniz.
+&lt;detaylar&gt;
+&lt;summary&gt;Kod&lt;/summary&gt;
+```py
+import torch
+from diffusers import CogVideoXPipeline
+from diffusers.utils import export_to_video
+
+# Load the pipeline
+onload_device = torch.device(&quot;cuda&quot;)
+offload_device = torch.device(&quot;cpu&quot;)
+pipe = CogVideoXPipeline.from_pretrained(&quot;THUDM/CogVideoX-5b&quot;, torch_dtype=torch.bfloat16)
+
+# We can utilize the enable_group_offload method for Diffusers model implementations
+pipe.transformer.enable_group_offload(
+	onload_device=onload_device, 
+	offload_device=offload_device, 
+	offload_type=&quot;leaf_level&quot;, 
+	use_stream=True
+)
+
+prompt = (
+    &quot;A panda, dressed in a small, red jacket and a tiny hat, sits on a wooden stool in a serene bamboo forest. &quot;
+    &quot;The panda's fluffy paws strum a miniature acoustic guitar, producing soft, melodic tunes. Nearby, a few other &quot;
+    &quot;pandas gather, watching curiously and some clapping in rhythm. Sunlight filters through the tall bamboo, &quot;
+    &quot;casting a gentle glow on the scene. The panda's face is expressive, showing concentration and joy as it plays. &quot;
+    &quot;The background includes a small, flowing stream and vibrant green foliage, enhancing the peaceful and magical &quot;
+    &quot;atmosphere of this unique musical performance.&quot;
+)
+video = pipe(prompt=prompt, guidance_scale=6, num_inference_steps=50).frames[0]
+# This utilized about 14.79 GB. It can be further reduced by using tiling and using leaf_level offloading throughout the pipeline.
+print(f&quot;Max memory reserved: {torch.cuda.max_memory_allocated() / 1024**3:.2f} GB&quot;)
+export_to_video(video, &quot;output.mp4&quot;, fps=8)
+</code></pre>
+&lt;/detaylar&gt;
+Grup boşaltma, `transformers` kütüphanesindeki metin kodlayıcılar gibi Difüzör olmayan modellere de uygulanabilir.    
+&lt;detaylar&gt;
+&lt;summary&gt;Kod&lt;/summary&gt;
+```py
+import torch
+from diffusers import CogVideoXPipeline
+from diffusers.hooks import apply_group_offloading
+from diffusers.utils import export_to_video
+<h1>Load the pipeline</h1>
+<p>onload_device = torch.device(&quot;cuda&quot;)
+offload_device = torch.device(&quot;cpu&quot;)
+pipe = CogVideoXPipeline.from_pretrained(&quot;THUDM/CogVideoX-5b&quot;, torch_dtype=torch.bfloat16)</p>
+<h1>For any other model implementations, the apply_group_offloading function can be used</h1>
+<p>apply_group_offloading(pipe.text_encoder, onload_device=onload_device, offload_type=&quot;block_level&quot;, num_blocks_per_group=2)</p>
+<pre><code>&lt;/detaylar&gt;
+## Uzak Bileşenler
+Uzak bileşenler, çıkarım hattının bellek yoğun adımlarını uzak uç noktalara aktarmak için tasarlanmış deneysel bir özelliktir. İlk uygulama öncelikle VAE kod çözme işlemlerine odaklanıyor. Şu anda desteklenen model uç noktaları aşağıda verilmiştir:
+| Modeli | Uç nokta | Modeli |
+|---------------------|----------------------------------------------------------|------------------------------------------------|
+| Kararlı Difüzyon v1 | https://q1bj3bpq6kzilnsu.us-east-1.aws.endpoints.huggingface.cloud | stabiliteai/sd-vae-ft-mse |
+| Kararlı Difüzyon XL | https://x2dmsqunjd6k9prw.us-east-1.aws.endpoints.huggingface.cloud | madebyollin/sdxl-vae-fp16-fix |
+| Akı | https://whhx50ex1aryqvw6.us-east-1.aws.endpoints.huggingface.cloud | kara orman laboratuvarları/FLUX.1-schnell |
+| HunyuanVideo | https://o7ywnmrahorts457.us-east-1.aws.endpoints.huggingface.cloud | hunyuanvideo-topluluğu/HunyuanVideo |
+Bu, Hunyuan Video ardışık düzeniyle uzaktan kod çözmenin kullanılmasına bir örnektir:
+&lt;detaylar&gt;
+&lt;summary&gt;Kod&lt;/summary&gt;
+```py
+from diffusers import HunyuanVideoPipeline, HunyuanVideoTransformer3DModel
+
+model_id = &quot;hunyuanvideo-community/HunyuanVideo&quot;
+transformer = HunyuanVideoTransformer3DModel.from_pretrained(
+    model_id, subfolder=&quot;transformer&quot;, torch_dtype=torch.bfloat16
+)
+pipe = HunyuanVideoPipeline.from_pretrained(
+    model_id, transformer=transformer, vae=None, torch_dtype=torch.float16
+).to(&quot;cuda&quot;)
+
+latent = pipe(
+    prompt=&quot;A cat walks on the grass, realistic&quot;,
+    height=320,
+    width=512,
+    num_frames=61,
+    num_inference_steps=30,
+    output_type=&quot;latent&quot;,
+).frames
+
+video = remote_decode(
+    endpoint=&quot;https://o7ywnmrahorts457.us-east-1.aws.endpoints.huggingface.cloud/&quot;,
+    tensor=latent,
+    output_type=&quot;mp4&quot;,
+)
+
+if isinstance(video, bytes):
+    with open(&quot;video.mp4&quot;, &quot;wb&quot;) as f:
+        f.write(video) 
+</code></pre>
+&lt;/detaylar&gt;
+Daha fazlasını öğrenmek için [belgelere](https://huggingface.co/docs/diffusers/main/en/hybrid_inference/overview) göz atın.
+## DiT'ler için Önbelleğe Alınmış Çıkarıma Giriş
+Difüzyon Transformatörü modelleri için Önbelleğe Alınmış Çıkarım, ara değerleri önbelleğe alarak gürültü giderme sürecini önemli ölçüde hızlandıran bir performans optimizasyonudur. Bu teknik, zaman adımlarında gereksiz hesaplamaları azaltarak çıktı kalitesinde hafif bir düşüşle daha hızlı üretime olanak sağlar.
+Kullanılabilir önbelleğe alma yöntemleri hakkında daha fazla bilgi edinmek için [belgelere](https://huggingface.co/docs/diffusers/main/en/api/cache) göz atın.
+**Pyramind Dikkat Yayını**
+&lt;detaylar&gt;
+&lt;summary&gt;Kod&lt;/summary&gt;
+```py
+import torch
+from diffusers import CogVideoXPipeline, PyramidAttentionBroadcastConfig
+<p>pipe = CogVideoXPipeline.from_pretrained(&quot;THUDM/CogVideoX-5b&quot;, torch_dtype=torch.bfloat16)
+pipe.to(&quot;cuda&quot;)</p>
+<p>config = PyramidAttentionBroadcastConfig(
+spatial_attention_block_skip_range=2,
+spatial_attention_timestep_skip_range=(100, 800),
+current_timestep_callback=lambda: pipe.current_timestep,
+)
+pipe.transformer.enable_cache(config)</p>
+<pre><code>&lt;/detaylar&gt;
+**Daha Hızlı Önbellek**
+&lt;detaylar&gt;
+&lt;summary&gt;Kod&lt;/summary&gt;
+```py
+import torch
+from diffusers import CogVideoXPipeline, FasterCacheConfig
+
+pipe = CogVideoXPipeline.from_pretrained(&quot;THUDM/CogVideoX-5b&quot;, torch_dtype=torch.bfloat16)
+pipe.to(&quot;cuda&quot;)
+
+config = FasterCacheConfig(
+        spatial_attention_block_skip_range=2,
+        spatial_attention_timestep_skip_range=(-1, 901),
+        unconditional_batch_skip_range=2,
+        attention_weight_callback=lambda _: 0.5,
+        is_guidance_distilled=True,
+)
+pipe.transformer.enable_cache(config)
+</code></pre>
+&lt;/detaylar&gt;
+## Niceleme
+### Quanto Arka Uç
+Difüzörler artık `float8`, `int8`, `int4` ve `int2` niceleme türlerini sağlayan [Quanto niceleme arka ucu](https://huggingface.co/docs/diffusers/main/en/quantization/quanto) desteğine sahiptir.  
+```python
+import torch
+from diffusers import FluxTransformer2DModel, QuantoConfig
+<p>model_id = &quot;black-forest-labs/FLUX.1-dev&quot;
+quantization_config = QuantoConfig(weights_dtype=&quot;float8&quot;)
+transformer = FluxTransformer2DModel.from_pretrained(
+model_id,
+subfolder=&quot;transformer&quot;,
+quantization_config=quantization_config,
+torch_dtype=torch.bfloat16,
+)</p>
+<pre><code>Quanto `int8` modelleri ayrıca `torch.compile` ile de uyumludur:
+&lt;detaylar&gt;
+&lt;summary&gt;Kod&lt;/summary&gt;
+```py
+import torch
+from diffusers import FluxTransformer2DModel, QuantoConfig
+
+model_id = &quot;black-forest-labs/FLUX.1-dev&quot;
+quantization_config = QuantoConfig(weights_dtype=&quot;float8&quot;)
+transformer = FluxTransformer2DModel.from_pretrained(
+      model_id,
+      subfolder=&quot;transformer&quot;,
+      quantization_config=quantization_config,
+      torch_dtype=torch.bfloat16,
+)
+transformer.compile()
+</code></pre>
+&lt;/detaylar&gt;    
+### `torch&gt;=2.6` ile `uintx` TorchAO kontrol noktaları için yükleme iyileştirildi
+TorchAO kontrol noktalarının şu anda turşu kullanılarak serileştirilmesi gerekiyor. `uintx` formatını kullanan `uint4wo` gibi bazı niceleme dtipleri için bu, alt sınıflanmış TorchAO Tensor nesnelerinin model dosyasına kaydedilmesini içerir. Bu, artbitary Python nesnelerinin turşu dosyalarından seri durumdan çıkarılmasına izin vermediğimiz için modellerin Difüzörlerle doğrudan yüklenmesini biraz zorlaştırdı.    
+Torch 2.6, TorchAO kontrol noktalarını bu nesnelerle doğrudan yüklememize olanak tanıyan, beklenen Tensörlerin torch güvenli globallere eklenmesine olanak tanır. 
+```diff
+- state_dict = torch.load(&quot;/path/to/flux_uint4wo/diffusion_pytorch_model.bin&quot;, weights_only=False, map_location=&quot;cpu&quot;)
+- with init_empty_weights():
+-     transformer = FluxTransformer2DModel.from_config(&quot;/path/to/flux_uint4wo/config.json&quot;)
+- transformer.load_state_dict(state_dict, strict=True, assign=True)
++ transformer = FluxTransformer2DModel.from_pretrained(&quot;/path/to/flux_uint4wo/&quot;)  
+```
+## LoRA'lar
+Bu sürümde LoRA cephesinde birkaç iyileştirme sunduk.
+**🚨 Flux için difüzör olmayan LoRA kontrol noktalarının yüklenmesine yönelik geliştirilmiş kapsama alanı**
+[Bu PR](https://github.com/huggingface/diffusers/pull/10985)'de sunulan önemli değişikliğe dikkat edin 🚨 `peft` kurulumunuzu özellikle Flux LoRA'larla çalışırken en son sürüm olan `pip install -U peft`'ye yükseltmenizi öneririz.
+**Yeniden derlemeyi tetiklemeden LoRA'ları çalışırken değiştirirken `torch.compile()` desteği**
+Birden fazla bağdaştırıcı sunarken yaygın kullanım durumu, önce bir bağdaştırıcı yüklemek, görüntüler oluşturmak, başka bir bağdaştırıcı yüklemek, daha fazla görüntü oluşturmak, başka bir bağdaştırıcı yüklemek vb.'dir. Bu iş akışı normalde bellekten tasarruf etmek için [load_lora_weights()](https://huggingface.co/docs/diffusers/v0.33.0/en/api/loaders/lora#diffusers.loaders.StableDiffusionLoraLoaderMixin.load_lora_weights), set_adapters() ve muhtemelen [delete_adapters()](https://huggingface.co/docs/diffusers/v0.33.0/en/api/loaders/peft#diffusers.loaders.PeftAdapterMixin.delete_adapters) çağrılmasını gerektirir. Ayrıca model torch.compile kullanılarak derlendiyse bu adımların gerçekleştirilmesi yeniden derlemeyi gerektirir ve bu da zaman alır.
+Bu ortak iş akışını daha iyi desteklemek için, bellek birikmesini ve bazı durumlarda yeniden derlemeyi önlemek amacıyla bir LoRA bağdaştırıcısını &quot;çalışırken değiştirebilirsiniz&quot;. Bir adaptörün önceden yüklenmiş olmasını gerektirir ve yeni adaptör ağırlıkları mevcut adaptörle yerinde değiştirilir.
+Bu özellik hakkında daha fazla bilgi edinmek için [belgelere](https://huggingface.co/docs/diffusers/en/using-diffusers/loading_adapters#hotswapping-lora-adapters) göz atın.
+Bir diğer önemli değişiklik ise destek oldu.
+- LoRA'ları nicelenmiş model kontrol noktalarına yükleme
+## Boru Hatları için `dtype` Haritaları
+Çeşitli işlem hatları, bileşenlerinin farklı hesaplama türlerinde çalışmasını gerektirdiğinden, artık bir işlem hattını başlatırken bir dtype haritasının geçirilmesini destekliyoruz:
+```python
+from diffusers import HunyuanVideoPipeline
+import torch
+<p>pipe = HunyuanVideoPipeline.from_pretrained(
+&quot;hunyuanvideo-community/HunyuanVideo&quot;,
+torch_dtype={&quot;transformer&quot;: torch.bfloat16, &quot;default&quot;: torch.float16},
+)
+print(pipe.transformer.dtype, pipe.vae.dtype)  # (torch.bfloat16, torch.float16)</p>
+<pre><code>## Otomatik Model
+Bu sürüm, `transformers`'de bulunana benzer, sağlanan depo için uygun model sınıfını otomatik olarak getiren bir AutoModel nesnesi içerir. 
+```python
+from diffusers import AutoModel
+
+unet = AutoModel.from_pretrained(&quot;runwayml/stable-diffusion-v1-5&quot;, subfolder=&quot;unet&quot;)
+</code></pre>
+<h2>Tüm taahhütler</h2>
+<ul>
+<li>[Sana 4K] OOM'u önlemek için @leisuzz tarafından #10583'e vae döşeme seçeneği eklendi</li>
+<li><code>StableDiffusion3Img2ImgPipeline</code> için IP Adaptörü @guiyrt tarafından #10589'da</li>
+<li>[DC-AE, SANA] @chenjy2003 tarafından #10595'te SanaMultiscaleLinearAttention application_quadratic_attention bf16 düzeltildi</li>
+<li>#10523'te @hlky tarafından arabellekleri cihaza taşıyın</li>
+<li>[Belgeler] @guiyrt tarafından #10597'de SD3 ip_adapter model_id'sini difüzörler kontrol noktasına güncelleyin</li>
+<li>#10549'da @hlky tarafından MPS'de zamanlama düzeltmeleri yapıldı</li>
+<li>[Dokümanlar] FLUX ve HunyuanVideo'yu optimize etmek için ParaAttention kullanımıyla ilgili belgeleri @chengzeyi tarafından #10544'e ekleyin</li>
+<li>#10534'te @leisuzz tarafından RMSNorm için NPU uyarlaması</li>
+<li>@entrpn tarafından #10515'te ptxla ile TPU'lara flux uygulanması</li>
+<li>[core] ConsisID @SHYuanBest tarafından #10140'ta</li>
+<li>[eğitim] blokların geri kalanını <code>requires_grad</code> False ile ayarlayın.  Yazan: @sayakpaul, #10607</li>
+<li>görev: #10609'da @sunxunle tarafından yazılan gereksiz kelimeleri kaldırın</li>
+<li>npu için #10123'te @baymax591 tarafından yazılan float64'ü desteklemeyen hata düzeltmesi</li>
+<li>[chore] lisanslamayı 2024'ten 2025'e değiştirin. Yazan: @sayakpaul, #10615</li>
+<li>#10602'de @jiqing-feng tarafından diğer cihazlarda dreambooth lora ince ayar örneğini etkinleştirin</li>
+<li>#10617'de @lmxyy tarafından değerlendirilirken FP32 Paketleyicisini çıkarın</li>
+<li>[testler] testleri cihazdan bağımsız hale getirir (bölüm 3) @faaany tarafından #10437'de</li>
+<li>#10366'da @yiyixuxu tarafından yük boşaltma GPU testlerini vb. düzeltin</li>
+<li>#10619'da @Wauplin tarafından yazılan önbellek taşıma komut dosyasını kaldırın</li>
+<li>[çekirdek] @a-r-r-o-w tarafından #10347'de Katmanlı Yükseltme</li>
+<li>#10627'de @a-r-r-o-w tarafından yazılan TorchAO hata mesajını iyileştirin</li>
+<li>[CI] Tüm iş akışlarında HF_TOKEN'i #10613'te @DN6 tarafından güncelleyin</li>
+<li>#10624'te @kahmed10 tarafından import_utils.py dosyasındaki onnxruntime kontrolünün bir parçası olarak onnxruntime-migraphx'i ekleyin</li>
+<li>[Testler] @sayakpaul tarafından #10630'da yapılan başarısız keten testi için test dilimlerini değiştirin</li>
+<li>[belgeler] #10632'de @sayakpaul tarafından hazırlanan özel dikkat belgelerindeki görüntü yolunu düzeltin</li>
+<li>[belgeler] uv kurulumu @stevhliu tarafından #10622'de</li>
+<li>genişlik ve yükseklik #10629'da @raulc0399 tarafından karıştırılmıştır</li>
+<li>#10633'te @hlky tarafından Flux belgelerine IP-Adaptör örneği eklendi</li>
+<li>gereksizlerin kaldırılması require_grad = False by @YanivDorGalron, #10628</li>
+<li>[angarya] #10631'de @sayakpaul tarafından yazılan tam ince ayarlı modellerden loras çıkarmak için bir komut dosyası ekleyin</li>
+<li>#10579'a @Anonym0u3 tarafından Pipeline_stable_diffusion_xl_attentive_eraser'ı ekleyin</li>
+<li>#10409'da @leisuzz tarafından Sanna için NPU Uyarlaması</li>
+<li>#10648'de @JacobHelwig tarafından <code>scheduling_ddpm.py</code> belgelerine sigmoid zamanlayıcı eklendi</li>
+<li>#10605'te @lavinal712 tarafından autoencoderkl'i eğitmek için bir komut dosyası oluşturun</li>
+<li>#10610'a @Marlon154 tarafından FLUX için anlamsal rehberlik için topluluk hattı eklendi</li>
+<li>Birden fazla kontrol girişi için ControlNet Union controlnet_conditioning_scale @hlky tarafından #10666'da</li>
+<li>[eğitim] #10664'te @hlky tarafından ImageFolder komut dosyasına dönüştürülür</li>
+<li>#10661'de @hlky tarafından OnnxRuntimeModel'e Provider_options eklendi</li>
+<li>#10651'de @victolee0 tarafından LuminaText2ImgPipeline'da check_inputs işlevi düzeltildi</li>
+<li>SDXL ControlNet Union işlem hatları, #10663'te @Teriks tarafından control_image bağımsız değişkenini değişmez hale getirir</li>
+<li>#10644'te @GiusCat tarafından yapılan RePaint zamanlayıcı 'düzeltmesini' geri alın</li>
+<li>[çekirdek] @a-r-r-o-w tarafından #9562'de Piramit Dikkat Yayını</li>
+<li>[düzeltme] @hanchchch tarafından #10600'de AutoencoderKLHunyuanVideo._encode'da use_framewise_encoding'e bakın</li>
+<li>#10611'de @a-r-r-o-w tarafından degrade kontrol noktası yeniden düzenlendi</li>
+<li>[Testler] <code>fp8_e4m3_bf16_max_memory &lt; fp8_e4m3_fp32_max_memory</code>'yi @sayakpaul tarafından #10669'da koşullu olarak kontrol edin</li>
+<li>SDXL referans topluluğu ardışık düzenlerini float16 modunda kullanırken ardışık düzen dtype beklenmeyen değişikliğini düzeltin #10670'te @dimitribarbot tarafından</li>
+<li>[testler] #10681'de @sayakpaul tarafından yapılan hunyuanvideo testlerinde llamatokenizer güncellemesi</li>
+<li>#10552'de @Teriks tarafından yazılan StableDiffusionAdapterPipeline.from_single_file desteği</li>
+<li>düzeltme(hunyuan-video): yükseklik ve genişlik girişindeki yazım hatası @badayvedat tarafından #10684'te kontrol edildi</li>
+<li>Auraflow Pipeline'da @SahilCarterr tarafından #10678'de [FIX] check_inputs işlevi</li>
+<li>#10564'te @tenpercent tarafından ROCm'de bellek verimli dikkatin etkinleştirilmesi düzeltildi</li>
+<li>#10698'de @Luvata tarafından yazılan pix2pix talimatındaki tutarsız rastgele dönüşümü düzeltin</li>
+<li>feat(training-utils): @badayvedat tarafından #10699'da compute_density_for_timestep_sampling'de cihaz ve dtype parametrelerini destekleyin</li>
+<li>@N0-Flux- tarafından #10706'da verilen &quot;write_own_pipeline&quot; benioku dosyasındaki dilbilgisi düzeltildi</li>
+<li>#10704'te @ParagEkbote tarafından Görüntüden Görüntüye Ardışık Düzen hakkındaki Belgeleri Düzelt</li>
+<li>[bitsandbytes] #10401'de @sayakpaul tarafından yazılan bnb int8 dequant'ı basitleştirin</li>
+<li>#10711'de @nkthiebaut tarafından train_text_to_image.py --help düzeltildi</li>
+<li>Topluluk Komut Dosyaları için Not Defterleri-6, @ParagEkbote tarafından #10713'te</li>
+<li>[Düzeltme] #10714'te @SahilCarterr tarafından Doğru Tür Çıkarımı Sağlamak için from_pretrained()'a İpucu Yazın</li>
+<li>#10719'da @xieofxie tarafından from_pretrained'e sağlayıcı_options'ı ekleyin</li>
+<li>[Topluluk] #10417'de @suzukimain tarafından geliştirilmiş <code>Model Search</code></li>
+<li>[hata düzeltmesi] #10724'te @leisuzz tarafından Sana için NPU Uyarlaması</li>
+<li>IP Adaptörlü Nicelenmiş Akı @hlky tarafından #10728'de</li>
+<li>EDMEulerScheduler sigmaları kabul eder, @hlky tarafından #10734'e final_sigmas_type eklenir</li>
+<li>[LoRA] #10532'de @sayakpaul tarafından yapılan peft durumu dikte ayrıştırması düzeltildi</li>
+<li>#10742'de @hlky tarafından <code>ModelMixin</code>'nin <code>from_pretrained</code>'sine <code>Self</code> tipi ipucu eklendi</li>
+<li>[Testler] #10765'te @sayakpaul tarafından verilen eğitimle katmanlı dökümü test edin</li>
+<li>#10764'te @dabeschte tarafından hunyuan kodlayıcı nedensel maske oluşturma işlemini hızlandırın</li>
+<li>[CI] #10769'da @DN6 tarafından Truffle Hog arızası düzeltildi</li>
+<li>#10148'e @staoxiao tarafından OmniGen'i ekleyin</li>
+<li>başarı: #10759'da @elismasilva tarafından SDXL için yeni topluluk mix_tiling_sdxl ardışık düzeni</li>
+<li>#10642'ye @zhuole1025 tarafından lumina2 desteği eklendi</li>
+<li>OmniGen'i yeniden düzenleme @a-r-r-o-w tarafından #10771'de</li>
+<li>@Luvata tarafından #10777'de daha hızlı set_adapters</li>
+<li>[Tek Dosya] #10781'de @DN6 tarafından Lumina Image 2.0 Transformer için Tek Dosya desteği eklendi</li>
+<li>#10740'ta @hlky tarafından <code>DPMSolverMultistepScheduler</code>'de <code>use_lu_lambdas</code> ve <code>use_karras_sigmas</code>'yi <code>beta_schedule=squaredcos_cap_v2</code> ile düzeltin</li>
+<li>SDXL üzerinde <code>MultiControlNetUnionModel</code> @guiyrt tarafından #10747'de</li>
+<li>düzeltme: [Topluluk hattı] #10774'te @elismasilva tarafından çekilen resimdeki düzleştirilmiş öğeleri düzeltin</li>
+<li>@faaany tarafından #10761'de emniyet tensörlerine geçmeden önce tensörleri bitişik hale getirin</li>
+<li>#10685'te @a-r-r-o-w tarafından fp8 katmanlı döküm kullanılırken PEFT giriş otomatik yayınını devre dışı bırakın</li>
+<li>FlowMatch belge dizelerini, #10788'de @a-r-r-o-w tarafından doğru çıktı sınıflarından bahsedecek şekilde güncelleyin</li>
+<li>CogVideoX transformatörünü #10789'da @a-r-r-o-w tarafından ileri doğru yeniden düzenleyin</li>
+<li>Modül Grubu Boşaltma @a-r-r-o-w tarafından #10503'te</li>
+<li>#10792'de @puhuk tarafından yazılan #10791 sorununu çözmek için Çoklu Kavram Çıkarımı için Özel Dağıtım Belgelerini güncelleyin</li>
+<li>#10784'te @SahilCarterr tarafından lumina2'de [FIX] check_inputs işlevi</li>
+<li>#10776'da @yiyixuxu tarafından lumina2'de takip refactor'u</li>
+<li>CogView4 (farklı uzunluktaki c ve uc'yi destekler) @zRzRzRzRzRzRzR tarafından #10649'da</li>
+<li>#10802'de @YanivDorGalron tarafından yazım hatası düzeltmesi</li>
+<li>#10746'da @ParagEkbote tarafından AuraFlow ve LuminaText2Img İşlem Hatları için callback_on_step_end Desteğini Genişletin</li>
+<li>[chore] güncelleme notları oluşturma alanları @sayakpaul tarafından #10592'de</li>
+<li>[LoRA] flux için lora desteğini geliştirdi.  #10810'da @sayakpaul tarafından</li>
+<li>Flux ve ilgili işlevlerdeki max_shift değerini 1.15'ye (sayı #10675) @puhuk tarafından #10807'de düzeltildi</li>
+<li>[belgeler] lora belgelerine eksik girişleri ekler.  #10819'da @sayakpaul tarafından</li>
+<li>DiffusionPipeline karışımı <code>to</code>+FromOriginalModelMixin/FromSingleFileMixin <code>from_single_file</code> #10811'de @hlky tarafından yazılan ipucu</li>
+<li>[LoRA] <code>set_adapters()</code>'yi sessiz arızalara karşı dayanıklı hale getirir.  #9618'de @sayakpaul tarafından</li>
+<li>[FEAT] @SunMarc tarafından #10604'te model yükleme yeniden düzenlemesi</li>
+<li>[çeşitli] beceri: bir stil botu tanıtın.  Yazan: @sayakpaul, #10274</li>
+<li>#10836'da @a-r-r-o-w tarafından yazılan yazdırma ifadelerini kaldırın</li>
+<li>[testler] lumina2 testlerinde uygun gemma sınıfını ve yapılandırmasını kullanır.  #10828'de @sayakpaul tarafından</li>
+<li>[LoRA] #10818'de Lumina2'ye LoRA desteği eklendi ve komut dosyasında @sayakpaul tarafından ince ayar yapıldı</li>
+<li>[Yardımcı Programlar] belirli yardımcı programların #7763'te @sayakpaul tarafından düzgün bir şekilde belgelenip belgelenmediğini kontrol etmek için yardımcı programlar ekleyin</li>
+<li>#10834'te @AstraliteHeart tarafından GGUFParameter'da arg kontrolleri için eksik <code>isinstance</code> eklendi</li>
+<li>[testler] @sayakpaul tarafından #10438'de <code>encode_prompt()</code>'yi izolasyonda test edin</li>
+<li>#10832'de @SunMarc'ın işlevi yerine aktivasyon cls'sini saklayın</li>
+<li>düzeltme: #10779'da @JeffersonQin tarafından trafo modellerinin <code>generation_config</code>'sinin boru hattında desteklenmesi</li>
+<li>Topluluk Komut Dosyaları için Not Defterleri-7, @ParagEkbote tarafından #10846'da</li>
+<li>[CI] #10289'da @sayakpaul tarafından yazılan <code>main</code>'den hızlandırma transformatörlerini kurun</li>
+<li>[CI] çekme isteklerine bağlı olarak hızlı grafik işlemcisi testlerini çalıştırır.  #10310'da @sayakpaul tarafından</li>
+<li>#10718'de @guiyrt tarafından SD3 IP-Adaptör çalışma zamanı kontrol noktası dönüşümü</li>
+<li>HunyuanVideo için @a-r-r-o-w tarafından #10835'te tutarlılıkla ilgili bazı düzeltmeler yapıldı</li>
+<li>SkyReels Hunyuan T2V ve I2V @a-r-r-o-w tarafından #10837'de</li>
+<li>düzeltme: testleri pr iş akışından çalıştırın.  #9696'da @sayakpaul tarafından</li>
+<li>Uzak vae için [chore] şablonu.  #10849'da @sayakpaul tarafından</li>
+<li>#10852'de @sayakpaul tarafından yazılan uzaktan vae şablonunu düzeltin</li>
+<li>[CI] #10854'te @DN6 tarafından Hunyuan DiT için yanlış adlandırılmış test modülü düzeltildi</li>
+<li>[CI] Güncelleme her zaman Pipeline alıcısındaki Pipelines listesini #10856'da @DN6 tarafından test eder</li>
+<li><code>device_map</code>, <code>load_model_dict_into_meta</code>'de @hlky tarafından #10851'de</li>
+<li>[Düzeltme] Dokümanlara genel bakış.md @SahilCarterr tarafından #10858'de</li>
+<li>#10864'te @SunMarc tarafından yazılan güvenlik tensörleri dosyası için format kontrolünü kaldırın</li>
+<li>[belgeler] #10844'te @stevhliu tarafından LoRA desteği</li>
+<li>#10758'de @guiyrt tarafından <code>from_pretrained</code> kwargs için kapsamlı tip kontrolü</li>
+<li>Kolors metin kodlayıcısındaki <code>torch_dtype</code>'yi @hlky tarafından #10816'da <code>transformers</code> v4.49 ile düzeltin</li>
+<li>[LoRA], belirli anahtarların peft yapılandırma güncellemesi için kontrol edilmesini kısıtlar.  Yazan: @sayakpaul, #10808</li>
+<li>#10888'de @hlky tarafından AutoPipeline'a SD3 ControlNet'i ekleyin</li>
+<li>[belgeler] Bilgi istemi ağırlıklandırma belgelerini #10843'te @stevhliu tarafından güncelleyin</li>
+<li>[belgeler] @stevhliu tarafından #10847'de Flux grubu aktarımı</li>
+<li>#10889'da @SahilCarterr tarafından yapılan train_dreabooth_lora_sdxl dosyasında fp16 ölçeklendirmesinin kaldırılması [Düzeltme]</li>
+<li>[belgeler] #10885'te @a-r-r-o-w tarafından CogVideoX Planlayıcıları ekleyin</li>
+<li>[görev] doğru qk norm listesi.  #10876'da @sayakpaul tarafından</li>
+<li>[Belgeler] #10894'te @DN6'ya göre ağaç sıralaması düzeltildi</li>
+<li>[yeniden düzenleme] SD3 dokümanları ve #10882'deki @a-r-r-o-w tarafından yazılan ek kodu kaldırın</li>
+<li>[yeniden düzenleme] #10881'de @a-r-r-o-w tarafından yazılan ek Flux kodunu kaldırın</li>
+<li>[CI] #10859'da @DN6 tarafından koşullu GPU PR testlerinde iyileştirmeler yapıldı</li>
+<li>Flux boru hatları için Çoklu IP Adaptörü @guiyrt tarafından #10867'de</li>
+<li>SDXL Controlnet Inpaint ve Img2img Boru Hatlarının Geri Çağırma Tensör Girişlerinde &quot;controlnet_image&quot; eksik.  #10880'de @CyberVy tarafından</li>
+<li>#10905'te @ydshieh tarafından yapılan güvenlik düzeltmesi</li>
+<li>Kadife çiçeği Güncellemesi: v1-1 modelleri, İçsel Görüntü Ayrıştırma hattı, #10884'te @toshas tarafından sağlanan belgeler</li>
+<li>[Testler] düzeltmesi: #10911'de @sayakpaul tarafından yapılan lumina2 lora sigorta_nan testi</li>
+<li>SD Controlnet Boru Hatlarının Geri Çağırma Tensör Girişlerinde bazı öğelerin eksik olduğunu düzeltin.  #10907'de @CyberVy tarafından</li>
+<li>[CI] #10912'de @DN6 tarafından PR'da Hızlı GPU testlerini düzeltin</li>
+<li>[CI] #10915'te @DN6 tarafından yapılan Hızlı GPU PR testlerinde IP Adaptör testinin başarısız olmasıyla ilgili düzeltme</li>
+<li>#10723'te @hlky tarafından ControlNet Union için kontrol türü ölçeği başına deneysel</li>
+<li>[stil botu] stylebot'un güvenliğini artırır.  #10908'de @sayakpaul tarafından</li>
+<li>[CI] #10931'de @DN6 tarafından Stylebot İzinlerini Güncelleyin</li>
+<li>[Alibaba Wan Ekibi] #10922'de @yiyixuxu tarafından #10921 Wan2.1 ile devam ediyor</li>
+<li>#10708'de @hlky tarafından daha fazla Flux işlem hattı için IPAdapter'ı destekleyin</li>
+<li>#10898'de @hlky tarafından <code>remote_decode</code>'yi <code>remote_utils</code>'ye ekleyin</li>
+<li>VAE Decode uç noktalarını #10939'da @hlky tarafından güncelleyin</li>
+<li>[chore] @sayakpaul tarafından #10941'de flux boru hatlarına düzeltme kopyaları</li>
+<li>[Testler] #10942'de @sayakpaul tarafından yapılan diğer kodlama istemi testlerini kaldırın</li>
+<li>#10626'ya @bubbliiiiing tarafından EasyAnimateV5.1 metinden videoya, görüntüden videoya, kontrolden videoya oluşturma modeli eklendi</li>
+<li>#10770'de @Teriks tarafından SD2.X clip tek dosya yükleme projeksiyon_dim'i düzeltildi</li>
+<li>from_single_file'ı #10924'te @&lt;NOT FOUND&gt; tarafından animatediff'e ekleyin</li>
+<li>#10934'te @ParagEkbote tarafından Dokümanlara IPAdapterScaleCutoffCallback Örneği eklendi</li>
+<li>Pipeline_cogview4.py'yi @zRzRzRzRzRzRzR tarafından #10944'te güncelleyin</li>
+<li>#10945'te @ahmedbelgacem tarafından UNet2DModel'deki gereksiz prev_output_channel ataması düzeltildi</li>
+<li>#10948'de @CyberVy tarafından load_ip_adapter RAM Kullanımını iyileştirin</li>
+<li>[testler] testleri cihazdan bağımsız yapar (bölüm 4) @faaany tarafından #10508'de</li>
+<li>#10938'de @sayakpaul tarafından değerlendirme.md'yi güncelleyin</li>
+<li>[LoRA] özelliği: difüzör olmayan lumina2 LoRA'ları destekler.  #10909'da @sayakpaul tarafından</li>
+<li>[Kuantizasyon] desteği TorchAoConfig için MappingType'ı @a120092009 tarafından #10927'de geçirmeyi destekler</li>
+<li>quantization_config.py dosyasında is_torchao_available çağrılırken eksik parantezleri düzeltin.  #10961'de @CyberVy tarafından</li>
+<li>[LoRA] @a-r-r-o-w tarafından #10943'te Wan Desteği</li>
+<li>#10964'te @azolotenkov tarafından args.seed 0 olduğunda hatalı tohum başlatma işlemi düzeltildi</li>
+<li>beceri: #10951'de @elismasilva tarafından SDXL için Difüzör Karışımı ControlNet Tile upscaler Pipeline'ı ekleyin</li>
+<li>[Docs] #10957'de @zRzRzRzRzRzRzRzR tarafından yapılan CogView4 yorum düzeltmesi</li>
+<li>#10966'da @yiyixuxu tarafından cogview4 için check_input güncellendi</li>
+<li>@hlky tarafından #10946'ya VAE Decode uç nokta yavaş testi eklendi</li>
+<li>[flux lora training] @linoytsaban tarafından #10845'te t5 eğitim hatası düzeltildi</li>
+<li>#10970'de @hanouticelina tarafından <code>huggingface_hub</code>'den GH Action stil botunu kullanın</li>
+<li>[train_dreabooth_lora.py] #10973'te @flyxiv tarafından dağıtılmış bir eğitim ortamında <code>num_train_epochs</code> iletildiğinde LR Zamanlayıcılarını düzeltin</li>
+<li>[testler] #10977'de @sayakpaul tarafından yük bileşenlerini kaydetmeye yönelik düzeltme testleri</li>
+<li>#10978'de @hlky tarafından OneTrainer Flux LoRA'nın yüklenmesi düzeltildi</li>
+<li>#10982'de @catwell tarafından docstrings'deki Flux rehberlik_ölçeğinin varsayılan değerlerini düzeltin</li>
+<li>[CI] senkronize edilmiş kaldırma.  Yazan: @sayakpaul, #10980</li>
+<li>#10984'te @dependabot[bot] tarafından /examples/research_projects/realfill dosyasında jinja2'yi 3.1.5'den 3.1.6'ye yükseltin</li>
+<li>Flux Controlnet Pipeline _callback_tensor_inputs Eksik Bazı Öğelerin Düzeltilmesi #10974'te @CyberVy tarafından</li>
+<li>[Tek Dosya] SF indirme isteklerine kullanıcı aracısı ekleyin.   #10979'da @DN6 tarafından</li>
+<li>#10956'da @LittleNyima tarafından CogVideoX DDIM Ters Çevirmeyi Topluluk Ardışık Düzenlerine ekleyin</li>
+<li>#10975'te @yupeng1111 tarafından wan i2v işlem hattı hataları düzeltildi</li>
+<li>Hunyuan I2V @a-r-r-o-w tarafından #10983'te</li>
+<li>#10959'da @chengzeyi tarafından CogView4 Derlenirken Grafik Kırılmalarını Düzelt</li>
+<li>#10998'de @hlky tarafından ölçeklendirmeyi ardışık düzene taşımak isteyen VAE</li>
+<li>[LoRA] peft'ten tam anahtar önekini kaldırın.  Yazan: @sayakpaul, #11004</li>
+<li>[Tek Dosya] #10991'de @DN6 tarafından Wan T2V/I2V için tek dosya desteği eklendi</li>
+<li>#10960'a @kinam0252 tarafından STG'yi topluluk hatlarına ekleyin</li>
+<li>[LoRA] #10995'te @sayakpaul tarafından LoRA yükleyici sınıflarındaki yorumlardan kopyalanan iyileştirmeler</li>
+<li>#10646'da yalnızca @DN6 tarafından varyantların getirilmesiyle ilgili düzeltme</li>
+<li>[Kuantizasyon] #10756'ya @DN6 tarafından Quanto arka ucu eklendi</li>
+<li>[Tek Dosya] SANA Transformer için @ishan-modi tarafından #10947'ye tek dosya yükleme eklendi</li>
+<li>[LoRA] #10187'de @sayakpaul tarafından LoRA yüklemesi işlem dışı hale geldiğinde uyarı mesajları iyileştirildi</li>
+<li>[LoRA] CogView4 @a-r-r-o-w tarafından #10981'de</li>
+<li>[Testler] #11021'de @sayakpaul tarafından yapılan çıkarım belleği tasarruflarını ek olarak ölçerek nicemleme testlerini iyileştirir</li>
+<li>[<code>Research Project</code>] AnyText Ekle: Çok Dilde Görsel Metin Oluşturma ve Düzenleme @tolgacangoz tarafından #8998'de</li>
+<li>[Kuantizasyon] #11018'de @DN6 tarafından torch&gt;=2.6 ile TorchAO serileştirilmiş Tensor nesnelerinin yüklenmesine izin ver</li>
+<li>düzeltme: karışım döşeme sdxl boru hattı - #11012'de @elismasilva tarafından gerating time_ids ve yerleştirmeleri ayarlayın</li>
+<li>[LoRA] dünyanın her yerinden i2v loras'ı destekler.  Yazan: @sayakpaul, #11025</li>
+<li>SD3 IPAdapter özellik çıkarıcısını #11027'de @hlky tarafından düzeltin</li>
+<li>görev: #10923'te @wonderfan'ın gelişmiş dağıtım örneklerinde yardım mesajlarını düzeltme</li>
+<li>#11011'de @CyberVy tarafından lora_pipeline.py dosyasındaki eksik **kwargs düzeltildi</li>
+<li>#10997'de @AmericanPresidentJimmyCarter tarafından yapılan çoklu GPU WAN çıkarımı düzeltmesi</li>
+<li>[Yeniden Düzenleme] #11026'da @DN6 tarafından ortak metin kullanarak içe aktarmayı temizleyin</li>
+<li>#11030'da @hlky tarafından <code>repeat_interleave</code>'de <code>output_size</code>'yi kullanın</li>
+<li>[karma çıkarım 🍯🐝] #11017'ye @hlky tarafından VAE kodlaması eklendi</li>
+<li>Wan Pipeline ölçeklendirme düzeltmesi, tip ipucu uyarısı, çoklu oluşturucu düzeltmesi @hlky tarafından #11007'de yapıldı</li>
+<li>[LoRA] #11044'te @sayakpaul tarafından kullanıcılara LoRA'nın işlem yapılmaması hakkında bilgi verilirken bilgiden uyarı olarak değiştirildi</li>
+<li>#10827'de @hlky tarafından Lumina(2)Text2ImgPipeline -&gt; Lumina(2)Pipeline olarak yeniden adlandırın</li>
+<li>#10801'de @YanivDorGalron tarafından <code>formatted_images</code> başlatma işleminin kompakt hale getirilmesi</li>
+<li>Get_1d_rotary_pos_embed için NPU'daki aclnnRepeatInterleaveIntWithDim hatasını #10820'de @ZhengKai91 tarafından düzeltin</li>
+<li>[Testler] belirli şemalar için quanto'ya yönelik hafıza testlerini kısıtlar.  Yazan: @sayakpaul, #11052</li>
+<li>[LoRA] feat: t2v loras'ta difüzör olmayanları destekler.  Yazan: @sayakpaul, #11059</li>
+<li>[examples/controlnet/train_controlnet_sd3.py] Düzeltmeler #11050 - #11051'de @andjoer tarafından yazılan dtype uyumsuzluğunu önlemek için Prompt_embeds vepooled_prompt_embeds'iweight_dtype'a yayınlayın</li>
+<li>attn'deki attn_mask'ı kaldıran yanlışlıkla yapılan değişikliği geri alır. #11065'te @entrpn tarafından yazılan fl... iyileşir</li>
+<li>#10696'da @dimitribarbot tarafından boru hattı tipi ve cihazı alınırken deterministik sorunu düzeltin</li>
+<li>[Testler] eklentisi, peft dekoratörü gerektirir.  Yazan: @sayakpaul, #11037</li>
+<li>CogView4 Kontrol Bloğu @zRzRzRzRzRzRzR tarafından #10809'da</li>
+<li>Kıyaslama için [CI] pinli transformatör versiyonu.  Yazan: @sayakpaul, #11067</li>
+<li>#11087'de @chengzeyi tarafından Wan I2V Kalitesinin Düzeltilmesi</li>
+<li>LTX 0.9.5 @a-r-r-o-w tarafından #10968'de</li>
+<li>PR GPU testlerini stile göre koşullandırın.  #11099'da @sayakpaul tarafından</li>
+<li>#11094'te @a-r-r-o-w tarafından yapılan grup boşaltma iyileştirmeleri</li>
+<li>Pipeline_flux_controlnet.py'yi @co63oc ile #11095'te düzeltin</li>
+<li>Benioku talimatlarını güncelleyin.  #11096'da @entrpn tarafından</li>
+<li>#11098'de @jinc7461 tarafından Torch DDP'yi desteklemek için UNet'in ResNet'indeki adım uyumsuzluğunu çözün</li>
+<li>#11097'de @a-r-r-o-w tarafından yapılan akışları kullanırken Grup boşaltma davranışını düzeltin</li>
+<li>@hlky tarafından #11090'da <code>export_to_video</code>'de kalite seçenekleri</li>
+<li>[CI] pr gpu testlerinden deps'i düzgün şekilde kaldırın.  Yazan: @sayakpaul, #11102</li>
+<li>[HATA] #11113'te @lavinal712 tarafından yazılan Autoencoderkl tren komut dosyasını düzeltin</li>
+<li>[Wan LoRA'lar] #11107'de @linoytsaban tarafından T2V LoRA'ların Wan I2V ile uyumlu hale getirilmesi</li>
+<li>[testler] #11001'de @faaany tarafından xpu'da bnb testlerini etkinleştirin</li>
+<li>[hatayı düzelt] PixArt inference_steps=1, @lawrence-cj tarafından #11079'da</li>
+<li>Uzaktan Kodlamalı Flux @hlky tarafından #11091'de</li>
+<li>[testler] cuda'nın yalnızca cihazdan bağımsız test yapmasını sağlar @faaany tarafından #11058</li>
+<li>#11106'da @DN6 ile Grup Aktarımı'nda CPU RAM kullanımını azaltma seçeneğini sağlayın</li>
+<li>#11126'da @yiyixuxu tarafından F.rms_norm'u şimdilik kaldırın</li>
+<li>Topluluk Komut Dosyaları için Not Defterleri-8 @ParagEkbote tarafından #11128'de</li>
+<li>#11073'te @CyberVy tarafından sd controlnet inpaint boru hattının bazı öğelerinin eksik olduğu _callback_tensor_inputs düzeltildi</li>
+<li>[core] FasterCache @a-r-r-o-w tarafından #10163'te</li>
+<li>#11074'e @yiyixuxu tarafından sana-sprint eklendi</li>
+<li><code>torch_dtype</code>'yi geçersiz kılmayın ve <code>quantization_config</code> @hlky tarafından #11039'da ayarlandığında kullanmayın</li>
+<li>#11028'de @tolgacangoz tarafından README'yi ve AnyText kullanımına ilişkin örnek kodu güncelleyin</li>
+<li>CogView4-Control'de get_timesteps uygulamasını değiştirin.  Yazan: @zRzRzRzRzRzRzR, #11125</li>
+<li>[SANA-Sprint'i düzelt] @lawrence-cj tarafından #11142'de</li>
+<li>@a-r-r-o-w tarafından #11066'da sunulan yeni HunyuanVideo-I2V</li>
+<li>[doc] #11141'de @flyxiv tarafından hazırlanan Kore Controlnet Treni belgesini düzeltin</li>
+<li>#11101'de @a-r-r-o-w tarafından grup boşaltma ve katman bazında döküm hakkındaki bilgiler iyileştirildi</li>
+<li>#11150'de @lawrence-cj tarafından yazılan sana-sprint öğretmen modeli için bir zaman adımı ölçeği ekleyin</li>
+<li>GGUF için [Kuantizasyon] dtype düzeltmesi + #11159'da @DN6 tarafından BnB testlerini düzeltme</li>
+<li>#11155'te @kentdan3msu tarafından PeftAdapterMixin sınıfında <code>load_lora_adapter</code> kullanılarak LoRA yüklendiğinde self._hf_peft_config_loaded değerini True olarak ayarlayın.</li>
+<li>WanI2V encode_image @hlky tarafından #11164'te</li>
+<li>[Belgeler] #11089'da @DN6 tarafından Wan Dokümanlarını bellek optimizasyonlarıyla güncelleyin</li>
+<li>LatteTransformer3DModel dtype uyumsuzluğunu @hlky tarafından #11139'da Enable_temporal_attentions ile düzeltin</li>
+<li>#11167'de @a-r-r-o-w tarafından Wan num_frames 4k + 1 değilse uyarıyı yükseltin ve aşağı yuvarlayın</li>
+<li>[Belgeler] <code>installation.md</code>'deki ortam değişkenlerini @remarkablemark ile #11179'da düzeltin</li>
+<li><code>latents_mean</code> ve <code>latents_std</code>'yi @hlky tarafından #11034'te <code>SDXLLongPromptWeightingPipeline</code>'ye ekleyin</li>
+<li>Latent'ler @kakukakujirori tarafından #10918'de zaten ayarlandığında LTXImageToVideoPipeline.prepare_latents()'ta hata düzeltmesi</li>
+<li>[testler] #11186'da @faaany tarafından sabit kodlanmış cuda yok</li>
+<li>[WIP] Wan Video2Video'yu @DN6 tarafından #11053'e ekleyin</li>
+<li>#11191'de @yao-matrix tarafından XPU'daki reset_peak_memory_stats'a BACKEND_RESET_MAX_MEMORY_ALLOCATED eşlemesi</li>
+<li>#11190'da @jiqing-feng tarafından yapılan otomatik yayın düzeltildi</li>
+<li>düzeltme: #11189'da @elismasilva tarafından zorunlu ve isteğe bağlı boru hattı bileşenlerinin kontrol edilmesi için</li>
+<li>#10620'de @bm-synth tarafından <code>F.pad</code>'ye yapılan gereksiz çağrıyı kaldırın</li>
+<li>modellerin #10301'de @hlky tarafından yazılan tek bir dtype yerine kullanıcı tarafından sağlanan bir dtype haritasıyla çalışmasına izin verin</li>
+<li>[testler] @faaany tarafından #11197'de XPU üzerinde HunyuanDiTControlNetPipeline çıkarımı hassaslığı sorunu</li>
+<li>ModelMixin save_pretrained'de <code>save_model</code>'yi geri alın ve #11196'da @hlky tarafından yapılan testtesafe_serialization=False kullanın</li>
+<li>[belgeler] <code>torch_dtype</code> haritası @hlky tarafından #11194'te</li>
+<li>CogView4Pipeline'da active_sequential_cpu_offload'ı #11195'te @hlky tarafından düzeltin</li>
+<li>SchedulerMixin from_pretrained ve ConfigMixin Kendi kendine tür açıklaması @hlky tarafından #11192'de</li>
+<li>#10329'da @Lakshaysharma048 tarafından import_utils.py'yi güncelleyin</li>
+<li>#11187'de @DN6 tarafından Wan ve LTX Transformers'a CacheMixin eklendi</li>
+<li>feat: [Topluluk Boru Hattı] - FaithDiff Stabil Difüzyon XL Boru Hattı, @elismasilva tarafından #11188'de</li>
+<li>[Model Kartı] #7615'te @chiral-karbon tarafından geliştirilmiş gelişmiş difüzyon eğitimi sdxl lora'yı standartlaştırma</li>
+<li>#11198'de KolorsPipeline LoRA Loader'ı @BasileLewan tarafından StableDiffusion olarak değiştirin</li>
+<li>#11202'de @hanouticelina tarafından Stil Botu iş akışını güncelleyin</li>
+<li>Zaman aşımı parametresi eklenerek request.get işlev çağrısı düzeltildi.  Yazan: @kghamilton89, #11156</li>
+<li>#11200'de @DN6 tarafından LTX VAE için Tek Dosya yükleme düzeltildi</li>
+<li>[feat]flux_fill boru hattına güç ekleyin (fluxfill için gürültü giderme gücü) @Suprimp tarafından #10603'te</li>
+<li>[LTX0.9.5] #11174'te @tolgacangoz tarafından salt metin koşullandırma için yeniden düzenleme <code>LTXConditionPipeline</code></li>
+<li>#11184'te @Ednaordinary tarafından STG'li Wan'ı topluluk hattı olarak ekleyin</li>
+<li>#11146'ya @mjkvaak-amd tarafından eksik MochiEncoder3D.gradient_checkpointing özelliği eklendi</li>
+<li>#11219'da @yao-matrix tarafından XPU'da 1 vakayı etkinleştirin</li>
+<li>#8391'de @heyalexchoi tarafından dağıtılmış latentler ve vae ağırlıkları arasında tip eşleşmesinin sağlanması</li>
+<li>[belgeler] #11212'de @stevhliu tarafından MPS güncellemesi</li>
+<li>Görüntü yerleştirmelerini WAN I2V hattına aktarmak için destek ekleyin.  Yazan: @goiri, #11175</li>
+<li>[train_controlnet.py] #8461'de @Bhavay-2001 tarafından dağıtılmış bir eğitim ortamında num_train_epochs iletildiğinde LR zamanlayıcılarını düzeltin</li>
+<li>[Eğitim] Eğitim komut dosyalarında @asomoza tarafından #11206'da daha iyi görüntü enterpolasyonu</li>
+<li>[LoRA] #9453'te @BenjaminBossan tarafından LoRA'nın çalışırken değiştirilmesi uygulandı</li>
+<li>Compute Arch'a özgü beklentileri tanıtın ve #11227'de @yao-matrix tarafından test_sd3_img2img_inference hatasını düzeltin</li>
+<li>[Flux LoRA] flux lora komut dosyalarındaki sorunları @linoytsaban tarafından #11111'de düzeltildi</li>
+<li>Akı #10990'da @hlky tarafından lora ile nicelendirilmiştir</li>
+<li>[feat] @sayakpaul tarafından #11081'de grup boşaltma sırasında CUDA akışlarını kullanırken <code>record_stream</code>'yi uygulayın</li>
+<li>[bistandbytes] #11132'de @sayakpaul tarafından yapılan bnb değiştirme uyarılarını iyileştirdi</li>
+<li>sana sprint belgelerinde küçük güncelleme.  Yazan: @sayakpaul, #11236</li>
+<li>[docs] dtype harita belgelerinde küçük güncellemeler.  Yazan: @sayakpaul, #11237</li>
+<li>[LoRA] #10985'te @sayakpaul tarafından yazılan Flux 🚨 için daha fazla comyui loras'ı destekliyor</li>
+<li>düzeltme: A100'de çalışacak şekilde SD3 ControlNet doğrulaması.  #11238'de @sayakpaul tarafından</li>
+<li>#11244'te @hlky tarafından yapılan AudioLDM2 düzeltmeleri</li>
+<li>AutoModel @hlky tarafından #11115'te</li>
+<li>#11245'te @yao-matrix tarafından XPU'daki FluxReduxSlowTests::test_flux_redux_inference durum hatası düzeltildi</li>
+<li>[belgeler] AutoModel @hlky tarafından #11250'de</li>
+<li>Ruff'ı #10919'da @DN6 tarafından en son Sürüme güncelleyin</li>
+<li>#11152'de @free001style tarafından akış kontrol ağı hatasını düzeltin</li>
+<li>#11252'de @sayakpaul tarafından zaman aşımı sabiti düzeltildi</li>
+<li>#11254'te @sayakpaul tarafından yapılan içe aktarma işlemleri düzeltildi</li>
+<li>Sürüm: v0.33.0 @sayakpaul tarafından (v0.33.0-release'ye doğrudan bağlanma)</li>
+</ul>
+<h2>Önemli topluluk katkıları</h2>
+<p>Aşağıdaki katkıda bulunanlar son sürümde kitaplıkta önemli değişiklikler yaptı:</p>
+<ul>
+<li>@guiyrt
+<ul>
+<li><code>StableDiffusion3Img2ImgPipeline</code> (#10589) için IP Adaptörü</li>
+</ul>
+</li>
+<li>[Belgeler] SD3 ip_adapter model_id'sini difüzörler kontrol noktasına güncelleyin (#10597)
+<ul>
+<li>SDXL'de <code>MultiControlNetUnionModel</code> (#10747)</li>
+<li>SD3 IP Adaptörü çalışma zamanı kontrol noktası dönüşümü (#10718)</li>
+<li><code>from_pretrained</code> kwargs (#10758) için kapsamlı tip kontrolü</li>
+<li>Flux boru hatları için Çoklu IP Adaptörü (#10867)</li>
+</ul>
+</li>
+<li>@chengzeyi
+<ul>
+<li>[Dokümanlar] FLUX ve HunyuanVideo'yu optimize etmek için ParaAttention'ı kullanma hakkında belgeler ekleyin (#10544)</li>
+<li>CogView4'ü Derlerken Grafik Kırılmalarını Düzelt (#10959)</li>
+<li>Wan I2V Kalitesini Düzeltin (#11087)</li>
+</ul>
+</li>
+<li>@entrpn
+<ul>
+<li>ptxla (#10515) ile TPU'lara flux uygulanması</li>
+<li>attn'deki attn_mask'ı kaldıran yanlışlıkla yapılan değişikliği geri alır. Hava durumunu iyileştirir (#11065)</li>
+<li>Benioku talimatlarını güncelleyin. (#11096)</li>
+</ul>
+</li>
+<li>@SHYuanBest
+<ul>
+<li>[çekirdek] ConsisID (#10140)</li>
+</ul>
+</li>
+<li>@faaany
+<ul>
+<li>[testler] testleri cihazdan bağımsız hale getirir (bölüm 3) (#10437)</li>
+<li>tensörleri emniyet tensörlerine geçmeden önce bitişik hale getirin (#10761)</li>
+<li>[testler] testleri cihazdan bağımsız hale getirir (bölüm 4) (#10508)</li>
+<li>[testler] xpu'da bnb testlerini etkinleştirin (#11001)</li>
+<li>[testler] cuda testlerini yalnızca cihazdan bağımsız yapar (#11058)</li>
+<li>[testler] sabit kodlanmış cuda yok (#11186)</li>
+<li>[testler] XPU'da HunyuanDiTControlNetPipeline çıkarım hassasiyeti sorunu (#11197)</li>
+</ul>
+</li>
+<li>@yiyixuxu
+<ul>
+<li>yük boşaltma GPU testlerini vb. düzeltin (#10366)</li>
+<li>lumina2'de (#10776) takip refactor'u</li>
+<li>[Alibaba Wan Ekibi] #10921 Wan2.1 (#10922) ile devam ediyor</li>
+<li>cogview4 için check_input'u güncelleyin (#10966)</li>
+<li>F.rms_norm'u şimdilik kaldırın (#11126)</li>
+<li>sana-sprint ekle (#11074)</li>
+</ul>
+</li>
+<li>@DN6
+<ul>
+<li>[CI] Tüm iş akışlarında HF_TOKEN'i güncelleyin (#10613)</li>
+<li>[CI] Yermantar Domuzu arızasını düzeltin (#10769)</li>
+<li>[Tek Dosya] Lumina Image 2.0 Transformer (#10781) için Tek Dosya desteği ekleyin</li>
+<li>[CI] Hunyuan DiT (#10854) için yanlış adlandırılmış test modülünü düzeltin</li>
+<li>[CI] Güncelleme her zaman İşlem Hattı alıcısındaki İşlem Hatları listesini test eder (#10856)</li>
+<li>[Belgeler] Ağaç sıralamasını düzeltin (#10894)</li>
+<li>[CI] Koşullu GPU PR testlerinde iyileştirmeler (#10859)</li>
+<li>[CI] PR'de Hızlı GPU testlerini düzeltin (#10912)</li>
+<li>[CI] Hızlı GPU PR testlerinde IP Adaptör testinin başarısız olmasıyla ilgili düzeltme (#10915)</li>
+<li>[CI] Stylebot İzinlerini Güncelleyin (#10931)</li>
+<li>[Tek Dosya] SF indirme isteklerine kullanıcı aracısı ekleyin.  (#10979)</li>
+<li>[Tek Dosya] Wan T2V/I2V (#10991) için tek dosya desteği ekleyin</li>
+<li>Yalnızca çeşitlerin getirilmesiyle ilgili düzeltme (#10646)</li>
+<li>[Kuantizasyon] Quanto arka ucunu ekleyin (#10756)</li>
+<li>[Kuantizasyon] TorchAO serileştirilmiş Tensor nesnelerinin torçla yüklenmesine izin ver&gt;=2.6 (#11018)</li>
+<li>[Yeniden Düzenleme] İçe aktarmayı genel metinden temizleyin (#11026)</li>
+<li>Grup Aktarımı'nda CPU RAM kullanımını azaltma seçeneği sağlayın (#11106)</li>
+<li>GGUF için [Kuantizasyon] dtype düzeltmesi + BnB testlerini düzeltme (#11159)</li>
+<li>[Belgeler] Wan Dokümanlarını bellek optimizasyonlarıyla güncelleyin (#11089)</li>
+<li>[WIP] Wan Video2Video Ekle (#11053)</li>
+<li>Wan ve LTX Transformers'a CacheMixin ekleyin (#11187)</li>
+<li>LTX VAE (#11200) için Tek Dosya yükleme sorununu düzeltin</li>
+<li>Ruff'u en son Sürüme (#10919) güncelleyin</li>
+</ul>
+</li>
+<li>@Anonim0u3
+<ul>
+<li>Pipeline_stable_diffusion_xl_attentive_eraser'ı ekleyin (#10579)</li>
+</ul>
+</li>
+<li>@lavinal712
+<ul>
+<li>autoencoderkl'i eğitmek için bir komut dosyası oluşturun (#10605)</li>
+<li>[HATA] Autoencoderkl tren komut dosyasını düzeltin (#11113)</li>
+</ul>
+</li>
+<li>@Marlon154
+<ul>
+<li>FLUX (#10610) için anlamsal rehberlik için topluluk hattını ekleyin</li>
+</ul>
+</li>
+<li>@ParagEkbote
+<ul>
+<li>Görüntüden Görüntüye Boru Hattıyla İlgili Belgeleri Düzeltin (#10704)</li>
+<li>Topluluk Komut Dosyaları için Not Defterleri-6 (#10713)</li>
+<li>AuraFlow ve LuminaText2Img Boru Hatları için callback_on_step_end Desteğini Genişletin (#10746)</li>
+<li>Topluluk Komut Dosyaları-7 için Not Defterleri (#10846)</li>
+</ul>
+</li>
+<li>Dokümanlar'a IPAdapterScaleCutoffCallback Örneği Ekle (#10934)
+<ul>
+<li>Topluluk Komut Dosyaları için Not Defterleri-8 (#11128)</li>
+</ul>
+</li>
+<li>@suzukimain
+<ul>
+<li>[Topluluk] Geliştirilmiş <code>Model Search</code> (#10417)</li>
+</ul>
+</li>
+<li>@staoxiao
+<ul>
+<li>OmniGen'i ekleyin (#10148)</li>
+</ul>
+</li>
+<li>@elismasilva
+<ul>
+<li>başarı: SDXL için yeni topluluk mix_tiling_sdxl ardışık düzeni (#10759)</li>
+<li>düzeltme: [Topluluk boru hattı] Görüntüdeki düzleştirilmiş öğeleri düzeltin (#10774)</li>
+<li>beceri: SDXL için Difüzör Karışımı ControlNet Tile yükseltme İşlem Hattını ekleyin (#10951)</li>
+<li>düzeltme: karışım döşeme sdxl ardışık düzeni - gerating time_ids ve yerleştirmeleri ayarlayın (#11012)</li>
+<li>düzeltme: zorunlu ve isteğe bağlı boru hattı bileşenlerini kontrol etmek için (#11189)</li>
+<li>feat: [Topluluk Boru Hattı] - FaithDiff Stabil Difüzyon XL Boru Hattı (#11188)</li>
+</ul>
+</li>
+<li>@zhuole1025
+<ul>
+<li>Lumina2 (#10642) için destek ekleyin</li>
+</ul>
+</li>
+<li>@zRzRzRzRzRzRzR
+<ul>
+<li>CogView4 (farklı uzunluktaki c ve uc'yi destekler) (#10649)</li>
+<li>Pipeline_cogview4.py'yi güncelleyin (#10944)</li>
+<li>[Dokümanlar] CogView4 yorum düzeltmesi (#10957)</li>
+<li>CogView4 Kontrol Bloğu (#10809)</li>
+<li>CogView4-Control'de get_timesteps uygulamasını değiştirin. (#11125)</li>
+</ul>
+</li>
+<li>@toshas
+<ul>
+<li>Kadife çiçeği Güncellemesi: v1-1 modelleri, İçsel Görüntü Ayrıştırma hattı, belgeler (#10884)</li>
+</ul>
+</li>
+<li>@bubbliiing
+<ul>
+<li>EasyAnimateV5.1 metinden videoya, görüntüden videoya, kontrolden videoya oluşturma modelini ekleyin (#10626)</li>
+</ul>
+</li>
+<li>@KüçükNyima
+<ul>
+<li>Topluluk Ardışık Düzenlerine CogVideoX DDIM Ters Çevirmeyi ekleyin (#10956)</li>
+</ul>
+</li>
+<li>@kinam0252
+<ul>
+<li>Topluluk boru hatlarına STG'yi ekleyin (#10960)</li>
+</ul>
+</li>
+<li>@tolgacangoz
+<ul>
+<li>[<code>Research Project</code>] AnyText Ekle: Çok Dilde Görsel Metin Oluşturma ve Düzenleme (#8998)</li>
+<li>AnyText kullanımı için README'yi ve örnek kodu güncelleyin (#11028)</li>
+<li>[LTX0.9.5] Salt metin koşullandırma için <code>LTXConditionPipeline</code> yeniden düzenleme (#11174)</li>
+</ul>
+</li>
+<li>@Ednaordinary
+<ul>
+<li>Topluluk kanalı olarak STG'li Wan'ı ekleyin (#11184)</li>
+</ul>
+</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/huggingface/diffusers">kucaklayan yüz/difüzörler</a> · <code>v0.33.0</code> · 2025-04-09 · <a href="https://github.com/huggingface/diffusers/releases/tag/v0.33.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/diffusers/0.34.0"> <span class="k">← Sonraki</span> <span class="t">v0.34.0</span> </a> <a href="/releases/diffusers/0.32.2"> <span class="k">Öncesi →</span> <span class="t">v0.32.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/diffusers/releases/tag/v0.33.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener"> <span>huggingface/diffusers</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Öne Çıkanlar</a><a href="#" class>Video Üretimi için Yeni İşlem Hatları</a><a href="#" class="lv3">Wan 2.1</a><a href="#" class="lv3">LTX Videosu 0.9.5</a><a href="#" class="lv3">Hunyuan Görüntüsünden Videoya</a><a href="#" class="lv3">Diğerleri</a><a href="#" class>Görüntü Oluşturma için Yeni İşlem Hatları</a><a href="#" class="lv3">Sana-Sprint</a><a href="#" class="lv3">Lumina2</a><a href="#" class="lv3">Omnigen</a><a href="#" class="lv3">Diğerleri</a><a href="#" class>Yeni Bellek Optimizasyonları</a><a href="#" class="lv3">Katmanlı Döküm</a><a href="#" class="lv3">Grup Boşaltma</a><a href="#" class>Uzak Bileşenler</a><a href="#" class>DiT&#39;ler için Önbelleğe Alınmış Çıkarıma Giriş</a><a href="#" class>Niceleme</a><a href="#" class="lv3">Quanto Arka Uç</a><a href="#" class="lv3">torch&gt;=2.6 ile uintx TorchAO kontrol noktaları için yükleme iyileştirildi</a><a href="#" class>LoRA&#39;lar</a><a href="#" class>Boru Hatları için dtype Haritaları</a><a href="#" class>Otomatik Model</a><a href="#" class>Tüm taahhütler</a><a href="#" class>Önemli topluluk katkıları</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/diffusers/0.43.0"> <span class="v">v0.43.0</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/diffusers/0.42.1"> <span class="v">v0.42.1</span> <span class="d">26-10-27</span> </a> </li><li> <a href="/releases/diffusers/0.42.0"> <span class="v">v0.42.0</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/diffusers/0.41.0"> <span class="v">v0.41.0</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/diffusers/0.40.0"> <span class="v">v0.40.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/diffusers/0.39.0"> <span class="v">v0.39.0</span> <span class="d">26-07-03</span> </a> </li><li> <a href="/releases/diffusers/0.38.0"> <span class="v">v0.38.0</span> <span class="d">26-05-01</span> </a> </li><li> <a href="/releases/diffusers/0.37.1"> <span class="v">v0.37.1</span> <span class="d">26-03-25</span> </a> </li> </ul> <a href="/tr/releases/diffusers" class="mono rail-all"> View all 16 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

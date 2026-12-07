@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>orca v1.4.261 — STAGS NextStack</title><meta name="description" content="Previous release: 1.4.259 — Major performance improvements, automatic cleanup and focused subagent views."><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/orca/1.4.261/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="orca v1.4.261 — STAGS NextStack"><meta property="og:description" content="Previous release: 1.4.259 — Major performance improvements, automatic cleanup and focused subagent views."><meta property="og:url" content="https://www.stags.cn/tr/releases/orca/1.4.261/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/orca/1.4.261/#article","headline":"orca v1.4.261 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/stablyai/orca"},"opinion":"要内存节省或更多代理选择的可升；无需求可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/orca/1.4.261/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/orca/orca_v1.4.261" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/orca/1.4.261/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/orca/1.4.261/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/orca/1.4.261/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/orca/1.4.261/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/orca/1.4.261/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/orca/1.4.261/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/orca/1.4.261/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/orca/1.4.261/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/orca/1.4.261/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/orca/1.4.261/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/orca/1.4.261/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/orca/1.4.261/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/orca/1.4.261/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/orca/1.4.261/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/orca/1.4.261/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/orca/1.4.261/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/orca/1.4.261/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/orca/1.4.261/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/orca/1.4.261/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/orca/1.4.261/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/orca/1.4.261/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/orca/1.4.261/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/orca/1.4.261/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/orca/1.4.261/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/orca/1.4.261/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/orca/1.4.261/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/orca/1.4.261/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/orca/1.4.261/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/orca/1.4.261/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/orca/1.4.261/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/orca/1.4.261/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/orca/1.4.261/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/orca/1.4.261/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/orca">orca</a> </nav> <h1 class="detail-title"> <span class="p">orca</span> v1.4.261 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>5730 kelimeler · 27 dk okuma</span>  <span class="by-mode mode-analysis">STAG analizi</span> </div> <div class="detail-meta"> <span class="chip chip--patch">yama</span> <span><span class="k">Yayınlandı</span>16 Kas 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener"> <span class="k">Kaynak</span>stablyai/orca </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/orca/1.4.261/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/orca/1.4.261/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAG ANALİZİ</p> <div class="verdict-hd"> <h2 id="verdict-h">Upgrade verdict</h2> <span class="verdict-level level-upgrade">Önerilen yükseltme</span> </div> <p class="verdict-text">要内存节省或更多代理选择的可升；无需求可等</p> <div class="verdict-row"> <span class="verdict-k">Kim umursamalı</span> <span class="verdict-tags"> <span class="tag">浏览器内存节省</span><span class="tag">代理选择</span><span class="tag">实验工作区</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk notu</span> <span>无破坏性变更</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Kanıt</span> <span class="verdict-links"> <a href="https://github.com/stablyai/orca/pull/42212" target="_blank" rel="noopener">Kanıt 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>orca v1.4.261</h1>
+<p><a href="https://github.com/stablyai/orca/releases/tag/v1.4.259">Önceki sürüm: 1.4.259</a> — Önemli performans iyileştirmeleri, otomatik temizleme ve odaklanmış alt aracı görünümleri.</p>
+<h2>Büyük performans iyileştirmeleri, İmleç Sohbeti ve özelleştirilebilir + menü ✨</h2>
+<p>Orca 1.4.261, yoğun Sohbet iş akışlarını daha duyarlı hale getirir ve saatlerce kullanmadığınız tarayıcı sayfalarının belleğini serbest bırakır. İmleç Sohbet'e katılır ve özelleştirilebilir + menüsü, sekmeleri açmak için tercih ettiğiniz yöntemleri elinizin altına getirir.</p>
+<ul>
+<li>⚡ <strong>Daha az beklemeyle yoğun sohbetler arasında geçiş yapın:</strong> Uzun sohbetlerin geçmişi sayfalara yüklenir ve sohbetleri değiştirdiğinizde arka plandaki yanıtlar kenar çubuğunda ve gizli sohbetlerde daha az iş yapar.</li>
+<li>🌐 <strong>Tarayıcı sekmelerini her sayfayı yüklü tutmadan tutun:</strong> Bellek Tasarrufu, varsayılan olarak dört saat süreyle görüntü dışı kaldıktan sonra uygun sayfaları serbest bırakır ve geri döndüğünüzde bunları yeniden yükler. Oturum çerezlerini kullanan siteler, yeniden başlatmalarda da oturumunuzun açık kalmasını sağlayabilir.</li>
+<li>🤖 <strong>Sohbette İmleç Kullanın:</strong> Bilgisayarınızda İmleç ile oturum açın, bir model, çaba ve Hızlı seçin, komutları onaylayın ve konuşmayı daha sonra yeniden açın.</li>
+<li>➕ <strong>+ menüsünü kendinize ait yapın:</strong> Eylemleri yeniden sıralamak, kullanılmayan seçenekleri gizlemek ve kısayolları ayarlamak için yeni simge satırının yanındaki dişli çarkı kullanın. Gizli eylemler, arama ve kısayolları aracılığıyla kullanılabilir durumda kalır.</li>
+<li>⌨️ <strong>Terminal çalışmasını doğru bir şekilde ileriye taşıyın:</strong> Bağlamı Kopyala, Çatalla ve Devam Et, terminal programları tarafından çizilen alanları korur. Düzenle → Yapıştır, gerçekte odağa sahip olan bölünmüş bölmeyi hedefler.</li>
+</ul>
+<h2>Öne Çıkanlar</h2>
+<ul>
+<li><strong>Aktif çalışma için daha fazla alan:</strong> Bellek Tasarrufu, güncellenmiş bir <code>orca serve</code> ana bilgisayarındaki tarayıcı sekmeleri için de geçerlidir. Masaüstü sekmeleri başlıklarını, geçmişlerini, çerezlerini ve kayıtlı site verilerini korur. Ayarlar → Tarayıcı, boşta kalma aralığını değiştirmenizi veya Bellek Tasarrufunu kapatmanızı sağlar.</li>
+<li><strong>Daha fazla temsilci seçeneği:</strong> Antigravity Chat Windows'ta çalışır ve Pi Chat alt temsilcileri gösterir. Sıradan Orca CLI komutları, desteklenen Mac'lerde Electron'un başlatılmasını engeller; macOS 13.4 mevcut başlatıcıyı koruyor.</li>
+<li><strong>Bir bakışta çalışma alanları:</strong> Deneysel çalışma alanı kartları etkinliği, okunmamış sonuçları, arızaları ve çevrimdışı ana bilgisayarları gösterir. Çalışma Alanı seçeneklerinden Klasik veya Deneysel'i seçin. Bölmeleri uykuda olan aracılar Bitti'yi göstermeye devam ediyor.</li>
+<li><strong>Telefonda gezinme:</strong> Eşleştirilmiş telefon arayüzü, masaüstü proje grupları ve sohbet ve terminal bağlantıları için Her seferinde sor dahil olmak üzere paylaşılan bir tarayıcı tercihi kazandırır. Masaüstünde, telefonla yönetilen tarayıcı sekmelerinin tüm kontrolünü geri alın.</li>
+</ul>
+<h2>Uyumluluk ve yükseltme notları</h2>
+<ul>
+<li><strong>Sohbet geçmişi:</strong> Mevcut sohbetler arka planda veya ilk açıldığında yeni mağazaya dönüştürülür. Bu sürümde orijinal sohbet dosyaları aynı kalır. Sürümü düşürüp tekrar yükselttikten sonra eski sürümde devam eden sohbetler kurtarılır; önceden dönüştürülmüş bir görüşme, yeni sürümünün yanında ikinci bir sohbet olarak görünebilir.</li>
+<li><strong>Tarayıcı yeniden yüklenir:</strong> Serbest bırakılan sayfalar yerinde yeniden yüklenir; kaydırma konumu ve yalnızca sayfa belleği sıfırlanabilir. Masaüstü Bellek Tasarrufu, kaydedilmemiş düzenlemeleri algıladığında veya bunları güvenli bir şekilde değerlendiremediğinde sayfaları yüklü bırakır. Tasarruf, hangi sayfaların uygun olduğuna bağlıdır.</li>
+<li><strong>Android:</strong> Eski uygulama, kullanıcıları yeni <code>dev.orca.app</code>'yi ayrı olarak yüklemeye yönlendirir; yeni pakete güncellenemez. Bu masaüstü sürümü bir telefon uygulaması yüklemez.</li>
+<li><strong>Biten aracılar:</strong> İşlemden çıkıldığında veya SSH ana bilgisayarının bağlantısı kesildiğinde satırlar çalışma alanı kartlarından, Aracılar listesinden ve kontrol panelinden ayrılır. Uyuyan bölmeler Bitti durumlarını korur.</li>
+</ul>
+<hr />
+<h2>Neler Değişti</h2>
+<h3>📱 Telefon ve cep telefonu</h3>
+<p><em>Telefon sohbetleri, bağlantılar, tarayıcı geri dönüşü, proje grupları ve Android uygulaması taşıma.</em></p>
+<ul>
+<li>düzeltme (dosyalar): telefondan bir dosya açmak artık https://github.com/stablyai/orca/pull/42212'de @AmoabaKelvin tarafından masaüstünün görünümünü değiştirmiyor</li>
+<li>feat(mobile): eski Android uygulaması kullanıcılarını https://github.com/stablyai/orca/pull/42285'de @AmoabaKelvin tarafından Google Play'deki yeni Orca uygulamasına gönderin</li>
+<li>feat(mobile): Android'i Google Play'de dev.orca.app olarak ve https://github.com/stablyai/orca/pull/42295'de @AmoabaKelvin tarafından Play imzalı bir yapıyla GitHub olarak gönderin</li>
+<li>angarya (mobil): 0.0.65'ye ve https://github.com/stablyai/orca/pull/42551'de @AmoabaKelvin tarafından hazırlanan Android versionCode 29'a ulaşın</li>
+<li>düzeltme (mobil): https://github.com/stablyai/orca/pull/42375'de @justinfjx tarafından iPhone Duo'da oturum başlığının üzerinde fazladan alanın önlenmesi</li>
+<li>düzeltme (mobil): https://github.com/stablyai/orca/pull/42785'de @AmoabaKelvin tarafından yazılan Take back all ile telefonla yönlendirilen tarayıcı sekmelerini geri alma</li>
+<li>feat(mobile): sohbet ve terminal bağlantıları için tek bağlantı ayarı; https://github.com/stablyai/orca/pull/42802'de @AmoabaKelvin tarafından Her seferinde sor özelliği</li>
+<li>feat(mobile): https://github.com/stablyai/orca/pull/42457'de @AmoabaKelvin'in çalışma alanı listesinde masaüstünün proje gruplarını göster</li>
+<li>feat(mobile): https://github.com/stablyai/orca/pull/42583'de @AmoabaKelvin tarafından yazılan bir sohbet yanıtını altındaki ↑ işaretinden başlayarak kaydırın</li>
+<li>feat(mobile): https://github.com/stablyai/orca/pull/42584'de @AmoabaKelvin tarafından yazılan metnini bıraktığınız sohbet sekmesine dönün</li>
+<li>düzeltme (mobil): https://github.com/stablyai/orca/pull/41970'de @niconicohu tarafından yerel olarak ana sekme çubuğu güvenli alanını uygulama</li>
+<li>feat(mobile): add https://github.com/stablyai/orca/pull/42821'de @AmoabaKelvin tarafından yazılan telefona dayalı tarayıcı banner'ına tümünü geri alın</li>
+<li>feat(mobile): https://github.com/stablyai/orca/pull/42224'de @AmoabaKelvin tarafından sohbette /mcp'den MCP sunucularını yönetin</li>
+</ul>
+<h3>💬 Sohbet ve oturum geçmişi</h3>
+<p><em>Sohbet aracıları, yeni SQLite sohbet mağazası, alt aracılar, oluşturucu ve kayıtlı sohbet kurtarma.</em></p>
+<ul>
+<li>https://github.com/stablyai/orca/pull/39256'de @brennanb2025 tarafından SQLite'ı yerel sohbetler için gerçeğin kaynağı haline getirin</li>
+<li>Orijinal sohbet günlüklerini @brennanb2025 tarafından https://github.com/stablyai/orca/pull/42479'de yapılacak daha sonraki bir güncellemeye kadar saklayın</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42783'de @brennanb2025 tarafından yapılan sürüm düşürme sonrasında eski bir Orca'nın sohbetlerini kaydetmesini sağlayın</li>
+<li>fix(native-chat): https://github.com/stablyai/orca/pull/42630'de @Jinwoo-H tarafından satır kimliği INTEGER PRIMARY KEY olan içe aktarılan tablolar</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42693'de @brennanb2025 tarafından eski mağazanın sohbet kaydı zaten kaldırılmış olan profil satırlarını içe aktar</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42696'de @brennanb2025 tarafından yazılan sonraki tablolardan önceki dergiler tarafından kaydedilen açık sohbetler</li>
+<li>feat(native-chat): https://github.com/stablyai/orca/pull/42193'de @AmoabaKelvin tarafından ACP sunucusu üzerinden Sohbet'te İmleci çalıştırın</li>
+<li>feat(native-chat): @AmoabaKelvin tarafından https://github.com/stablyai/orca/pull/42219'de sohbette temsilci oturum açma isteklerini kart olarak göster</li>
+<li>feat(native-chat): MCP sunucularını Claude'da /mcp'den ve https://github.com/stablyai/orca/pull/42222'de @AmoabaKelvin tarafından yapılan Codex sohbetlerinden yönetin</li>
+<li>feat(pi): https://github.com/stablyai/orca/pull/42448'de @AmoabaKelvin tarafından Pi yerel sohbetinde alt aracıları göster</li>
+<li>feat(native-chat): https://github.com/stablyai/orca/pull/42370'de @AmethystLiang tarafından çatalları Fork öneki ve Forked from pill ile işaretleyin</li>
+<li>fix(native-chat): /fork bir yanıt sırasında @brennanb2025'in https://github.com/stablyai/orca/pull/42215'deki en yeni tamamlanmış yanıtını çatallar</li>
+<li>fix(native-chat): /new, https://github.com/stablyai/orca/pull/42445'de @AmoabaKelvin tarafından yazılan /clear gibi yeni bir Codex konuşması başlatır</li>
+<li>düzeltme (yerel sohbet): Claude, https://github.com/stablyai/orca/pull/42520'de @brennanb2025 tarafından ön plan çalışmasını kesintiye uğratıyor ve aynı sırada kalıyor</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42459'de @AmoabaKelvin tarafından sizi bekleyen açık eşzamansız soru içeren bir Codex sohbeti gösterin</li>
+<li>düzeltme (yerel sohbet): OpenCode'un https://github.com/stablyai/orca/pull/42590'de @AmoabaKelvin tarafından taşındığı klasördeki bir OpenCode sohbetini yeniden açın</li>
+<li>düzeltme (yerel sohbet): Claude banner modelini https://github.com/stablyai/orca/pull/42287'de @Luoqiu1 tarafından yayınlanan tam noktayla eşleştirin</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42508'de @Bensonluo tarafından yapılan Durdurma kancası başarısız olduğunda yanıtı görünür tutun</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42524'de @brennanb2025 tarafından bir sohbet başlatılamadığında Ayrıntılar altında Claude'un hatasını gösterir</li>
+<li>fix(acp): https://github.com/stablyai/orca/pull/42571'de @AmoabaKelvin tarafından yazılan her soru yerine bir formun giriş mesajını bir kez göster</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42572'de @AmoabaKelvin tarafından eğik çizgi seçicide yüklü Antigravity becerilerini listele</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42754'de @nwparker'ın ilk yanıtından önce eklenti becerilerini çip olarak göster</li>
+<li>feat(native-chat): https://github.com/stablyai/orca/pull/42227'de @AmethystLiang tarafından verilen yanıt bağlantılarının görüntü dosyalarını önizleyin</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/41984'de @bubu-dudu-52hz tarafından bağlantı hedefi uzantısı olmayan yapıştırılan görüntülerin önizlemesini yapın</li>
+<li>https://github.com/stablyai/orca/pull/42278'de @AmethystLiang tarafından hazırlanan besteci araç ipucunda mevcut sohbet modelini ve çabayı gösterin</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42607'de @uphy tarafından Shift+Enter'ın bestecide yeni bir paragraf başlatmasını sağlayın</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42409'de @uphy tarafından Shift+Enter kesmeleri boyunca macOS Ctrl+A/Ctrl+E'yi düzeltme işareti çizgisine taşıyın</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42729'de @nwparker tarafından yapılan sohbete ekle teklifinin besteci odağını engellemesini durdurun</li>
+<li>https://github.com/stablyai/orca/pull/42317'de @AmethystLiang tarafından yazılan soru önizlemelerini odak halkasının içinde tutun</li>
+<li>düzeltme (yerel sohbet): teklif https://github.com/stablyai/orca/pull/42268'de @AmethystLiang tarafından atlandıktan sonra son soru adımını gönderin</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42514'de @AmethystLiang tarafından yapılan çağrılar arasında bir alt temsilcinin son aracını satırında tutun</li>
+<li>https://github.com/stablyai/orca/pull/42359'de @AmethystLiang tarafından hazırlanmış düzenli yerel sohbet metni tipografisi</li>
+<li>perf(yerel sohbet): https://github.com/stablyai/orca/pull/42529'de @brennanb2025 tarafından akış sırasında kararlı bölme kimliğini yeniden kullanın</li>
+<li>perf(yerel sohbet): https://github.com/stablyai/orca/pull/42546'de @brennanb2025 tarafından yapılan kenar çubuğu ve gizli bölme aboneliklerini izole edin</li>
+<li>perf(yerel sohbet): @brennanb2025 tarafından https://github.com/stablyai/orca/pull/42550'de toplu arka plan yanıt durumu yayınları</li>
+<li>https://github.com/stablyai/orca/pull/43061'de @AmethystLiang tarafından tahliye sırasında açılmamış sohbet durumlarını koruyun</li>
+</ul>
+<h3>🤝 İşçiler ve koordinasyon</h3>
+<p><em>İşçi sevkıyatı, orkestrasyon komutları ve otomasyonları.</em></p>
+<ul>
+<li>düzeltme (düzenleme): bir sohbet çalışanının sohbetinin kapatılması, https://github.com/stablyai/orca/pull/42509'de @Jinwoo-H tarafından yapılan Dispatch'i sonlandırır</li>
+<li>düzeltme (düzenleme): aracıya yönelik CLI ipuçlarının https://github.com/stablyai/orca/pull/42745'de @nwparker tarafından çalışan komutlara işaret etmesini sağlayın</li>
+<li>düzeltme (düzenleme): https://github.com/stablyai/orca/pull/42747'de @nwparker tarafından düzenleme gelen kutusuna --run eklendi</li>
+<li>feat(automations): https://github.com/stablyai/orca/pull/41620'de @AmethystLiang tarafından yazılan Otomasyon sayfalarını (seçenek D) birleştirin</li>
+<li>düzeltme (otomasyonlar): https://github.com/stablyai/orca/pull/42226'de @AmethystLiang tarafından terminali temizlendikten sonra bir çalıştırmanın Başlangıç süresini koruyun</li>
+</ul>
+<h3>🤖 Temsilciler, modeller ve hesaplar</h3>
+<p><em>Temsilci lansmanı, model seçenekleri, oturum açma, durum ve kullanım raporlaması.</em></p>
+<ul>
+<li>https://github.com/stablyai/orca/pull/41021'de @brennanb2025 tarafından Windows'ta Yerçekimine Karşı Sohbeti etkinleştirin</li>
+<li>https://github.com/stablyai/orca/pull/42896'de @brennanb2025 tarafından #41021'in birleştirme sonrası incelemesinde bulunan iki Antigravity kusuru düzeltildi</li>
+<li>düzeltme (anti yerçekimi): @jiahaoChen tarafından https://github.com/stablyai/orca/pull/42282'de çalışmayan model aileleri için efor seçeneklerini göster</li>
+<li>düzeltme (anti yerçekimi): https://github.com/stablyai/orca/pull/42790'de @brennanb2025 tarafından yazılan kanca komut dosyasını ve Orca bölmesinin dışındaki python3'ü atlayın</li>
+<li>düzeltme(pi): https://github.com/stablyai/orca/pull/42255'de @lucas-wu-wakakak tarafından Pi aracısı başlatılması ve işçi başlatılması için --model/--efort'u kabul edin</li>
+<li>düzeltme (notlar): https://github.com/stablyai/orca/pull/42797'de @AmoabaKelvin'e not gönder seçeneğinde boşta kalan Orca tarafından başlatılan Pi sekmelerinin seçilebilir kalmasını sağlayın</li>
+<li>https://github.com/stablyai/orca/pull/42225'de @brennanb2025 tarafından yönetilen Codex lansman hazırlığını değiştirmeden atlayın</li>
+<li>https://github.com/stablyai/orca/pull/42208'de @brennanb2025 tarafından OpenCode'a bileşen fikstürleri MCP sunucusunu verin</li>
+<li>fix(rate-limits): https://github.com/stablyai/orca/pull/41791'de @swaroop477 tarafından aylık kullanım aralığı olarak Codex bireysel harcama sınırını gösterir</li>
+<li>feat(status-bar): https://github.com/stablyai/orca/pull/42466'de @AmethystLiang tarafından kullanılmak üzere sağlık renkleri ve Kullanılan/Sol anahtarı</li>
+<li>düzeltme (durum çubuğu): https://github.com/stablyai/orca/pull/42795'de @AmethystLiang tarafından yalnızca sağlayıcı ayrıntı kartlarında bulunan renk kullanım çubukları</li>
+<li>düzeltme (kullanım): https://github.com/stablyai/orca/pull/42418'de @shani-singh1 tarafından yapılan her taramanın başarısız olması yerine bozuk kaynak başına kullanım önbellek kayıtlarını yeniden oluşturma</li>
+<li>düzeltme (istatistikler): https://github.com/stablyai/orca/pull/42725'de @iwosmu tarafından yazılan genel bakış kutucuklarında büyük kullanım maliyetlerini koruyun</li>
+<li>düzeltme(ai-vault): Kimi v2 epoch-ms oturum zaman damgalarını @nwparker tarafından https://github.com/stablyai/orca/pull/42712'de tut</li>
+<li>düzeltme (bulut-auth): https://github.com/stablyai/orca/pull/34207'de @thefrikidude tarafından tarayıcı geri arama sekmesinde gerçek oturum açma sonucunu gösterir</li>
+<li>https://github.com/stablyai/orca/pull/40774'de @brennanb2025 tarafından tamamlanan temsilci tutma işlemini kaldırın</li>
+<li>https://github.com/stablyai/orca/pull/41793'de @brennanb2025 tarafından gönderilen temsilcilerin bölmeleri uykudayken Bitti olarak işaretlenmesini sağlayın</li>
+<li>Temsilci durumu değişiklikleri, tüm oturum grafiğinin @brennanb2025 tarafından https://github.com/stablyai/orca/pull/42104'de yeniden yayınlanmasını durdurur</li>
+<li>https://github.com/stablyai/orca/pull/43065'de @AmethystLiang tarafından okunmamış temsilciler için tamamlanma kontrollerini görünür tutun</li>
+</ul>
+<h3>🧹 Çalışma alanı temizliği ve yaşam döngüsü</h3>
+<p><em>Arşiv komut dosyaları, silme ve kaldırılan çalışma alanı durumu.</em></p>
+<ul>
+<li>https://github.com/stablyai/orca/pull/41687'de @brennanb2025 tarafından proje grubu klasörü çalışma alanları için Arşiv komut dosyalarını çalıştırın</li>
+<li>fix(worktrees): https://github.com/stablyai/orca/pull/42174'de @Mystery01092000 tarafından büyük depoların silinebilmesi için alt modül probunu yayınlayın</li>
+<li>düzeltme (oturum): https://github.com/stablyai/orca/pull/42580'de @brennanb2025 tarafından silinen bir çalışma alanının kayıtlı oturum durumunu kaldırın</li>
+<li>https://github.com/stablyai/orca/pull/42616'de @AmethystLiang tarafından yapılan temizleme sabitleme ve göz ardı edilen dosya korumasını netleştirin</li>
+</ul>
+<h3>🗂️ Çalışma alanları, pencereler ve gezinme</h3>
+<p><em>Çalışma alanı kartları, + menüsü, sekmeler, pencereler ve kenar çubuğunda gezinme.</em></p>
+<ul>
+<li>feat(tab-bar): https://github.com/stablyai/orca/pull/42936'de @nwparker tarafından yazılan + menüsü (#40359) için özelleştirilebilir simge satırı</li>
+<li>düzeltme(sekme çubuğu): https://github.com/stablyai/orca/pull/42870'de @nwparker tarafından yapılan yeni sekme çok amaçlı adres çubuğundaki model kurulumlarından önce adlandırılmış aracıları sıralayın</li>
+<li>stil(sekme çubuğu): yeni sekme giriş kutusu yüksekliğini https://github.com/stablyai/orca/pull/42873'de @nwparker'ın standart 36px girişiyle eşleştir</li>
+<li>https://github.com/stablyai/orca/pull/41894'de @AmethystLiang tarafından çalışma alanı kenar çubuğu kartlarını ve etkinlik durumunu iyileştirin</li>
+<li>https://github.com/stablyai/orca/pull/42313'de @AmethystLiang tarafından çalışma alanı seçeneklerine kart stili anahtarı eklendi</li>
+<li>https://github.com/stablyai/orca/pull/42314'de @AmethystLiang tarafından deneysel çalışma ağacı kartlarında yapılan güncellemeleri açıklayın</li>
+<li>https://github.com/stablyai/orca/pull/42493'de @AmethystLiang'ın çalışma ağacı kartları ipucundan numaralı işaretçileri bırakın</li>
+<li>https://github.com/stablyai/orca/pull/42836'de @AmethystLiang'ın çalışma ağacı kartları ipucundaki mavi okunmamış noktayı açıklayın</li>
+<li>düzeltme (kenar çubuğu): https://github.com/stablyai/orca/pull/42867'de @AmethystLiang tarafından çalışma alanı kartlarındaki boş ayrıntı alanını kaldırın</li>
+<li>https://github.com/stablyai/orca/pull/42810'de @AmethystLiang'ın çalışma alanı kartlarında yinelenen okunmamış noktaları önlemek</li>
+<li>perf: https://github.com/stablyai/orca/pull/41372'de @brennanb2025 tarafından yazılan pencere aracısı kontrol paneli kartları</li>
+<li>perf(toplayıcılar): @brennanb2025 tarafından https://github.com/stablyai/orca/pull/41396'de Otomasyon ve Beceri kurulumu çalışma alanı seçicilerini pencereleyin</li>
+<li>feat(tabs): https://github.com/stablyai/orca/pull/42661'de @nwparker tarafından etkin sekmeyi sola ve sağa taşımak için isteğe bağlı kısayollar ekleyin</li>
+<li>düzeltme (sekmeler): https://github.com/stablyai/orca/pull/42663'de @AmoabaKelvin tarafından tarayıcıda clicks aracısı çalışırken clicks sekmesini çalışır durumda tutun</li>
+<li>düzeltme (kenar çubuğu): https://github.com/stablyai/orca/pull/42806'de @Jinwoo-H tarafından açılan terminale bir satır click elle tekrar yazılmasına izin verin</li>
+<li>düzeltme (pencere): ana pencere dinleyicilerini 30'da sınırlayın ve https://github.com/stablyai/orca/pull/42595'de @haydenflinner tarafından yapılan iki 'yok edilmiş' dinleyici sızıntısını düzeltin</li>
+<li>düzeltme (pencere): yeniden yükle, Yeniden Yüklemeye Zorla ve kapat, https://github.com/stablyai/orca/pull/42596'de @brennanb2025 tarafından pencerenin durumunun diske ulaşmasını bekle</li>
+<li>perf(layout): https://github.com/stablyai/orca/pull/42615'de @AmethystLiang tarafından yazılan bölme komutlarındaki kullanılmayan normalleştirme raporlarını atla</li>
+</ul>
+<h3>⌨️ Terminaller ve clipboard</h3>
+<p><em>Terminal girişi, bağlantılar, oturum yaşam döngüsü ve clipboard davranışı.</em></p>
+<ul>
+<li>düzeltme (terminal): https://github.com/stablyai/orca/pull/42021'de @registered2nd tarafından yapılan ilk render değil, park edilmiş izleyicileri mevcut park kararıyla senkronize edin</li>
+<li>fix(terminal): rota Düzenle &gt; https://github.com/stablyai/orca/pull/41585'de @Pr1p tarafından odağın sahibi olan bölünmüş bölmeye yapıştırın</li>
+<li>düzeltme (terminal): https://github.com/stablyai/orca/pull/42579'de @AmoabaKelvin tarafından bırakmak veya yapıştırmak yerine orta click'teki bağlantıları açın</li>
+<li>feat(terminal): https://github.com/stablyai/orca/pull/42679'de @nwparker tarafından yapılan terminal hatası tostuna bir kopyalama düğmesi ekleyin</li>
+<li>feat(terminal): https://github.com/stablyai/orca/pull/31814'de @OriginalByteMe tarafından yeniden bağlanabilir bir Oturum Kimliği Kopyalama kısayolu ekleyin</li>
+<li>düzeltme (terminal): https://github.com/stablyai/orca/pull/38908'de Kopyalama Bağlamında, Çatallamada ve @abruption ile Devam Etme'de imleç konumlu boşlukları koruyun</li>
+<li>düzeltme (terminal): https://github.com/stablyai/orca/pull/42368'de @nwparker tarafından yazılan kapatma iletişim kutusundan devam uyarısını ve sekme başlığını kaldırın</li>
+<li>düzeltme (terminal): https://github.com/stablyai/orca/pull/42767'de @thefrikidude'un SIGKILL lütfunu beklemek yerine, boşta olan bir giriş kabuğunu kapat</li>
+<li>düzeltme (arka plan programı): https://github.com/stablyai/orca/pull/42481'de @AmethystLiang tarafından yazılan 0 çıplak kodu yerine bir terminal oturumunun neden sona erdiğini kaydedin</li>
+<li>feat(daemon): https://github.com/stablyai/orca/pull/42153'de bir terminal ana bilgisayarı @Jinwoo-H tarafından bir klasör reddedildiğinde macOS'un kararını yakalayın</li>
+<li>düzeltme(mac): Yerel Ağın https://github.com/stablyai/orca/pull/42245'de @nwparker tarafından terminallerde çalışması için terminal ana bilgisayarına kendi yürütülebilir UUID'sini verin</li>
+<li>https://github.com/stablyai/orca/pull/42270'de @Jinwoo-H tarafından macOS terminal ana bilgisayarına uygulamanın çalıştırılabilir UUID'sini (#21988) verin</li>
+<li>düzeltme(cli): https://github.com/stablyai/orca/pull/42656'de @AmoabaKelvin tarafından PowerShell için yazdırılan komutlarda $ ve geri tıklama değişmezlerini koruyun</li>
+</ul>
+<h3>🌐 Tarayıcı ve önizlemeler</h3>
+<p><em>Bellek Tasarrufu, kayıtlı oturum açma işlemleri, profiller, uzantılar ve aracı odaklı sayfalar.</em></p>
+<ul>
+<li>https://github.com/stablyai/orca/pull/40653'de @brennanb2025 tarafından yazılan ücretsiz boşta gizli masaüstü tarayıcı sayfaları</li>
+<li>feat(tarayıcı): Bellek Tasarrufu altında ücretsiz boşta tarayıcı sekmeleri sunar ve https://github.com/stablyai/orca/pull/42686'de @AmoabaKelvin tarafından tekrar kullanıldığında bunları geri yükler</li>
+<li>düzeltme (tarayıcı): @AmoabaKelvin tarafından https://github.com/stablyai/orca/pull/42587'de oturum çerezlerini geri yükleyerek sitelerin yeniden başlatmalarda oturum açmasını sağlayın</li>
+<li>feat(tarayıcı): https://github.com/stablyai/orca/pull/42803'de @AmoabaKelvin tarafından her reponun yeni sekmeleri için bir tarayıcı profili seçin</li>
+<li>https://github.com/stablyai/orca/pull/41829'de @AmethystLiang tarafından tarayıcı uzantılarını iyileştirin</li>
+<li>düzeltme (tarayıcı): bir tarayıcı profilinin uzantılarını https://github.com/stablyai/orca/pull/42683'de @AmoabaKelvin tarafından başlatıldığında değil, ilk sayfasıyla başlatın</li>
+<li>perf: https://github.com/stablyai/orca/pull/42189'de @brennanb2025 tarafından tarayıcı uzantısı depolama alanını ana ileti dizisinden kaydedin</li>
+<li>düzeltme (tarayıcı): https://github.com/stablyai/orca/pull/41928'de @bbingz tarafından uzantı sökme başarısız olduğunda silinen profilin depolama alanını silin</li>
+<li>düzeltme (tarayıcı): bir aracının --environment click'i https://github.com/stablyai/orca/pull/42205'de @AmoabaKelvin tarafından gönderilen bir bağlantıyı açtığında masaüstünü yerinde tutun</li>
+<li>düzeltme(tarayıcı): Orca'nın sayfasından çıkan exec komutlarını reddet; https://github.com/stablyai/orca/pull/42200'de @AmoabaKelvin tarafından orcad Chromium'u başsız tutun</li>
+<li>düzeltme (tarayıcı): https://github.com/stablyai/orca/pull/42209'de @AmoabaKelvin tarafından bir temsilcinin ekranı devralmasını engelleyen yazdırmayı ve Windows Merhaba diyaloglarını koruyun</li>
+<li>düzeltme (tarayıcı): https://github.com/stablyai/orca/pull/42218'de @AmoabaKelvin tarafından bir aracı için uzantıların açık olduğu sekmeleri ve pencereleri kullanıcının görüşü dışında tutun</li>
+<li>fix(tarayıcı): https://github.com/stablyai/orca/pull/42221'de @AmoabaKelvin tarafından yazılan hiçbir sayfayı veya çalışma ağacını adlandırmayan --environment tarayıcı komutlarını reddedin</li>
+<li>düzeltme (tarayıcı): kullanıcının aracı tarayıcı ortamını ve yapılandırmasını, https://github.com/stablyai/orca/pull/42231'de @AmoabaKelvin tarafından sağlanan Orca'nın masaüstü tarayıcı yardımcısından uzak tutun</li>
+<li>Uzak tarayıcı sertifikası uyarılarını https://github.com/stablyai/orca/pull/41235'de @brennanb2025 tarafından uygulanabilir tutun</li>
+<li>düzeltme (tarayıcı): https://github.com/stablyai/orca/pull/42257'de @hsusul tarafından tarayıcıda açılan macOS/Linux dosya yollarında gerçek ters eğik çizgileri koruyun</li>
+<li>düzeltme (tarayıcı): <code>orca cookie delete</code>'nin yalnızca https://github.com/stablyai/orca/pull/42279'de @nwparker tarafından belirtilen çerezi kaldırmasını sağlayın</li>
+<li>feat(cli): orca dolgusunun değerini https://github.com/stablyai/orca/pull/29850'de @prateek tarafından stdin'den okumasına izin verin</li>
+<li>düzeltme: https://github.com/stablyai/orca/pull/42494'de @nwparker tarafından konuk kurtarma işleminden sonra tarayıcı meta verilerini geri yükleme</li>
+<li>düzeltme (tarayıcı): https://github.com/stablyai/orca/pull/15044'de @kaluli123123 tarafından onaylanarak &quot;Varsayılan çerezleri temizle&quot; seçeneğini kullanılabilir durumda tutun</li>
+<li>düzeltme (tarayıcı): yakalama modu isteklerini her zaman yanıtlayın ve boş sayfalarda bunları https://github.com/stablyai/orca/pull/42664'de @AmoabaKelvin tarafından atlayın</li>
+<li>düzeltme (tarayıcı): başlıksız ekran görüntülerinin https://github.com/stablyai/orca/pull/42676'de @AmoabaKelvin tarafından yazılan sayfayı göstermesi için sunum sayfalarını ekranın dışında oluşturun</li>
+<li>düzeltme (tarayıcı): https://github.com/stablyai/orca/pull/42667'de @AmoabaKelvin tarafından yazılan döşemelerde sayfayı tekrarlayan tam sayfa ve taklit ölçekli ekran görüntülerinin durdurulması</li>
+<li>düzeltme (tarayıcı): @AmoabaKelvin tarafından https://github.com/stablyai/orca/pull/42660'de izlenmeyen tarayıcı sekmelerini düşük kare hızında çalıştırma</li>
+<li>düzeltme (tarayıcı): https://github.com/stablyai/orca/pull/42787'de @AmoabaKelvin tarafından seçilen sekmeyi arka planda eşleştirilmiş masaüstü sayfasının kaplamasını durdurun</li>
+<li>düzeltme (tarayıcı): https://github.com/stablyai/orca/pull/42823'de @AmoabaKelvin tarafından sayfa girişi olarak gömülü çerçevelerin içindeki clicks'i sayın</li>
+</ul>
+<h3>🔀 Kaynak kontrolü ve entegrasyonlar</h3>
+<p><em>Git işlemleri, PR yoklaması, GitHub görevleri ve bağlı hizmetler.</em></p>
+<ul>
+<li>feat(github): https://github.com/stablyai/orca/pull/40541'de @AmethystLiang tarafından arka plan PR/kontrol yoklaması (STA-8667) sınırlamak için PR otomatik yenileme kadans ayarı</li>
+<li>feat(tasks): GitHub görevlerini https://github.com/stablyai/orca/pull/42450'de @AmoabaKelvin tarafından çeşitli yazarlara göre filtreleyin</li>
+<li>düzeltme (görevler): filtre değişiminde önbelleğe alınmış GitHub satırlarını göster ve https://github.com/stablyai/orca/pull/42128'de @AmethystLiang tarafından verilen sayı numarası sırasını koru</li>
+<li>düzeltme (kaynak kontrolü): https://github.com/stablyai/orca/pull/41930'de @mancunianez'in kenar çubuğu gibi şube seçiciden başka bir çalışma alanı açın</li>
+<li>düzeltme(github): https://github.com/stablyai/orca/pull/41205'de @AmethystLiang'ın güvenli olmayan birleştirme talepleri olmadan yapılandırılmış itme başlıklarını keşfedin</li>
+<li>fix(git): aracı https://github.com/stablyai/orca/pull/10937'de @AnddyAgudelo tarafından ortaya çıkmadan önce taahhüt mesajını iptal etmeyi kabul et</li>
+<li>düzeltme(github): bağlantılı sorunun https://github.com/stablyai/orca/pull/25867'de @Katsuma-Takehisa tarafından kaydedilen depoda kalmasını sağlayın</li>
+<li>düzeltme(jira): https://github.com/stablyai/orca/pull/42728'de @brthapa-maitri tarafından Cloud olarak kendi kendine barındırılan olarak kaydedilen Atlassian tarafından barındırılan siteleri işleme alma</li>
+<li>https://github.com/stablyai/orca/pull/42562'de @brennanb2025 tarafından sıraya alınmış çalışmaya başlamadan önce terk edilmiş Git çocuklarını durdurun</li>
+</ul>
+<h3>📝 Düzenleyici ve dosyalar</h3>
+<p><em>Dosya açma, düzenleme, İşaretleme ve düzenleyici görünümü.</em></p>
+<ul>
+<li>düzeltme (işaretleme): https://github.com/stablyai/orca/pull/42169'de @AmethystLiang tarafından kaynak düzenleyicide YAML ön maddeyi vurgulayın</li>
+<li>düzeltme (düzenleyici): https://github.com/stablyai/orca/pull/42613'de @nwparker tarafından macOS'ta clicked satırında VS Code ailesi düzenleyicilerini açın</li>
+<li>düzeltme (düzenleyici): başlıksız bir dosyanın kendi uzantısını ilk başta tut https://github.com/stablyai/orca/pull/42658'de @kiendle tarafından farklı kaydet</li>
+<li>feat(editor): https://github.com/stablyai/orca/pull/11144'de @innocarpe'nin Düzenleme/Değişiklikler görünümüne geçiş yapmak için ikileştirilebilir kısayol</li>
+<li>düzeltme (düzenleyici): [label]'den sonra düzyazıyı işlemeyi bırakın: https://github.com/stablyai/orca/pull/19798'de @fbartho tarafından referans bağlantısı tanımı olarak</li>
+<li>beceri (editör): https://github.com/stablyai/orca/pull/42753'de @nwparker tarafından zengin işaretleme kodu blok dillerine PowerShell ekleyin</li>
+<li>feat(themes): uygulama temalarının kod düzenleyici seçim rengini https://github.com/stablyai/orca/pull/42349'de @nwparker tarafından ayarlamasına izin verin</li>
+<li>feat(themes): Match Terminal, https://github.com/stablyai/orca/pull/42685'de @nwparker tarafından kod düzenleyicide terminalin seçimini boyar</li>
+<li>düzeltme (temalar): odaklanmamış bir düzenleyici seçiminin https://github.com/stablyai/orca/pull/42536'de @nwparker tarafından okunabilmesini sağlayın</li>
+<li>düzeltme (hızlı komutlar): Gelişmiş seçeneklere https://github.com/stablyai/orca/pull/42586'de @nwparker tarafından erişilebilmesi için düzenleyici gövdesini bir div ile kaydırın</li>
+</ul>
+<h3>🎙️ Ayarlar, ses ve uzantılar</h3>
+<p><em>Bildirimler, tercihler, temalar, eklentiler, beceriler ve yerelleştirme.</em></p>
+<ul>
+<li>feat(bildirimler): https://github.com/stablyai/orca/pull/42497'de @nwparker tarafından Sessiz ses seçeneği eklendi</li>
+<li>düzeltme (bildirimler): https://github.com/stablyai/orca/pull/42366'de @nwparker tarafından macOS Focus sırasında Orca tarafından çalınan bildirim seslerinin kapatılması</li>
+<li>düzeltme (bildirimler): https://github.com/stablyai/orca/pull/42539'de @nwparker tarafından yapılan özel ses için Windows Odak Yardımı'na uyun</li>
+<li>düzeltme (bildirimler): https://github.com/stablyai/orca/pull/42838'de @AmoabaKelvin tarafından Codex hedefi çalışmaya devam ederken bitmiş bildirimi basılı tutun</li>
+<li>düzeltme (bildirimler): https://github.com/stablyai/orca/pull/42207'de @AmethystLiang tarafından vurguyu/girdiyi/kenarlığı bildirim yüzeyine yeniden eşleyin</li>
+<li>düzeltme (ayarlar): https://github.com/stablyai/orca/pull/42216'de @nwparker tarafından adsız Ayarlar kontrollerine erişilebilen adlar verin</li>
+<li>https://github.com/stablyai/orca/pull/42211'de @AmethystLiang tarafından kaydırılabilir kartların içinde uzun temsilci ayarları listelerini saklayın</li>
+<li>düzeltme (ayarlar): click-away'de kısayol kaydını sonlandırın, böylece genel kısayollar @clarkchen tarafından https://github.com/stablyai/orca/pull/42400'de devam ettirilir</li>
+<li>düzeltme (macos): https://github.com/stablyai/orca/pull/41892'de @AmethystLiang tarafından FDA tost kopyası + satır içi eylem satırı</li>
+<li>düzeltme (temalar): açılır pencereler, https://github.com/stablyai/orca/pull/42347'de @nwparker'ın uygulama temasını takip eder</li>
+<li>düzeltme (tema): aktif kenar çubuğu aracındaki tema vurgularına saygı gösterin ve seçilen başlıkları https://github.com/stablyai/orca/pull/36881'de @im-adarsh tarafından tam kontrastta tutun</li>
+<li>düzeltme (beceriler): https://github.com/stablyai/orca/pull/42472'de @shubhamrawat-gh tarafından sunulan mevcut bir becerinin yanında kullanıcıya ait eski bilgisayar kullanımlı kopyaların işaretlenmesini durdurma</li>
+<li>feat(plugins): https://github.com/stablyai/orca/pull/42680'de @nwparker tarafından eklenti tarayıcısındaki çevirilerden kod dillerini ayırın</li>
+<li>beceri (eklentiler): https://github.com/stablyai/orca/pull/42662'de @nwparker tarafından yapılan doğrulamada, yayımlanan Orca'ya karşı ana bilgisayar API çağrılarını kontrol edin</li>
+<li>düzeltme (eklentiler): @nwparker tarafından https://github.com/stablyai/orca/pull/42691'de yayınlandıklarında görünüm ve editör tipografi zeminlerinin tarihlendirilmesi</li>
+<li>düzeltme(eklentiler): https://github.com/stablyai/orca/pull/42762'de @bbingz tarafından hiçbir çalışma alanına odaklanılmadığında boş çalışma alanı bağlamını döndür</li>
+<li>feat(plugins): https://github.com/stablyai/orca/pull/40743'de @crilofer tarafından yazılan Agent.list({ WorkspaceId }) ile herhangi bir çalışma alanının aracılarını listeleyin</li>
+<li>düzeltme(i18n): https://github.com/stablyai/orca/pull/42028'de @the-jv-inc tarafından 1.302 eksik Japonca kullanıcı arayüzü dizesini çevirin</li>
+<li>düzeltme(i18n): Basitleştirilmiş Çince kapsam boşluklarını https://github.com/stablyai/orca/pull/41954'de @x-Ai ile doldurun</li>
+<li>fix(i18n): https://github.com/stablyai/orca/pull/42782'de @emi-ran tarafından yapılan Genel ayarlardaki Türkçe çevirileri tamamlayın</li>
+<li>düzeltme(i18n): Proje menüsünü ekle ve tüm tur ipuçlarını https://github.com/stablyai/orca/pull/42106'de @gaokui2010 tarafından Basitleştirilmiş Çince'ye çevir</li>
+<li>düzeltme(i18n): https://github.com/stablyai/orca/pull/36787'de @OrcaWin tarafından yapılan masaüstü yerelleştirme artıklarını tamamlayın</li>
+<li>https://github.com/stablyai/orca/pull/42232'de @AmethystLiang tarafından gönderilen kurulum komut dosyası doğrulama mesajlarını yerelleştirin</li>
+<li>düzeltme(i18n): kaydedilen dil Ayarlar'da https://github.com/stablyai/orca/pull/41538'deki @Pr1p tarafından tekrar seçildiğinde başarısız bir dil kataloğunu yeniden deneyin</li>
+<li>düzeltme(i18n): https://github.com/stablyai/orca/pull/42819'de @nwparker tarafından yapılan yavaş başlatma kataloğundan sonra kayıtlı dili geri yükle</li>
+<li>https://github.com/stablyai/orca/pull/41419'de @AmethystLiang tarafından yapılan oturum kapatma ve iş akışı çevirilerini düzeltin</li>
+<li>düzeltme(beceriler): https://github.com/stablyai/orca/pull/42610'de @bbingz tarafından beceri keşfi sırasında Claude senkronizasyon karalama klasörlerini (.trash, .staging) atla</li>
+</ul>
+<h3>⚡ Başlangıç ve arka plan çalışması</h3>
+<p><em>CLI başlatma, orcad, güncellemeler, depolama ve arka plan kaynak kullanımı.</em></p>
+<ul>
+<li>perf(cli): https://github.com/stablyai/orca/pull/42259'de @brennanb2025 tarafından yazılan sıradan Mac komutları için Electron'un başlatılmasını önleyin</li>
+<li>fix(cli): https://github.com/stablyai/orca/pull/42711'de @nwparker tarafından Linux'ta yardım ve önerilerde çağrılan komut adını (orca-ide) gösterir</li>
+<li>https://github.com/stablyai/orca/pull/42253'de @brennanb2025 tarafından yazılan ana ileti dizisini okuyan ve yazan kayıtlı sunucuyu taşıyın</li>
+<li>düzeltme (depolama): https://github.com/stablyai/orca/pull/42807'de @brennanb2025 tarafından başlatma ve gzip kullanımı kaynak sepetlerindeki eski yönetilen çalışma sürelerini geri alma</li>
+<li>düzeltme (güncelleyici): uzaktaki bir orcad, tarayıcı yardımcısını https://github.com/stablyai/orca/pull/42665'de @AmoabaKelvin tarafından çalıştırırken macOS güncellemelerinin yüklenmesine izin verin</li>
+<li>düzeltme (orcad): https://github.com/stablyai/orca/pull/42668'de @AmoabaKelvin tarafından yönetilen sunucuları masaüstü uygulamasının çalışma zamanı bağlantı noktalarından uzak tutun</li>
+<li>düzeltme(ağ): https://github.com/stablyai/orca/pull/42700'de @nwparker'ın soket tipi hizmet arızalarını en iyi çaba olarak ele alması</li>
+</ul>
+<h3>🖥️ Simülatör ve masaüstü otomasyonu</h3>
+<p><em>Odağı, ekran görüntülerini, erişilebilirliği ve emülatörü çalmadan masaüstü kontrolü.</em></p>
+<ul>
+<li>düzeltme(cli): https://github.com/stablyai/orca/pull/42166'de @AmoabaKelvin tarafından orca'nın açık tutulması ve bilgisayar izinlerinin ön planda tutulması</li>
+<li>feat(bilgisayar): launch-app, https://github.com/stablyai/orca/pull/42197'de @AmoabaKelvin tarafından ön plana çıkmadan masaüstü uygulamalarını başlatıyor</li>
+<li>düzeltme (bilgisayar): https://github.com/stablyai/orca/pull/42165'de @AmoabaKelvin tarafından pencereyi öne getirmeden Windows metin kutularına yazın</li>
+<li>düzeltme (bilgisayar): click, https://github.com/stablyai/orca/pull/42237'de @AmoabaKelvin tarafından pencereyi öne getirmeden Windows düğmelerini, metin kutularını, birleşik giriş kutularını ve listeleri ayarlayın ve kaydırın</li>
+<li>fix(computer): wait --enabled devre dışı durumunu ana bilgisayardan okur, https://github.com/stablyai/orca/pull/42260'de @AmoabaKelvin tarafından yazılan etiket metninden değil</li>
+<li>düzeltme (bilgisayar kullanımı): küçültülmüş, gizli ve diğer Space macOS pencerelerini --restore-window olmadan okuma https://github.com/stablyai/orca/pull/42182'de @AmoabaKelvin tarafından</li>
+<li>düzeltme (bilgisayar kullanımı): işaretçiyi macOS'tan sonra geri koyun --restore-window clicks, https://github.com/stablyai/orca/pull/42643'de @AmoabaKelvin tarafından kaydırılır ve sürüklenir</li>
+<li>düzeltme (bilgisayar kullanımı): macOS temsilcilerinin click Orca'nın kendi pencerelerini açmasına ve https://github.com/stablyai/orca/pull/42652'de @AmoabaKelvin tarafından yazılan Zotero gibi Gecko uygulamalarını okumasına izin verin</li>
+<li>düzeltme (bilgisayar): https://github.com/stablyai/orca/pull/42824'de @AmoabaKelvin tarafından --restore-window'a izin verildiğinde odaklanmayı reddeden click macOS pencereleri</li>
+<li>düzeltme (bilgisayar kullanımı): https://github.com/stablyai/orca/pull/42829'de @jxnxts tarafından SwiftUI etiketlerini okuyun ve macOS'taki özel eylemleri adlandırın</li>
+<li>feat(bilgisayar): https://github.com/stablyai/orca/pull/42786'de @AmoabaKelvin tarafından hazırlanan bir pencere gösterirken Dock simgesi olmayan macOS uygulamalarını listeler</li>
+<li>beceri (bilgisayar): https://github.com/stablyai/orca/pull/42801'de @AmoabaKelvin tarafından macOS, Windows ve Linux'ta daha küçük ekran görüntüleri için bayraklar ekleyin</li>
+<li>düzeltme (bilgisayar): https://github.com/stablyai/orca/pull/42277'de @Jinwoo-H tarafından yapılan eksik Erişilebilirlik yerine kilitli bir ekranı bildirin</li>
+<li>düzeltme (bilgisayar): PATH python3, https://github.com/stablyai/orca/pull/42617'de @AmoabaKelvin tarafından Linux'ta PyGObject'i yükleyemediğinde /usr/bin/python3'e geri dönün</li>
+<li>düzeltme (bilgisayar): https://github.com/stablyai/orca/pull/42642'de @AmoabaKelvin tarafından çökmek yerine erişilemeyen bir Linux erişilebilirlik veri yolunu bildirin</li>
+<li>düzeltme (yeni sekme): https://github.com/stablyai/orca/pull/42774'de @Pr1p tarafından Android emülatörünün modem dinleyicisini araştırmayın</li>
+</ul>
+<h3>🛠️ Testler, CI ve bakım</h3>
+<p><em>Bağımlılıklar, dahili organizasyon, sürüm araçları ve test paketi bakımı.</em></p>
+<ul>
+<li>düzeltme (yayın): https://github.com/stablyai/orca/pull/42210'de @nwparker tarafından yazılan düğüm noktası temel x86-64'ü korumak için ubuntu-24.04 üzerinde Linux x64 oluşturun</li>
+<li>test: https://github.com/stablyai/orca/pull/42213'de @OrcaWin tarafından düşük değerli terminal, tepsi ve güncelleyici kapsamının kaldırılması</li>
+<li>test: https://github.com/stablyai/orca/pull/42206'de @OrcaWin tarafından düşük değerli başlatma ve hesap kapsamının kaldırılması</li>
+<li>test: https://github.com/stablyai/orca/pull/42228'de @OrcaWin tarafından 88 düşük değerli CLI, terminal ve projeksiyon kasasını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42234'de @OrcaWin tarafından 43 düşük değerli çalışma zamanı ve köprü vakasını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42238'de @OrcaWin tarafından hazırlanan katalog ve animasyon paketlerini ve tekrarlanan giriş senaryolarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42243'de @OrcaWin tarafından yapılan düşük değerli ekleme ve eklenti doğrulama durumlarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42248'de @OrcaWin tarafından eklenti test seti paketlerini ve tekrarlanan eşzamanlılık durumlarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42250'de @OrcaWin tarafından yapılan yalnızca sahte paket planlama paketini ve iddia envanterlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42258'de @OrcaWin tarafından yapılan salt sahte düzenleyiciyi, IPC durumunu ve başlangıç paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42263'de @OrcaWin tarafından yapılan yalnızca sahte bildirimi ve IPC paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42265'de @OrcaWin tarafından yapılan düşük değerli kullanıcı arayüzü paketlerini ve boş silme testini kaldırın</li>
+<li>chore(e2e): Bir AI temsilcisi https://github.com/stablyai/orca/pull/42267'de @nwparker'ın Playwright'ını çalıştırdığında kompakt nokta raporlayıcıyı kullanın</li>
+<li>test: https://github.com/stablyai/orca/pull/42273'de @OrcaWin tarafından yapılan düşük değerli kenar çubuğunu ve kullanıcı arayüzü paketlerini kaldırın</li>
+<li>chore(test): https://github.com/stablyai/orca/pull/42266'de @nwparker tarafından yapılan configLoader uyarısını kaldırmak için Vitest yapılandırmasını yerel ESM olarak yükleyin</li>
+<li>test: https://github.com/stablyai/orca/pull/42276'de @OrcaWin tarafından yapılan düşük değerli paylaşılan ve çalışma alanı testlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42281'de @OrcaWin tarafından yapılan yalnızca sahte paketleri ve kırılgan koşum takımı iddialarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42283'de @OrcaWin tarafından sunulan yalnızca sahte paketleri ve yerel metin girişi donanımını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42288'de @OrcaWin tarafından yapılan düşük değerli röleyi, çalışma alanını ve kullanıcı arayüzü paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42292'de @OrcaWin tarafından yapılan gereksiz tarayıcı ve çalışma zamanı taklit paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42297'de @OrcaWin tarafından yapılan düşük değerli kullanıcı arayüzünü ve işlem paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42299'de @OrcaWin tarafından yapılan sentetik zamanlayıcıyı ve yönlendirme örneklerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42304'de @OrcaWin tarafından düşük değerli sınır ve yardımcı program paketlerinin kaldırılması</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42302'de @nwparker tarafından kontrol panelini ve açılan modülleri sahibine göre düzenleyin</li>
+<li>test: https://github.com/stablyai/orca/pull/42306'de @OrcaWin tarafından yapılan mobil ve taşıma yardımcı paketlerini kaldırın</li>
+<li>https://github.com/stablyai/orca/pull/42311'de @buf0-bot[bot] tarafından README indirmeleri rozetini güncelleyin</li>
+<li>test: https://github.com/stablyai/orca/pull/42315'de @OrcaWin tarafından yapılan düşük değerli mobil çalışma zamanını ve yardımcı program paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42316'de @OrcaWin tarafından yapılan düşük değerli CLI kontrol paneli ve tarayıcı örneklerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42318'de @OrcaWin tarafından yapılan düşük değerli başlatma kaldırma ve kalıcılık örneklerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42319'de @OrcaWin tarafından sağlanan düşük değerli gezinme ve kurtarma kapsamını kaldırın</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42310'de @nwparker tarafından editör belgesini ve görüntüleyici modüllerini düzenleyin</li>
+<li>https://github.com/stablyai/orca/pull/41923'de @AmethystLiang tarafından proje menüsü ve başlatma hazırlığı için E2E testlerini güncelleyin</li>
+<li>test: https://github.com/stablyai/orca/pull/42321'de @OrcaWin tarafından yapılan düşük değerli yerel, önbellek ve trust örneklerini kaldırın</li>
+<li>refactor (editör): https://github.com/stablyai/orca/pull/42325'de çekirdek modülleri @nwparker tarafından özellik sahibine göre düzenleyin</li>
+<li>test: https://github.com/stablyai/orca/pull/42329'de @OrcaWin tarafından yapılan düşük değerli çalışma ağacını, yaşam döngüsünü ve başlatma testlerini kaldırın</li>
+<li>yeniden düzenleme (kenar çubuğu): https://github.com/stablyai/orca/pull/42332'de @nwparker tarafından panelleri gruplayın ve durumu sahibine göre inceleyin</li>
+<li>refactor(projects): https://github.com/stablyai/orca/pull/42339'de @nwparker tarafından proje yüzeylerini özellik sahibine göre gruplayın</li>
+<li>test: https://github.com/stablyai/orca/pull/42333'de @OrcaWin tarafından yapılan düşük değerli yerel, uzantı ve düzenleyici paketlerini kaldırın</li>
+<li>refactor(emülatör): bölme modüllerini https://github.com/stablyai/orca/pull/42340'de @nwparker tarafından özellik sahibine göre gruplayın</li>
+<li>test: https://github.com/stablyai/orca/pull/42341'de @OrcaWin tarafından yapılan düşük değerli izinleri ve düzenleyici paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42344'de @OrcaWin tarafından yapılan düşük değerli ekleme, editör ve eklenti durumlarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42348'de @OrcaWin tarafından marjinal terminali, ek açıklamaları ve PDF örneklerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42352'de @OrcaWin tarafından marjinal ana bilgisayarı, başlatmayı ve Denizkızı kapsamını kaldırın</li>
+<li>refactor(oturumlar): https://github.com/stablyai/orca/pull/42353'de @nwparker tarafından sahibine göre grup yaşam döngüsü ve opsiyon modülleri</li>
+<li>test: https://github.com/stablyai/orca/pull/42354'de @OrcaWin tarafından marjinal IME, mobil uç nokta ve arka plan programı vakalarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42358'de @OrcaWin tarafından marjinal dosya sistemi, inceleme ve işaretleme kapsamını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42361'de @OrcaWin tarafından yapılan düşük değerli İşaretleme, katlama ve geçersiz kılma durumlarını kaldırın</li>
+<li>refactor(yerel sohbet): https://github.com/stablyai/orca/pull/42362'de @nwparker tarafından sahibine göre grup transkripti ve giriş modülleri</li>
+<li>refactor(eklentiler): sahibini @nwparker tarafından https://github.com/stablyai/orca/pull/42365'de tanımlayarak arka uç modüllerini gruplandırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42364'de @OrcaWin tarafından düşük değerli git koruması ve terminal hidrasyon durumlarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42376'de @OrcaWin tarafından yapılan düşük değerli katalog şemasını ve platform testlerini kaldırın</li>
+<li>https://github.com/stablyai/orca/pull/42381'de @buf0-bot[bot] tarafından README indirmeleri rozetini güncelleyin</li>
+<li>test: https://github.com/stablyai/orca/pull/42379'de @OrcaWin tarafından yapılan düşük değerli taşıma ve sözleşme paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42382'de @OrcaWin tarafından hazırlanan büyük boyutlu yerel sohbet kartını ve besteci paketlerini kaldırın</li>
+<li>refactor(cli): çalışma zamanı modüllerini https://github.com/stablyai/orca/pull/42378'de @nwparker'ın sorumluluğunda gruplayın</li>
+<li>test: https://github.com/stablyai/orca/pull/42384'de @OrcaWin tarafından düşük değerli kurtarma, mobil ve RPC kasalarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42387'de @OrcaWin tarafından yapılan zayıf transkript, bağlantı noktası ve simge temalı durumları kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42389'de @OrcaWin tarafından yapılan düşük değerli fark, gezinme ve anahtar formatı paketlerini silin</li>
+<li>refactor(mobile): sahibini https://github.com/stablyai/orca/pull/42388'de @nwparker tarafından tanımlayarak yerel sohbet modüllerini gruplandırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42390'de @OrcaWin tarafından yapılan düşük değerli mobil paketleri ve gereksiz iddiaları kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42393'de @OrcaWin tarafından yapılan düşük değerli düzenleyiciyi, kontrolleri ve katalog paketlerini kaldırın</li>
+<li>refactor(mobile): sahibini @nwparker tarafından https://github.com/stablyai/orca/pull/42394'de tanımlayarak grup transkript modülleri</li>
+<li>test: https://github.com/stablyai/orca/pull/42395'de @OrcaWin tarafından yapılan düşük değerli sunumu ve yardımcı paketleri kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42399'de @OrcaWin tarafından yapılan düşük değerli tur, otomasyon ve yapıt testlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42401'de @OrcaWin tarafından yapılan düşük değerli yerel ve kanca projeksiyon kontrollerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42405'de @OrcaWin tarafından yapılan Linux ekran görüntüsü yalnızca reddetme sınıflarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42411'de @OrcaWin tarafından yapılan yalnızca meta veri Windows keşif araştırmasını kaldırın</li>
+<li>refactor(mobile): https://github.com/stablyai/orca/pull/42406'de @nwparker tarafından sahibini tanımlayarak çalışma ağacı modüllerini gruplandırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42414'de @OrcaWin tarafından hazırlanan 19 ince adaptör ve sunum paketini kaldırın</li>
+<li>refactor (mobile): https://github.com/stablyai/orca/pull/42416'de @nwparker tarafından fark incelemesini ve çekme isteği sahiplerini düzenleyin</li>
+<li>test: @OrcaWin tarafından https://github.com/stablyai/orca/pull/42419'de yedi ince adaptör ve projeksiyon paketini kaldırın</li>
+<li>refactor(mobile): https://github.com/stablyai/orca/pull/42420'de @nwparker tarafından grup çalışma alanı oluşturma ve çalışma ağacı sunumu</li>
+<li>test: https://github.com/stablyai/orca/pull/42422'de @OrcaWin tarafından yapılan düşük değerli mobil ve dondurulmuş temel kontrolleri kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42425'de @OrcaWin tarafından ince paketleri ve zayıf bilgisayar duman sürücüsünü kaldırın</li>
+<li>refactor(mobile): https://github.com/stablyai/orca/pull/42428'de @nwparker tarafından işaretleme düzenleyicisini düzenleyin ve sahiplerin önizlemesini yapın</li>
+<li>test: https://github.com/stablyai/orca/pull/42429'de @OrcaWin tarafından düşük değerli paketleri ve yedek vakaları kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42430'de @OrcaWin tarafından düşük değerli başlatma, gezinme ve sözleşme durumlarını kaldırın</li>
+<li>refactor(mobile): https://github.com/stablyai/orca/pull/42432'de @nwparker tarafından paylaşılan sunum sahiplerini düzenleyin</li>
+<li>test: https://github.com/stablyai/orca/pull/42434'de @OrcaWin tarafından yapılan düşük değerli mobil sarmalayıcıyı ve geçiş testlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42440'de @OrcaWin tarafından yapılan zayıf geri alma oracle'ını ve yedekli fikstürleri kaldırın</li>
+<li>refactor(mobile): sayfa köprüsünü ve sunum sahiplerini https://github.com/stablyai/orca/pull/42439'de @nwparker tarafından organize edin</li>
+<li>test: https://github.com/stablyai/orca/pull/42444'de @OrcaWin tarafından yapılan gereksiz örnekleri ve düşük değerli örnek paketini kaldırın</li>
+<li>refactor(mobile): https://github.com/stablyai/orca/pull/42446'de @nwparker tarafından kayıt cihazı motorunu ve etki alanı bağdaştırıcılarını düzenleyin</li>
+<li>test: düşük değerli CLI'yi ve https://github.com/stablyai/orca/pull/42447'de @OrcaWin tarafından oluşturulan besteci vakalarını kaldırın</li>
+<li>https://github.com/stablyai/orca/pull/42453'de @buf0-bot[bot] tarafından README indirmeleri rozetini güncelleyin</li>
+<li>refactor(mobile): https://github.com/stablyai/orca/pull/42451'de @nwparker tarafından yerel kabuk sahipliğini organize edin</li>
+<li>test: zayıf paketleri ve kullanılmayan test donanımlarını https://github.com/stablyai/orca/pull/42452'de @OrcaWin tarafından kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42454'de @OrcaWin tarafından hazırlanan ince mobil hazırlık paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42458'de @OrcaWin tarafından yapılan düşük değerli tarayıcı ve uygulama kabuğu paketlerini kaldırın</li>
+<li>yeniden düzenleme: durum çubuğu modüllerini https://github.com/stablyai/orca/pull/42456'de @nwparker tarafından özellik sahipliğine göre gruplandırma</li>
+<li>test: düşük değerli tarayıcıyı, CLI'yi ve https://github.com/stablyai/orca/pull/42461'de @OrcaWin tarafından yapılan dikkat testlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42462'de @OrcaWin tarafından sunulan düşük değerli tarayıcıyı, CLI'yi ve kullanıcı arayüzü paketlerini kullanımdan kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42465'de @OrcaWin tarafından yapılan düşük değerli ana bilgisayar, arayan ve kullanıcı arayüzü testlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42467'de @OrcaWin tarafından yapılan düşük değerli tarayıcı, kurtarma ve Etkinlik testlerini kaldırın</li>
+<li>test: düşük değerli tarayıcıyı, CLI'yi ve @OrcaWin tarafından https://github.com/stablyai/orca/pull/42468'de sunulan Etkinlik paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42469'de @OrcaWin tarafından yapılan düşük değerli çerezi, çalışma zamanını ve kaynak paketlerini kaldırın</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42463'de @nwparker tarafından kayan çalışma alanını ve atlama paleti modüllerini düzenleyin</li>
+<li>test: https://github.com/stablyai/orca/pull/42474'de @OrcaWin tarafından yapılan düşük değerli çerez, sunum ve görünüm paketlerini kaldırın</li>
+<li>test: gereksiz Markdown'ı kaldırın ve Electron duman paketlerini @OrcaWin tarafından https://github.com/stablyai/orca/pull/42477'de güncelleyin</li>
+<li>ci: https://github.com/stablyai/orca/pull/42483'de @brennanb2025 tarafından hazırlanan gerçek süreç beceri sürüm paketlerini izole edin</li>
+<li>test: https://github.com/stablyai/orca/pull/42485'de @OrcaWin tarafından düşük değerli ayrıştırıcı, yönlendirme ve depolama örneklerini kaldırın</li>
+<li>düzeltme(sürüm): https://github.com/stablyai/orca/pull/42343'de @brennanb2025 tarafından yapılan 258 yayın iş akışı düzeltmesini (taslak 403, beceri paketi izolasyonu) geri yükleyin</li>
+<li>test: https://github.com/stablyai/orca/pull/42492'de @OrcaWin tarafından oluşturulan düşük değerli şablonu, ayarları ve tarayıcı paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42495'de @OrcaWin tarafından yapılan düşük değerli uzantıyı, ayarları ve yapılandırma paketlerini kaldırın</li>
+<li>test: düşük değerli tarayıcıyı, CLI'yi ve https://github.com/stablyai/orca/pull/42503'de @OrcaWin tarafından sağlanan koşum takımlarını kaldırın</li>
+<li>https://github.com/stablyai/orca/pull/42505'de @buf0-bot[bot] tarafından README indirmeleri rozetini güncelleyin</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42478'de @nwparker tarafından tarayıcı misafirini, ek açıklamayı ve krom sahiplerini organize edin</li>
+<li>test(e2e): https://github.com/stablyai/orca/pull/41365'de @AmethystLiang tarafından yapılan eski Ayarlar seçicileri ve Windows sunumu hazırlık anketini güncelleyin</li>
+<li>docs(e2e): https://github.com/stablyai/orca/pull/42427'de @mia-ambr tarafından terminal düzeni eşliği ve çalışma alanı düzeni denetleyicisi komut dosyası yollarını düzeltin</li>
+<li>test: https://github.com/stablyai/orca/pull/42507'de @OrcaWin tarafından yapılan düşük değerli aracı, mobil ve takım takımlarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42521'de @OrcaWin tarafından yapılan düşük değerli oturumu, transkripti ve araç takımlarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42533'de @OrcaWin tarafından paylaşılan düşük değerli oluşturucu ana paylaşımını ve komut dosyası paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42541'de @OrcaWin tarafından paylaşılan düşük değerli oluşturucu ana paylaşımını ve komut dosyası paketlerini kaldırın</li>
+<li>düzeltme (test): https://github.com/stablyai/orca/pull/42543'de @nwparker tarafından yazılan kalıcı oturum fikstürlerini Vitest'ten bağımsız tutun</li>
+<li>test: https://github.com/stablyai/orca/pull/42548'de @OrcaWin tarafından paylaşılan düşük değerli oluşturucu ana paylaşımını ve komut dosyası paketlerini kaldırın</li>
+<li>https://github.com/stablyai/orca/pull/42554'de @buf0-bot[bot] tarafından README indirmeleri rozetini güncelleyin</li>
+<li>test: https://github.com/stablyai/orca/pull/42552'de @OrcaWin tarafından hazırlanan düşük değerli mobil aktarım yapılandırmasını ve belge paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42560'de @OrcaWin tarafından yapılan düşük değerli bulut oluşturucu ana ve e2e paketlerini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42564'de @OrcaWin tarafından yapılan 79 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42569'de @OrcaWin tarafından hazırlanan 54 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42573'de @OrcaWin tarafından hazırlanan 48 düşük değerli paketi kaldırın</li>
+<li>röle kenarı: https://github.com/stablyai/orca/pull/42566'de @nwparker tarafından giriş modu ve salt okunur kimlik bilgileri doğrulaması (koyu)</li>
+<li>test(e2e): @nwparker'ın https://github.com/stablyai/orca/pull/42577'deki mevcut proje kabul menüsünü takip edin</li>
+<li>test: https://github.com/stablyai/orca/pull/42578'de @OrcaWin tarafından hazırlanan 54 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42585'de @OrcaWin tarafından hazırlanan 120 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42591'de @OrcaWin tarafından hazırlanan 93 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42593'de @OrcaWin tarafından hazırlanan 50 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42597'de @OrcaWin tarafından hazırlanan 58 düşük değerli paketi kaldırın</li>
+<li>AGENTS.md'yi @nwparker tarafından https://github.com/stablyai/orca/pull/42599'de güncelleyin</li>
+<li>test: https://github.com/stablyai/orca/pull/42600'de @OrcaWin tarafından hazırlanan 54 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42603'de @OrcaWin tarafından hazırlanan 58 düşük değerli paketi kaldırın</li>
+<li>ci(sürüm): R2 android/en son aynayı https://github.com/stablyai/orca/pull/42592'de @AmoabaKelvin tarafından hazırlanan yeni Android uygulamasına yönlendirin</li>
+<li>refactor(paylaşılan): https://github.com/stablyai/orca/pull/42528'de @nwparker tarafından ana bilgisayar ve çalışma zamanı sahiplerini etki alanına göre gruplayın</li>
+<li>test: https://github.com/stablyai/orca/pull/42624'de @OrcaWin tarafından 53 düşük değerli paketi kaldırın ve gereksiz durumları düzeltin</li>
+<li>test: https://github.com/stablyai/orca/pull/42626'de @OrcaWin tarafından yapılan 42 düşük değerli test paketini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42633'de @OrcaWin tarafından 55 düşük değerli paketi kaldırın ve gereksiz vakaları düzeltin</li>
+<li>test: https://github.com/stablyai/orca/pull/42636'de @OrcaWin tarafından yapılan 54 düşük değerli test paketini kaldırın</li>
+<li>test: 52 düşük değerli paketi kaldırın ve @OrcaWin tarafından https://github.com/stablyai/orca/pull/42640'de kırpılmış günlük örnekleri</li>
+<li>test: https://github.com/stablyai/orca/pull/42648'de @OrcaWin tarafından yapılan 47 düşük değerli test paketini kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42659'de @OrcaWin tarafından yapılan birleşik denetimden 287 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42244'de @AmethystLiang tarafından yapılan risk altındaki web taraması yanıt son tarihini kapsar</li>
+<li>refactor(backend): https://github.com/stablyai/orca/pull/42537'de @brennanb2025 tarafından orcad ve masaüstü başlangıcını hareketli modüllere böldü</li>
+<li>test: https://github.com/stablyai/orca/pull/42666'de @OrcaWin tarafından yapılan birleşik denetimden 31 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42670'de @OrcaWin tarafından yapılan birleşik denetimden 14 düşük değerli paketi ve bir bağımsız sürücüyü kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42672'de @OrcaWin tarafından yapılan birleşik denetimden 4 düşük değerli paket ve dar yapı ilkesi durumlarını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42677'de @OrcaWin tarafından yapılan birleşik denetimden 4 düşük değerli paketi ve dar bildirim deposu vakasını kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42678'de @OrcaWin tarafından yapılan birleşik denetimden 11 düşük değerli paketi ve tema/NVM politikası durumunu kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42688'de @OrcaWin tarafından yedi düşük değerli paketi kaldırın ve dosya sistemi durumlarını düzeltin</li>
+<li>yeniden düzenleme: @nwparker tarafından https://github.com/stablyai/orca/pull/42620'de grup paylaşımlı temsilci ve beceri sözleşmesi sahipleri</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42702'de @nwparker tarafından paylaşılan tarayıcı ve konuşma sahiplerini gruplayın</li>
+<li>https://github.com/stablyai/orca/pull/42625'de @buf0-bot[bot] tarafından README indirmeleri rozetini güncelleyin</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42713'de @nwparker tarafından paylaşılan telemetri, eğitim ve platform sözleşmelerini düzenleyin</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42742'de @nwparker'ın sahipliğine göre grup süreç ve platform modülleri</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42757'de @nwparker tarafından paylaşılan proje ve çalışma alanı modüllerini düzenleyin</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42772'de @nwparker tarafından paylaşılan giriş ve terminal protokollerini düzenleyin</li>
+<li>belgeler: https://github.com/stablyai/orca/pull/42766'de @mia-ambr tarafından Windows güncelleme donanımı belgelerini düzeltin ve katkıda bulunanların komut dosyası yollarını yeniden konumlandırın</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42777'de @nwparker tarafından paylaşılan eşzamanlılık ve metin temellerini düzenleyin</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42781'de @nwparker tarafından paylaşılan temsilci hesaplarını ve kullanım sahiplerini düzenleyin</li>
+<li>düzeltme: @brennanb2025 tarafından https://github.com/stablyai/orca/pull/42793'de taşınan yapısal değer eşitliği modülünde nokta aracı durumu içe aktarmaları</li>
+<li>test: https://github.com/stablyai/orca/pull/42805'de @OrcaWin tarafından 16 düşük değerli paketi kaldırın ve süreç/akış vakalarını düzeltin</li>
+<li>yeniden düzenleme: https://github.com/stablyai/orca/pull/42792'de @nwparker tarafından paylaşılan yaşam döngüsü ve çalışma zamanı sahiplerini organize edin</li>
+<li>düzeltme: Codex eşzamansız soru modülü https://github.com/stablyai/orca/pull/42818'de @Jinwoo-H tarafından taşındıktan sonra ana yapıyı onarın</li>
+<li>düzeltme (yerel sohbet): https://github.com/stablyai/orca/pull/42817'de @nwparker tarafından ana içe aktarma ve projeksiyon tüy bırakmama hatalarını onarın</li>
+<li>test: https://github.com/stablyai/orca/pull/42822'de @OrcaWin tarafından hazırlanan 34 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42831'de @OrcaWin tarafından hazırlanan 32 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42851'de @OrcaWin tarafından hazırlanan 57 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42858'de @OrcaWin tarafından hazırlanan 55 düşük değerli paketi kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42605'de @OrcaWin tarafından hazırlanan 55 düşük değerli paketi ve onay sürücüsünü kaldırın</li>
+<li>test: https://github.com/stablyai/orca/pull/42621'de @OrcaWin tarafından 78 düşük değerli paketi kaldırın ve gereksiz vakaları düzeltin</li>
+</ul>
+<h3>↩️ Geri alınan ve önceden gönderilen değişiklikler</h3>
+<p><em>1.4.259'de zaten teslim edilmiş olan işler için tutulan krediler.</em></p>
+<ul>
+<li>düzeltme (ayarlar): https://github.com/stablyai/orca/pull/42251'de @AmoabaKelvin tarafından geçmişin bırakıldığı (1.4.259'de zaten gönderilmiş) çalıştırmalar için temizleme etkinliği geçiş durumunu bırak</li>
+<li>perf(workspace-cleanup): yalnızca https://github.com/stablyai/orca/pull/42252'de @AmoabaKelvin tarafından kaldırılan (zaten 1.4.259'de gönderilmiş olan) çalışma alanını yeniden kontrol edin</li>
+<li>düzeltme (yerel sohbet): sekme kapatıldığında sohbet sekmesinin açık alt aracısını unut (zaten 1.4.259'de gönderilmiştir) @AmoabaKelvin tarafından https://github.com/stablyai/orca/pull/42254'de</li>
+<li>test(tarayıcı): fikstür sınırlarındaki proxy çözümleyicileri sıfırlayın (zaten 1.4.259'de gönderilmiştir) @brennanb2025 tarafından https://github.com/stablyai/orca/pull/42269'de</li>
+<li>https://github.com/stablyai/orca/pull/41858'de @brennanb2025 tarafından sunucu ana bilgisayarlarında (zaten 1.4.259'de gönderilmiştir) çalışma alanı silme işlemini geri yükleyin</li>
+<li>https://github.com/stablyai/orca/pull/42275'de @AmethystLiang tarafından yazılan &quot;düzeltme: birleştirilmiş çalışma alanı temizliğini açıklayın ve görünür incelemeleri güncel tutun (#41200)&quot; (zaten 1.4.259'de gönderilmiştir) ifadesini geri alın</li>
+</ul>
+<h2>Katkıda Bulunanlar</h2>
+<p>@abruption, @AmethystLiang, @AmoabaKelvin, @AnddyAgudelo, @bbingz, @Bensonluo, @brennanb2025, @brthapa-maitri, @bubu-dudu-52hz, @buf0-bot[bot], @clarkchen, @crilofer, @emi-ran, @fbartho, @gaokui2010, @haydenflinner, @hsusul, @im-adarsh, @innocarpe, @iwosmu, @jiahaoChen, @Jinwoo-H, @justinfjx, @jxnxts, @kaluli123123, @Katsuma-Takehisa, @kiendle, @lucas-wu-wakakak, @Luoqiu1, @mancunianez, @mia-ambr, @Mystery01092000, @niconicohu, @nwparker, @OrcaWin, @OriginalByteMe, @Pr1p, @prateek, @registered2nd, @shani-singh1, @shubhamrawat-gh, @swaroop477, @the-jv-inc, @thefrikidude, @uphy, @x-Ai.
+Ek kaynak kredileri: @dunzkoi, @Tobshub.</p>
+<h2>Yeni Katkıda Bulunanlar</h2>
+<ul>
+<li>@gaokui2010 https://github.com/stablyai/orca/pull/42106'ye ilk katkısını yaptı</li>
+<li>@swaroop477 ilk katkısını https://github.com/stablyai/orca/pull/41791'de yaptı</li>
+<li>@bubu-dudu-52hz ilk katkısını https://github.com/stablyai/orca/pull/41984'de yaptı</li>
+<li>@Mystery01092000 https://github.com/stablyai/orca/pull/42174'ye ilk katkısını yaptı</li>
+<li>@lucas-wu-wakakak https://github.com/stablyai/orca/pull/42255'ye ilk katkısını yaptı</li>
+<li>@mia-ambr ilk katkısını https://github.com/stablyai/orca/pull/42427'de yaptı</li>
+<li>@uphy https://github.com/stablyai/orca/pull/42409'ye ilk katkısını yaptı</li>
+<li>@jiahaoChen https://github.com/stablyai/orca/pull/42282'ye ilk katkısını yaptı</li>
+<li>@im-adarsh ilk katkısını https://github.com/stablyai/orca/pull/36881'de yaptı</li>
+<li>@justinfjx ilk katkısını https://github.com/stablyai/orca/pull/42375'de yaptı</li>
+<li>@shubhamrawat-gh ilk katkısını https://github.com/stablyai/orca/pull/42472'de yaptı</li>
+<li>@clarkchen https://github.com/stablyai/orca/pull/42400'ye ilk katkısını yaptı</li>
+<li>@haydenflinner ilk katkısını https://github.com/stablyai/orca/pull/42595'de yaptı</li>
+<li>@Katsuma-Takehisa https://github.com/stablyai/orca/pull/25867'ye ilk katkısını yaptı</li>
+<li>@brthapa-maitri https://github.com/stablyai/orca/pull/42728'ye ilk katkısını yaptı</li>
+<li>@iwosmu ilk katkısını https://github.com/stablyai/orca/pull/42725'de yaptı</li>
+<li>@niconicohu ilk katkısını https://github.com/stablyai/orca/pull/41970'de yaptı</li>
+<li>@emi-ran https://github.com/stablyai/orca/pull/42782'ye ilk katkısını yaptı</li>
+<li>@the-jv-inc https://github.com/stablyai/orca/pull/42028'ye ilk katkısını yaptı
+<strong>Tam Changelog</strong>: https://github.com/stablyai/orca/compare/v1.4.259...v1.4.261</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/stablyai/orca">stabilai/orca</a> · <code>v1.4.261</code> · 2026-11-16 · <a href="https://github.com/stablyai/orca/releases/tag/v1.4.261">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/orca/1.4.262"> <span class="k">← Sonraki</span> <span class="t">v1.4.262</span> </a> <a href="/releases/orca/1.4.259"> <span class="k">Öncesi →</span> <span class="t">v1.4.259</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/stablyai/orca/releases/tag/v1.4.261" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener"> <span>stablyai/orca</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Büyük performans iyileştirmeleri, İmleç Sohbeti ve özelleştirilebilir + menü ✨</a><a href="#" class>Öne Çıkanlar</a><a href="#" class>Uyumluluk ve yükseltme notları</a><a href="#" class>Neler Değişti</a><a href="#" class="lv3">📱 Telefon ve cep telefonu</a><a href="#" class="lv3">💬 Sohbet ve oturum geçmişi</a><a href="#" class="lv3">🤝 İşçiler ve koordinasyon</a><a href="#" class="lv3">🤖 Temsilciler, modeller ve hesaplar</a><a href="#" class="lv3">🧹 Çalışma alanı temizliği ve yaşam döngüsü</a><a href="#" class="lv3">🗂️ Çalışma alanları, pencereler ve gezinme</a><a href="#" class="lv3">⌨️ Terminaller ve clipboard</a><a href="#" class="lv3">🌐 Tarayıcı ve önizlemeler</a><a href="#" class="lv3">🔀 Kaynak kontrolü ve entegrasyonlar</a><a href="#" class="lv3">📝 Düzenleyici ve dosyalar</a><a href="#" class="lv3">🎙️ Ayarlar, ses ve uzantılar</a><a href="#" class="lv3">⚡ Başlangıç ve arka plan çalışması</a><a href="#" class="lv3">🖥️ Simülatör ve masaüstü otomasyonu</a><a href="#" class="lv3">🛠️ Testler, CI ve bakım</a><a href="#" class="lv3">↩️ Geri alınan ve önceden gönderilen değişiklikler</a><a href="#" class>Katkıda Bulunanlar</a><a href="#" class>Yeni Katkıda Bulunanlar</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/orca/1.4.271"> <span class="v">v1.4.271</span> <span class="d">26-11-22</span> </a> </li><li> <a href="/releases/orca/1.4.269"> <span class="v">v1.4.269</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/orca/1.4.268"> <span class="v">v1.4.268</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/orca/1.4.267"> <span class="v">v1.4.267</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/orca/1.4.266"> <span class="v">v1.4.266</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/orca/1.4.265"> <span class="v">v1.4.265</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/orca/1.4.264"> <span class="v">v1.4.264</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/orca/1.4.263"> <span class="v">v1.4.263</span> <span class="d">26-11-18</span> </a> </li> </ul> <a href="/tr/releases/orca" class="mono rail-all"> View all 39 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

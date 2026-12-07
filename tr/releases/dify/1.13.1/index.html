@@ -1,0 +1,682 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>dify 1.13.1 — STAGS NextStack</title><meta name="description" content="Added Hologres as a supported backend option for both vector retrieval and full-text search. · Added Service API endpoints for dataset document downloads · Batch ZIP download for selected documents."><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/dify/1.13.1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="dify 1.13.1 — STAGS NextStack"><meta property="og:description" content="Added Hologres as a supported backend option for both vector retrieval and full-text search. · Added Service API endpoints for dataset document downloads · Batch ZIP download for selected documents."><meta property="og:url" content="https://www.stags.cn/tr/releases/dify/1.13.1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/dify/1.13.1/#article","headline":"dify 1.13.1 release notes","datePublished":"2026-03-17","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/langgenius/dify"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/dify/1.13.1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/dify/dify_1.13.1" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/dify/1.13.1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/dify/1.13.1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/dify/1.13.1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/dify/1.13.1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/dify/1.13.1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/dify/1.13.1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/dify/1.13.1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/dify/1.13.1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/dify/1.13.1/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/dify/1.13.1/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/dify/1.13.1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/dify/1.13.1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/dify/1.13.1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/dify/1.13.1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/dify/1.13.1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/dify/1.13.1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/dify/1.13.1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/dify/1.13.1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/dify/1.13.1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/dify/1.13.1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/dify/1.13.1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/dify/1.13.1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/dify/1.13.1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/dify/1.13.1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/dify/1.13.1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/dify/1.13.1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/dify/1.13.1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/dify/1.13.1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/dify/1.13.1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/dify/1.13.1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/dify/1.13.1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/dify/1.13.1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/dify/1.13.1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/dify">dify</a> </nav> <h1 class="detail-title"> <span class="p">dify</span> 1.13.1 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>6429 kelimeler · 30 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--patch">yama</span> <span><span class="k">Yayınlandı</span>17 Mar 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/langgenius/dify" target="_blank" rel="noopener"> <span class="k">Kaynak</span>langgenius/dify </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/dify/1.13.1/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/dify/1.13.1/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>1.13.1'yi değiştir</h1>
+<h2>Öne Çıkanlar</h2>
+<ul>
+<li><strong>Önemli değişiklikler</strong> — HITL e-postaları artık Markdown'ı oluşturuyor, dolayısıyla düz/ham metne dayalı özel şablonlar farklı görünebilir; yükseltmeden önce bunları gözden geçirin ve test edin. Taslak değişkenleri artık kullanıcı kapsamlıdır ve geçmiş uygulama kapsamlı taslaklar taşınmaz; önemli olan her şey önceden korunur. <code>PUBSUB_*</code> ayarları, <code>EVENT_BUS_*</code> lehine kullanımdan kaldırıldı.</li>
+<li><strong>Çalışan ve dağıtım gereksinimleri</strong> — Çalışanların yeni <code>dataset_summary</code> Kereviz kuyruğuna abone olması gerekir, aksi takdirde özet işler birikecektir. Özel <code>CELERY_QUEUES</code>, <code>workflow_based_app_execution</code>'yi ve <code>ENABLE_API_TOKEN_LAST_USED_UPDATE_TASK=true</code> olduğunda <code>api_token</code>'yi içermelidir. Kaynak dağıtımları <code>uv sync</code> ve <code>uv run flask db upgrade</code>'yi çalıştırmalıdır; Docker <code>db_postgres</code> DNS hatalarıyla karşılaşan oluşturma dağıtımları <code>docker compose --profile postgresql up -d</code> ile başlamalıdır. <code>REDIS_MAX_CONNECTIONS</code> yeni yapılandırılabilir.</li>
+<li><strong>Güvenlik ve veri bütünlüğü düzeltmeleri</strong> — Vektör deposu sorguları artık parametreli SQL kullanıyor, HITL konuları/gövdesi temizleniyor ve SMTP başlık eklemeye karşı korunuyor, konuşmanın silinmesi sahipliği zorunlu kılıyor ve eklentinin kaldırılması, eski sağlayıcı kimlik bilgilerini temizliyor. Diğer düzeltmeler, üzerine yazılan <code>workflow_runs.started_at</code>, sessiz meta veri toplu düzenleme hataları, bozulmuş alma filtreleri, eksik alıntılar ve HITL konuşma değişkeni sıfırlamalarını giderir.</li>
+<li><strong>Yeni özellikler</strong> — Hologres, vektör alma ve tam metin arama için desteklenir; Hizmet API'ler toplu ZIP ve imzalı tek dosyalı belge indirmeleri ekler; <code>export-app-messages</code>, mesajları ve geri bildirimleri yerel olarak veya bulut depolama alanında <code>JSONL.GZ</code>'ye aktarır. İş akışı düzenleme, uç silme olanağı sağlar ve düğüm türlerini değiştirirken bağlantıları korur; yerleşik sohbet, yapılandırılabilir <code>Enter</code>/<code>Shift+Enter</code> davranışı ekler ve mesaj sonu akış yanıtları, dosya yüklerini içerebilir.</li>
+<li><strong>Yükseltme önerisi</strong> — Bu, önemli bir sürümdür; yeniden etiketleme veya yalnızca meta veri güncellemesi değildir. HITL e-postalarını, konuşma API'lerini, eklentileri, vektör depolarını veya etkilenen iş akışı/veri kümesi özelliklerini kullanıyorsanız hemen yükseltin. Bu bağımlılıklara ve özel Kereviz yapılandırmasına sahip olmayan ekipler makul bir şekilde erteleyebilir ancak <code>1.13.1</code>'ye geçmeden önce e-posta şablonu, taslak değişkeni ve sıra geçişlerini planlamalıdır.</li>
+</ul>
+<h2>🚀 Büyük Fonksiyonel Değişiklikler</h2>
+<h3>Veri platformu ve veri kümesi işlemleri</h3>
+<ul>
+<li>Hem vektör alımı hem de tam metin araması için desteklenen bir arka uç seçeneği olarak <strong>Hologres</strong> eklendi.</li>
+<li>Veri kümesi belge indirmeleri için Hizmet API uç noktaları eklendi:
+<ul>
+<li>Seçilen belgeler için toplu ZIP indirme.</li>
+<li>Tek belgeli orijinal dosyalar için imzalı URL indirme.</li>
+</ul>
+</li>
+</ul>
+<h3>İş akışı ve sohbet deneyimi iyileştirmeleri</h3>
+<ul>
+<li><strong>Son değişiklik:</strong> HITL e-posta içeriği artık teslimattan önce işaretleme oluşturmayı kullanıyor.
+Ham/sade davranışa dayanan mevcut e-posta şablonları, yükseltme sonrasında farklı şekilde oluşturulabilir.</li>
+<li>Taslak değişkenler artık uygulama kapsamlı yerine kullanıcı kapsamlıdır. Yükseltmeden sonra geçmiş taslak değişkenleri kullanılamayacak.</li>
+<li>Doğrudan kenar silme de dahil olmak üzere iş akışı tuvaline kenar içerik menüsü desteği eklendi.</li>
+<li>İş akışı düzenlemede düğüm türlerini değiştirirken mevcut bağlantılar korundu.</li>
+<li>Gömülü sohbet girişi için yapılandırılabilir anahtar gönderme davranışı (<code>Enter</code> ve <code>Shift+Enter</code>) eklendi.</li>
+<li>Mesaj sonu akışı yanıtlarına dosya yükleri eklendi.</li>
+<li>GPT-4'e özgü sabit kodlanmış davranış, varsayılan model seçim mantığından kaldırıldı.</li>
+<li>Uygulama mesajlarını ve ilgili geri bildirimleri <code>JSONL.GZ</code>'ye (yerel veya bulut depolama) aktarmak için yeni bir <code>export-app-messages</code> CLI komutu eklendi.</li>
+</ul>
+<h2>🔐 Güvenlik Güncellemeleri</h2>
+<ul>
+<li>Etkilenen uygulamalarda parametreli SQL'e geçiş yapılarak vektör deposu sorgu yollarında SQL enjeksiyon riskleri önlendi.</li>
+<li>Sağlamlaştırılmış HITL e-posta teslimatı:
+<ul>
+<li>Konu ve gövde içeriğini sterilize edin.</li>
+<li>SMTP başlık enjeksiyon vektörlerini önlemek için CR/LF'yi deneklerden çıkarın.</li>
+</ul>
+</li>
+<li>Konuşma silinmesi API'ler için zorunlu sahiplik kontrolleri.</li>
+<li>Artık kimlik bilgisi riskini azaltmak için eklenti kaldırma sırasında eski sağlayıcı kimlik bilgileri temizlendi.</li>
+<li>Geçersiz/süresi dolmuş lisans durumları için iyileştirilmiş kurumsal API hata işleme ve lisans uygulama davranışı.</li>
+</ul>
+<h2>🏗️ Yapılandırma, Mimari ve Dağıtım Güncellemeleri</h2>
+<h3>Dağıtım ve işlemler</h3>
+<ul>
+<li>Özel bir Kereviz kuyruğu eklendi: LLM ağırlıklı özet oluşturma görevleri için <code>dataset_summary</code>.
+<ul>
+<li>Özet iş birikiminden kaçınmak için çalışanların bu kuyruğa abone olmasını sağlayın.</li>
+</ul>
+</li>
+<li>Saklama temizleme görevleri (mesajlar/iş akışı çalıştırmaları) için telemetri ölçümleri ve ayrıca kısa ömürlü komut işleri için temizleme davranışı eklendi.</li>
+</ul>
+<h3>Yapılandırma değişiklikleri</h3>
+<ul>
+<li><code>REDIS_MAX_CONNECTIONS</code> eklendi.</li>
+<li><code>PUBSUB_*</code> olay veri yolu ayarları, <code>EVENT_BUS_*</code> ayarları lehine kullanımdan kaldırıldı.</li>
+</ul>
+<h2>🛠 Diğer Dikkate Değer Değişiklikler</h2>
+<ul>
+<li>Özgeçmişte <code>workflow_runs.started_at</code>'nin üzerine yazılması düzeltildi.</li>
+<li>Bölünmüş işlem uç durumlarından kaynaklanan meta veri toplu düzenleme sessiz hataları düzeltildi.</li>
+<li>Bilgi alımında meta veri filtresi çıkarma sorunları düzeltildi (<code>{{...}}</code> koşulları).</li>
+<li>Gelişmiş sohbet uygulamalarında alıntı görünürlüğü geri getirildi.</li>
+<li>HITL düğümlerinden sonra konuşma değişkeni sıfırlama davranışı düzeltildi.</li>
+<li>Bilgi alma düğümü yapılandırma akışındaki sayfa çökmesi düzeltildi.</li>
+<li>Sohbet asistanının yanıt modu davranışını engellemesi düzeltildi.</li>
+<li>Daha iyi uyumluluk için Weaviate vektör niteliklerine <code>doc_type</code> işleme eklendi.</li>
+<li>Bağlam ayırma hatalarını çözmek için OpenTelemetry bağımlılıkları yükseltildi.</li>
+</ul>
+<hr />
+<h2>Yükseltme Kılavuzu</h2>
+<blockquote>
+<p>[!ÖNEMLİ]
+Özel <code>CELERY_QUEUES</code> kullanıyorsanız <code>workflow_based_app_execution</code>'nin dahil olduğundan emin olun.<br />
+<code>ENABLE_API_TOKEN_LAST_USED_UPDATE_TASK=true</code> ise <code>api_token</code>'yi de ekleyin.</p>
+<p>Arka plan ve ayrıntılar için yukarıdaki <strong>⚠️ Önemli Yükseltme Notu</strong> ve <strong>🔧 Operasyonel Not</strong>'a bakın.</p>
+</blockquote>
+<h3>Docker Dağıtımları Oluşturma</h3>
+<ol>
+<li>Özelleştirilmiş docker-oluşturulan YAML dosyanızı yedekleyin (isteğe bağlı)
+<pre><code class="language-bash">cd dockercp docker-compose.yaml docker-compose.yaml.$(date +%s).bak
+</code></pre></li>
+<li>Ana şubeden en son kodu alın
+<pre><code class="language-bash">git checkout maingit pull origin main
+</code></pre></li>
+<li>Hizmeti durdurun. Lütfen docker dizininde çalıştırın
+<pre><code class="language-bash">docker compose down
+</code></pre></li>
+<li>Verileri yedekleyin
+<pre><code class="language-bash">tar -cvf volumes-$(date +%s).tgz volumes
+</code></pre></li>
+<li>Yükseltme hizmetleri
+<pre><code class="language-bash">docker compose up -d
+</code></pre></li>
+</ol>
+<blockquote>
+<p>[!NOT]</p>
+<p>Aşağıdaki gibi hatalarla karşılaşırsanız</p>
+<pre><code class="language-bash">2025/11/26 11:37:57 /app/internal/db/pg/pg.go:30
+[error] failed to initialize database, got error failed to connect to `host=db_postgres user=postgres database=dify_plugin`: hostname resolving error (lookup db_postgres on 127.0.0.11:53: server misbehaving)
+
+2025/11/26 11:37:57 /app/internal/db/pg/pg.go:34
+[error] failed to initialize database, got error failed to connect to `host=db_postgres user=postgres database=postgres`: hostname &gt; resolving error (lookup db_postgres on 127.0.0.11:53: server misbehaving)
+2025/11/26 11:37:57 init.go:99: [PANIC]failed to init dify plugin db: failed to connect to `host=db_postgres user=postgres database=postgres`: hostname resolving error (lookup db_postgres on 127.0.0.11:53: server misbehaving)
+panic: [PANIC]failed to init dify plugin db: failed to connect to `host=db_postgres user=postgres database=postgres`: hostname resolving error (lookup db_postgres on 127.0.0.11:53: server misbehaving)
+</code></pre>
+<p>Lütfen bunun yerine aşağıdaki komutu kullanın. Ayrıntılar için lütfen bu https://github.com/langgenius/dify/issues/28706'yi okuyun</p>
+<pre><code class="language-bash">   docker compose --profile postgresql up -d
+</code></pre>
+</blockquote>
+<h3>Kaynak Kodu Dağıtımları</h3>
+<ol>
+<li>API sunucusunu, Çalışanı ve Web ön uç Sunucusunu durdurun.</li>
+<li>Sürüm şubesinden en son kodu alın:
+<pre><code class="language-bash">git checkout 1.13.1
+</code></pre></li>
+<li>Python bağımlılıklarını güncelleyin:
+<pre><code class="language-bash">cd apiuv sync
+</code></pre></li>
+<li>Ardından geçiş komut dosyasını çalıştıralım:
+<pre><code class="language-bash">uv run flask db upgrade
+</code></pre></li>
+<li>Son olarak API sunucusunu, Çalışanı ve Web ön uç Sunucusunu yeniden çalıştırın.</li>
+</ol>
+<hr />
+<h2>Neler Değişti</h2>
+<ul>
+<li>feat(api): https://github.com/langgenius/dify/pull/31843'de @razerzhang tarafından belirli iş akışı günlükleri için zamanlanmış temizleme görevi ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32201'de @saumyatalwani tarafından bazı temel bileşenler için birim testleri ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32187'de @CodingOnStar tarafından veri kümesi modülü için kapsamlı birim ve entegrasyon testleri ekleyin</li>
+<li>test(web): https://github.com/langgenius/dify/pull/32220'de @CodingOnStar tarafından eklentiler ve araç modülleri için kapsamlı birim ve entegrasyon testleri ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32227'de @CodingOnStar tarafından faturalandırma bileşenleri için kapsamlı birim ve entegrasyon testleri ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32246'de @CodingOnStar tarafından yapılan paylaşım, geliştirme ve her şeye gitme modülleri için birim ve entegrasyon testleri ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32237'de @CodingOnStar tarafından RAG Pipeline bileşenleri için kapsamlı birim ve entegrasyon testleri ekleyin</li>
+<li>beceri (testler): https://github.com/langgenius/dify/pull/32248'de @CodingOnStar tarafından uygulama listesini, yüklü uygulamaları ve kenar çubuğu yaşam döngüsü akışlarını keşfetmek için entegrasyon testleri ekleyin</li>
+<li>düzeltme: meta veri toplu düzenlemesi, https://github.com/langgenius/dify/pull/32041'de @veeceey tarafından bölünmüş işlemler ve yutulan istisnalar nedeniyle sessizce başarısız oluyor</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32276'de @hyoban tarafından tek çalıştırmada dosya yüklenemiyor</li>
+<li>görev (deps): https://github.com/langgenius/dify/pull/32250'de @dependabot[bot] tarafından 12.0.0'den 12.1.1'ye /api'de darbe yastığı</li>
+<li>beceri: https://github.com/langgenius/dify/pull/30887'de @bowenliang123 tarafından oluşturulan eklenti dosyalarının maksimum boyutunu yapılandırma desteği</li>
+<li>feat(api): OceanBase vektör deposu performansını ve yapılandırılabilirliğini https://github.com/langgenius/dify/pull/32263'de @connermo tarafından optimize edin</li>
+<li>test(web): https://github.com/langgenius/dify/pull/32268'de @CodingOnStar tarafından birden fazla modülde ön uç otomatik testleri ekleyin ve geliştirin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32290'de @dependabot[bot] tarafından /web'de q'ları 6.14.1'den 6.14.2'ye yükseltin</li>
+<li>test: https://github.com/langgenius/dify/pull/32154'de @poojanInfocusp tarafından yapılan temel bileşenler-bölüm-1 için birim testleri ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32298'de @CodingOnStar tarafından uygulama kartı işlemleri, listelere göz atma ve uygulama akışları oluşturma için entegrasyon testleri ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32265'de @saumyatalwani tarafından bazı temel bileşenler için testler ekleyin</li>
+<li>refactor(web): karmaşık bileşenlerden özel kancalar çıkarın ve https://github.com/langgenius/dify/pull/32301'de @CodingOnStar tarafından yapılan kapsamlı testler ekleyin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32315'de @dependabot[bot] tarafından 0.5.3'den 0.5.4'ye /api'de sql ayrıştırmayı hızlandırın</li>
+<li>test: https://github.com/langgenius/dify/pull/32249'de @poojanInfocusp tarafından temel sohbet bileşenleri için birim testleri ekleyin</li>
+<li>düzeltme (uygulama kopyası): web uygulaması iznini https://github.com/langgenius/dify/pull/32323'de @GareArc tarafından orijinal uygulamadan devralın</li>
+<li>düzeltme (api): DB geçişini Redis kilitleme TTL'sini yapılandırılabilir hale getirin ve LockNotOwnedError'ın https://github.com/langgenius/dify/pull/32299'de @lin-snow tarafından yapılan hataları maskelemesini önleyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32320'de @lyzno1 tarafından yapılan keşif bağlamını kaldırın ve sorguyu orpc sözleşmesine taşıyın</li>
+<li>refactor(web): https://github.com/langgenius/dify/pull/32302'de @lyzno1 tarafından rol tabanlı rota korumalarını merkezileştirin ve anti-örüntüleri düzeltin</li>
+<li>ci: https://github.com/langgenius/dify/pull/32346'de Dependabot yapılandırmasını @asukaminato0721 tarafından güncelleyin</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32349'de @dependabot[bot] tarafından 3.1.0.20250401'den 3.3.0.20251206'ye /api'de type-greenlet'i yükselt</li>
+<li>fix(i18n): kritik hataları düzeltin ve iş akışındaki Farsça (fa-IR) çevirileri elden geçirin. json, https://github.com/langgenius/dify/pull/32342'de @Haohao-end tarafından</li>
+<li>refactor (iş akışı dosyası): https://github.com/langgenius/dify/pull/32252'de @WH-2099 tarafından <code>core.file</code>'yi <code>core.workflow.file</code>'ye taşıyın</li>
+<li>refactor(document_extractor): https://github.com/langgenius/dify/pull/31828'de @laipz8200 tarafından yapılan yapılandırmaları çıkarın</li>
+<li>refactor(web): https://github.com/langgenius/dify/pull/32386'de @apoorvdarshan'ın küresel olmayan regex'i için String.match() işlevini RegExp.exec() ile değiştirin</li>
+<li>ci: https://github.com/langgenius/dify/pull/32398'de @asukaminato0721 tarafından pip ve uv ekosistemleri için haftalık program eklendi</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32402'de @dependabot[bot] tarafından gmpy2'yi /api'de 2.2.1'den 2.3.0'ye yükseltin</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32401'de @dependabot[bot] tarafından tür işaretleme gereksinimini ~=3.7.0'den /api'de ~=3.10.2'ye güncelleyin</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32400'de @dependabot[bot] tarafından opensearch-py'yi 2.4.0'den 3.1.0'ye /api'ye yükseltin</li>
+<li>refactor(web): Switch'i yalnızca kontrollü hale getirin ve https://github.com/langgenius/dify/pull/32399'de @lyzno1 tarafından çağrı sitelerini taşıyın</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32403'de @dependabot[bot] tarafından 2.7'den 2.10'ye içe aktarma linterini /api'ye yükselt</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32406'de @kurokobo tarafından gönderilen hata mesajındaki yanıltıcı yeniden deneme sayısını düzeltin</li>
+<li>test: @saumyatalwani tarafından https://github.com/langgenius/dify/pull/32396'de temel&gt; tarih-saat seçici için testler ekleyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32380'de @laipz8200 tarafından eklenti kaldırma sırasında eski sağlayıcı kimlik bilgilerinin temizlenmesi</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32427'de @dependabot[bot] tarafından pypdf'yi /api'de 6.6.2'den 6.7.1'ye yükseltin</li>
+<li>görev(deps): https://github.com/langgenius/dify/pull/32431'de @dependabot[bot] tarafından werkzeug'u /api'de 3.1.5'den 3.1.6'ye çarpma</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32432'de @dependabot[bot] tarafından 3.1.2'den 3.1.3'ye /api'de çarpma şişesi</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32426'de @asukaminato0721 tarafından yapılan denemede bazı türleri iyileştirin</li>
+<li>düzeltme: değişiklikten sonra düğümü düzelt, https://github.com/langgenius/dify/pull/32441'de @fatelei tarafından başlangıç düğümü seçilemiyor</li>
+<li>test: kullanıcının görebileceği özellikleri sıkılaştırın ve anahtar doğrulayıcı kapsamını artırın… Yazan: @akashseth-ifp, https://github.com/langgenius/dify/pull/32281</li>
+<li>test: @mahammadasim tarafından https://github.com/langgenius/dify/pull/32283'de hesap başlığı hakkında, hesap ayarı ve hesap açılır menüsü</li>
+<li>test(web): https://github.com/langgenius/dify/pull/32358'de @akashseth-ifp tarafından başlık klasöründeki model-auth dosyaları için test eklendi</li>
+<li>test: https://github.com/langgenius/dify/pull/32313'de @mahammadasim tarafından Veri Kaynağı Entegrasyonları (Notion, Web Sitesi) ve Modal'lar için birim testleri ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32314'de @saumyatalwani tarafından bazı temel bileşenler için test senaryoları ekleyin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32462'de @dependabot[bot] tarafından /api'de pydantic gereksinimini ~=2.11.4'den ~=2.12.5'ye güncelleyin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32463'de @dependabot[bot] tarafından python-docx gereksinimini /api'de ~=1.1.0'den ~=1.2.0'ye güncelleyin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32464'de @dependabot[bot] tarafından redis[hiredis] gereksinimini /api'de ~=6.1.0'den ~=7.2.0'ye güncelleyin</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32461'de @tysoncung tarafından uygun soyut yöntem kullanımı için AppQueueManager'da ABC'yi devralın</li>
+<li>test(web): üyeler sayfası hesap ayarı özelliklerini ekleyin ve https://github.com/langgenius/dify/pull/32311'de @akashseth-ifp tarafından kapsamı iyileştirin</li>
+<li>test(web): başlık hesabındaki model sağlayıcı sayfası dosyaları için testler ekleyin-… tarafından https://github.com/langgenius/dify/pull/32360'de @akashseth-ifp tarafından</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32475'de @KinomotoMio tarafından BaseVector.create dosyasına dönüş türü açıklamasının eklenmesi</li>
+<li>test: https://github.com/langgenius/dify/pull/32487'de @KinomotoMio tarafından Veri Kümesi/Belge özelliği testlerini test kapsayıcılarına taşıyın</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32490'de @Hypertension42 tarafından opentelemetry histogram tipi atama hatası düzeltildi</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32491'de @tysoncung tarafından Moderation.validate_config soyut yöntemine dönüş türü açıklamasının eklenmesi</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32493'de @J0su3Code tarafından soyut _publish yöntemine dönüş türü açıklamasının eklenmesi</li>
+<li>test: https://github.com/langgenius/dify/pull/32408'de @poojanInfocusp tarafından yapılan temel bileşenler bölüm-3 için birim testleri ekleyin</li>
+<li>test: istem düzenleyicisinin bileşen seçici blok eklentisi için birim testleri ekleyin. @mahammadasim tarafından https://github.com/langgenius/dify/pull/32412'de</li>
+<li>test(web): https://github.com/langgenius/dify/pull/32392'de @akashseth-ifp tarafından başlık klasörü içindeki bileşenler için test kapsamını artırın</li>
+<li>test(web): 'Web Testleri' GitHub'deki başarısız web testini düzeltin https://github.com/langgenius/dify/pull/32481'de @akashseth-ifp tarafından yapılan eylem</li>
+<li>test: https://github.com/langgenius/dify/pull/32397'de @saumyatalwani tarafından yapılan temel&gt; özellikler için testler ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32409'de @poojanInfocusp tarafından yapılan base-components-part-2 için birim testleri ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32356'de @saumyatalwani tarafından bazı temel bileşenler için testler ekleyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32498'de @stakeswky tarafından yazılan SDK ile eşleşecek şekilde Langfuse izleme varlıklarındaki doğru tür ek açıklamaları</li>
+<li>test: https://github.com/langgenius/dify/pull/32373'de @saumyatalwani tarafından dosya yükleme bileşenleri için testler ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32370'de @saumyatalwani tarafından bazı temel bileşenler için testler eklendi</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32507'de @tysoncung tarafından parser.py'deki pyright bozuk dizin hatalarını çözme</li>
+<li>test(web): https://github.com/langgenius/dify/pull/32374'de @akashseth-ifp tarafından model-sağlayıcı-sayfa klasörü için test kapsamını artırın</li>
+<li>test: https://github.com/langgenius/dify/pull/32367'de @poojanInfocusp tarafından yapılan sohbet bileşenleri için birim testleri ekleyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32516'de @longway-code ile BaseVector soyut yöntemlerine açık dönüş türü açıklamaları ekleme</li>
+<li>test(web): https://github.com/langgenius/dify/pull/32377'de @akashseth-ifp tarafından klasör eklenti sayfası ve model sağlayıcı sayfasındaki dosyaların kapsamını artırın</li>
+<li>test: https://github.com/langgenius/dify/pull/32361'de @poojanInfocusp tarafından yapılan sohbet/katıştırılmış sohbet robotu bileşenleri için birim testleri ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32415'de @saumyatalwani tarafından bazı temel bileşenler için testler ekleyin</li>
+<li>test: @saumyatalwani tarafından https://github.com/langgenius/dify/pull/32416'de temel&gt; resim yükleyici için testler ekleyin</li>
+<li>test(base): https://github.com/langgenius/dify/pull/32436'de @akashseth-ifp tarafından bileşenler oluşturmak için test kapsamı eklendi</li>
+<li>test: https://github.com/langgenius/dify/pull/32519'de @KinomotoMio tarafından iş akışı çalıştırma havuzu SQL testlerini testcontainers'a taşıyın</li>
+<li>test: kalan DocumentSegment gezinme SQL testlerini https://github.com/langgenius/dify/pull/32523'de @KinomotoMio tarafından test kapsayıcılarına taşıyın</li>
+<li>test: https://github.com/langgenius/dify/pull/32530'de @KinomotoMio tarafından son kullanıcı hizmeti SQL testlerini testcontainer'lara taşıyın</li>
+<li>test: mesaj ekstra içerik testlerini https://github.com/langgenius/dify/pull/32532'de @KinomotoMio tarafından testcontainers'a taşıyın</li>
+<li>test: https://github.com/langgenius/dify/pull/32525'de @KinomotoMio tarafından iş akışı tetikleyici günlük deposu sql testlerini testcontainers'a taşıyın</li>
+<li>test: https://github.com/langgenius/dify/pull/32524'de @KinomotoMio tarafından düğüm yürütme deposu sql testlerini testcontainers'a taşıyın</li>
+<li>test: @KinomotoMio tarafından https://github.com/langgenius/dify/pull/32547'de kaldır_app_and_ile ilgili_data_task SQL testlerini testcontainers'a taşıyın</li>
+<li>test: test_document_service_display_status SQL testlerini https://github.com/langgenius/dify/pull/32545'de @KinomotoMio tarafından testcontainers'a taşıyın</li>
+<li>test: https://github.com/langgenius/dify/pull/32549'de @KinomotoMio tarafından delete_archived_workflow_run SQL testlerini testcontainers'a taşıyın</li>
+<li>test(base): https://github.com/langgenius/dify/pull/32437'de @akashseth-ifp tarafından daha fazla temel/form bileşeni için test kapsamı eklendi</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32557'de @hjlarry tarafından yapılan giriş modelinin yanlış form alanı yüksekliği</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32552'de @dependabot[bot] tarafından 0.1.7'den 0.1.8'ye /api'de tümsekleme</li>
+<li>test: https://github.com/langgenius/dify/pull/32527'de @KinomotoMio tarafından konuşma hizmeti SQL testlerini testcontainers'a taşıyın</li>
+<li>test: https://github.com/langgenius/dify/pull/32539'de @KinomotoMio tarafından veri kümesi koleksiyonu bağlama SQL testlerini test kapsayıcılarına taşıyın</li>
+<li>test: https://github.com/langgenius/dify/pull/32548'de @KinomotoMio tarafından veri kümesi hizmeti güncelleme-silme SQL testlerini testcontainers'a taşıyın</li>
+<li>test: https://github.com/langgenius/dify/pull/32057'de @rajatagarwal-oss tarafından yazılan kontrolörler.dosyalar, kontrolörler.mcp ve kontrolörler.trigger modülü için birim test senaryoları</li>
+<li>test: https://github.com/langgenius/dify/pull/32073'de @cryptus-neoxys tarafından kontrolörler.service_api için birim testlerini iyileştirin</li>
+<li>test: bazdaki bazı bileşenler için testler ekleyin&gt; https://github.com/langgenius/dify/pull/32472'de @saumyatalwani tarafından yazılan istem düzenleyicisi</li>
+<li>test: https://github.com/langgenius/dify/pull/32479'de @saumyatalwani tarafından bazı temel bileşenler için testler ekleyin</li>
+<li>refactor(iş akışı): https://github.com/langgenius/dify/pull/32365'de @laipz8200 tarafından fabrikalar ve varsayılanlar aracılığıyla http istek düğümü yapılandırmasını enjekte edin</li>
+<li>test: https://github.com/langgenius/dify/pull/32528'de @KinomotoMio tarafından veri kümesi hizmeti alma SQL testlerini testcontainers'a taşıyın</li>
+<li>test: https://github.com/langgenius/dify/pull/32452'de @poojanInfocusp tarafından yapılan temel bileşenler-bölüm-4 için birim testleri ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32457'de @poojanInfocusp tarafından yapılan base-components-part-5 için birim testleri ekleyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32568'de @hjlarry tarafından karanlık modda hatalı yer tutucu rengi</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32560'de @Pandaaaa906 tarafından yapılan döndürme animasyonu animasyon gecikmesi</li>
+<li>feat(aliyun-trace): https://github.com/langgenius/dify/pull/32489'ye @hieheihei tarafından app_id niteliğini ekleyin</li>
+<li>test: [Refactor/Chore] örneği, https://github.com/langgenius/dify/pull/32459'de @asukaminato0721 tarafından yapılan #32454 sql testini yapmak için Testcontainers'ı kullanın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32510'de @ajuijas tarafından ayrıştırıcıda tür denetimi hatası</li>
+<li>test: https://github.com/langgenius/dify/pull/32544'de @KinomotoMio tarafından test_dataset_service_get_segments SQL testlerini testcontainers'a taşıyın</li>
+<li>test: https://github.com/langgenius/dify/pull/32590'de @KinomotoMio tarafından restore_archived_workflow_run SQL testlerini testcontainer'lara taşıyın</li>
+<li>test: Workflow_node_execution_service_repository SQL testlerini https://github.com/langgenius/dify/pull/32591'de @KinomotoMio tarafından testcontainers'a taşıyın</li>
+<li>ustalık: https://github.com/langgenius/dify/pull/31596'de @Pandaaaa906 tarafından Agent Node için hata işleme desteği eklendi</li>
+<li>ci: https://github.com/langgenius/dify/pull/32620'de @asukaminato0721 tarafından yazılan ana depodan deneyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32603'de @stakeswky tarafından yapılan veri kümesi vektör indeks testlerinde tenant.id için Yok kontrolü eklendi</li>
+<li>test: clean_dataset_task SQL testlerini https://github.com/langgenius/dify/pull/32529'de @KinomotoMio tarafından testcontainers'a taşıyın</li>
+<li>test: dataset_indexing_task SQL testlerini https://github.com/langgenius/dify/pull/32531'de @KinomotoMio tarafından testcontainers'a taşıyın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32653'de @toroleapinc tarafından yapılan aşırı yükleme hatasını çözmek için dict() birleştirme işlemini dict paket açma ile değiştirin</li>
+<li>test: https://github.com/langgenius/dify/pull/32533'de @KinomotoMio tarafından veri kümesi hizmeti güncelleme-veri kümesi SQL testlerini test kapsayıcılarına taşıyın</li>
+<li>düzeltme: BaseStorage.exists ve BaseStorage.download'a https://github.com/langgenius/dify/pull/32652'de @toroleapinc tarafından indirilen dosyalara tür açıklamaları ekleme</li>
+<li>düzeltme: kullanımdan kaldırılan SpanAttributes ve ResourceAttributes'ları https://github.com/langgenius/dify/pull/32661'de @stakeswky tarafından yapılan yeni semconv içe aktarmalarıyla değiştirin</li>
+<li>test: https://github.com/langgenius/dify/pull/32628'de @poojanInfocusp tarafından başlık bileşenlerinin kapsamının iyileştirilmesi</li>
+<li>refactor(api): https://github.com/langgenius/dify/pull/32618'de @laipz8200 tarafından düğüm fabrikasından kod yürütücüyü enjekte edin</li>
+<li>refactor (iş akışı): https://github.com/langgenius/dify/pull/32622'de @laipz8200 tarafından redis'yi grafik motoru yöneticisine enjekte edin</li>
+<li>geri alma: @laipz8200 tarafından https://github.com/langgenius/dify/pull/32683'de &quot;düzeltme: görüntü önizlemesi ikili indirmeyi tetikliyor&quot;</li>
+<li>refactor (iş akışı): https://github.com/langgenius/dify/pull/32569'de @laipz8200 tarafından LLM düğümlerine kimlik bilgisi/model erişim bağlantı noktalarını enjekte edin</li>
+<li>görev: README.md'yi @Inlei tarafından https://github.com/langgenius/dify/pull/32680'de güncelleyin</li>
+<li>refactor(web): https://github.com/langgenius/dify/pull/32636'de @haku-ink tarafından kullanılan yeniden boyutlandırma paneli temizliğinde fare kaldırma dinleyicisini kaldırın</li>
+<li>chore(ci): https://github.com/langgenius/dify/pull/32685'de @laipz8200 tarafından yapılan pyrefly diff yorumlarını katla</li>
+<li>test: https://github.com/langgenius/dify/pull/32688'de @laipz8200 tarafından dosya önizleme mime türü beklentisini hizalayın</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32691'de @dependabot[bot] tarafından nltk'yi /api'de 3.9.2'den 3.9.3'ye yükseltin</li>
+<li>düzeltme: yapı çıkış modunun eylem düğmesinin https://github.com/langgenius/dify/pull/32700'de @hjlarry ile sağa hizalanması gerekir</li>
+<li>docs(api): https://github.com/langgenius/dify/pull/32704'de @laipz8200 tarafından README kurulumunu ve çalışan rehberliğini basitleştirin</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32515'de @fatelei tarafından iş mantığını datasource_node'dan ayırın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32058'de @veeceey tarafından CodeBasedExtension testinde doğru sahte dönüş türü</li>
+<li>görev: https://github.com/langgenius/dify/pull/32646'de @hyoban tarafından eslint 10'a güncelleme</li>
+<li>test: document_indexing_sync_task SQL testlerini https://github.com/langgenius/dify/pull/32534'de @KinomotoMio tarafından testcontainers'a taşıyın</li>
+<li>feat(web): https://github.com/langgenius/dify/pull/32707'de @laipz8200 tarafından sağlayıcı araması için fareyle üzerine gelme temizleme düğmesini ekleyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32701'de @tda1017 tarafından soyut _publish yöntemine dönüş tipinin eklenmesi</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32659'de @dependabot[bot] tarafından yazılan hikaye kitabını /web'de 10.2.0'den 10.2.10'ye yükselt</li>
+<li>ci(web): https://github.com/langgenius/dify/pull/32713'de @lyzno1 tarafından 4 parçalı Vitest parçalaması ile web testlerini paralelleştirin</li>
+<li>test: https://github.com/langgenius/dify/pull/32535'de @KinomotoMio tarafından test_dataset_service SQL testlerini testcontainers'a taşıyın</li>
+<li>chore(deps-dev): tüm @storybook/* paketlerini https://github.com/langgenius/dify/pull/32714'deki @lyzno1 tarafından 10.2.13'ye hizalayın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32718'de @nielskaspers tarafından pyrefly-diff-comment iş akışında YAML sözdizimi hatası</li>
+<li>test: document_service_status SQL testlerini https://github.com/langgenius/dify/pull/32536'de @KinomotoMio tarafından testcontainers'a taşıyın</li>
+<li>beceri: https://github.com/langgenius/dify/pull/32719'de @hj24 tarafından arka uç kodu inceleme becerisini ekleyin</li>
+<li>fix(ci): https://github.com/langgenius/dify/pull/32728'de @tysoncung tarafından yazılan pyrefly-diff.yml geçersiz iş akışı dosyasını düzeltin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32727'de ulaşılamayan verim ifadesini @tysoncung'un getirisi () ile değiştirin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32736'de @dependabot[bot] tarafından pypdf'yi /api'de 6.7.1'den 6.7.4'ye yükseltin</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32746'de @laipz8200 tarafından ModelInstance'ta LLM çalışma zamanı modeli durumunu birleştirin</li>
+<li>refactor(iş akışı): değişkenler paketini https://github.com/langgenius/dify/pull/32750'de @laipz8200 tarafından core.workflow'a taşıyın</li>
+<li>yeniden düzenleme: bellek arayüzünü https://github.com/langgenius/dify/pull/32754'de @laipz8200 tarafından LLMNode'a enjekte edin</li>
+<li>test(api): https://github.com/langgenius/dify/pull/32752'de @laipz8200 tarafından MagicMock tabanlı yama kullanımına otomatik belirtim ekleyin</li>
+<li>görev: https://github.com/langgenius/dify/pull/32559'de @hyoban tarafından vinext'i dev sunucusu olarak ekleyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32326'de @FFXN tarafından farklı modlar için yanıt formatlarının uyarlanma sorunu düzeltildi</li>
+<li>refactor(web): https://github.com/langgenius/dify/pull/32768'de çözünürlükleri @slegarraga tarafından pnpm.overrides ile değiştirin</li>
+<li>düzeltme: REDIRECT_URL_KEY'i https://github.com/langgenius/dify/pull/32770'de @hyoban'ın URL'sinden kaldırma</li>
+<li>düzeltme: bazı Qwen3 modelleri yalnızca akış çıkışını destekler. @FFXN tarafından https://github.com/langgenius/dify/pull/32766'de</li>
+<li>düzeltme (iş akışı): http istek düğümü harici bağımlılıklarını https://github.com/langgenius/dify/pull/32762'de @WH-2099 ile ayırın</li>
+<li>düzeltme(api): https://github.com/langgenius/dify/pull/32772'de @Br1an67 tarafından clean() yöntemlerine açık dönüş türü açıklamaları ekleme</li>
+<li>düzeltme(api): https://github.com/langgenius/dify/pull/32773'de @Br1an67 tarafından BaseTraceInstance ve OpsTraceManager'daki tür hatalarını çözme</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32699'de @tda1017 tarafından kimlik doğrulama dekoratörlerine dönüş türü açıklaması eklenmesi</li>
+<li>düzeltme(web): https://github.com/langgenius/dify/pull/32757'de @laipz8200 tarafından yapılan sohbet düzenleme giriş davranışını ve kısayollarını iyileştirin</li>
+<li>refactor(iş akışı): https://github.com/langgenius/dify/pull/32759'de @WH-2099 tarafından kod düğümü yardımcı içe aktarımını kaldırın</li>
+<li>düzeltme: TanStack Sorgu client kurulumunu iyileştirin ve https://github.com/langgenius/dify/pull/32422'de @lyzno1 tarafından yapılan queryKey hatasını düzeltin</li>
+<li>feat(enterprise): yeni kayıtlı hesapları https://github.com/langgenius/dify/pull/32308'de @lin-snow tarafından varsayılan çalışma alanına otomatik olarak katılma</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/31528'de @akkoaya tarafından eksik olan boru hattı_şablonlarının eklenmesi</li>
+<li>düzeltme(api): https://github.com/langgenius/dify/pull/32686'de @laipz8200 tarafından yapılan konuşmanın silinmesi için sahiplik kontrolünü zorunlu kıl</li>
+<li>görev: https://github.com/langgenius/dify/pull/32782'de @BeautyyuYanli tarafından yazılan arka uç tip kontrol hattından ty'yi kaldırın</li>
+<li>görev (web): PM2 süreç yöneticisini https://github.com/langgenius/dify/pull/30252'de @majiayu000 tarafından kaldırın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32747'de @weiguangli-io tarafından yapılan Notion senkronizasyon görevinde data_source_info'yu json.dumps ile serileştirme</li>
+<li>geri döndürme (grafik motoru): https://github.com/langgenius/dify/pull/32789'de @laipz8200 tarafından geri alma durdurma olayı birleştirme</li>
+<li>görev: https://github.com/langgenius/dify/pull/32788'de @hjlarry tarafından vinext için kod denetçisi desteği</li>
+<li>refactor(api): https://github.com/langgenius/dify/pull/32786'de @laipz8200 tarafından llm kota kesintisini uygulama grafik katmanına taşıyın</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32784'de @laipz8200 tarafından protokol aracılığıyla iş akışı düğüm belleğini enjekte edin</li>
+<li>refactor(iş akışı): PromptMessageMemory'yi https://github.com/langgenius/dify/pull/32796'de @laipz8200 tarafından model_runtime.memory'ye taşıyın</li>
+<li>refactor(iş akışı): başlangıç düğümü dış bağımlılıklarını https://github.com/langgenius/dify/pull/32793'de @WH-2099 ile ayırın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32800'de @fatelei tarafından yapılan içe aktarma hatasını düzeltin</li>
+<li>düzeltme: WebScraper eklentisi açıklamasındaki yazım hatası: https://github.com/langgenius/dify/pull/32790'de @Copilot tarafından &quot;Kazıyıcı&quot; → &quot;Kazıyıcı&quot;</li>
+<li>düzeltme(ci): pyrefly fark yorumlarının https://github.com/langgenius/dify/pull/32778'de @hwb96 tarafından yapılan teşhislere odaklanmasını sağlayın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32654'de @toroleapinc tarafından yapılan testte var olmayan Belge niteliklerine yapılan referansları kaldırın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32656'de @toroleapinc tarafından WorkflowNodeExecutionModel.<strong>table_args</strong> için deklare_attr.directive'i kullanın</li>
+<li>feat(web): https://github.com/langgenius/dify/pull/32807'de @lyzno1 tarafından portal istifleme bağlamı için kök izolasyon katmanı ekleyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32815'de @hj24 tarafından iş akışı_çalıştırılması yineleme sorgusunu optimize etme</li>
+<li>test: https://github.com/langgenius/dify/pull/32818'de @CodingOnStar tarafından temel bileşenler için birim testleri ekleyin</li>
+<li>refactor(ci): https://github.com/langgenius/dify/pull/32813'de @stablegenius49 tarafından pyrefly diff çıktısı için diff -u kullanın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32804'de @dependabot[bot] tarafından pyjwt gereksinimini /api'de ~=2.10.1'den ~=2.11.0'ye güncelleyin</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/32803'de @dependabot[bot] tarafından type-aiofiles gereksinimini ~=24.1.0'den /api'de ~=25.1.0'ye güncelleyin</li>
+<li>düzeltme: sohbet asistanı yanıt modu engellemesinin https://github.com/langgenius/dify/pull/32394'de @fatelei tarafından çalışmaması düzeltildi</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32828'de @Echo0ff tarafından pyrefly-diff iş akışında birleşik fark formatını kullanın</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32801'de @stablegenius49 tarafından hariç tutulan pirefly'den testleri ve çekirdek/paçavraları kaldırın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32059'de @veeceey tarafından yapılan Arize Phoenix izlemesindeki tüm NodeType değerlerini yayılma türleriyle eşleyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32825'de @GareArc tarafından yapılan bağlam ayırma hatasını düzeltmek için OpenTelemetry'yi 0.49b0'a yükseltin</li>
+<li>beceri: https://github.com/langgenius/dify/pull/32765'de @fatelei tarafından belge kimliğinin eksik olmadığından emin olun</li>
+<li>düzeltme(api): https://github.com/langgenius/dify/pull/32774'de @Br1an67 tarafından filter_none_values() işlevine dönüş türü açıklaması eklendi</li>
+<li>yeniden düzenleme: bilgi dizini düğümü, https://github.com/langgenius/dify/pull/32274'de @fatelei tarafından iş mantığını ayrıştırıyor</li>
+<li>feat(tests): https://github.com/langgenius/dify/pull/32841'de @CodingOnStar tarafından iş akışı yardımcı programları ve düğüm oluşturma için kapsamlı test paketi ekleyin</li>
+<li>yeniden düzenleme: iş akışı paketini https://github.com/langgenius/dify/pull/32844'de @laipz8200 tarafından dify_graph'a taşıyın</li>
+<li>mükemmel: https://github.com/langgenius/dify/pull/32847'de @fatelei tarafından yapılan api veri kümesi sorgu hızını optimize edin</li>
+<li>refactor(api): model_runtime'ı https://github.com/langgenius/dify/pull/32858'de @laipz8200 tarafından diify_graph'a taşıyın</li>
+<li>görev: vinext'i güncelleyin, https://github.com/langgenius/dify/pull/32878'de @hyoban tarafından geçici çözüm ekleyin</li>
+<li>refactor(web): https://github.com/langgenius/dify/pull/32887'de @CodingOnStar tarafından bileşen ayrıştırma ve klasör organizasyonu ile uygulama kenar çubuğunu yeniden yapılandırın</li>
+<li>refactor: https://github.com/langgenius/dify/pull/32879'de @fatelei tarafından hazırlanan TemplateTransformNode ayrıştırma kodu yürütücüsü</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32882'de @dependabot[bot] tarafından pypdf'yi /api'de 6.7.4'den 6.7.5'ye yükseltin</li>
+<li>görev (deps): https://github.com/langgenius/dify/pull/32883'de @dependabot[bot] tarafından /web'de @orpc/client'i 1.13.4'den 1.13.6'ye yükseltin</li>
+<li>refactor(dify_graph): https://github.com/langgenius/dify/pull/32873'de @WH-2099 tarafından iş akışındaki çağrı ve kullanıcı numaralandırma kaynağını birleştirin</li>
+<li>düzeltme: doc_form'un eksik doğrulamasını API hizmetine ekleyin. @FFXN tarafından https://github.com/langgenius/dify/pull/32892'de</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32897'de @hyoban tarafından düğüm sürümünün 22'ye düşürülmesi</li>
+<li>feat(web): https://github.com/langgenius/dify/pull/32824'de @lyzno1 tarafından yazılan geçiş korkulukları + Temel kullanıcı arayüzü ilkelleri</li>
+<li>test(web): https://github.com/langgenius/dify/pull/32904'de @lyzno1 tarafından Temel UI sarmalayıcı temelleri için yüksek kaliteli birim testleri ekleyin</li>
+<li>refactor(web): belge listesi sorgu durumunu https://github.com/langgenius/dify/pull/32339'de @lyzno1 tarafından nuq'lara taşıyın</li>
+<li>test: test_dataset_service_batch_update_document_status SQL testlerini https://github.com/langgenius/dify/pull/32537'de @KinomotoMio tarafından testcontainers'a taşıyın</li>
+<li>düzeltme: i18n'yi tembelleştirin, vinext derlemesinin https://github.com/langgenius/dify/pull/32917'de @hyoban tarafından yapılmasını sağlayın</li>
+<li>görev: https://github.com/langgenius/dify/pull/32721'de @nightcityblade tarafından Dependabot yapılandırmasına bağımlılık grupları ekleme</li>
+<li>düzeltme(api): https://github.com/langgenius/dify/pull/32771'de @Br1an67 tarafından yapılan OpenTelemetry histogram türü uyumsuzluğunu çözümledi</li>
+<li>test: https://github.com/langgenius/dify/pull/32538'de @KinomotoMio tarafından test_dataset_service_create_dataset SQL testlerini testcontainers'a taşıyın</li>
+<li>düzeltme (web): açılır menü stillerini https://github.com/langgenius/dify/pull/32922'de @lyzno1 tarafından hazırlanan Figma tasarımıyla hizalayın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32918'de @lyzno1 ile temayı değiştirirken hesap açılır menüsünü açık tutma</li>
+<li>görev: https://github.com/langgenius/dify/pull/32928'de @hyoban tarafından vinext için yük ortamını ve ağaç sallamayı düzeltin</li>
+<li>test(iş akışı): https://github.com/langgenius/dify/pull/32932'de @CodingOnStar tarafından iş akışı deposu dilimleri için birim testleri ekleyin</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32915'de @lyzno1 tarafından iş akışı yerleşik modunu temel iletişim kutusuna taşıyın</li>
+<li>beceri: redis bağlantısı @fatelei tarafından https://github.com/langgenius/dify/pull/32935'de maksimum bağlantıları destekler</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32900'de @fatelei tarafından insan giriş düğümü ayrıştırma db'si</li>
+<li>beceri: @fatelei tarafından https://github.com/langgenius/dify/pull/32586'de redis xstream'i destekleyin</li>
+<li>beceri: https://github.com/langgenius/dify/pull/32942'de db.session'ı @RenzoMXD tarafından db_session_with_containers ile değiştirin</li>
+<li>refactor(web): https://github.com/langgenius/dify/pull/32941'de @lyzno1 tarafından odak görünürlüğüyle Düğmeyi Temel Kullanıcı Arayüzüne taşıyın</li>
+<li>feat(web): https://github.com/langgenius/dify/pull/32933'de @lyzno1 tarafından uygulama kartı geçiş örneğiyle temel AlertDialog'u ekleyin</li>
+<li>perf(api): https://github.com/langgenius/dify/pull/32944'de @QuantumGhost tarafından gönderilen mesajları sorgularken message_workflow_run_id_idx'i kullanın</li>
+<li>düzeltme(api): https://github.com/langgenius/dify/pull/32938'de @lin-snow tarafından oluşturulan kişisel çalışma alanı birleşiminden kurumsal varsayılan çalışma alanı birleşimini ayırma</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32947'de @hyoban tarafından parçayı bölmek için i18n kaynağı json'yi içe aktarmayın</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32949'de @fatelei tarafından ssrf_proxy düğüm ayrıştırma belgesinin çıkarılması</li>
+<li>görev: https://github.com/langgenius/dify/pull/32955'de @lyzno1 tarafından hazırlanan orRPC sözleşme öncelikli beceri rehberliğini iyileştirin</li>
+<li>test(iş akışı): https://github.com/langgenius/dify/pull/32958'de @CodingOnStar tarafından hazırlanan kapsamlı kanca birimi testleri ve yeniden düzenleme test altyapısını (Bölüm 3) ekleyin</li>
+<li>görev: https://github.com/langgenius/dify/pull/32838'de @hyoban'dan serwist ile pwa'yı bırakın</li>
+<li>görev: https://github.com/langgenius/dify/pull/32973'de @hyoban tarafından yazılan sw dosyasını temizleme</li>
+<li>görev: https://github.com/langgenius/dify/pull/32996'de @hyoban tarafından vinext için tepki yenileme eklentisi ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32540'de @KinomotoMio tarafından kopya_document_indexing_task SQL testlerini testcontainers'a taşıyın</li>
+<li>görev: https://github.com/langgenius/dify/pull/33001'de @lyzno1 tarafından yer paylaşımı geçiş ESLint kurallarını açılır menüye, açılır menüye ve iletişim kutusuna genişlet</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32999'de @dependabot[bot] tarafından /api'de 0.1.8'den 0.1.9'ye tümsekleme</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/32998'de @dependabot[bot] tarafından authlib'i 1.6.6'den 1.6.7'ye /api'ye yükselt</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33000'de @dependabot[bot] tarafından /web'de 5.1.4'den 5.1.5'ye değiştirilemez çarpma</li>
+<li>test: test_document_service_rename_document SQL testlerini https://github.com/langgenius/dify/pull/32542'de @KinomotoMio tarafından testcontainers'a taşıyın</li>
+<li>görev: https://github.com/langgenius/dify/pull/32995'de @caoergou tarafından yazılan AGENTS.md'ye TypedDict ile ilgili istemi ekleyin</li>
+<li>görev: i18n hmr desteği, https://github.com/langgenius/dify/pull/32997'de @hyoban tarafından uygulama bağlamı için hmr'yi düzeltin</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/33019'de @CodingOnStar tarafından AppInitializer bileşeninde oauthNewUser durumunun işlenmesini basitleştirin</li>
+<li>refactor(dify_graph): run_context'i tanıtın ve https://github.com/langgenius/dify/pull/32964'de @WH-2099 tarafından alt motor oluşturma yetkisini verin</li>
+<li>test(iş akışı): https://github.com/langgenius/dify/pull/33012'de @CodingOnStar tarafından iş akışı ve düğüm bileşeni oluşturma bölüm 3 için doğrulama testleri ekleyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33030'de @zxhlyh tarafından yapılan iş akışı tuval senkronizasyonu</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/33033'de @hyoban tarafından daha iyi hmr için aktarılan bağlam</li>
+<li>görev: https://github.com/langgenius/dify/pull/33039'de @lyzno1 tarafından yapılan vite-plugin-inspect'in neden olduğu Hikaye Kitabı çökmesini önleyin</li>
+<li>beceri: @Nov1c444 tarafından https://github.com/langgenius/dify/pull/32616'de created_at ve update_at ile app_id için konuşmalara kısmi dizinler ekleyin</li>
+<li>feat: 204 http durum kodu https://github.com/langgenius/dify/pull/33023'de @fatelei tarafından yazılan içeriği döndürmüyor</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33028'de @fatelei tarafından iş akışı_çalışması denetimi düzeltildi</li>
+<li>test: https://github.com/langgenius/dify/pull/32543'de @KinomotoMio tarafından test_dataset_service_delete_dataset SQL testlerini testcontainers'a taşıyın</li>
+<li>chore(api): Python tür denetleyici sürümlerini https://github.com/langgenius/dify/pull/33056'de @lavish0000 tarafından güncelleyin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33062'de @dependabot[bot] tarafından /web'de 3.3.0'den 3.3.2'ye dompurify'ı hızlandırın</li>
+<li>test: https://github.com/langgenius/dify/pull/32546'de @KinomotoMio tarafından veri kümesi izin hizmeti SQL testlerini testcontainers'a taşıyın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33064'de @dependabot[bot] tarafından 3.5.2'den 3.8.1'ye /api'de çarpma işaretlemesi</li>
+<li>refactor(api): TypedDict tanımlarını https://github.com/langgenius/dify/pull/32925'de @statxc tarafından models/model.py dosyasına ekleyin</li>
+<li>görev: yerel pirefly ekle https://github.com/langgenius/dify/pull/33059'de @BeautyyuYanli'nin iş akışını hariç tut</li>
+<li>düzeltme(api): https://github.com/langgenius/dify/pull/33065'de @lavish0000 tarafından Chroma ve Clickzetta add_texts'ten eklenen kimlikleri döndür</li>
+<li>düzeltme: gelişmiş sohbet uygulamalarında @kurokobo tarafından yapılan alıntıların https://github.com/langgenius/dify/pull/32985'de gösterilmesi</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32936'de @hjlarry tarafından HITL düğümünden sonra konuşmanın beklenmedik şekilde sıfırlanması</li>
+<li>düzeltme(i18n): https://github.com/langgenius/dify/pull/33067'de @Copilot tarafından &quot;engelli&quot; kelimesinin tıbbi terimden kullanıcı arayüzüne uygun terime doğru Fransızca çevirisi</li>
+<li>düzeltme (tip kontrolü): https://github.com/langgenius/dify/pull/33071'de @hjlarry tarafından yapılan uygulama veri kümesi birleştirme güncelleme işleyicisindeki eksik özniteliği giderin</li>
+<li>görev: https://github.com/langgenius/dify/pull/33075'de @nite-knite tarafından sağlanan destek e-posta ortamını ekleyin</li>
+<li>feat(tasks): özet oluşturmayı https://github.com/langgenius/dify/pull/32972'de @euxx tarafından özel dataset_summary kuyruğuna izole edin</li>
+<li>görev: https://github.com/langgenius/dify/pull/33078'de kod denetçisi eklentisini @hyoban ile değiştirmek için react-grab kullanın</li>
+<li>düzeltme(api): https://github.com/langgenius/dify/pull/32851'de @QuantumGhost tarafından sürdürülürken workflow_runs.started_at'ın üzerine yazılması sorununu düzeltin</li>
+<li>perf: https://github.com/langgenius/dify/pull/33086'de @RockChinQ tarafından yapılan otomatik yükseltme için yükleme sayısı artık kaydedilmiyor</li>
+<li>görev: https://github.com/langgenius/dify/pull/33088'de @hyoban'ın kod denetçisi eklentisini ve temsilciliğini geri getirin</li>
+<li>görev: https://github.com/langgenius/dify/pull/33093'de @nite-knite tarafından yapılan hesap açılır testini düzeltin</li>
+<li>test: https://github.com/langgenius/dify/pull/32916'de @saumyatalwani tarafından yazılan bazı test dosyalarının kapsamını iyileştirin</li>
+<li>feat(tost): https://github.com/langgenius/dify/pull/33096'de @CodingOnStar tarafından tür güvenliğini artırmak için IToastProps türünü içe aktarma ekleyin</li>
+<li>refactor: https://github.com/langgenius/dify/pull/32732'de @pepsile tarafından dikte etmek yerine KnowledgeConfiguration'ı doğrudan iletin</li>
+<li>beceri: https://github.com/langgenius/dify/pull/32990'de @hj24 tarafından dışa aktarılan uygulama mesajlarını ekleyin</li>
+<li>beceri: https://github.com/langgenius/dify/pull/32242'de @Stormhand tarafından yazılan pr32019 mesajının sonuna dosya ekleyin</li>
+<li>görev: https://github.com/langgenius/dify/pull/33116'de @CoralGarden52 tarafından yazılan api/AGENTS.md dosyasına TypedDict ile ilgili istemi ekleyin</li>
+<li>düzeltme (web): https://github.com/langgenius/dify/pull/33134'de @lyzno1 tarafından yapılan DST geçişlerine karşı dayjs saat dilimi testlerini stabilize etme</li>
+<li>test: kalan başlık bileşeni ve https://github.com/langgenius/dify/pull/33052'de @akashseth-ifp ile şube kapsamını artırma</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/33121'de @fatelei tarafından yazılan time.sleep yerine thread.Timer'ı kullanın</li>
+<li>test: https://github.com/langgenius/dify/pull/32056'de @rajatagarwal-oss tarafından kontrolörler.common modülü için birim test senaryosu</li>
+<li>düzeltme:…(#33129) tarihinde @yijiaquan tarafından https://github.com/langgenius/dify/pull/33131'ye aktarılan DOCX ZIP girişlerindeki ters eğik çizgi yol ayırıcılarının kullanılması</li>
+<li>görev: vinext'i güncelleme, temsilcilik, https://github.com/langgenius/dify/pull/33142'de @hyoban tarafından sözlükte Prism'i kaldırma</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33141'de @fatelei tarafından {{}} dosyasından çıkarılmayan meta veri filtre durumunu düzeltin</li>
+<li>feat(web): https://github.com/langgenius/dify/pull/33125'de @lyzno1 tarafından içerik menüsü ilkel ve açılır bağlantı öğesini ekleyin</li>
+<li>düzeltme(web): https://github.com/langgenius/dify/pull/33148'de @lyzno1 tarafından blok seçicide dikey olarak ortalanmayan araç öğesi metnini düzeltin</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32715'de @Olexandr88 tarafından ConfigHelper'da eski bölüm eşlemesini tekilleştirme</li>
+<li>beceri: https://github.com/langgenius/dify/pull/31982'de @hjlarry tarafından düğüm değiştirildiğinde bağlantıları koruyun</li>
+<li>düzeltme: workflow_as_tool, https://github.com/langgenius/dify/pull/32554'de @hjlarry tarafından yapılan json girişiyle çalışmıyor</li>
+<li>beceri: birden fazla düğümün kopyalanması/yapıştırılması gerekmediğinde, bunların https://github.com/langgenius/dify/pull/32631'de @hjlarry tarafından yeniden bağlanması gerekmez</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33031'de @fatelei tarafından izin verilen tanıtıcı değerinin hiçbiri olmaması düzeltildi</li>
+<li>beceri: https://github.com/langgenius/dify/pull/32834'de @hj24 tarafından verilen mesaj temizleme komutu için göreceli modu destekler</li>
+<li>belgeler: https://github.com/langgenius/dify/pull/33077'de @haosenwang1018 tarafından yazılan README'de docker compose komutunu tutarlı bir şekilde kullanın</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32678'de @fatelei tarafından yeni bir bağlantı oluşturmak yerine redis bağlantısını yeniden kullanın</li>
+<li>test: https://github.com/langgenius/dify/pull/32150'de @cryptus-neoxys tarafından kontrolörler.web için birim testlerinin iyileştirilmesi</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/33076'de @fatelei tarafından dosya koruyucu ayrıştırma db motoru ve ssrf proxy</li>
+<li>düzeltme: yanıt vermeyi durdurma simgesi @hjlarry tarafından https://github.com/langgenius/dify/pull/33154'de görüntülenmiyor</li>
+<li>test: https://github.com/langgenius/dify/pull/32179'de @rajatagarwal-oss tarafından console.datasets modülü için birim test senaryoları</li>
+<li>test: https://github.com/langgenius/dify/pull/32181'de @rajatagarwal-oss tarafından yazılan kontrolörler.console.workspace modülü için birim test senaryosu</li>
+<li>ci: @hyoban'ın https://github.com/langgenius/dify/pull/33161'deki bazı önemli güncellemelerini göz ardı edin</li>
+<li>ci: https://github.com/langgenius/dify/pull/33167'de @hyoban tarafından yapılan güncellemede ky ve tailwind-merge'i göz ardı edin</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33163'de @dependabot[bot] tarafından yapılan 7 güncellemeyle /web'deki hikaye kitabı grubunu öne çıkarın</li>
+<li>chore(deps-dev): eslint-group grubunu /web'de https://github.com/langgenius/dify/pull/33168'de @dependabot[bot] tarafından yapılan 5 güncellemeyle güçlendirin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33170'de @dependabot[bot] tarafından yapılan 55 güncellemeyle npm-bağımlılıklar grubunu 1 dizine dağıtın</li>
+<li>ci: eylemler sürümünü güncelleyin, https://github.com/langgenius/dify/pull/33177'de @hyoban tarafından yapılan bileşik eylemle iş akışını yeniden kullanın</li>
+<li>test: https://github.com/langgenius/dify/pull/32247'de @rajatagarwal-oss tarafından kontrolörler.console.app modülü için birim test senaryosu</li>
+<li>yeniden düzenleme: @fatelei tarafından https://github.com/langgenius/dify/pull/33166'de araç düğümü ayrıştırma db'si</li>
+<li>düzeltme (web): @JzoNgKVO tarafından https://github.com/langgenius/dify/pull/33173'de tamamlanan açıklama yanıtından sonraki doğru yanıt verme durumu</li>
+<li>test: https://github.com/langgenius/dify/pull/32587'de @cryptus-neoxys tarafından api core.trigger için UT'ler ekleyin</li>
+<li>test: console.explore için birim test durumları ve @rajatagarwal-oss tarafından https://github.com/langgenius/dify/pull/32186'de etiket modülü</li>
+<li>beceri: veri kümesi belgeleri için toplu indirmeyi tek belge indirme için ZIP ve imzalı URL olarak ekleyin. @ZeroZ-lab tarafından https://github.com/langgenius/dify/pull/33100'de</li>
+<li>belgeler: https://github.com/langgenius/dify/pull/32336'de @vincentkoc tarafından Opik entegrasyon belgelerini güncelleyin</li>
+<li>beceri: https://github.com/langgenius/dify/pull/32300'de @agent-steven tarafından yazılan yerleşik sohbette (#32295) yapılandırılabilir Enter/Shift+Enter gönderme davranışı</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32662'de @stakeswky tarafından İnsan Giriş düğümü duraklatıldıktan/devam ettirildikten sonra kopyalama düğmesi devre dışı kalıyor</li>
+<li>feat: Kereviz İşçisi Sorguları için SQL Yorum Bağlamını https://github.com/langgenius/dify/pull/33058'de @Desel72 tarafından geliştirin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33182'de @bgondell tarafından WaterCrawl veri kaynağı için doğru eklenti_id'sinin kullanılması</li>
+<li>chore(ui): https://github.com/langgenius/dify/pull/33185'de @lyzno1 tarafından eski bir arada varoluş için yer paylaşımlı ilkel z-indeksini yükseltin</li>
+<li>test: mesaj hizmeti yardımcı programları için yeni birim testleri ekleyin, mesaj, geri bildirim ve saklama hizmetleri alın. @mahammadasim tarafından https://github.com/langgenius/dify/pull/33169'de</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32419'de @tysoncung tarafından yazılan satır içi işaretleme görüntüleri için div'in p içine yerleştirilmesinden kaynaklanan hidrasyon uyarısının önlenmesi</li>
+<li>test: @rajatagarwal-oss tarafından https://github.com/langgenius/dify/pull/32630'de core.rag modülü için birim testi</li>
+<li>ustalık: @wylswz tarafından https://github.com/langgenius/dify/pull/33158'de kurumsal eklenti ön kaldırma işlemi</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33189'de @fatelei tarafından yapılan request.metadata_model_config parametre kontrolünü düzeltin</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/33192'de @ZeroZ-lab tarafından test hesabı şifreleri oluşturmak için <code>generate_valid_password</code> yardımcısını kullanın</li>
+<li>düzeltme: harici bilgi API anahtar güncellemelerinin https://github.com/langgenius/dify/pull/33188'de @Saber-youMianJing tarafından sürdürüldüğünden emin olun</li>
+<li>düzeltme: iç içe geçmiş yayılmalar ve izler; @aadereiko tarafından https://github.com/langgenius/dify/pull/33049'de</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/32287'de @hizhujianfeng tarafından clipboard'a kopyalama güvenli olmayan (HTTP) bağlamlarda başarısız oldu</li>
+<li>yeniden düzenleme: reaksiyon işaretlemesini https://github.com/langgenius/dify/pull/32971'de @WTW0313 ile akış azaltma ile değiştirin</li>
+<li>ci: https://github.com/langgenius/dify/pull/33193'de @elliotllliu tarafından yapılan düşük kaliteli AI PR'leri tespit etmek için eğim önleyici GitHub Eylemi ekleyin</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33198'de @dependabot[bot] tarafından yapılan 7 güncellemeyle /web'deki hikaye kitabı grubunu öne çıkarın</li>
+<li>görev: https://github.com/langgenius/dify/pull/33201'de @hyoban tarafından ky'yi 1.14.3'ye güncelleyin</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33209'de @dependabot[bot] tarafından yapılan 2 güncellemeyle eslint-group grubunu /web'de hızlandırın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33197'de @dependabot[bot] tarafından /web'de 4.56.0'den 4.59.0'ye hızlı toplama</li>
+<li>görev: komutları https://github.com/langgenius/dify/pull/33085'de @hjlarry tarafından etki alanına göre bölme</li>
+<li>görev: vinext'i npm'ye değiştirin, npm'yi https://github.com/langgenius/dify/pull/33234'de @hyoban tarafından Dependabot'tan kaldırın</li>
+<li>test: https://github.com/langgenius/dify/pull/32414'de @mahammadasim tarafından api çekirdek veri kaynağı için test ekleyin</li>
+<li>düzeltme(ci): https://github.com/langgenius/dify/pull/33236'de @RogueTex tarafından eğim önleme iş akışına yakın pr ve hata etiketi eklendi</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33238'de @dependabot[bot] tarafından pypdf'yi /api'de 6.7.5'den 6.8.0'ye yükseltin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33241'de @fatelei tarafından yapılan başarısız test düzeltildi</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33224'de @fatelei tarafından tablo hücresindeki ayrıştırma mailto / http bağlantısı düzeltildi</li>
+<li>feat: https://github.com/langgenius/dify/pull/33244'de @zyssyz123 tarafından yazılan eklenti görevleri kaynağı</li>
+<li>düzeltme: PromptEditor, https://github.com/langgenius/dify/pull/33253'de @ZeroZ-lab tarafından yapılan Vitest işlenmeyen hatasını tetikleyen, bekleyen bir bulanıklaştırma zamanlayıcısı bırakıyor</li>
+<li>görev: https://github.com/langgenius/dify/pull/33256'de @hyoban tarafından yazılan optimize bağımsız komut dosyasını kaldırın</li>
+<li>görev: https://github.com/langgenius/dify/pull/33261'de @hyoban tarafından yapılan docker derlemesi için komut dosyasını güncelleme</li>
+<li>görev: bazı otomatik düzeltmeleri devre dışı bırakın, https://github.com/langgenius/dify/pull/33265'de @hyoban tarafından e18e kurallarını devre dışı bırakın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33180'de moderasyonla değiştirilmiş girişleri ve @fatelei tarafından yapılan sorgulamayı kullanın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33258'de @fatelei tarafından mcp aracı parametre ekstresinin düzeltilmesi</li>
+<li>düzeltme: @hjlarry tarafından https://github.com/langgenius/dify/pull/33260'de HTTP ve Webhook'ta anahtar/değer tablosu başlıklarının dikey olarak ortalanması</li>
+<li>test: @saumyatalwani tarafından https://github.com/langgenius/dify/pull/32583'de servis modülündeki bazı dosyalar için testler ekleyin</li>
+<li>refactor(avatar): https://github.com/langgenius/dify/pull/33268'de @lyzno1 tarafından yapılan Kayıt boyutu değişkenleriyle Temel Kullanıcı Arayüzü temel öğelerine geçiş</li>
+<li>görev: https://github.com/langgenius/dify/pull/33277'de @hyoban tarafından gönderilen Dependabot uyarılarını düzeltin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33276'de @hjlarry tarafından yazılan ana CI</li>
+<li>test: https://github.com/langgenius/dify/pull/32866'de @poojanInfocusp tarafından yapılan bazı hizmetler için birim testleri ekleyin</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/32966'de @hyoban tarafından modern Monaco'ya geçiş</li>
+<li>görev: https://github.com/langgenius/dify/pull/33287'de @hyoban tarafından yapılan birleştirme için ön işleme kontrolünü atla</li>
+<li>refactor(select): https://github.com/langgenius/dify/pull/33286'de @lyzno1 tarafından yazılan Temel UI veri nitelikleri ve Figma spesifikasyonlarıyla hizalayın</li>
+<li>ustalık: https://github.com/langgenius/dify/pull/32192'de @zyssyz123 tarafından yapılan bildirim</li>
+<li>beceri: https://github.com/langgenius/dify/pull/33255'de @iamjoel'in site mesajında destek</li>
+<li>görev: /api bağımlı bot gruplarını https://github.com/langgenius/dify/pull/33297'de @Copilot tarafından mantıksal bağımlılık kategorisine göre bölme</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33301'de @dependabot[bot] tarafından yapılan 4 güncellemeyle /api'deki şişe grubunu artırın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33304'de @dependabot[bot] tarafından yapılan 5 güncellemeyle /api'deki Google grubunu öne çıkarın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33303'de @dependabot[bot] tarafından yazılan github-actions-dependements grubunda astral-sh/setup-uv'yi 7.3.1'den 7.4.0'ye yükseltin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33302'de @dependabot[bot] tarafından yapılan 2 güncellemeyle /api'deki pydantic grubunu öne çıkarın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33299'de @dependabot[bot] tarafından yapılan 2 güncellemeyle /api'deki Google grubunu öne çıkarın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33298'de @dependabot[bot] tarafından yapılan 3 güncellemeyle /api'deki şişe grubunu artırın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33305'de @dependabot[bot] tarafından yapılan 6 güncellemeyle /api'deki llm grubunu artırın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33306'de @dependabot[bot] tarafından veritabanı grubundaki /api'de redis[hiredis] gereksinimini ~=7.2.0'den ~=7.3.0'ye güncelleyin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33315'de @dependabot[bot] tarafından yapılan 7 güncellemeyle /api'deki depolama grubunu artırın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33317'de @dependabot[bot] tarafından llm grubunda 1 dizin genelinde /api'de mlflow-skinny'yi 3.6.0'den 3.10.1'ye yükseltin</li>
+<li>görev (deps): https://github.com/langgenius/dify/pull/33308'de @dependabot[bot] tarafından opentelemetry grubundaki /api'de opentelemetry-propagator-b3'ü 1.28.0'den 1.40.0'ye yükseltin</li>
+<li>yeniden düzenleme: NodeConfigDict.data ve BaseNodeData'yı @BeautyyuYanli tarafından https://github.com/langgenius/dify/pull/32780'de birleştirin</li>
+<li>chore(deps-dev): geliştirici grubunu https://github.com/langgenius/dify/pull/33322'de @dependabot[bot] tarafından yapılan 18 güncellemeyle 1 dizine dağıtın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33319'de @dependabot[bot] tarafından yapılan 13 güncellemeyle python-paketleri grubunu 1 dizine dağıtın</li>
+<li>ci: https://github.com/langgenius/dify/pull/33331'de @asukaminato0721 tarafından yazılan &quot;chore(deps): python-paketleri grubunu 13 güncellemeyle 1 dizine yerleştirin&quot; ifadesini geri alın</li>
+<li>test: https://github.com/langgenius/dify/pull/32203'de @cryptus-neoxys tarafından kontrolörler.inner_api için birim testlerini iyileştirin</li>
+<li>test: https://github.com/langgenius/dify/pull/32471'de @rajatagarwal-oss tarafından core.callback, core.base, core.entities modülü için birim test senaryoları</li>
+<li>test: https://github.com/langgenius/dify/pull/32474'de @rajatagarwal-oss tarafından hazırlanan birim test senaryoları core.agent modülü</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33339'de @douxc tarafından aşırı uzunluk nedeniyle bir alan değeri taştığında satır sonlarına izin verilmesi</li>
+<li>test: @rajatagarwal-oss tarafından https://github.com/langgenius/dify/pull/32482'de core.app.apps modülü için birim test senaryoları</li>
+<li>test: https://github.com/langgenius/dify/pull/32588'de @cryptus-neoxys tarafından api/ services.plugin için UT'ler ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32637'de @rajatagarwal-oss tarafından core.variables, core.plugin, core.prompt modülü için birim test senaryoları</li>
+<li>test: https://github.com/langgenius/dify/pull/32645'de @cryptus-neoxys tarafından api/servicescommend_app, araçlar, iş akışı için UT'ler ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32468'de @mahammadasim tarafından çekirdek uzantısı, external_data_tool ve llm oluşturucu için test ekleyin</li>
+<li>test: https://github.com/langgenius/dify/pull/32478'de @mahammadasim tarafından çekirdek günlüğü ve çekirdek mcp için eklendi</li>
+<li>test: https://github.com/langgenius/dify/pull/32512'de @mahammadasim tarafından çekirdek belirteç arabellek belleği ve model çalışma zamanı için test eklendi</li>
+<li>test: https://github.com/langgenius/dify/pull/32447'de @rajatagarwal-oss tarafından core.tools modülü için birim test senaryoları</li>
+<li>görev: https://github.com/langgenius/dify/pull/33347'de @hyoban tarafından vinext'in güncellenmesi</li>
+<li>refactor(switch): https://github.com/langgenius/dify/pull/33345'de @lyzno1 tarafından yükleme/iskelet değişkenleriyle temel kullanıcı arayüzü geçişi</li>
+<li>test: https://github.com/langgenius/dify/pull/33207'de @saumyatalwani tarafından tabandaki bazı dosyalar için kapsam parametrelerinin iyileştirilmesi</li>
+<li>test: https://github.com/langgenius/dify/pull/33218'de @saumyatalwani tarafından yapılan bazı dosyaların kapsamını iyileştirin</li>
+<li>test: https://github.com/langgenius/dify/pull/32639'de @mahammadasim tarafından arka uç core.ops modülü için testler eklendi</li>
+<li>test: https://github.com/langgenius/dify/pull/32893'de @mahammadasim tarafından ops, özet, vektör, web sitesi ve ji hizmetleri için test eklendi</li>
+<li>test: https://github.com/langgenius/dify/pull/33126'de @rajatagarwal-oss tarafından core.workflow modülü için test senaryoları eklendi</li>
+<li>test: https://github.com/langgenius/dify/pull/33350'de @CodingOnStar tarafından yapılan markdown bileşen testlerinde sahte uygulamayı yeniden düzenleme</li>
+<li>görev: https://github.com/langgenius/dify/pull/33363'de @hyoban tarafından vinext için tsconfigPaths'i kullanın</li>
+<li>düzeltme: HTTP İstek düğümü paneli, https://github.com/langgenius/dify/pull/33359'de @douxc tarafından değişken değerler için satır sonu ve taşma işlemlerini destekler</li>
+<li>düzeltme: test_get_credentials_and_config_selects_plugin_id_and_key_api_ke… @fatelei tarafından https://github.com/langgenius/dify/pull/33361'de</li>
+<li>görev (web): https://github.com/langgenius/dify/pull/33309'de @Copilot tarafından yapılan i18next destek bildirimini devre dışı bırakın</li>
+<li>görev: geliştirme proxy sunucusu ekleme, https://github.com/langgenius/dify/pull/33371'de @hyoban tarafından depoları güncelleme</li>
+<li>görev: https://github.com/langgenius/dify/pull/33378'de @majiayu000 tarafından kullanılmayan WEAVIATE_GRPC_ENABLED yapılandırma seçeneğini kaldırın</li>
+<li>feat(iş akışı): https://github.com/langgenius/dify/pull/33391'de @lyzno1 tarafından silme desteğiyle kenar içerik menüsü ekleme</li>
+<li>görev: https://github.com/langgenius/dify/pull/33394'de @iamjoel'in site içi mesajının izleme bilgilerini ekleyin</li>
+<li>düzeltme: with_debug_recipient(), user_id Yok olduğunda veya https://github.com/langgenius/dify/pull/33373'de @gambletan tarafından yazılan boş dize olduğunda hata ayıklama e-postalarını sessizce bırakır</li>
+<li>test: https://github.com/langgenius/dify/pull/33395'de @CodingOnStar tarafından yapılan web testlerinde uygulama/bileşen kapsama kapılarını zorunlu kılın</li>
+<li>test: [Refactor/Chore] https://github.com/langgenius/dify/pull/32460'de @asukaminato0721 tarafından yapılan #32454 sql testini yapmak için Testcontainers'ı kullanın</li>
+<li>görev (deps): https://github.com/langgenius/dify/pull/33380'de @dependabot[bot] tarafından /api'de 3.11.4'den 3.11.6'ye çarpma veyajson</li>
+<li>görev: https://github.com/langgenius/dify/pull/33407'de @hyoban'ın yazdığı vite plus'ı kullanın</li>
+<li>refactor(web): https://github.com/langgenius/dify/pull/33408'de @CodingOnStar tarafından yapılan metin oluşturma paylaşımını bölün ve yüksek kapsamlı testler ekleyin</li>
+<li>düzeltme(api): https://github.com/langgenius/dify/pull/33364'de @yevanmore tarafından yüklenen dosya adlarında noktalama işaretlerine izin ver</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33403'de @hjlarry tarafından arşivlenmiş iş akışı çalıştırma geri yüklemesinde gerekli sütunların doğru şekilde algılanması</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33437'de @dependabot[bot] tarafından pyjwt'yi /api'de 2.11.0'den 2.12.0'ye yükseltin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33436'de @dependabot[bot] tarafından 0.1.9'den 0.1.10'ye /api'de tümsek düzensizliği</li>
+<li>refactor: https://github.com/langgenius/dify/pull/33332'de @tmimmanuel tarafından yazılan s… türü için sa.String'i eşlenmiş_kolondaki EnumText ile değiştirin</li>
+<li>refactor(tests): https://github.com/langgenius/dify/pull/33441'de @nielskasper'ın durum alanları için dize değişmezleri yerine numaralandırma değerlerini kullanın</li>
+<li>yeniden düzenleme: kalan sa.String'i https://github.com/langgenius/dify/pull/33448'de @tmimmanuel tarafından EnumText 2 ile değiştirin</li>
+<li>refactor(iş akışı): aracı düğümünü https://github.com/langgenius/dify/pull/33431'de @WH-2099 ile çekirdek iş akışına geri taşıyın</li>
+<li>refactor(api): https://github.com/langgenius/dify/pull/33445'de @laipz8200 tarafından iş akışı bilgi düğümlerini taşıyın ve düğümleri tetikleyin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33424'de @majiayu000 tarafından dışa aktarılan DSL'deki özel simgeleri koruma</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33398'de @RickDamon tarafından Weaviate özelliklerine doc_type ve varsayılan Vector niteliklerinin eklenmesi</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33447'de @laipz8200 tarafından Docker Masaüstü için INTERNAL_FILES_URL örnek varsayılanının güncellenmesi</li>
+<li>ustalık: https://github.com/langgenius/dify/pull/32830'de @TimothyDing tarafından VDB ve FullText DB seçeneği olarak Hologres ekleyin</li>
+<li>düzeltme: görüntü indirme hatası günlüğünü https://github.com/langgenius/dify/pull/33429'de @tysoncung tarafından ERROR'dan WARNING'a düşürme</li>
+<li>düzeltme(api): hizmetteki tür hatalarını çözme API, https://github.com/langgenius/dify/pull/33467'de @mahmoodhamdi tarafından yapılan testleri tamamlar</li>
+<li>beceri: https://github.com/langgenius/dify/pull/33458'de @laipz8200 tarafından GPT-4 özel kasasını varsayılan model seçiminden kaldırın</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33421'de @mango766 tarafından vektör depolarına SQL enjeksiyonunu önlemek için parametreli sorguların kullanılması</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33487'de @dependabot[bot] tarafından veritabanı grubunda /api'de sqlalchemy'yi 2.0.44'den 2.0.48'ye yükseltin</li>
+<li>refactor: @fatelei tarafından https://github.com/langgenius/dify/pull/33400'de llm dekuple kod yürütme modülü</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33488'de @dependabot[bot] tarafından yapılan 2 güncellemeyle /api'deki depolama grubunu artırın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33485'de @dependabot[bot] tarafından yapılan 4 güncellemeyle github-eylem-bağımlılıklar grubunu güçlendirin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33480'de @dependabot[bot] tarafından llm grubundaki /api'de litellm'i 1.82.1'den 1.82.2'ye yükseltin</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33482'de @dependabot[bot] tarafından geliştirici grubunda /api'de sahte gereksinimini ~=40.8.0'den ~=40.11.0'ye güncelleyin</li>
+<li>görev: https://github.com/langgenius/dify/pull/32849'de @hjlarry tarafından human_input_forms sorgu desenleri için dizinler ekleyin</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33481'de @dependabot[bot] tarafından yapılan 2 güncellemeyle /api'deki depolama grubunu artırın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33491'de @dependabot[bot] tarafından yapılan 2 güncellemeyle llm grubunu 1 dizine dağıtın</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33484'de @dependabot[bot] tarafından yapılan 13 güncellemeyle /api'deki python-paketleri grubunu öne çıkarın</li>
+<li>ci: https://github.com/langgenius/dify/pull/33495'de @asukaminato0721 tarafından Docker dosyasına nltk veri indirmeyi basitleştirin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33044'de @GareArc tarafından kurumsal API hata işleme ve lisans uygulaması</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33483'de @dependabot[bot] tarafından Google grubunda /api'de Google kimlik doğrulamasını 2.49.0'den 2.49.1'ye yükseltin</li>
+<li>ustalık: @lcedaw tarafından https://github.com/langgenius/dify/pull/27910'ye weaviate client tek örneğini ekleyin</li>
+<li>refactor(web): sorgu/mutasyon rehberliğini birleştirin ve https://github.com/langgenius/dify/pull/33456'de @lyzno1 tarafından kullanılan temel sarmalayıcıları kullanımdan kaldırın</li>
+<li>chore(deps-dev): https://github.com/langgenius/dify/pull/33502'de @dependabot[bot] tarafından yapılan 15 güncellemeyle vdb grubunu 1 dizine dağıtın</li>
+<li>görev: taslak değişkeni https://github.com/langgenius/dify/pull/33066'de @hjlarry tarafından kapsanan kullanıcıya göre değiştirin</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33511'de @fatelei tarafından başarısız olan weaviate_vector testi düzeltildi</li>
+<li>feat(diff-coverage): https://github.com/langgenius/dify/pull/33514'de @CodingOnStar tarafından değiştirilen bileşenler için kapsam analizini uygulayın</li>
+<li>refactor(web): metin oluşturma sonuç akışını böler ve https://github.com/langgenius/dify/pull/33499'de @CodingOnStar'ın kapsamını artırır</li>
+<li>görev: https://github.com/langgenius/dify/pull/33512'de @hyoban tarafından yazılan sonraki yazı tipini kaldır</li>
+<li>feat(diff-coverage): https://github.com/langgenius/dify/pull/33516'de @CodingOnStar tarafından çok satırlı bildirimler ve şubeler için kapsam raporlamasını geliştirin</li>
+<li>görev: https://github.com/langgenius/dify/pull/33506'de @fatelei tarafından yazılan şema olmadan uyumlu kaynak_metadata dönüşü</li>
+<li>görev: https://github.com/langgenius/dify/pull/33517'de @hyoban tarafından yazılan sonraki görseli kaldır</li>
+<li>beceri: https://github.com/langgenius/dify/pull/32305'de @Blackoutta tarafından HITL e-postaya markdown oluşturma uygulayın, e-posta konusunu ve gövdesini temizleyin</li>
+<li>test: web farkı kapsamını https://github.com/langgenius/dify/pull/33523'de @CodingOnStar tarafından mevcut itme aralığıyla sınırlandırın</li>
+<li>görev: eklenti arka plan programı sürümünü Docker'de 0.5.4-local'ye güncelleyin, dosyaları https://github.com/langgenius/dify/pull/33526'de @QuantumGhost tarafından oluşturun</li>
+<li>görev: https://github.com/langgenius/dify/pull/33527'de @hyoban tarafından yapılan depo uyarılarını düzeltme</li>
+<li>chore(api): <code>EVENT_BUS_REDIS_CLUSTERS</code> yapılandırmasını https://github.com/langgenius/dify/pull/33528'de @QuantumGhost tarafından yeniden adlandırın</li>
+<li>düzeltme (web): https://github.com/langgenius/dify/pull/33520'de @lyzno1 tarafından inputNumber'ı Temel UI NumberField'a taşıyın</li>
+<li>refactor(custom): web uygulaması marka modülünü yeniden düzenleyin ve https://github.com/langgenius/dify/pull/33531'de @CodingOnStar ile kapsam eşiğini artırın</li>
+<li>chore(deps-dev): geliştirici grubunu https://github.com/langgenius/dify/pull/33525'de @dependabot[bot] tarafından yapılan 19 güncellemeyle 1 dizine dağıtın</li>
+<li>refactor(api): https://github.com/langgenius/dify/pull/33538'de @laipz8200 tarafından yanıt oturumu uygunluğunu basitleştirin</li>
+<li>görev: https://github.com/langgenius/dify/pull/33533'de @CodingOnStar tarafından web testleri iş akışında güncelleme kapsamı özeti kontrolü</li>
+<li>chore(deps): https://github.com/langgenius/dify/pull/33544'de @dependabot[bot] tarafından authlib'i 1.6.7'den 1.6.9'ye /api'ye yükselt</li>
+<li>refactor(api): https://github.com/langgenius/dify/pull/33550'de @statxc tarafından veri kümesi modellerinde dict/Mapping'i TypedDict ile değiştirin</li>
+<li>düzeltme (web): https://github.com/langgenius/dify/pull/33553'de @JzoNgKVO tarafından yapılan veri kümesi seçimi ve puan eşiğinin neden olduğu bilgi alma düğümünde sayfa çökmesi</li>
+<li>düzeltme: https://github.com/langgenius/dify/pull/33557'de blok seçici katmanını z-index'ini @lyzno1 oranında yükseltin</li>
+<li>yeniden düzenleme: https://github.com/langgenius/dify/pull/33540'de @hyoban tarafından hazırlanan yükseltilmiş modern monaco'yu kullanın</li>
+<li>refactor(api): dict/Mapping'i tetik.py'de TypedDict ile ve workflow.py'yi https://github.com/langgenius/dify/pull/33562'de @statxc ile değiştirin</li>
+<li>test(web): https://github.com/langgenius/dify/pull/33564'de @CodingOnStar tarafından yapılan fark kapsamındaki varsayılan şube birleştirme taahhütlerini göz ardı edin</li>
+<li>görev: #33540 #32966'yı https://github.com/langgenius/dify/pull/33566'de @hyoban tarafından geri döndürme</li>
+<li>ustalık: @hjlarry tarafından https://github.com/langgenius/dify/pull/33143'de temiz mesaja ve iş akışı çalıştırma görevine metrikler ekleme</li>
+<li>düzeltme (web): genel iş akışını koru https://github.com/langgenius/dify/pull/33552'de @laipz8200 tarafından duraklatıldıktan sonra SSE'nin yeniden bağlanması</li>
+</ul>
+<h2>Yeni Katkıda Bulunanlar</h2>
+<ul>
+<li>@razerzhang https://github.com/langgenius/dify/pull/31843'ye ilk katkısını yaptı</li>
+<li>@saumyatalwani ilk katkısını https://github.com/langgenius/dify/pull/32201'de yaptı</li>
+<li>@poojanInfocusp ilk katkısını https://github.com/langgenius/dify/pull/32154'ye yaptı</li>
+<li>@Haohao-end https://github.com/langgenius/dify/pull/32342'ye ilk katkısını yaptı</li>
+<li>@apoorvdarshan ilk katkısını https://github.com/langgenius/dify/pull/32386'de yaptı</li>
+<li>@akashseth-ifp https://github.com/langgenius/dify/pull/32281'ye ilk katkısını yaptı</li>
+<li>@mahammadasim https://github.com/langgenius/dify/pull/32283'ye ilk katkısını yaptı</li>
+<li>@tysoncung ilk katkısını https://github.com/langgenius/dify/pull/32461'de yaptı</li>
+<li>@Hypertension42 ilk katkısını https://github.com/langgenius/dify/pull/32490'de yaptı</li>
+<li>@J0su3Code ilk katkısını https://github.com/langgenius/dify/pull/32493'ye yaptı</li>
+<li>@stakeswky ilk katkısını https://github.com/langgenius/dify/pull/32498'de yaptı</li>
+<li>@rajatagarwal-oss ilk katkısını https://github.com/langgenius/dify/pull/32057'de yaptı</li>
+<li>@cryptus-neoxys ilk katkısını https://github.com/langgenius/dify/pull/32073'ye yaptı</li>
+<li>@Pandaaaa906 https://github.com/langgenius/dify/pull/32560'ye ilk katkısını yaptı</li>
+<li>@ajuijas ilk katkısını https://github.com/langgenius/dify/pull/32510'de yaptı</li>
+<li>@toroleapinc ilk katkısını https://github.com/langgenius/dify/pull/32653'de yaptı</li>
+<li>@haku-ink ilk katkısını https://github.com/langgenius/dify/pull/32636'de yaptı</li>
+<li>@tda1017 ilk katkısını https://github.com/langgenius/dify/pull/32701'de yaptı</li>
+<li>@nielskaspers ilk katkısını https://github.com/langgenius/dify/pull/32718'de yaptı</li>
+<li>@slegarraga ilk katkısını https://github.com/langgenius/dify/pull/32768'de yaptı</li>
+<li>@Br1an67 https://github.com/langgenius/dify/pull/32772'ye ilk katkısını yaptı</li>
+<li>@akkoaya ilk katkısını https://github.com/langgenius/dify/pull/31528'de yaptı</li>
+<li>@hwb96 https://github.com/langgenius/dify/pull/32778'ye ilk katkısını yaptı</li>
+<li>@stablegenius49 https://github.com/langgenius/dify/pull/32813'ye ilk katkısını yaptı</li>
+<li>@Echo0ff ilk katkısını https://github.com/langgenius/dify/pull/32828'de yaptı</li>
+<li>@nightcityblade ilk katkısını https://github.com/langgenius/dify/pull/32721'de yaptı</li>
+<li>@RenzoMXD ilk katkısını https://github.com/langgenius/dify/pull/32942'de yaptı</li>
+<li>@caoergou ilk katkısını https://github.com/langgenius/dify/pull/32995'de yaptı</li>
+<li>@lavish0000 ilk katkısını https://github.com/langgenius/dify/pull/33056'ye yaptı</li>
+<li>@statxc ilk katkısını https://github.com/langgenius/dify/pull/32925'de yaptı</li>
+<li>@pepsile ilk katkısını https://github.com/langgenius/dify/pull/32732'de yaptı</li>
+<li>@Stormhand ilk katkısını https://github.com/langgenius/dify/pull/32242'ye yaptı</li>
+<li>@CoralGarden52 ilk katkısını https://github.com/langgenius/dify/pull/33116'de yaptı</li>
+<li>@Olexandr88 https://github.com/langgenius/dify/pull/32715'ye ilk katkısını yaptı</li>
+<li>@haosenwang1018 https://github.com/langgenius/dify/pull/33077'ye ilk katkısını yaptı</li>
+<li>@vincentkoc ilk katkısını https://github.com/langgenius/dify/pull/32336'de yaptı</li>
+<li>@agent-steven https://github.com/langgenius/dify/pull/32300'ye ilk katkısını yaptı</li>
+<li>@Desel72 ilk katkısını https://github.com/langgenius/dify/pull/33058'de yaptı</li>
+<li>@bgondell ilk katkısını https://github.com/langgenius/dify/pull/33182'de yaptı</li>
+<li>@Saber-youMianJing ilk katkısını https://github.com/langgenius/dify/pull/33188'ye yaptı</li>
+<li>@aadereiko ilk katkısını https://github.com/langgenius/dify/pull/33049'de yaptı</li>
+<li>@hizhujianfeng https://github.com/langgenius/dify/pull/32287'ye ilk katkısını yaptı</li>
+<li>@elliotllliu https://github.com/langgenius/dify/pull/33193'ye ilk katkısını yaptı</li>
+<li>@RogueTex ilk katkısını https://github.com/langgenius/dify/pull/33236'ye yaptı</li>
+<li>@gambletan https://github.com/langgenius/dify/pull/33373'ye ilk katkısını yaptı</li>
+<li>@tmimmanuel ilk katkısını https://github.com/langgenius/dify/pull/33332'de yaptı</li>
+<li>@RickDamon ilk katkısını https://github.com/langgenius/dify/pull/33398'de yaptı</li>
+<li>@TimothyDing ilk katkısını https://github.com/langgenius/dify/pull/32830'de yaptı</li>
+<li>@mahmoodhamdi ilk katkısını https://github.com/langgenius/dify/pull/33467'de yaptı</li>
+<li>@mango766 https://github.com/langgenius/dify/pull/33421'ye ilk katkısını yaptı
+<strong>Tam Changelog</strong>: https://github.com/langgenius/dify/compare/1.13.0...1.13.1</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/langgenius/dify">langgenius/dify</a> · <code>1.13.1</code> · 2026-03-17 · <a href="https://github.com/langgenius/dify/releases/tag/1.13.1">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/dify/1.13.2"> <span class="k">← Sonraki</span> <span class="t">1.13.2</span> </a> <a href="/releases/dify/1.13.0"> <span class="k">Öncesi →</span> <span class="t">1.13.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/langgenius/dify/releases/tag/1.13.1" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/langgenius/dify" target="_blank" rel="noopener"> <span>langgenius/dify</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Öne Çıkanlar</a><a href="#" class>🚀 Büyük Fonksiyonel Değişiklikler</a><a href="#" class="lv3">Veri platformu ve veri kümesi işlemleri</a><a href="#" class="lv3">İş akışı ve sohbet deneyimi iyileştirmeleri</a><a href="#" class>🔐 Güvenlik Güncellemeleri</a><a href="#" class>🏗️ Yapılandırma, Mimari ve Dağıtım Güncellemeleri</a><a href="#" class="lv3">Dağıtım ve işlemler</a><a href="#" class="lv3">Yapılandırma değişiklikleri</a><a href="#" class>🛠 Diğer Dikkate Değer Değişiklikler</a><a href="#" class>Yükseltme Kılavuzu</a><a href="#" class="lv3">Docker Dağıtımları Oluşturma</a><a href="#" class="lv3">Kaynak Kodu Dağıtımları</a><a href="#" class>Neler Değişti</a><a href="#" class>Yeni Katkıda Bulunanlar</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/dify/1.20.0"> <span class="v">1.20.0</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/dify/1.19.0"> <span class="v">1.19.0</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/dify/1.18.0"> <span class="v">1.18.0</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/dify/1.17.1"> <span class="v">1.17.1</span> <span class="d">26-09-10</span> </a> </li><li> <a href="/releases/dify/1.17.0"> <span class="v">1.17.0</span> <span class="d">26-08-25</span> </a> </li><li> <a href="/releases/dify/1.16.1"> <span class="v">1.16.1</span> <span class="d">26-07-28</span> </a> </li><li> <a href="/releases/dify/1.16.0"> <span class="v">1.16.0</span> <span class="d">26-07-17</span> </a> </li><li> <a href="/releases/dify/1.16.0-rc1"> <span class="v">1.16.0-rc1</span> <span class="d">26-07-09</span> </a> </li> </ul> <a href="/tr/releases/dify" class="mono rail-all"> View all 34 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

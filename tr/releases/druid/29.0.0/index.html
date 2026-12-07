@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>druid 29.0.0 — STAGS NextStack</title><meta name="description" content="Apache Druid 29.0.0 contains over 350 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 67 contributors."><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/druid/29.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="druid 29.0.0 — STAGS NextStack"><meta property="og:description" content="Apache Druid 29.0.0 contains over 350 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 67 contributors."><meta property="og:url" content="https://www.stags.cn/tr/releases/druid/29.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/druid/29.0.0/#article","headline":"druid 29.0.0 release notes","datePublished":"2024-02-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/druid"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/druid/29.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/druid/druid_druid-29.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/druid/29.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/druid/29.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/druid/29.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/druid/29.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/druid/29.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/druid/29.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/druid/29.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/druid/29.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/druid/29.0.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/druid/29.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/druid/29.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/druid/29.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/druid/29.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/druid/29.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/druid/29.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/druid/29.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/druid/29.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/druid/29.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/druid/29.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/druid/29.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/druid/29.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/druid/29.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/druid/29.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/druid/29.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/druid/29.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/druid/29.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/druid/29.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/druid/29.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/druid/29.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/druid/29.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/druid/29.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/druid/29.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/druid/29.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/druid">druid</a> </nav> <h1 class="detail-title"> <span class="p">druid</span> 29.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>4575 kelimeler · 21 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--major">ae</span> <span><span class="k">Yayınlandı</span>21 Şub 2024</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span class="k">Kaynak</span>apache/druid </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/druid/29.0.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/druid/29.0.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>büyücü büyücü-29.0.0</h1>
+<h2>Öne Çıkanlar</h2>
+<ul>
+<li><strong>Bu gerçek bir özellik sürümüdür, yeniden etiketleme değil</strong> — Druid 29.0.0, katkıda bulunan 67 kişiden 350'den fazla değişiklik sunuyor. Bu önemli bir küçük yükseltmedir, ancak neredeyse tüm SQL/MSQ özelliklerinin açıkça <em>deneysel</em> olarak işaretlendiğini unutmayın; bu nedenle bunları üretim açısından kararlı olarak değil, önizleme düzeyinde olarak değerlendirin. Kullanıma sunmadan önce yükseltme notlarını inceleyin.</li>
+<li><strong>MSQ, dışa aktarma ve GCS dayanıklı depolama olanağı elde ediyor</strong> — <code>EXTERN</code> işlevi (<code>#15689</code>) aracılığıyla dışa aktarma ifadeleri, sorgu görevlerinin sonuçları harici bir hedefe yazmasına olanak tanır ve dayanıklı depolama artık Google Cloud Storage'ı (<code>#15398</code>) destekler. Verileri nesne depolama alanına yerleştiren MSQ tabanlı ETL işlem hatlarını çalıştırıyorsanız yükseltme yapmanın ana nedeni budur.</li>
+<li><strong>SQL yüzeyi genişliyor (çoğunlukla deneysel)</strong> — Yeni <code>PIVOT</code>/<code>UNPIVOT</code> operatörleri; pencere işlevleri artık katı modda <code>RANGE</code> çerçevelerini (<code>#15703</code>, <code>#15746</code>) desteklemektedir; <code>windowingStrictValidation=false</code> bağlam parametresi ile bunu rahatlatabilirsiniz; <code>INNER</code> birleştirmeleri, birleştirme sonrası filtreye (<code>#15302</code>) dönüştürülen, değerlendirilemeyen alt koşullarla keyfi koşulları kabul eder, özellikle Tableau desteğini geliştirir; ilk/son toplayıcılar artık yerel ve MSQ spesifikasyonlarında/sorgularında (<code>#14462</code>) <code>double</code>, <code>float</code> ve <code>long</code>'yi kapsıyor (<code>#14462</code>) ve <code>EARLIEST</code>/<code>EARLIEST_BY</code>/<code>LATEST</code>/<code>LATEST_BY</code>, alım sırasında sayısal değerler döndürebiliyor (<code>#15607</code>).</li>
+<li><strong>İzlenecek davranış değişiklikleri — API'de açık bir bozulma yok, ancak yükseltme notlarını okuyun</strong> — Boş MSQ alma sorguları artık <code>InsertCannotBeEmpty</code> MSQ hatası (<code>#15674</code>, <code>#15495</code>) ile başarısız olmak yerine, bir web konsolu geçiş düğmesi (<code>#15627</code>) ile varsayılan olarak başarılı oluyor: veri kalitesi koruyucusu olarak bu hataya dayanan herhangi bir işlem hattı sessizce değişecektir. Web konsolu artık ilgisiz DML (<code>#15588</code>) aracılığıyla bile SQL sekmesinde <code>arrayIngestMode</code>'yi sürdürüyor. Eşzamanlı ekleme ve değiştirme artık <code>taskLockType</code>'nin manuel olarak ayarlanmasını gerektirmiyor; <code>&quot;useConcurrentLocks&quot;: true</code> veya küme düzeyinde <code>druid.indexer.task.default.context</code> (<code>#15684</code>) kullanın.</li>
+<li><strong>Denetim günlüğü ve yeni uzantılar — kimin yükseltmesi gerekir</strong> — Denetim etkinlikleri artık Coordinator/Overlord'da <code>druid.audit.manager.type=log</code> veya meta veri deposu kalıcılığı için <code>sql</code> (<code>#15480</code>, <code>#15653</code>) yerine <code>common.runtime.properties</code> ayarlanarak günlüğe kaydedilebilir. Üç yeni deneysel topluluk uzantısı geliyor: <code>druid-ddsketch</code>, <code>druid-spectator-histogram</code> ve <code>druid-deltalake-extensions</code> (Delta Lake giriş kaynağı). MSQ dışa aktarımı/GCS, PIVOT/UNPIVOT, Tableau birleştirmeleri, Delta Lake alımı veya denetim günlüğüne ihtiyacınız varsa yükseltme yapın; Deneysel SQL/MSQ yüzeyine ihtiyaç duymayan, eski bir sürümde kararlı olan ekipler makul bir şekilde bu adımı atlayabilir.
+Apache Druid 29.0.0, 350'den fazla yeni özellik, hata düzeltmeleri, performans geliştirmeleri, dokümantasyon iyileştirmeleri ve katkıda bulunan 67 kişiden gelen ek test kapsamını içerir.
+Hata düzeltmeleri de dahil olmak üzere ek ayrıntılar için <a href="https://github.com/apache/druid/issues?q=is%3Aclosed+milestone%3A29.0.0+sort%3Aupdated-desc+">tüm değişiklikler kümesine</a> bakın.
+Druid 29.0.0'ye yükseltmeden önce [yükseltme notlarını](#yükseltme notlarını) inceleyin.
+Birden fazla sürümde yükseltme yapıyorsanız, en yeni Druid sürümlerine ilişkin yükseltme notlarını listeleyen <a href="upgrade-notes.md">Yükseltme notları</a> sayfasına bakın.</li>
+</ul>
+<h2>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations&quot;&gt;#&lt;/a&gt; Önemli özellikler, değişiklikler ve kullanımdan kaldırmalar</h2>
+<p>Bu bölüm yeni ve mevcut özellikler hakkında önemli bilgiler içerir.</p>
+<h3>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-msq-export-statements-%28experimental%29&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-msq-export-statements-%28experimental%29&quot;&gt;#&lt;/a&gt; MSQ dışa aktarma beyanları (deneysel)</h3>
+<p>Druid 29.0.0, MSQ görev motoruna dışa aktarma bildirimleri için deneysel destek ekler. Bu, sorgu görevlerinin <a href="https://druid.apache.org/docs/latest/multi-stage-query/reference#extern-function"><code>EXTERN</code> işlevi</a> aracılığıyla harici bir hedefe veri yazmasına olanak tanır.
+<a href="https://github.com/apache/druid/pull/15689">#15689</a></p>
+<h3>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-sql-pivot-and-unpivot-%28experimental%29&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-sql-pivot-and-unpivot-%28experimental%29&quot;&gt;#&lt;/a&gt; SQL PIVOT ve UNPIVOT (deneysel)</h3>
+<p>Druid 29.0.0, SQL PIVOT ve UNPIVOT operatörleri için deneysel destek ekler.
+PIVOT operatörü bir toplama gerçekleştirir ve çıktıdaki satırları sütunlara dönüştürür. PIVOT operatörünün genel sözdizimi aşağıdadır:</p>
+<pre><code class="language-sql">PIVOT (aggregation_function(column_to_aggregate)
+  FOR column_with_values_to_pivot
+  IN (pivoted_column1 [, pivoted_column2 ...])
+)
+</code></pre>
+<p>UNPIVOT operatörü mevcut sütun değerlerini satırlara dönüştürür. UNPIVOT operatörünün genel sözdizimi aşağıdadır:</p>
+<pre><code class="language-sql">UNPIVOT (values_column 
+  FOR names_column
+  IN (unpivoted_column1 [, unpivoted_column2 ... ])
+)
+</code></pre>
+<h3>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-range-support-in-window-functions-%28experimental%29&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-range-support-in-window-functions-%28experimental%29&quot;&gt;#&lt;/a&gt; Pencere işlevlerinde aralık desteği (deneysel)</h3>
+<p>Pencere işlevleri (deneysel) artık her iki uç noktanın da sınırsız olduğu veya geçerli satır olduğu aralıkları destekliyor. Aralıklar katı modda çalışır; bu, Druid'in desteklenmeyen sorgularda başarısız olacağı anlamına gelir. <code>windowingStrictValidation</code> bağlam parametresini <code>false</code> olarak ayarlayarak aralıklar için katı modu kapatabilirsiniz.
+Aşağıdaki örnekte RANGE çerçeve özelliklerine sahip bir pencere ifadesi gösterilmektedir:</p>
+<pre><code class="language-sql">(ORDER BY c)
+(ORDER BY c RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+(ORDER BY c RANGE BETWEEN CURRENT ROW AND UNBOUNDED PRECEDING)
+</code></pre>
+<p><a href="https://github.com/apache/druid/pull/15703">#15703</a> <a href="https://github.com/apache/druid/pull/15746">#15746</a></p>
+<h3>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-improved-inner-joins&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-improved-inner-joins&quot;&gt;#&lt;/a&gt; Geliştirilmiş İÇ birleştirmeler</h3>
+<p>Druid artık INNER birleştirme için isteğe bağlı birleştirme koşullarını destekliyor. Birleştirmenin parçası olarak değerlendirilemeyen tüm alt koşullar, birleştirme sonrası filtreye dönüştürülür. Geliştirilmiş birleştirme yetenekleri, Druid'in Tableau gibi uygulamaları daha etkili bir şekilde desteklemesine olanak tanır.
+<a href="https://github.com/apache/druid/pull/15302">#15302</a></p>
+<h3>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-improved-concurrent-append-and-replace-%28experimental%29&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-improved-concurrent-append-and-replace-%28experimental%29&quot;&gt;#&lt;/a&gt; Geliştirilmiş eşzamanlı ekleme ve değiştirme (deneysel)</h3>
+<p>Artık <code>taskLockType</code> görev bağlamıyla eşzamanlı ekleme ve değiştirme (deneysel) için görev kilidi türünü manuel olarak belirlemenize gerek yok. Bunun yerine Druid artık bunu sizin için otomatik olarak belirleyebilir. Bireysel görevler ve veri kaynakları için <code>&quot;useConcurrentLocks&quot;: true</code> bağlam parametresini kullanabilir veya <code>druid.indexer.task.default.context</code> kullanarak küme düzeyinde eşzamanlı ekleme ve değiştirmeyi etkinleştirebilirsiniz.
+<a href="https://github.com/apache/druid/pull/15684">#15684</a></p>
+<h3>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-first-and-last-aggregators-for-double%2C-float%2C-and-long-data-types&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-first-and-last-aggregators-for-double%2C-float%2C-and-long-data-types&quot;&gt;#&lt;/a&gt; Double, float ve long veri türleri için ilk ve son toplayıcılar</h3>
+<p>Druid artık yerel ve MSQ besleme özelliklerinde ve MSQ sorgularında double, float ve long türleri için ilk ve son toplayıcıları destekliyor. Daha önce yalnızca yerel sorgular için destekleniyorlardı. Daha fazla bilgi için bkz. <a href="https://druid.apache.org/docs/latest/querying/aggregations/#first-and-last-aggregators">İlk ve son toplayıcılar</a>.
+<a href="https://github.com/apache/druid/pull/14462">#14462</a>
+Ek olarak, aşağıdaki işlevler artık sayısal değerler döndürebilmektedir:</p>
+<ul>
+<li>EARLIEST ve EARLIEST_BY</li>
+<li>LATEST ve LATEST_BY
+Bu işlevleri, besleme sırasında toplayıcılar olarak kullanabilirsiniz.
+<a href="https://github.com/apache/druid/pull/15607">#15607</a></li>
+</ul>
+<h3>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-support-for-logging-audit-events&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-support-for-logging-audit-events&quot;&gt;#&lt;/a&gt; Denetim olaylarının günlüğe kaydedilmesi desteği</h3>
+<p>Denetim olaylarının günlüğe kaydedilmesi için destek eklendi ve denetlenen REST API uç noktalarının kapsamı iyileştirildi.
+Denetim olaylarının günlüğe kaydedilmesini etkinleştirmek için hem Koordinatörde hem de Overlord'da veya <code>common.runtime.properties</code>'de <code>druid.audit.manager.type</code> yapılandırmasını <code>log</code> olarak ayarlayın. <code>druid.audit.manager.type</code>'yi <code>sql</code> olarak ayarladığınızda denetim olayları meta veri deposunda kalıcı hale getirilir.
+Her iki durumda da Druid aşağıdaki olayları denetler:</p>
+<ul>
+<li>Koordinatör
+<ul>
+<li>Yükleme kurallarını güncelle</li>
+<li>Aramaları güncelle</li>
+<li>Koordinatör dinamik yapılandırmasını güncelleyin</li>
+<li>Otomatik sıkıştırma yapılandırmasını güncelleyin</li>
+</ul>
+</li>
+<li>Derebeyi
+<ul>
+<li>Bir görev gönder</li>
+<li>Bir süpervizör oluşturun/güncelleyin</li>
+<li>Çalışan yapılandırmasını güncelleyin</li>
+</ul>
+</li>
+<li>Temel güvenlik uzantısı
+<ul>
+<li>Kullanıcı oluştur</li>
+<li>Kullanıcıyı sil</li>
+<li>Kullanıcı kimlik bilgilerini güncelleyin</li>
+<li>Rol oluştur</li>
+<li>Rolü sil</li>
+<li>Kullanıcıya rol atayın</li>
+<li>Rol izinlerini ayarlayın
+<a href="https://github.com/apache/druid/pull/15480">#15480</a> <a href="https://github.com/apache/druid/pull/15653">#15653</a>
+Ayrıca günlüklerin veritabanında kalıcı olmaması nedeniyle temel kimlik doğrulama entegrasyonu testindeki sorun düzeltildi.
+<a href="https://github.com/apache/druid/pull/15561">#15561</a></li>
+</ul>
+</li>
+</ul>
+<h3>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-enabled-empty-ingest-queries&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-enabled-empty-ingest-queries&quot;&gt;#&lt;/a&gt; Boş besleme sorguları etkinleştirildi</h3>
+<p>MSQ görev motoru artık varsayılan olarak boş alma sorgularına izin veriyor. Daha önce, hiçbir veri üretmeyen alma sorguları <code>InsertCannotBeEmpty</code> MSQ hatasıyla başarısız oluyordu.
+Daha fazla bilgi için, bkz. <a href="#enabled-empty-ingest-queries">Yükseltme notlarındaki besleme sorgularını boşalt</a>.
+<a href="https://github.com/apache/druid/pull/15674">#15674</a> <a href="https://github.com/apache/druid/pull/15495">#15495</a>
+Web konsolunda, besleme sorgusu veri üretmediğinde beslemenin başarısız olup olmayacağını kontrol etmek için bir geçiş kullanabilirsiniz.
+<a href="https://github.com/apache/druid/pull/15627">#15627</a></p>
+<h3>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-google-cloud-storage&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-google-cloud-storage&quot;&gt;#&lt;/a&gt; Google Bulut Depolama için MSQ desteği</h3>
+<p>MSQ görev motoru artık Google Cloud Storage'ı (GCS) destekliyor. GCS ile dayanıklı depolamayı kullanabilirsiniz. Daha fazla bilgi için <a href="https://druid.apache.org/docs/latest/multi-stage-query/reference#durable-storage-configurations">Dayanıklı depolama yapılandırmaları</a> konusuna bakın.
+<a href="https://github.com/apache/druid/pull/15398">#15398</a></p>
+<h3>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-experimental-extensions&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-experimental-extensions&quot;&gt;#&lt;/a&gt; Deneysel uzantılar</h3>
+<p>Druid 29.0.0 aşağıdaki uzantıları ekler.</p>
+<h4>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-experimental-extensions-ddsketch&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-experimental-extensions-ddsketch&quot;&gt;#&lt;/a&gt; DDSketch</h4>
+<p>Topluluk katkısı olarak yeni bir DDSketch uzantısı mevcuttur. DDSketch uzantısı (<code>druid-ddsketch</code>), <a href="https://github.com/datadog/sketches-java">DDSketch</a> kitaplığını kullanarak yaklaşık nicelik sorguları için destek sağlar.
+<a href="https://github.com/apache/druid/pull/15049">#15049</a></p>
+<h4>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-experimental-extensions-spectator-histogram&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-experimental-extensions-spectator-histogram&quot;&gt;#&lt;/a&gt; İzleyici histogramı</h4>
+<p>Topluluk katkısı olarak yeni bir histogram uzantısı mevcuttur. Spectator tabanlı histogram uzantısı (<code>druid-spectator-histogram</code>), <a href="https://netflix.github.io/atlas-docs/spectator/">Spectator</a> sabit paket histogramlarına dayalı olarak yaklaşık histogram toplayıcıları ve yüzdelik post-toplayıcıları sağlar.
+<a href="https://github.com/apache/druid/pull/15340">#15340</a></p>
+<h4>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-experimental-extensions-delta-lake&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-experimental-extensions-delta-lake&quot;&gt;#&lt;/a&gt; Delta Gölü</h4>
+<p>Topluluk katkısı olarak yeni bir Delta Lake uzantısı mevcut. Delta Lake uzantısı (<code>druid-deltalake-extensions</code>), Delta Lake tablosunda depolanan verileri Apache Druid'e almak için <a href="https://druid.apache.org/docs/latest/development/extensions-contrib/delta-lake">Delta Lake giriş kaynağını</a> kullanmanızı sağlar.
+<a href="https://github.com/apache/druid/pull/15755">#15755</a></p>
+<h2>&lt;a name=&quot;29.0.0-functional-area-and-related-changes&quot; href=&quot;#29.0.0-functional-area-and-related-changes&quot;&gt;#&lt;/a&gt; İşlevsel alan ve ilgili değişiklikler</h2>
+<p>Bu bölüm alanlara göre ayrılmış ayrıntılı release note'leri içerir.</p>
+<h3>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-web-console&quot; href=&quot;#29.0.0-functional-area-and-related-changes-web-console&quot;&gt;#&lt;/a&gt; Web konsolu</h3>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-web-console-support-for-array-types&quot; href=&quot;#29.0.0-functional-area-and-related-changes-web-console-support-for-array-types&quot;&gt;#&lt;/a&gt; Dizi türleri desteği</h4>
+<p>Tüm besleme sihirbazlarına dizi türleri için destek eklendi.
+<img src="https://github.com/apache/druid/assets/30999375/9c8a54d5-d047-4e6b-9ac1-1a358e72bbbf" alt="Veri yükle" />
+Druid'in Sorgu konsolunu kullanarak çok değerli boyutları veya dizileri yüklerken <code>arrayIngestMode</code> parametresinin değerini not edin. Druid artık veri yükleme akışında <code>arrayIngestMode</code> parametresini yapılandırıyor ve aynı sekme içinde ilgisiz Veri İşleme Dili (DML) işlemlerini yürütseniz bile bu parametrenin değeri SQL sekmesinde kalıcı olabiliyor.
+<a href="https://github.com/apache/druid/pull/15588">#15588</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-web-console-file-inputs-for-query-detail-archive&quot; href=&quot;#29.0.0-functional-area-and-related-changes-web-console-file-inputs-for-query-detail-archive&quot;&gt;#&lt;/a&gt; Sorgu ayrıntı arşivi için dosya girişleri</h4>
+<p><strong>Sorgu ayrıntı arşivini yükle</strong> artık doğrudan bir JSON dosyası seçilerek veya dosyayı iletişim kutusuna sürükleyerek sorguların yüklenmesini destekliyor.
+<img src="https://github.com/apache/druid/assets/30999375/1fba6791-41dd-40f9-b4ca-5bd78307fe30" alt="Veri yükle" />
+<a href="https://github.com/apache/druid/pull/15632">#15632</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-web-console-improved-lookup-dialog&quot; href=&quot;#29.0.0-functional-area-and-related-changes-web-console-improved-lookup-dialog&quot;&gt;#&lt;/a&gt; Geliştirilmiş arama iletişim kutusu</h4>
+<p>Web konsolundaki arama iletişim kutusu artık aşağıdaki isteğe bağlı alanları içermektedir. Daha fazla bilgi için bkz. <a href="https://druid.apache.org/docs/latest/development/extensions-core/lookups-cached-global#jdbc-lookup">JDBC araması</a>.</p>
+<ul>
+<li>Titreşim saniyeleri</li>
+<li>Yükleme zaman aşımı saniyeleri</li>
+<li>Maksimum yığın yüzdesi
+<img src="https://github.com/apache/druid/assets/30999375/b1d2e816-7960-4e9c-873d-79a70f4d199a" alt="Arama iletişim kutusu" />
+<a href="https://github.com/apache/druid/pull/15472/">#15472</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-web-console-improved-time-chart-brush-and-added-auto-granularity&quot; href=&quot;#29.0.0-functional-area-and-related-changes-web-console-improved-time-chart-brush-and-added-auto-granularity&quot;&gt;#&lt;/a&gt; Geliştirilmiş zaman çizelgesi fırçası ve eklenen otomatik ayrıntı düzeyi</h4>
+<p>Web konsolu <strong>Keşfet</strong> görünümü şu şekilde geliştirildi:</p>
+<ul>
+<li>Keşfet görünümüne saat dilimi kavramı eklendi.</li>
+<li>Zaman çizelgesi artık, geçerli zaman filtresi kapsamına göre &quot;otomatik&quot; seçilirse (varsayılandır) otomatik olarak bir ayrıntı düzeyi seçebilmektedir.</li>
+<li>Fırça artık zaman çizelgesinde otomatik olarak etkinleştirildi.</li>
+<li>Fırça aralığı, seçilen zaman ayrıntı düzeyine göre ayarlanır.</li>
+<li>Tüm görselleştirmelere bir vurgu balonu eklendi (tablonun kendine ait olması nedeniyle hariç).
+<a href="https://github.com/apache/druid/pull/14990">#14990</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot;&gt;#&lt;/a&gt; Diğer web konsolu iyileştirmeleri</h4>
+<ul>
+<li>Çalışma tezgahında birden fazla <code>EXPLAIN PLAN</code> sorgusunu algılama ve bunları ayrı ayrı çalıştırma yeteneği eklendi <a href="https://github.com/apache/druid/pull/15570">#15570</a></li>
+<li>Aralığa göre gruplama yaparken segment tablosunu başlangıçta ve bitişte sıralama yeteneği eklendi <a href="https://github.com/apache/druid/pull/15720">#15720</a></li>
+<li>Web konsolundaki karşılaştırma mantığı için zaman kaydırması, değişmez değerleri içerecek şekilde iyileştirildi <a href="https://github.com/apache/druid/pull/15433">#15433</a></li>
+<li>Keşfet görünümündeki tablolarda zaman kaydırmanın sağlamlığı iyileştirildi <a href="https://github.com/apache/druid/pull/15359">#15359</a></li>
+<li>Web konsolu kullanılarak veri alımı iyileştirildi <a href="https://github.com/apache/druid/pull/15339">#15339</a></li>
+<li>Geliştirilmiş yönetim proxy algılaması <a href="https://github.com/apache/druid/pull/15453">#15453</a></li>
+<li>Engelli bir çalışanın görüntülenmesi düzeltildi <a href="https://github.com/apache/druid/pull/15712">#15712</a></li>
+<li>Açıkça <code>false</code> <a href="https://github.com/apache/druid/pull/15781">#15781</a> olarak ayarlanmış olsa bile <code>waitUntilSegmentLoad</code>'nin her zaman <code>true</code> olarak ayarlanmasına neden olan sorunu düzeltin</li>
+<li>Dilimlerle çalışmak için tablo odaklı sorgu değiştirme eylemleri etkinleştirildi <a href="https://github.com/apache/druid/pull/15779">#15779</a></li>
+</ul>
+<h3>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-general-ingestion&quot; href=&quot;#29.0.0-functional-area-and-related-changes-general-ingestion&quot;&gt;#&lt;/a&gt; Genel besleme</h3>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-general-ingestion-added-system-fields-to-input-sources&quot; href=&quot;#29.0.0-functional-area-and-related-changes-general-ingestion-added-system-fields-to-input-sources&quot;&gt;#&lt;/a&gt; Giriş kaynaklarına sistem alanları eklendi</h4>
+<p>Bir giriş kaynağı tanımlarken sistem alanlarını döndürme seçeneği eklendi. Bu, S3 nesnesinin URI'si gibi meta verilerin alınmasına olanak tanır.
+<a href="https://github.com/apache/druid/pull/15276">#15276</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-general-ingestion-changed-how-druid-allocates-weekly-segments&quot; href=&quot;#29.0.0-functional-area-and-related-changes-general-ingestion-changed-how-druid-allocates-weekly-segments&quot;&gt;#&lt;/a&gt; Druid'in haftalık segmentleri ayırma şekli değiştirildi</h4>
+<p>İstenen ayrıntı düzeyi bir ay veya daha fazla olduğunda ancak bir segment tahsis edilemediğinde Druid, günü bölümlemeye başvurur.
+Açıkça belirtilmediği sürece Druid, veri bölümleme için haftalık ayrıntı düzeyi bölümlerini atlar çünkü bu bölümler ay sonuyla veya daha kaba taneli aralıklarla hizalanmaz.
+<a href="https://github.com/apache/druid/pull/15589">#15589</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-general-ingestion-changed-how-empty-or-null-array-columns-are-stored&quot; href=&quot;#29.0.0-functional-area-and-related-changes-general-ingestion-changed-how-empty-or-null-array-columns-are-stored&quot;&gt;#&lt;/a&gt; Boş veya boş dizi sütunlarının depolanma şekli değiştirildi</h4>
+<p>Yalnızca boş veya boş içeren diziler içeren <code>auto</code> sütun dizin oluşturucuyla alınan sütunlar artık <code>COMPLEX&lt;json&gt;</code> yerine <code>ARRAY&lt;LONG&gt;</code> olarak depolanıyor.
+<a href="https://github.com/apache/druid/pull/15505">#15505</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-general-ingestion-enabled-skipping-compaction-for-datasources-with-partial-eternity-segments&quot; href=&quot;#29.0.0-functional-area-and-related-changes-general-ingestion-enabled-skipping-compaction-for-datasources-with-partial-eternity-segments&quot;&gt;#&lt;/a&gt; Kısmi sonsuzluk segmentlerine sahip veri kaynakları için sıkıştırmanın atlanması etkinleştirildi</h4>
+<p>Druid artık, Sonsuzluk aralığı bitiş noktalarıyla çakışan aralık başlangıcı veya bitişine sahip segmentlere sahip veri kaynakları için sıkıştırmayı atlıyor.
+<a href="https://github.com/apache/druid/pull/15542">#15542</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-general-ingestion-kill-task-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-general-ingestion-kill-task-improvements&quot;&gt;#&lt;/a&gt; Görev iyileştirmelerini sonlandır</h4>
+<p>Geliştirilmiş öldürme görevleri aşağıdaki gibidir:</p>
+<ul>
+<li>Otomatik öldürme özelliğinin belirtilen arabellek süresini yerine getirememesi sorunu çözüldü. Bu durum, bir aralıktaki kullanılmayan birden fazla segmentin farklı zamanlarda kullanılmamış olarak işaretlenmesi durumunda meydana geldi.</li>
+<li>Kill görevlerini isteğe bağlı bir <code>maxUsedStatusLastUpdatedTime</code> parametresiyle gönderebilirsiniz. Bir tarih saatine ayarlandığında, öldürme görevi belirtilen aralıktaki segmentleri en geç bu saatten önce kullanılmamış olarak işaretlenir. Varsayılan davranış, segmentlerin kullanılmamış olarak işaretlendiği zamana bakılmaksızın aralıktaki tüm kullanılmayan segmentleri öldürmektir.
+<a href="https://github.com/apache/druid/pull/15710">#15710</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-general-ingestion-segment-allocation-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-general-ingestion-segment-allocation-improvements&quot;&gt;#&lt;/a&gt; Segment ayırma iyileştirmeleri</h4>
+<p>Aşağıdaki şekilde iyileştirilmiş segment tahsisi:</p>
+<ul>
+<li>Segment ayırma kuyruğunda geliştirilmiş yoklama <a href="https://github.com/apache/druid/pull/15590">#15590</a></li>
+<li>Aralıklı ekleme ve değiştirme görevlerini çalıştırırken eklenen verilerin kaybına neden olabilecek segment tahsisinde bir sorun düzeltildi <a href="https://github.com/apache/druid/pull/15459">#15459</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-general-ingestion-other-ingestion-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-general-ingestion-other-ingestion-improvements&quot;&gt;#&lt;/a&gt; Diğer besleme iyileştirmeleri</h4>
+<ul>
+<li><code>RowFunction</code> arayüzünde <code>evalDimension</code> yöntemi için varsayılan bir uygulama eklendi <a href="https://github.com/apache/druid/pull/15452">#15452</a></li>
+<li>Peon hizmetine, bir Peon'un bir segmenti bırakmadan önce ne kadar beklemesi gerektiğini belirleyen yapılandırılabilir bir gecikme eklendi <a href="https://github.com/apache/druid/pull/15373">#15373</a></li>
+<li>Başarısız olmak yerine güncellemeleri yeniden denemeyi deneyerek meta veri deposu güncellemeleri iyileştirildi <a href="https://github.com/apache/druid/pull/15141">#15141</a></li>
+<li><code>taskQueue</code>, <code>maxSize</code>'ye <a href="https://github.com/apache/druid/pull/15409">#15409</a> ulaştığında aldığınız hata mesajı iyileştirildi</li>
+<li>Giriş sütununda <code>hasMultipleValues = UNKNOWN</code> <a href="https://github.com/apache/druid/pull/15300">#15300</a> bulunan sütunlu çerçevelerin her zaman çok değerli sütunlar yazmasıyla ilgili sorun düzeltildi</li>
+<li>Aynı sekans <a href="https://github.com/apache/druid/pull/14995">#14995</a> için birden fazla segment yayınlama girişiminin olduğu bir yarış durumu düzeltildi</li>
+<li>Yüksek akış eşzamanlılığında meydana gelebilecek bir yarış durumu düzeltildi <a href="https://github.com/apache/druid/pull/15174">#15174</a></li>
+<li>Aynı zamanda sayı olan karmaşık türlerin de çift olduğunun varsayılmasına neden olan sorun düzeltildi <a href="https://github.com/apache/druid/pull/15272">#15272</a></li>
+<li><code>IOException</code> gibi istisnalar S3 istisnalarını gizlediğinde gereksiz yeniden denemelerin tetiklenmesiyle ilgili sorun düzeltildi <a href="https://github.com/apache/druid/pull/15238">#15238</a></li>
+<li>Giriş aralığı <code>[1000, 9999]</code> <a href="https://github.com/apache/druid/pull/15608">#15608</a> yılları arasında olmadığında sabit segment alımı</li>
+<li>Boş dizelerin hatalı şekilde boş değerlere dönüştürülmesi düzeltildi <a href="https://github.com/apache/druid/pull/15525">#15525</a></li>
+<li>Bazı parametreler <a href="https://github.com/apache/druid/pull/15448">#15448</a> kaldırılarak <code>IncrementalIndex</code> ve <code>OnHeapIncrementalIndex</code> basitleştirildi</li>
+<li>Meta veri deposuna geri dönmeden önce bellekten erişilen aktif görev yüklerine güncellendi <a href="https://github.com/apache/druid/pull/15377">#15377</a></li>
+<li>Artık iş parçacığı açısından güvenli bir &quot;ekleme&quot; yöntemi sunmaya çalışmayacak şekilde <code>OnheapIncrementalIndex</code> güncellendi <a href="https://github.com/apache/druid/pull/15697">#15697</a></li>
+</ul>
+<h3>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-sql-based-ingestion&quot; href=&quot;#29.0.0-functional-area-and-related-changes-sql-based-ingestion&quot;&gt;#&lt;/a&gt; SQL tabanlı besleme</h3>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-sql-based-ingestion-added-%60casttotype%60-parameter&quot; href=&quot;#29.0.0-functional-area-and-related-changes-sql-based-ingestion-added-%60casttotype%60-parameter&quot;&gt;#&lt;/a&gt; <code>castToType</code> parametresi eklendi</h4>
+<p><code>auto</code> sütun şemasına isteğe bağlı <code>castToType</code> parametresi eklendi.
+<a href="https://github.com/apache/druid/pull/15417">#15417</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-sql-based-ingestion-improved-the-extend-operator&quot; href=&quot;#29.0.0-functional-area-and-related-changes-sql-based-ingestion-improved-the-extend-operator&quot;&gt;#&lt;/a&gt; EXTEND operatörü iyileştirildi</h4>
+<p>EXTEND operatörü artık şu dizi türlerini desteklemektedir: <code>VARCHAR ARRAY</code>, <code>BIGINT ARRAY</code>, <code>FLOAT ARRAY</code> ve <code>DOUBLE ARRAY</code>.
+Aşağıdaki örnek, <code>ARRAY&lt;STRING&gt;</code>, <code>ARRAY&lt;LONG&gt;</code> ve <code>STRING</code> Druid yerel giriş türlerine sahip bir harici girişi göstermektedir:</p>
+<pre><code class="language-sql">EXTEND (a VARCHAR ARRAY, b BIGINT ARRAY, c VARCHAR)
+</code></pre>
+<p><a href="https://github.com/apache/druid/pull/15458">#15458</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-sql-based-ingestion-improved-tombstone-generation-to-honor-granularity-specified-in-a-%60replace%60-query&quot; href=&quot;#29.0.0-functional-area-and-related-changes-sql-based-ingestion-improved-tombstone-generation-to-honor-granularity-specified-in-a-%60replace%60-query&quot;&gt;#&lt;/a&gt; <code>REPLACE</code> sorgusunda belirtilen ayrıntı düzeyine uymak için iyileştirilmiş işaret taşı oluşturma işlemi</h4>
+<p>MSQ <code>REPLACE</code> sorguları artık düzensiz işaret taşları oluşturmak yerine, sorguda belirtilen segment ayrıntı düzeyini dikkate alan işaret taşı bölümleri oluşturuyor. Bir sorgu 5000'den fazla mezar taşı oluşturursa Druid, veri segmentlerindeki davranışa benzer şekilde bir MSQ <code>TooManyBucketsFault</code> hatası döndürür.
+<a href="https://github.com/apache/druid/pull/15243">#15243</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-sql-based-ingestion-improved-hash-joins-using-filters&quot; href=&quot;#29.0.0-functional-area-and-related-changes-sql-based-ingestion-improved-hash-joins-using-filters&quot;&gt;#&lt;/a&gt; Filtreler kullanılarak geliştirilmiş karma birleştirmeler</h4>
+<p>Yalnızca temel (sol taraftaki) sütunlara göre budamak için yerel veya MSQ görev motorunu kullanan sorgular için JOIN davranışının tutarlılığı iyileştirildi.
+<a href="https://github.com/apache/druid/pull/15299">#15299</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-sql-based-ingestion-configurable-page-size-limit&quot; href=&quot;#29.0.0-functional-area-and-related-changes-sql-based-ingestion-configurable-page-size-limit&quot;&gt;#&lt;/a&gt; Yapılandırılabilir sayfa boyutu sınırı</h4>
+<p>Artık MSQ görev motorunu kullanarak çalıştırılan SELECT sorgularının sonuçları için sayfa boyutunu sınırlayabilirsiniz. <a href="https://druid.apache.org/docs/latest/multi-stage-query/reference">SQL tabanlı besleme referansında</a> <code>rowsPerPage</code>'ye bakın.</p>
+<h3>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-streaming-ingestion&quot; href=&quot;#29.0.0-functional-area-and-related-changes-streaming-ingestion&quot;&gt;#&lt;/a&gt; Akış beslemesi</h3>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-streaming-ingestion-improved-amazon-kinesis-automatic-reset&quot; href=&quot;#29.0.0-functional-area-and-related-changes-streaming-ingestion-improved-amazon-kinesis-automatic-reset&quot;&gt;#&lt;/a&gt; Geliştirilmiş Amazon Kinesis otomatik sıfırlama</h4>
+<p>Amazon Kinesis otomatik sıfırlama davranışı, yalnızca sıra numaralarının kullanılamadığı bölümlere ilişkin kontrol noktalarını sıfırlayacak şekilde değiştirildi.
+<a href="https://github.com/apache/druid/pull/15338">#15338</a></p>
+<h3>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying&quot;&gt;#&lt;/a&gt; Sorgulama</h3>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying-added-ipv6_match-sql-function&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying-added-ipv6_match-sql-function&quot;&gt;#&lt;/a&gt; IPv6_MATCH SQL işlevi eklendi</h4>
+<p>Bir alt ağdaki IPv6 adreslerini eşleştirmek için IPv6_MATCH SQL işlevi eklendi:</p>
+<pre><code class="language-sql">IPV6_MATCH(address, subnet)
+</code></pre>
+<p><a href="https://github.com/apache/druid/pull/15212/">#15212</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying-added-json_query_array-function&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying-added-json_query_array-function&quot;&gt;#&lt;/a&gt; JSON_QUERY_ARRAY işlevi eklendi</h4>
+<p>Dönüş türünün <code>COMPLEX&lt;json&gt;</code> yerine her zaman <code>ARRAY&lt;COMPLEX&lt;json&gt;&gt;</code> olması dışında JSON_QUERY'ye benzeyen JSON_QUERY_ARRAY eklendi. Temel olarak bu işlev, iç içe geçmiş verilerden nesne dizilerinin çıkarılmasına ve UNNEST, ARRAY_LENGTH, ARRAY_SLICE veya diğer mevcut ARRAY işlemleri gibi işlemlerin gerçekleştirilmesine olanak tanır.
+<a href="https://github.com/apache/druid/pull/15521">#15521</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying-added-support-for-%60aggregatemultiplevalues%60&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying-added-support-for-%60aggregatemultiplevalues%60&quot;&gt;#&lt;/a&gt; <code>aggregateMultipleValues</code> için destek eklendi</h4>
+<p><code>aggregateMultipleValues</code> boole seçeneğini desteklemek için <code>ANY_VALUE(expr)</code> işlevi iyileştirildi. <code>aggregateMultipleValues</code> seçeneği varsayılan olarak etkindir. Bir MVD'de ANY_VALUE komutunu çalıştırdığınızda, işlev dizeleştirilmiş diziyi döndürür. <code>aggregateMultipleValues</code>, <code>false</code> olarak ayarlanmışsa ANY_VALUE bunun yerine ilk değeri döndürür.
+<a href="https://github.com/apache/druid/pull/15434">#15434</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying-added-native-%60arraycontainselement%60-filter&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying-added-native-%60arraycontainselement%60-filter&quot;&gt;#&lt;/a&gt; Yerel <code>arrayContainsElement</code> filtresi eklendi</h4>
+<p>Dizi sütunlarında ARRAY_CONTAINS kullanılırken performansı artırmak için yerel <code>arrayContainsElement</code> filtresi eklendi.
+<a href="https://github.com/apache/druid/pull/15366">#15366</a> <a href="https://github.com/apache/druid/pull/15455">#15455</a>
+Ayrıca ARRAY_OVERLAP artık ARRAY tipindeki sütunları filtrelerken <code>arrayContainsElement</code> filtresini kullanıyor, böylece ARRAY_CONTAINS gibi dizinleri kullanabilir.
+<a href="https://github.com/apache/druid/pull/15451">#15451</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying-added-index-support&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying-added-index-support&quot;&gt;#&lt;/a&gt; Dizin desteği eklendi</h4>
+<p>İç içe yerleştirilmiş JSON sütunları aşağıdaki şekilde geliştirildi:</p>
+<ul>
+<li>İç içe diziler için <code>ValueIndexes</code> ve <code>ArrayElementIndexes</code> eklendi.</li>
+<li>İç içe geçmiş uzun ve çift sütunlar için <code>ValueIndexes</code> eklendi.
+<a href="https://github.com/apache/druid/pull/15752">#15752</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying-improved-%60timestamp_extract%60-function&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying-improved-%60timestamp_extract%60-function&quot;&gt;#&lt;/a&gt; Geliştirilmiş <code>timestamp_extract</code> işlevi</h4>
+<p><code>timestamp_extract(expr, unit, [timezone])</code> Druid yerel sorgu işlevi artık dinamik değerleri destekliyor.
+<a href="https://github.com/apache/druid/pull/15586">#15586</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying-improved-json_value-and-json_query&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying-improved-json_value-and-json_query&quot;&gt;#&lt;/a&gt; Geliştirilmiş JSON_VALUE ve JSON_QUERY</h4>
+<p>JSON_VALUE ve JSON_QUERY işlevleri için JSON yol bağımsız değişkenini dinamik olarak hesaplamak amacıyla ifadelerin kullanılmasına yönelik destek eklendi. JSON yol bağımsız değişkeninin artık sabit olması gerekmiyor.
+<a href="https://github.com/apache/druid/pull/15320">#15320</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying-improved-filtering-performance-for-lookups&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying-improved-filtering-performance-for-lookups&quot;&gt;#&lt;/a&gt; Aramalar için iyileştirilmiş filtreleme performansı</h4>
+<p>Aramalar için geliştirilmiş filtreleme performansı aşağıdaki gibidir:</p>
+<ul>
+<li><code>sqlReverseLookupThreshold</code> SQL sorgu bağlamı parametresi eklendi. <code>sqlReverseLookupThreshold</code>, aramanın tersine çevrilmesinin parçası olarak oluşturulacak bir IN filtresinin maksimum boyutunu temsil eder <a href="https://github.com/apache/druid/pull/15832">#15832</a></li>
+<li>Güncellemeler sırasında tutarsızlıkları azaltmak amacıyla aramalar için kapsayıcıların yüklenmesi ve bırakılması iyileştirildi <a href="https://github.com/apache/druid/pull/14806">#14806</a></li>
+<li>Önbellek durumuna bakılmaksızın ilk aramayı olduğu gibi yüklemek için aramaların başlatılmasına yönelik davranış değiştirildi <a href="https://github.com/apache/druid/pull/15598">#15598</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying-enabled-query-request-queuing-by-default-when-total-laning-is-turned-on&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying-enabled-query-request-queuing-by-default-when-total-laning-is-turned-on&quot;&gt;#&lt;/a&gt; Toplam şerit açıkken sorgu isteği sıraya alma varsayılan olarak etkinleştirildi</h4>
+<p>Sorgu zamanlayıcı iş parçacıkları sunucu HTTP iş parçacıklarından az olduğunda toplam şerit açılır.
+Bu, bazı HTTP iş parçacıklarını durum denetimleri gibi sorgu dışı istekler için ayırır.
+Daha önce toplam şerit, şerit kapasitesini aşan herhangi bir sorgu talebini reddediyordu.
+Artık fazla istekler <code>MIN(Integer.MAX_VALUE, druid.server.http.maxQueryTimeout)</code>'ye eşit bir zaman aşımı süresiyle sıraya alınacak.
+<a href="https://github.com/apache/druid/pull/15440">#15440</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying-other-querying-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying-other-querying-improvements&quot;&gt;#&lt;/a&gt; Diğer sorgulama iyileştirmeleri</h4>
+<ul>
+<li><code>NullValueIndex</code>'yi <code>NullFilter</code> tarafından kullanılmak üzere iade edebilecek bir tedarikçi eklendi. Bu iyileştirme, JSON sütunlarındaki <code>is null</code> ve <code>is not null</code> filtrelerini hızlandırmalıdır <a href="https://github.com/apache/druid/pull/15687">#15687</a></li>
+<li>Sonuçları göreceli hata toleransıyla karşılaştırma seçeneği eklendi <a href="https://github.com/apache/druid/pull/15429">#15429</a></li>
+<li>Broker'ın SQL sorgularını işlerken katalogda tanımlanan veri kaynağı şemalarına erişme yeteneği eklendi <a href="https://github.com/apache/druid/pull/15469">#15469</a></li>
+<li>CONCAT düzleştirme ve filtre ayrıştırma eklendi <a href="https://github.com/apache/druid/pull/15634">#15634</a></li>
+<li>İfade girişlerini desteklemek için ARRAY_TO_MV etkinleştirildi <a href="https://github.com/apache/druid/pull/15528">#15528</a></li>
+<li>Gruplama motoru <a href="https://github.com/apache/druid/pull/15543">#15543</a> tarafından ARRAY türlerinin çıktısını işlemek için <code>ExpressionPostAggregator</code> iyileştirildi</li>
+<li>Belirtilen aralıkta bir hata olduğunda aldığınız hata mesajı iyileştirildi <a href="https://github.com/apache/druid/pull/15454">#15454</a></li>
+<li>Üç değerli mantığın işlenme şekli iyileştirildi <a href="https://github.com/apache/druid/pull/15629">#15629</a></li>
+<li>Matematik işlevleri için geliştirilmiş hata raporlaması <a href="https://github.com/apache/druid/pull/14987">#14987</a></li>
+<li>COALESCE, SEARCH ve filtre optimizasyonunun iyileştirilmiş kullanımı <a href="https://github.com/apache/druid/pull/15609">#15609</a></li>
+<li>Sorgu zamanlayıcı, sorguları sunucu iş parçacığı sayısının altında sınırlayacak şekilde yapılandırıldığında, alt sorgular için artan bellek <a href="https://github.com/apache/druid/pull/15295">#15295</a></li>
+<li>İfade sanal sütunları için sütun dizinleri getirilerek filtre ifadeleri için optimize edilmiş SQL planlayıcı <a href="https://github.com/apache/druid/pull/15585">#15585</a></li>
+<li>Büyük NOT IN işlemlerini içeren optimize edilmiş sorgular <a href="https://github.com/apache/druid/pull/15625">#15625</a></li>
+<li>İç içe geçmiş boş dizi alanlarıyla ilgili bir sorun düzeltildi <a href="https://github.com/apache/druid/pull/15532">#15532</a></li>
+<li>Yuvalanmamış sanal ifadeye sahip NPE düzeltildi <a href="https://github.com/apache/druid/pull/15513">#15513</a></li>
+<li>AND ve OR operatörleri ve sayısal <code>nvl</code>'nin, vektör ifadesi işleme için eski boş vektörleri temizlememesiyle ilgili bir sorun düzeltildi <a href="https://github.com/apache/druid/pull/15587">#15587</a></li>
+<li><code>JSON_QUERY</code> <a href="https://github.com/apache/druid/pull/15643">#15643</a> gibi kısmi yollar kullanılırken sütunların filtrelenmesiyle ilgili sorun düzeltildi</li>
+<li>Çizimler önbellekte depolandığında istisna oluşturan sorgular düzeltildi <a href="https://github.com/apache/druid/pull/15654">#15654</a></li>
+<li>Negatif dizinler <a href="https://github.com/apache/druid/pull/15650">#15650</a> kullanılırken başarısız olan JSON işlevlerini içeren sorgular düzeltildi</li>
+<li><code>CombineAndSimplifyBounds</code> <a href="https://github.com/apache/druid/pull/15778">#15778</a> içindeki <code>RangeValue</code>'yi karşılaştırırken TIME_FLOOR üzerindeki filtreleri içeren sorguların <code>ClassCastException</code> ile karşılaşabilmesi sorunu düzeltildi</li>
+</ul>
+<h3>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-data-management&quot; href=&quot;#29.0.0-functional-area-and-related-changes-data-management&quot;&gt;#&lt;/a&gt; Veri yönetimi</h3>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-data-management-changed-%60numcorepartitions%60-to-0-for-tombstones&quot; href=&quot;#29.0.0-functional-area-and-related-changes-data-management-changed-%60numcorepartitions%60-to-0-for-tombstones&quot;&gt;#&lt;/a&gt; Mezar taşları için <code>numCorePartitions</code>, 0 olarak değiştirildi</h4>
+<p>Kaldırılan segmentlerin artık 0 çekirdek bölümü var. Bu, aynı ortak bölüm alanındaki diğer eklenen bölümlerin kullanılabilirliğini etkilemeden bağımsız olarak bırakılabilecekleri veya kaldırılabilecekleri anlamına gelir. Bu değişiklikten önce, bölüm alanında ek bölümler içeren 1 çekirdek bölümlü mezar taşlarının kaldırılması, eklenen bölümlerin kullanılamaz olmasına neden olabiliyordu.
+<a href="https://github.com/apache/druid/pull/15379">#15379</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-data-management-clean-up-duty-for-non-overlapping-eternity-tombstones&quot; href=&quot;#29.0.0-functional-area-and-related-changes-data-management-clean-up-duty-for-non-overlapping-eternity-tombstones&quot;&gt;#&lt;/a&gt; Üst üste binmeyen sonsuzluk mezar taşları için temizleme görevi</h4>
+<p>Çakışmayan sonsuzluk mezar taşlarını (<code>-INF</code>'de başlayan veya <code>INF</code>'de biten ve veri kaynağında gölgede kalan kullanılmış bölümlerle çakışmayan mezar taşı bölümleri) temizlemek için <code>MarkEternityTombstonesAsUnused</code> eklendi.
+Ayrıca, veri kaynağı başına gölgede bırakılmayan sonsuzluk mezar taşlarının sayısını saymak için yeni bir <code>segment/unneededEternityTombstone/count</code> metriği eklendi.
+<a href="https://github.com/apache/druid/pull/15281">#15281</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-data-management-enabled-skipping-compaction-for-datasources-with-partial-eternity-segments&quot; href=&quot;#29.0.0-functional-area-and-related-changes-data-management-enabled-skipping-compaction-for-datasources-with-partial-eternity-segments&quot;&gt;#&lt;/a&gt; Kısmi sonsuzluk segmentlerine sahip veri kaynakları için sıkıştırmanın atlanması etkinleştirildi</h4>
+<p>Druid artık aralık başlangıcı veya bitişi Eternity aralığı bitiş noktalarıyla çakışan segmentlere sahip veri kaynakları için sıkıştırmayı atlıyor.
+<a href="https://github.com/apache/druid/pull/15542">#15542</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-data-management-enhanced-the-json-parser-unexpected-token-logging&quot; href=&quot;#29.0.0-functional-area-and-related-changes-data-management-enhanced-the-json-parser-unexpected-token-logging&quot;&gt;#&lt;/a&gt; JSON ayrıştırıcısının beklenmedik belirteç günlük kaydını geliştirdi</h4>
+<p>JSON ayrıştırıcısında beklenmeyen belirteç hatası artık beklenen <code>VALUE_STRING</code> belirteci bağlamını da içeriyor. Bu, ağ/proxy ağ hata mesajlarının izlenmesini kolaylaştırır ve Druid sunucu dinlenme uç noktası yanıtlarına ilişkin gereksiz araştırmaların önlenmesini sağlar.
+<a href="https://github.com/apache/druid/pull/15176">#15176</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-data-management-other-data-management-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-data-management-other-data-management-improvements&quot;&gt;#&lt;/a&gt; Diğer veri yönetimi iyileştirmeleri</h4>
+<ul>
+<li>Bir Koordinatör geçici olarak kullanılamadığında, örneğin sürekli yükseltme sırasında, Aracının <code>503</code> yerine bir HTTP <code>400</code> durum kodu döndürmesi sorunu düzeltildi <a href="https://github.com/apache/druid/pull/15756">#15756</a></li>
+<li>Yönlendirici sorgu isteği günlüklerine kullanıcı kimliği eklendi <a href="https://github.com/apache/druid/pull/15126">#15126</a></li>
+<li>Segmentleri toplu olarak alarak meta veri deposundan segmentleri alma işlemi iyileştirildi <a href="https://github.com/apache/druid/pull/15305">#15305</a></li>
+<li>Bir veri kaynağı için otomatik sıkıştırma atlandığındaki günlük mesajları iyileştirildi <a href="https://github.com/apache/druid/pull/15460">#15460</a></li>
+<li>Veri içermeyen aralıkları atlayacak şekilde segment yineleyiciyi değiştirerek sıkıştırma iyileştirildi <a href="https://github.com/apache/druid/pull/15676">#15676</a></li>
+<li><code>net.core.somaxconn</code> <a href="https://github.com/apache/druid/pull/15596">#15596</a> değerine dayalı olarak artırılmış <code>_acceptQueueSize</code></li>
+<li>Segmentleri kullanılmamış olarak işaretlemek için süreç optimize edildi <a href="https://github.com/apache/druid/pull/15352">#15352</a></li>
+<li>Uzamsal boyutları normal dize boyutlarına yeniden yazmak yerine korumak için otomatik sıkıştırma güncellendi <a href="https://github.com/apache/druid/pull/15321">#15321</a></li>
+</ul>
+<h3>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot; href=&quot;#29.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot;&gt;#&lt;/a&gt; Metrikler ve izleme</h3>
+<ul>
+<li>Canlı ve görev raporlarına çalışan durumu ve süre ölçümleri eklendi <a href="https://github.com/apache/druid/pull/15180">#15180</a></li>
+<li><code>segment/count</code> metriği için <code>serviceName</code>, StatsD yayıcı <a href="https://github.com/apache/druid/pull/15347">#15347</a> içindeki yapılandırılmış metrik adla eşleşecek şekilde güncellendi</li>
+</ul>
+<h3>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-extensions&quot; href=&quot;#29.0.0-functional-area-and-related-changes-extensions&quot;&gt;#&lt;/a&gt; Uzantılar</h3>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-extensions-basic-security-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-extensions-basic-security-improvements&quot;&gt;#&lt;/a&gt; Temel güvenlik iyileştirmeleri</h4>
+<p>Kimlik doğrulama doğrulayıcı performansını artırmak amacıyla parolaların hesaplanan karma değerleri artık <code>druid-basic-security</code> uzantısı için önbelleğe alınıyor.
+<a href="https://github.com/apache/druid/pull/15648">#15648</a></p>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-extensions-datasketches-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-extensions-datasketches-improvements&quot;&gt;#&lt;/a&gt; DataSketches iyileştirmeleri</h4>
+<ul>
+<li>HLL çizim birleştirme toplayıcılarının performansı iyileştirildi <a href="https://github.com/apache/druid/pull/15162">#15162</a></li>
+<li>Çizimdeki tüm değerlerin eşit olduğu durumlar için Quantiles ve KLL çizimlerine yönelik histogram son toplayıcıları güncellendi. Daha önce bu sorgular başarısız oluyordu ancak artık <code>[N, 0, 0, ...]</code> döndürüyor; burada N, çizimdeki değerlerin sayısıdır ve listenin uzunluğu <code>numBins</code> <a href="https://github.com/apache/druid/pull/15381">#15381</a>'ye atanan değere eşittir.</li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-extensions-microsoft-azure-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-extensions-microsoft-azure-improvements&quot;&gt;#&lt;/a&gt; Microsoft Azure iyileştirmeleri</h4>
+<ul>
+<li>Azure Depolama Hesapları kimlik doğrulama seçenekleri için destek eklendi <a href="https://github.com/apache/druid/pull/15287">#15287</a></li>
+<li>Derin depolama için Microsoft Azure Depolama kullanılırken Azure Kamu desteği eklendi <a href="https://github.com/apache/druid/pull/15523">#15523</a></li>
+<li>Azure Depolama'daki <code>batchDeleteFiles</code> yöntemi düzeltildi <a href="https://github.com/apache/druid/pull/15730">#15730</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-extensions-kubernetes-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-extensions-kubernetes-improvements&quot;&gt;#&lt;/a&gt; Kubernetes iyileştirmeleri</h4>
+<ul>
+<li>MiddleManager'sız görev zamanlaması için temizleme yaşam döngüsü yönetimi eklendi <a href="https://github.com/apache/druid/pull/15133">#15133</a></li>
+<li>Bir küme MiddleManager veya ZooKeeper <a href="https://github.com/apache/druid/pull/15445">#15445</a> kullanmadığında Overlord'un başlamaması sorunu düzeltildi</li>
+<li>MiddleManager'sız alım için geliştirilmiş günlükler ve durum mesajları <a href="https://github.com/apache/druid/pull/15527">#15527</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-extensions-kafka-emitter-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-extensions-kafka-emitter-improvements&quot;&gt;#&lt;/a&gt; Kafka yayıcı iyileştirmeleri</h4>
+<ul>
+<li>Kafka yayıcıya, Kafka üreticisi için hassas değerleri maskelemenizi sağlayan bir yapılandırma seçeneği eklendi. Bu özellik isteğe bağlıdır ve verici <a href="https://github.com/apache/druid/pull/15485">#15485</a> için önceki yapılandırmaları etkilemez.</li>
+<li><code>InterruptedException</code>'nin besleme görev günlüklerine giriş yapması çözüldü <a href="https://github.com/apache/druid/pull/15519">#15519</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-extensions-prometheus-emitter-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-extensions-prometheus-emitter-improvements&quot;&gt;#&lt;/a&gt; Prometheus verici iyileştirmeleri</h4>
+<p>Aşağıdaki Prometheus verici yapılandırmalarını kullanarak, görev kapatıldığında Prometheus push ağ geçidinden metrikleri silmek için <code>pushgateway</code> stratejisini yapılandırabilirsiniz:</p>
+<ul>
+<li><code>druid.emitter.prometheus.deletePushGatewayMetricsOnShutdown</code>: True olarak ayarlandığında, kişisel görevler, görev kapatıldığında Prometheus push ağ geçidinden ölçümleri siler. Varsayılan değer false'tur.</li>
+<li><code>druid.emitter.prometheus.waitForShutdownDelay</code>: Çalışan görevlerinin kapatma sırasında <code>pushgateway</code>'den metrikleri silmesini beklemek için milisaniye cinsinden süre. Yalnızca <code>druid.emitter.prometheus.deletePushGatewayMetricsOnShutdown</code> true olarak ayarlandığında geçerlidir. Varsayılan değer none'dur; bu, çalışan görevinin kapatılması ile metriklerin push ağ geçidinden silinmesi arasında herhangi bir gecikme olmadığı anlamına gelir.
+<a href="https://github.com/apache/druid/pull/14935">#14935</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-functional-area-and-related-changes-extensions-iceberg-improvements&quot; href=&quot;#29.0.0-functional-area-and-related-changes-extensions-iceberg-improvements&quot;&gt;#&lt;/a&gt; Buzdağı iyileştirmeleri</h4>
+<p>Buzdağı uzantısı şu şekilde geliştirildi:</p>
+<ul>
+<li>Kullanıcının en son anlık görüntüyle ilişkili veri dosyalarını almasına olanak tanıyan buzdağı giriş kaynağı spesifikasyonuna <code>snapshotTime</code> parametresi eklendi. Bu, ilgili anlık görüntü süresini <a href="https://github.com/apache/druid/pull/15348">#15348</a> belirterek kullanıcının eski anlık görüntülere dayalı verileri almasına yardımcı olur.</li>
+<li>Sütun değerleri aralıklarını filtrelemek için <code>range</code> türünde yeni bir Buzdağı besleme filtresi eklendi <a href="https://github.com/apache/druid/pull/15782">#15782</a></li>
+<li>S3 <a href="https://github.com/apache/druid/pull/15823">#15823</a> için Iceberg depo yolundaki bir yazım hatası düzeltildi</li>
+</ul>
+<h2>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes&quot;&gt;#&lt;/a&gt; Yükseltme notları ve uyumsuz değişiklikler</h2>
+<h3>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot;&gt;#&lt;/a&gt; Yükseltme notları</h3>
+<h4>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-changed-%60equals%60-filter-for-native-queries&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-changed-%60equals%60-filter-for-native-queries&quot;&gt;#&lt;/a&gt; Yerel sorgular için <code>equals</code> filtresi değiştirildi</h4>
+<p>Diziler içeren karma tür <code>auto</code> sütunlarındaki <a href="https://druid.apache.org/docs/latest/querying/filters#equality-filter">eşitlik filtresi</a> artık sunum türü olarak filtrelenmelidir. Bu, herhangi bir satırın dizi olması durumunda (örneğin, segment meta verileri ve <code>information_schema</code> türü bir dizi türü olarak bildirir), yerel sorguların da bir dizi türüymüş gibi filtreleme yapması gerektiği anlamına gelir.
+Bu değişiklik, hem skaler hem de dizi içeren karma türdeki <code>auto</code> sütunlarını etkiler. Türün kendisini nasıl sunduğundan dolayı zaten bu sınırlamaya sahip olan SQL'i etkilemez.
+<a href="https://github.com/apache/druid/pull/15503">#15503</a></p>
+<h4>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-console-automatically-sets-arrayingestmode-for-msq-queries&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-console-automatically-sets-arrayingestmode-for-msq-queries&quot;&gt;#&lt;/a&gt; Konsol, MSQ sorguları için <code>arrayIngestMode</code>'yi otomatik olarak ayarlar</h4>
+<p>Druid konsolu artık veri yükleme akışında <code>arrayIngestMode</code> parametresini yapılandırıyor ve değeri manuel olarak güncellenmediği sürece SQL sekmesinde kalıcı olabiliyor. Bu nedenle, Druid web konsoluna çok değerli boyutlar veya diziler yüklerken, MVD'lerin ve Dizilerin yanlışlıkla bir veri kaynağının aynı sütununda karıştırılmasını önlemek için arrayIngestMode parametresinin değerini not edin.
+<a href="https://github.com/apache/druid/pull/15588">#15588</a></p>
+<h4>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-improved-concurrent-append-and-replace-%28experimental%29&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-improved-concurrent-append-and-replace-%28experimental%29&quot;&gt;#&lt;/a&gt; Geliştirilmiş eşzamanlı ekleme ve değiştirme (deneysel)</h4>
+<p>Artık <code>taskLockType</code> görev bağlamıyla eşzamanlı ekleme ve değiştirme (deneysel) için görev kilidi türünü manuel olarak belirlemenize gerek yok. Bunun yerine Druid artık bunu sizin için otomatik olarak belirleyebilir. Bireysel görevler ve veri kaynakları için <code>&quot;useConcurrentLocks&quot;: true</code> bağlam parametresini kullanabilir veya <code>druid.indexer.task.default.context</code> kullanarak küme düzeyinde eşzamanlı ekleme ve değiştirmeyi etkinleştirebilirsiniz.
+<a href="https://github.com/apache/druid/pull/15684">#15684</a></p>
+<h4>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-enabled-empty-ingest-queries&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-enabled-empty-ingest-queries&quot;&gt;#&lt;/a&gt; Boş besleme sorguları etkinleştirildi</h4>
+<p>MSQ görev motoru artık varsayılan olarak boş alma sorgularına izin veriyor. Herhangi bir çıktı satırı oluşturmayan sorgular için MSQ görev motoru, <code>numTotalRows</code> ve <code>totalSizeInBytes</code> için null yerine sıfır değerleri bildirir. Daha önce, hiçbir veri üretmeyen alma sorguları <code>InsertCannotBeEmpty</code> MSQ hatasıyla başarısız oluyordu.
+Orijinal davranışa geri dönmek için MSQ sorgu parametresi <code>failOnEmptyInsert</code>'yi <code>true</code> olarak ayarlayın.
+<a href="https://github.com/apache/druid/pull/15495">#15495</a> <a href="https://github.com/apache/druid/pull/15674">#15674</a></p>
+<h4>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-enabled-query-request-queuing-by-default-when-total-laning-is-turned-on&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-enabled-query-request-queuing-by-default-when-total-laning-is-turned-on&quot;&gt;#&lt;/a&gt; Toplam şerit açıkken sorgu isteği sıraya alma varsayılan olarak etkinleştirildi</h4>
+<p>Sorgu zamanlayıcı iş parçacıkları sunucu HTTP iş parçacıklarından az olduğunda toplam şerit açılır.
+Bu, bazı HTTP iş parçacıklarını durum denetimleri gibi sorgu dışı istekler için ayırır.
+Daha önce toplam şerit, şerit kapasitesini aşan herhangi bir sorgu talebini reddediyordu.
+Artık fazla istekler <code>MIN(Integer.MAX_VALUE, druid.server.http.maxQueryTimeout)</code>'ye eşit bir zaman aşımı süresiyle sıraya alınacak.
+<a href="https://github.com/apache/druid/pull/15440">#15440</a></p>
+<h4>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-changed-how-empty-or-null-array-columns-are-stored&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-changed-how-empty-or-null-array-columns-are-stored&quot;&gt;#&lt;/a&gt; Boş veya boş dizi sütunlarının depolanma şekli değiştirildi</h4>
+<p>Yalnızca boş veya boş diziler içeren, otomatik sütun dizin oluşturucuyla alınan sütunlar artık <code>COMPLEX&lt;json\&gt;</code> yerine <code>ARRAY&lt;LONG\&gt;</code> olarak depolanıyor.
+<a href="https://github.com/apache/druid/pull/15505">#15505</a></p>
+<h4>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-changed-how-druid-allocates-weekly-segments&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-changed-how-druid-allocates-weekly-segments&quot;&gt;#&lt;/a&gt; Druid'in haftalık segmentleri ayırma biçimi değiştirildi</h4>
+<p>İstenen ayrıntı düzeyi bir ay veya daha fazla olduğunda ancak bir segment tahsis edilemediğinde Druid, günü bölümlemeye başvurur.
+Açıkça belirtilmediği sürece Druid, veri bölümleme için haftalık ayrıntı düzeyi bölümlerini atlar çünkü bu bölümler ay sonuyla veya daha kaba taneli aralıklarla hizalanmaz.
+<a href="https://github.com/apache/druid/pull/15589">#15589</a></p>
+<h3>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-removed-the-%60auto%60-search-strategy&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-removed-the-%60auto%60-search-strategy&quot;&gt;#&lt;/a&gt; <code>auto</code> arama stratejisi kaldırıldı</h3>
+<p><code>auto</code> arama stratejisi yerel arama sorgusundan kaldırıldı. <code>searchStrategy</code>'yi <code>auto</code>'ye ayarlamak artık <code>useIndexes</code>'ye eşdeğerdir.
+<a href="https://github.com/apache/druid/pull/15550">#15550</a></p>
+<h3>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-developer-notes&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-developer-notes&quot;&gt;#&lt;/a&gt; Geliştirici notları</h3>
+<h4>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-developer-notes-improved-%60indimfilter%60-reverse-lookup-optimization&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-developer-notes-improved-%60indimfilter%60-reverse-lookup-optimization&quot;&gt;#&lt;/a&gt; Geliştirilmiş <code>InDimFilter</code> geriye doğru arama optimizasyonu</h4>
+<p>Bu iyileştirme aşağıdaki değişiklikleri içerir:</p>
+<ul>
+<li><code>DimFilter#optimize</code>'ye <code>mayIncludeUnknown</code> parametresi eklendi.</li>
+<li><code>InDimFilter#optimizeLookup</code>'nin <code>mayIncludeUnknown</code>'yi işlemesi ve daha geniş bir vaka yelpazesinde geriye doğru aramalar gerçekleştirmesi etkinleştirildi.</li>
+<li><code>LookupExtractor</code>'de <code>unapply</code> yöntemi yapıldı ve arayanlar <code>unapplyAll</code>'ye taşındı.
+Uzantılarınız <code>DimFilter</code> sağlıyorsa bu sürümle uyumluluğu sağlamak için bunları yeniden oluşturmanız gerekebilir.
+<a href="https://github.com/apache/druid/pull/15611">#15611</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-developer-notes-other-developer-improvements&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-developer-notes-other-developer-improvements&quot;&gt;#&lt;/a&gt; Diğer geliştirici iyileştirmeleri</h4>
+<ul>
+<li>Druid Docker görüntüsüyle ilgili bir sorun düzeltildi <a href="https://github.com/apache/druid/pull/15264">#15264</a></li>
+</ul>
+<h4>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-developer-notes-web-console-logging&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-developer-notes-web-console-logging&quot;&gt;#&lt;/a&gt; Web konsolu günlüğü kaydı</h4>
+<p>Web konsolu artık hata ayıklamaya yardımcı olmak için istek hatalarını uçtan uca testlere kaydediyor.
+<a href="https://github.com/apache/druid/pull/15483">#15483</a></p>
+<h4>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-developer-notes-dependency-updates&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-developer-notes-dependency-updates&quot;&gt;#&lt;/a&gt; Bağımlılık güncellemeleri</h4>
+<p>Aşağıdaki bağımlılıklar güncellendi:</p>
+<ul>
+<li>Bağımlılık olarak <code>chronoshift</code> eklendi <a href="https://github.com/apache/druid/pull/14990">#14990</a></li>
+<li><code>pom.xml</code>'ye <code>gson</code> eklendi <a href="https://github.com/apache/druid/pull/15488/">#15488</a></li>
+<li>Confluent'in 6.2.12 <a href="https://github.com/apache/druid/pull/15441">#15441</a> bağımlılığı güncellendi</li>
+<li>CVE'leri <a href="https://github.com/apache/druid/pull/15481">#15481</a> adreslemek için gerekli olmayan <code>jackson-jaxrs</code>, <code>ranger-plugin-common</code>'den hariç tutuldu</li>
+<li>AWS SDK sürümü <code>1.12.638</code> <a href="https://github.com/apache/druid/pull/15814">#15814</a> olarak güncellendi</li>
+<li>Avro 1.11.3 <a href="https://github.com/apache/druid/pull/15419">#15419</a> olarak güncellendi</li>
+<li>Ranger kitaplıkları mevcut en yeni sürüme güncellendi <a href="https://github.com/apache/druid/pull/15363">#15363</a></li>
+<li>Buzdağı çekirdeği sürümü 1.4.1 <a href="https://github.com/apache/druid/pull/15348">#15348</a> olarak güncellendi</li>
+<li>Buzdağı uzantısı için azaltılmış bağımlılık alanı <a href="https://github.com/apache/druid/pull/15280">#15280</a></li>
+<li><code>com.github.eirslett</code> sürümü 1.15.0 <a href="https://github.com/apache/druid/pull/15556">#15556</a> olarak güncellendi</li>
+<li>Birden fazla web paketi bağımlılığı güncellendi:
+<ul>
+<li><code>webpack</code>'den 5.89.0'ye</li>
+<li><code>webpack-bundle-analyzer</code>'den 4.10.1'ye</li>
+<li><code>webpack-cli</code>'den 5.1.4'ye</li>
+<li><code>webpack-dev-server</code>'den 4.15.1'ye
+<a href="https://github.com/apache/druid/pull/15555">#15555</a></li>
+</ul>
+</li>
+<li><code>pac4j-oidc</code> java güvenlik kitaplığı sürümü 4.5.7 <a href="https://github.com/apache/druid/pull/15522">#15522</a> olarak güncellendi</li>
+<li><code>io.kubernetes.client-java</code> sürümü 19.0.0 ve <code>docker-java-bom</code> sürümü 3.3.4 <a href="https://github.com/apache/druid/pull/15449">#15449</a> olarak güncellendi</li>
+<li>Çekirdek Apache Kafka bağımlılıkları 3.6.1 <a href="https://github.com/apache/druid/pull/15539">#15539</a> olarak güncellendi</li>
+<li>Babel'in kaldırılması da dahil olmak üzere web konsolu için birden fazla bağımlılık güncellendi ve budandı. Sonuç olarak, Internet Explorer 11 artık web konsolunda desteklenmiyor <a href="https://github.com/apache/druid/pull/15487">#15487</a></li>
+<li>Apache Zookeeper, 3.5.10'den 3.8.3'ye güncellendi <a href="https://github.com/apache/druid/pull/15477">#15477</a></li>
+<li>Gauva 31.1'den 32.0.1'ye güncellendi <a href="https://github.com/apache/druid/pull/15482">#15482</a></li>
+<li>CVE'leri ele almak için birden fazla bağımlılık güncellendi:
+<ul>
+<li><code>com.rabbitmq:amqp-client</code>'de GHSA-mm8h-8587-p46h'yi adreslemek için <code>dropwizard-metrics</code>'den 4.2.22'ye</li>
+<li>GHSA-f62v-xpxf-3v68, GHSA-4p6w-m9wc-c9c9, GHSA-q5r4-cfpx-h6fh ve GHSA-5v34-g2px-j4fw'yi çözmek için <code>ant</code>'den 1.10.14'ye</li>
+<li>GHSA-cgwf-w82q-5jrr'yi çözmek için <code>comomons-compress</code>'den 1.24.0'ye</li>
+<li>GHSA-7g24-qg88-p43q ve GHSA-jgvc-jfgh-rjvv'yi çözmek için <code>jose4j</code>'den 0.9.3'ye</li>
+<li>GHSA-cqj8-47ch-rvvq ve CVE-2022-24329'u çözmek için <code>kotlin-stdlib</code>'den 1.6.0'ye
+<a href="https://github.com/apache/druid/pull/15464">#15464</a></li>
+</ul>
+</li>
+<li>Jackson, <code>jackson-databind</code> <a href="https://github.com/apache/druid/pull/15461">#15461</a>'yi etkileyen CVE-2022-42003 ve CVE-2022-42004'ü adresleyecek şekilde 2.12.7.1 sürümüne güncellendi</li>
+<li>2.2.4, CVE-2022-25647 <a href="https://github.com/apache/druid/pull/15461">#15461</a> tarafından etkilendiğinden <code>com.google.code.gson:gson</code>, 2.2.4'den 2.10.1'ye güncellendi</li>
+<li>Jediler, 5.0.2 <a href="https://github.com/apache/druid/pull/15344">#15344</a> sürümüne güncellendi</li>
+<li><code>commons-codec:commons-codec</code>, 1.13'den 1.16.0'ye <a href="https://github.com/apache/druid/pull/14819">#14819</a> güncellendi</li>
+<li>Nimbus sürümü <code>8.22.1</code> <a href="https://github.com/apache/druid/pull/15753">#15753</a> olarak güncellendi</li>
+</ul>
+<h1>&lt;a name=&quot;29.0.0-credits&quot; href=&quot;#29.0.0-credits&quot;&gt;#&lt;/a&gt; Kredi</h1>
+<h2>@17 piksel
+@317brian
+@a2l007
+@abhishekagarwal87
+@abhishekrb19
+@adarshsanjeev
+@AlbericByte
+@aleksi75
+@AmatyaAvadhanula
+@ankit0811
+@aruraghuwanshi
+@BartMiki
+@benhopp
+@bsyk
+@clintropolis
+@cristian-popa
+@kripto
+@dchristle
+@dependabot[bot]
+@ektravel
+@fecttrain
+@findingrish
+@gargvishesh
+@georgew5656
+@gianm
+@hfukada
+@hofi1
+@HudsonShi
+@janjwerner-birleşik
+@jon-wei
+@kaisun2000
+@KeerthanaSrikanth
+@kfaraz
+@kgyrtkirk
+@krishnanand5
+@LakshSingla
+@legoscia
+@lkm
+@lorem--ipsum
+@maytasm
+@nasuiyile
+@nozjkoitop
+@oo007
+@pagrawal10
+@Pankaj260100
+@pranavbhole
+@rash67
+@sb89594
+@sekikn
+@sergioferragut
+@somu-ima
+@suneet-s
+@techdocsmith
+@tejaswini-ima
+@TestBoost
+@TSFenwick
+@Tts-233
+@vinlee19
+@vivek807
+@vogievetsky
+@vtlim
+@yazar-jill
+@xvrl
+@yashdeep97
+@YongGang
+@yuanlihan
+@zachjsh</h2>
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/apache/druid">apache/druid</a> · <code>druid-29.0.0</code> · 2024-02-21 · <a href="https://github.com/apache/druid/releases/tag/druid-29.0.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/druid/29.0.1"> <span class="k">← Sonraki</span> <span class="t">29.0.1</span> </a> <a href="/releases/druid/28.0.1"> <span class="k">Öncesi →</span> <span class="t">28.0.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/druid/releases/tag/29.0.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span>apache/druid</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Öne Çıkanlar</a><a href="#" class>&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations&quot;&gt;#&lt;/a&gt; Önemli özellikler, değişiklikler ve kullanımdan kaldırmalar</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-msq-export-statements-%28experimental%29&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-msq-export-statements-%28experimental%29&quot;&gt;#&lt;/a&gt; MSQ dışa aktarma beyanları (deneysel)</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-sql-pivot-and-unpivot-%28experimental%29&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-sql-pivot-and-unpivot-%28experimental%29&quot;&gt;#&lt;/a&gt; SQL PIVOT ve UNPIVOT (deneysel)</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-range-support-in-window-functions-%28experimental%29&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-range-support-in-window-functions-%28experimental%29&quot;&gt;#&lt;/a&gt; Pencere işlevlerinde aralık desteği (deneysel)</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-improved-inner-joins&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-improved-inner-joins&quot;&gt;#&lt;/a&gt; Geliştirilmiş İÇ birleştirmeler</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-improved-concurrent-append-and-replace-%28experimental%29&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-improved-concurrent-append-and-replace-%28experimental%29&quot;&gt;#&lt;/a&gt; Geliştirilmiş eşzamanlı ekleme ve değiştirme (deneysel)</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-first-and-last-aggregators-for-double%2C-float%2C-and-long-data-types&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-first-and-last-aggregators-for-double%2C-float%2C-and-long-data-types&quot;&gt;#&lt;/a&gt; Double, float ve long veri türleri için ilk ve son toplayıcılar</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-support-for-logging-audit-events&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-support-for-logging-audit-events&quot;&gt;#&lt;/a&gt; Denetim olaylarının günlüğe kaydedilmesi desteği</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-enabled-empty-ingest-queries&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-enabled-empty-ingest-queries&quot;&gt;#&lt;/a&gt; Boş besleme sorguları etkinleştirildi</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-google-cloud-storage&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-msq-support-for-google-cloud-storage&quot;&gt;#&lt;/a&gt; Google Bulut Depolama için MSQ desteği</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-important-features%2C-changes%2C-and-deprecations-experimental-extensions&quot; href=&quot;#29.0.0-important-features%2C-changes%2C-and-deprecations-experimental-extensions&quot;&gt;#&lt;/a&gt; Deneysel uzantılar</a><a href="#" class>&lt;a name=&quot;29.0.0-functional-area-and-related-changes&quot; href=&quot;#29.0.0-functional-area-and-related-changes&quot;&gt;#&lt;/a&gt; İşlevsel alan ve ilgili değişiklikler</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-functional-area-and-related-changes-web-console&quot; href=&quot;#29.0.0-functional-area-and-related-changes-web-console&quot;&gt;#&lt;/a&gt; Web konsolu</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-functional-area-and-related-changes-general-ingestion&quot; href=&quot;#29.0.0-functional-area-and-related-changes-general-ingestion&quot;&gt;#&lt;/a&gt; Genel besleme</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-functional-area-and-related-changes-sql-based-ingestion&quot; href=&quot;#29.0.0-functional-area-and-related-changes-sql-based-ingestion&quot;&gt;#&lt;/a&gt; SQL tabanlı besleme</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-functional-area-and-related-changes-streaming-ingestion&quot; href=&quot;#29.0.0-functional-area-and-related-changes-streaming-ingestion&quot;&gt;#&lt;/a&gt; Akış beslemesi</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-functional-area-and-related-changes-querying&quot; href=&quot;#29.0.0-functional-area-and-related-changes-querying&quot;&gt;#&lt;/a&gt; Sorgulama</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-functional-area-and-related-changes-data-management&quot; href=&quot;#29.0.0-functional-area-and-related-changes-data-management&quot;&gt;#&lt;/a&gt; Veri yönetimi</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot; href=&quot;#29.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot;&gt;#&lt;/a&gt; Metrikler ve izleme</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-functional-area-and-related-changes-extensions&quot; href=&quot;#29.0.0-functional-area-and-related-changes-extensions&quot;&gt;#&lt;/a&gt; Uzantılar</a><a href="#" class>&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes&quot;&gt;#&lt;/a&gt; Yükseltme notları ve uyumsuz değişiklikler</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot;&gt;#&lt;/a&gt; Yükseltme notları</a><a href="#" class="lv3">&lt;a name=&quot;29.0.0-upgrade-notes-and-incompatible-changes-removed-the-%60auto%60-search-strategy&quot; href=&quot;#29.0.0-upgrade-notes-and-incompatible-changes-removed-the-%60auto%60-search-strategy&quot;&gt;#&lt;/a&gt; auto arama stratejisi kaldırıldı</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/druid/39.0.0"> <span class="v">39.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/druid/38.0.0"> <span class="v">38.0.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/druid/37.0.0"> <span class="v">37.0.0</span> <span class="d">26-05-08</span> </a> </li><li> <a href="/releases/druid/36.0.0"> <span class="v">36.0.0</span> <span class="d">26-02-09</span> </a> </li><li> <a href="/releases/druid/35.0.1"> <span class="v">35.0.1</span> <span class="d">25-12-15</span> </a> </li><li> <a href="/releases/druid/35.0.0"> <span class="v">35.0.0</span> <span class="d">25-11-18</span> </a> </li><li> <a href="/releases/druid/34.0.0"> <span class="v">34.0.0</span> <span class="d">25-08-11</span> </a> </li><li> <a href="/releases/druid/33.0.0"> <span class="v">33.0.0</span> <span class="d">25-04-29</span> </a> </li> </ul> <a href="/tr/releases/druid" class="mono rail-all"> View all 71 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

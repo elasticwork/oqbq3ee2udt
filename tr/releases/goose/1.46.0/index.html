@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>goose v1.46.0 — STAGS NextStack</title><meta name="description" content="Unrolled agent loop #9574 · Cache-safe request assembly with append-only turn context and declared cache semantics #11022 · Streaming shell output while commands run #10808"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/goose/1.46.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="goose v1.46.0 — STAGS NextStack"><meta property="og:description" content="Unrolled agent loop #9574 · Cache-safe request assembly with append-only turn context and declared cache semantics #11022 · Streaming shell output while commands run #10808"><meta property="og:url" content="https://www.stags.cn/tr/releases/goose/1.46.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/goose/1.46.0/#article","headline":"goose v1.46.0 release notes","datePublished":"2026-08-12","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/aaif-goose/goose"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/goose/1.46.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/goose/goose_v1.46.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/goose/1.46.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/goose/1.46.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/goose/1.46.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/goose/1.46.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/goose/1.46.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/goose/1.46.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/goose/1.46.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/goose/1.46.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/goose/1.46.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/goose/1.46.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/goose/1.46.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/goose/1.46.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/goose/1.46.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/goose/1.46.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/goose/1.46.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/goose/1.46.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/goose/1.46.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/goose/1.46.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/goose/1.46.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/goose/1.46.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/goose/1.46.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/goose/1.46.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/goose/1.46.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/goose/1.46.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/goose/1.46.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/goose/1.46.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/goose/1.46.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/goose/1.46.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/goose/1.46.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/goose/1.46.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/goose/1.46.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/goose/1.46.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/goose/1.46.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/goose">goose</a> </nav> <h1 class="detail-title"> <span class="p">goose</span> v1.46.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>3373 kelimeler · 16 dk okuma</span>  <span class="by-mode mode-mirror">Verbatim aynası</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>12 Ağu 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/aaif-goose/goose" target="_blank" rel="noopener"> <span class="k">Kaynak</span>aaif-goose/goose </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/goose/1.46.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/goose/1.46.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>      <section data-strength="weak" class="prose analysis-body"><h1>kaz v1.46.0</h1>
+<h2>Öne Çıkanlar</h2>
+<ul>
+<li><strong>Aracı yürütme ve önbelleğe alma</strong> — Rulo yapılmayan aracı döngüsü ve önbellek açısından güvenli, salt eklemeli dönüş bağlamı, OpenAI Responses yığın modelleri de dahil olmak üzere daha güvenilir bilgi istemi önbelleğe almayı hedefler. Bu, uzun oturumlar ve önbelleğe bağlı maliyetler için önemlidir; ancak performans kazanımları ölçülmemiştir ve geçiş adımları listelenmemiştir.</li>
+<li><strong>Canlı geri bildirim ve maliyet görünürlüğü</strong> — Akışlı kabuk çıktısı, mesaj başına belirteçler/maliyet/TTFT/tok/s, önbellek belirteci takibi ve türetilmiş oturum toplamları, uzun süreli çalışmaların izlenmesini ve bütçelendirilmesini kolaylaştırır. Gecikmede hata ayıklayan veya harcamayı kontrol eden kullanıcıların yükseltme yapmak için somut bir nedeni vardır.</li>
+<li><strong>İş akışı ve güvenlik kontrolleri</strong> — <code>PreToolUse</code> reddetme kancaları uygulanabilir araç korkulukları eklerken, <code>/goal</code>, <code>/status</code>, <code>/model</code>, <code>--edit</code>, <code>goose review</code>, yapılandırılabilir beceriler ve daha zengin kanca bağlamı etkileşimli ve otomatik iş akışlarını geliştirir. Bunlar, aracı davranışını standartlaştıran veya kodu yerel olarak inceleyen ekipler için çok değerlidir.</li>
+<li><strong>Sağlayıcılar, modeller ve yerel çıkarım</strong> — Yerel çıkarım için MLX ve Linux Vulkan desteğiyle destek, barındırılan sağlayıcılar ve daha yeni modeller arasında önemli ölçüde genişler. Bu entegrasyonlardan birine ihtiyacınız varsa yükseltin; aksi takdirde sağlayıcının mevcudiyeti tek başına kararı yönlendirmemelidir.</li>
+<li><strong>Yükseltme ve taşıma</strong> — Bu, geniş kapsamlı bir özellik sürümüdür; yeniden etiketleme veya yalnızca meta veri güncellemesi değildir. Sağlanan changelog'de hiçbir açık değişiklik veya gerekli geçiş görünmüyor; istikrarlı, etkilenmeyen iş akışlarına sahip kullanıcılar bunu makul ölçüde atlayabilir; ACP, MCP, oturum içe/dışa aktarma, SDK bağlamaları veya yeni kontrollerin kullanıcıları ise yükseltmeden önce bu değişiklikleri gözden geçirmelidir.</li>
+</ul>
+<h2>✨ Özellikler</h2>
+<ul>
+<li>Açılmamış aracı döngüsü <a href="https://github.com/aaif-goose/goose/pull/9574">#9574</a></li>
+<li>Yalnızca ekleme dönüş bağlamına ve bildirilen önbellek semantiğine sahip önbellek güvenli istek derlemesi <a href="https://github.com/aaif-goose/goose/pull/11022">#11022</a></li>
+<li>Komutlar çalıştırılırken kabuk çıktısının yayınlanması <a href="https://github.com/aaif-goose/goose/pull/10808">#10808</a></li>
+<li>Mesaj başına kullanım istatistikleri kullanıcı arayüzü (jetonlar, maliyet, TTFT, jeton/sn) <a href="https://github.com/aaif-goose/goose/pull/10210">#10210</a></li>
+<li>Türetilen oturum toplamlarıyla mesaj başına kullanım/maliyet takibi <a href="https://github.com/aaif-goose/goose/pull/10172">#10172</a></li>
+<li>Doğru maliyet raporlaması için önbellek belirteçlerini izleyin <a href="https://github.com/aaif-goose/goose/pull/9752">#9752</a></li>
+<li>Oturumun dışa aktarımı için işaretleme formatı seçeneği <a href="https://github.com/aaif-goose/goose/pull/10703">#10703</a></li>
+<li>Sürükleme tutamacı ve kalıcı genişliğe sahip yeniden boyutlandırılabilir kenar çubuğu <a href="https://github.com/aaif-goose/goose/pull/10795">#10795</a></li>
+<li>Tek seçimli ortaya çıkarmalar için etkileşimli menü <a href="https://github.com/aaif-goose/goose/pull/10327">#10327</a></li>
+<li>Kenar çubuğu sohbet faresiyle üzerine gelindiğinde oturum meta verileri <a href="https://github.com/aaif-goose/goose/pull/10663">#10663</a></li>
+<li>Çok dilli yerel transkripsiyon için yapılandırılabilir LOCAL_WHISPER_LANGUAGE <a href="https://github.com/aaif-goose/goose/pull/10634">#10634</a></li>
+<li>Yerleşik becerilerin devre dışı bırakılmasına izin ver <a href="https://github.com/aaif-goose/goose/pull/10600">#10600</a></li>
+<li>Sıkıştırma için şablon oluşturmayla yapılandırılmış özet çıktısı <a href="https://github.com/aaif-goose/goose/pull/10471">#10471</a></li>
+<li>Çalışma_dizini Durdurma kancası bağlamına iletin <a href="https://github.com/aaif-goose/goose/pull/10296">#10296</a></li>
+<li>Yüzey çıkış jetonu limiti bilgisi <a href="https://github.com/aaif-goose/goose/pull/10831">#10831</a></li>
+<li><code>model</code> komutu için sekme tamamlama ve anahtar sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/10585">#10585</a></li>
+<li>Araç şemalarındaki yapı birliği numaralandırmalarını daraltın <a href="https://github.com/aaif-goose/goose/pull/10577">#10577</a></li>
+<li>OTEL <a href="https://github.com/aaif-goose/goose/pull/10700">#10700</a> için GenAI semantik kural özellikleri</li>
+<li>Gen_ai nitelikleriyle kök aralığını zenginleştirin ve OTEL çıktı biçimini iyileştirin <a href="https://github.com/aaif-goose/goose/pull/10816">#10816</a></li>
+<li>Antropik ve Google formatlarında ileri görseller ve MCP yerleşik kaynak blobları <a href="https://github.com/aaif-goose/goose/pull/10340">#10340</a></li>
+<li>ACP oturumu/yeni, _meta.hidden <a href="https://github.com/aaif-goose/goose/pull/10811">#10811</a> aracılığıyla Gizli oturumu destekler</li>
+<li>Kararlı aracı olay mesajı kimliği <a href="https://github.com/aaif-goose/goose/pull/10716">#10716</a></li>
+<li>client Kimliği meta veri belgelerinde OAuth logo_uri <a href="https://github.com/aaif-goose/goose/pull/10727">#10727</a></li>
+<li>Musl taşınabilir yapıyı seçmek için yükleyicide Termux algılaması <a href="https://github.com/aaif-goose/goose/pull/10568">#10568</a></li>
+<li>PreToolUse reddi ile kanca özelliği <a href="https://github.com/aaif-goose/goose/pull/9093">#9093</a>, <a href="https://github.com/aaif-goose/goose/pull/9304">#9304</a></li>
+<li>Temsilcinin bitirmeden önce kendi kendini değerlendirmesi için <code>/goal</code> komutu <a href="https://github.com/aaif-goose/goose/pull/9069">#9069</a></li>
+<li><code>/status</code> eğik çizgi komutu <a href="https://github.com/aaif-goose/goose/pull/9845">#9845</a></li>
+<li><code>/model</code> oturum modelini değiştirmek için eğik çizgi komutu <a href="https://github.com/aaif-goose/goose/pull/8747">#8747</a></li>
+<li><code>--edit</code> oturum bayrağı, çatallanmadan önce konuşmayı düzenlemek için <a href="https://github.com/aaif-goose/goose/pull/9799">#9799</a></li>
+<li><code>goose review</code> yerel kod inceleme komutu <a href="https://github.com/aaif-goose/goose/pull/9114">#9114</a></li>
+<li>Beceri desteğiyle açık eklenti genelleştirmesi <a href="https://github.com/aaif-goose/goose/pull/9112">#9112</a></li>
+<li>Uzantıyı çağırma: eşzamansız arka plan görevleri için gözetleme modu <a href="https://github.com/aaif-goose/goose/pull/9519">#9519</a></li>
+<li>Uzantıyı çağırma: temsilci görevleri için bağlam ve çalışma_dir parametreleri <a href="https://github.com/aaif-goose/goose/pull/9518">#9518</a>, <a href="https://github.com/aaif-goose/goose/pull/9520">#9520</a></li>
+<li>~/.agents/AGENTS.md <a href="https://github.com/aaif-goose/goose/pull/9736">#9736</a> adresinden genel ipuçları yükleyin</li>
+<li>Her oturumda yeniden kimlik doğrulamanın önlenmesi için proaktif OAuth belirteci yenilemesi <a href="https://github.com/aaif-goose/goose/pull/8386">#8386</a></li>
+<li>Kararlı OAuth yönlendirmesi_uri için GOOSE_OAUTH_CALLBACK_PORT <a href="https://github.com/aaif-goose/goose/pull/9209">#9209</a></li>
+<li>Tüm sağlayıcılar arasında birleşik düşünme çabası kontrolü <a href="https://github.com/aaif-goose/goose/pull/9242">#9242</a></li>
+<li>Sistem istemi enjeksiyonu ile arka uç kaynakları olarak projeler <a href="https://github.com/aaif-goose/goose/pull/8739">#8739</a></li>
+<li>Gezinme panelinde projeye göre grup sohbet oturumları <a href="https://github.com/aaif-goose/goose/pull/10212">#10212</a></li>
+<li>Gezinme panelinde daraltılabilir proje grubu başlıkları <a href="https://github.com/aaif-goose/goose/pull/10278">#10278</a></li>
+<li>Worktree uyumlu dizin değiştirici <a href="https://github.com/aaif-goose/goose/pull/8450">#8450</a></li>
+<li>Gezinme panelinde sohbet geçmişi arama özelliği <a href="https://github.com/aaif-goose/goose/pull/8448">#8448</a></li>
+<li>Sağlayıcı ızgarasında arama filtresi <a href="https://github.com/aaif-goose/goose/pull/10437">#10437</a></li>
+<li>Otomatik güncelleme indirmelerini devre dışı bırakma seçeneği <a href="https://github.com/aaif-goose/goose/pull/9872">#9872</a></li>
+<li>TUI fark görüntüleyici <a href="https://github.com/aaif-goose/goose/pull/9260">#9260</a></li>
+<li>MAX_CODE_BLOCK_LINES env değişkenleri aracılığıyla yapılandırılabilir <a href="https://github.com/aaif-goose/goose/pull/9301">#9301</a></li>
+<li>Takım çıkış boyutu sınırını yapılandırmak için GOOSE_MAX_TOOL_RESPONSE_SIZE <a href="https://github.com/aaif-goose/goose/pull/9256">#9256</a></li>
+<li>ModelConfig::with_fast içindeki GOOSE_FAST_MODEL env var <a href="https://github.com/aaif-goose/goose/pull/9296">#9296</a></li>
+<li>Hava boşluklu doküman erişimi için GOOSE_DOCS_ROOT <a href="https://github.com/aaif-goose/goose/pull/10294">#10294</a></li>
+<li>Zamanlayıcı için üç aylık seçenek <a href="https://github.com/aaif-goose/goose/pull/9076">#9076</a></li>
+<li>Liman değerlendirme koşucusu <a href="https://github.com/aaif-goose/goose/pull/9138">#9138</a></li>
+<li>kaz://yeni oturum ve kaz://derin bağlantıları devam ettir <a href="https://github.com/aaif-goose/goose/pull/9196">#9196</a>, <a href="https://github.com/aaif-goose/goose/pull/9343">#9343</a></li>
+<li>Goose://new-session <a href="https://github.com/aaif-goose/goose/pull/9427">#9427</a> ile ilk istem</li>
+<li>Şifrelenmiş Nostr oturumu paylaşımı <a href="https://github.com/aaif-goose/goose/pull/8922">#8922</a></li>
+<li>Oturumları içe aktarın <a href="https://github.com/aaif-goose/goose/pull/9474">#9474</a></li>
+<li>Ayarlardaki kimlik doğrulama sekmesiyle Hugging Face OAuth desteği <a href="https://github.com/aaif-goose/goose/pull/9552">#9552</a></li>
+<li>Yerel çıkarım sağlayıcısında MLX modelleri desteği <a href="https://github.com/aaif-goose/goose/pull/9154">#9154</a></li>
+<li>Yerel çıkarım için Linux Vulkan desteği <a href="https://github.com/aaif-goose/goose/pull/9038">#9038</a></li>
+<li>Uyku ve bağlantı kaybından sonra masaüstü ACP oturumlarını yeniden bağlayın <a href="https://github.com/aaif-goose/goose/pull/10411">#10411</a></li>
+<li>ACP hizmeti için TLS desteği <a href="https://github.com/aaif-goose/goose/pull/10088">#10088</a></li>
+<li>Ardışık araç çağrılarını tek bir özetlenmiş zincir kartında gruplayın <a href="https://github.com/aaif-goose/goose/pull/8995">#8995</a></li>
+<li>MCP uygulamalarını trusted sahiplik meta verilerine bağlayın <a href="https://github.com/aaif-goose/goose/pull/10747">#10747</a></li>
+<li>Açık eklentilerdeki MCP uzantıları <a href="https://github.com/aaif-goose/goose/pull/9471">#9471</a></li>
+<li>Sohbet oluşturucunun becerileri <a href="https://github.com/aaif-goose/goose/pull/8881">#8881</a></li>
+<li>Her turda beceri talimatlarını dinamik olarak yenileyin <a href="https://github.com/aaif-goose/goose/pull/9217">#9217</a></li>
+<li>CLI, jeton sayımlarıyla becerileri listelemek için <a href="https://github.com/aaif-goose/goose/pull/9326">#9326</a></li>
+<li>Görüntü okuma aracı <a href="https://github.com/aaif-goose/goose/pull/9607">#9607</a></li>
+<li>Model etkileşimlerini görüntüleyin <a href="https://github.com/aaif-goose/goose/pull/9806">#9806</a></li>
+<li>Diller arası bağlamalar için UniFFI SDK <a href="https://github.com/aaif-goose/goose/pull/9593">#9593</a></li>
+<li>Sağlayıcı, MVP'yi Python tekerlekli yayınlamayla kaz-sdk'ye bağlar <a href="https://github.com/aaif-goose/goose/pull/10208">#10208</a></li>
+<li>Derleme ve Maven yayınlama ile Kotlin FFI <a href="https://github.com/aaif-goose/goose/pull/10375">#10375</a></li>
+<li>Yayın yapıtı olarak kaynak arşivi oluşturun <a href="https://github.com/aaif-goose/goose/pull/10786">#10786</a></li>
+</ul>
+<h3>Yeni Sağlayıcılar</h3>
+<ul>
+<li>Kereviz sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/10714">#10714</a></li>
+<li>Friendli bildirim sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/10762">#10762</a></li>
+<li>Azure AI Foundry çoklu Yüksek Lisans sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/10622">#10622</a></li>
+<li>Dinamik model keşfine sahip OllamaCloud sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/10264">#10264</a></li>
+<li>OpenAI uyumlu Fugu API <a href="https://github.com/aaif-goose/goose/pull/10357">#10357</a> için Sakana AI sağlayıcısı</li>
+<li>iFlytek Spark ve Astron MaaS sağlayıcıları <a href="https://github.com/aaif-goose/goose/pull/9837">#9837</a></li>
+<li>Fireworks AI bildirim sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9990">#9990</a></li>
+<li>OpenRouter istek parametreleri desteği <a href="https://github.com/aaif-goose/goose/pull/9276">#9276</a></li>
+<li>Birlikte AI bildirim sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9545">#9545</a></li>
+<li>OrcaRouter bildirim sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9515">#9515</a></li>
+<li>Şaşkınlık bildirim sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9324">#9324</a></li>
+<li>Alibaba (DashScope aracılığıyla Qwen) bildirim sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9443">#9443</a></li>
+<li>Databricks AI Ağ Geçidi sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9274">#9274</a></li>
+<li>Ölçek yolu sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9254">#9254</a></li>
+<li>NEAR AI Bulut sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9352">#9352</a></li>
+<li>EmpirioLabs bildirim sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9771">#9771</a></li>
+<li>xAI SuperGrok OAuth abonelik sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9420">#9420</a></li>
+<li>Vercel AI Ağ Geçidi <a href="https://github.com/aaif-goose/goose/pull/9144">#9144</a></li>
+<li>Routstr bildirim sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9175">#9175</a></li>
+<li>FuturMix sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/8840">#8840</a></li>
+<li>oMLX bildirim sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9177">#9177</a></li>
+<li>Atomic Chat bildirim sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9210">#9210</a></li>
+<li>Meta Modelleri API <a href="https://github.com/aaif-goose/goose/pull/10432">#10432</a> aracılığıyla Muse Spark 1.1</li>
+<li>Manto uç noktası <a href="https://github.com/aaif-goose/goose/pull/9707">#9707</a> aracılığıyla OpenAI GPT modelleri için AWS Bedrock desteği</li>
+<li>AZURE_OPENAI_AD_TOKEN <a href="https://github.com/aaif-goose/goose/pull/9716">#9716</a> aracılığıyla Azure AD (Entra ID) taşıyıcı belirteci kimlik doğrulaması</li>
+</ul>
+<h3>Yeni Modeller</h3>
+<ul>
+<li>GPT-5.6 desteği <a href="https://github.com/aaif-goose/goose/pull/10384">#10384</a>, <a href="https://github.com/aaif-goose/goose/pull/10349">#10349</a></li>
+<li>GPT-5.5'den ChatGPT Kodeksine kadar bilinen modeller <a href="https://github.com/aaif-goose/goose/pull/9292">#9292</a></li>
+<li>GLM-5.2 desteği <a href="https://github.com/aaif-goose/goose/pull/9967">#9967</a></li>
+<li>Uyarlanabilir düşünmeyle Opus5 desteği <a href="https://github.com/aaif-goose/goose/pull/10686">#10686</a></li>
+<li>Claude-sonnet-5 ve Claude-fable-5'ten bilinen modellere <a href="https://github.com/aaif-goose/goose/pull/10865">#10865</a>, <a href="https://github.com/aaif-goose/goose/pull/10183">#10183</a></li>
+<li>İmleç oluşturucu-2.5 modelleri <a href="https://github.com/aaif-goose/goose/pull/10618">#10618</a></li>
+<li>CLI <a href="https://github.com/aaif-goose/goose/pull/10367">#10367</a>'den imleç aracısı modelleri</li>
+<li>En yeni Gemini modelleri <a href="https://github.com/aaif-goose/goose/pull/10630">#10630</a></li>
+<li>Gemini 3.x'in bilinen konumları ve KNOWN_MODELS girişleri <a href="https://github.com/aaif-goose/goose/pull/9142">#9142</a></li>
+<li>MiniMax-M3 ve M2.7 çeşitleri <a href="https://github.com/aaif-goose/goose/pull/10431">#10431</a></li>
+<li>OVHcloud Qwen3.6-27B modeli <a href="https://github.com/aaif-goose/goose/pull/10339">#10339</a></li>
+</ul>
+<h3>Uluslararasılaşma</h3>
+<ul>
+<li>Fransızca, Almanca, İtalyanca, Portekizce, Endonezce, Malayca, Vietnamca, zh-TW masaüstü yerel ayarları <a href="https://github.com/aaif-goose/goose/pull/10072">#10072</a></li>
+<li>Kore yerelleştirmesi <a href="https://github.com/aaif-goose/goose/pull/9856">#9856</a>, <a href="https://github.com/aaif-goose/goose/pull/10667">#10667</a></li>
+<li>İspanyolca (es) yerel ayarı <a href="https://github.com/aaif-goose/goose/pull/9833">#9833</a></li>
+<li>Japonca yerel ayarı <a href="https://github.com/aaif-goose/goose/pull/9768">#9768</a></li>
+<li>Hintçe Masaüstü yerel ayarı <a href="https://github.com/aaif-goose/goose/pull/9733">#9733</a></li>
+<li>Rusça dil desteği <a href="https://github.com/aaif-goose/goose/pull/9406">#9406</a></li>
+<li>Türkçe masaüstü yerel ayarı <a href="https://github.com/aaif-goose/goose/pull/9392">#9392</a></li>
+<li>Basitleştirilmiş Çince (zh-CN) çevirisi <a href="https://github.com/aaif-goose/goose/pull/8765">#8765</a></li>
+<li>Dil seçme özelliği <a href="https://github.com/aaif-goose/goose/pull/9405">#9405</a></li>
+</ul>
+<h2>🐛 Hata Düzeltmeleri</h2>
+<ul>
+<li>Geçersiz alt tarif içeriğini reddet <a href="https://github.com/aaif-goose/goose/pull/10994">#10994</a></li>
+<li>Hızlı önbelleğe alma için OpenAI Responses-yığın modelleri için sıra bağlamını yerinde tutun <a href="https://github.com/aaif-goose/goose/pull/10993">#10993</a></li>
+<li>Bayt sınırlamalı kabuk kesme önizlemesi <a href="https://github.com/aaif-goose/goose/pull/10992">#10992</a></li>
+<li>OpenRouter için düşünme çabasını sessizce görmezden gelmeyi bırakın <a href="https://github.com/aaif-goose/goose/pull/10991">#10991</a></li>
+<li>Düzenlenen sıraya alınmış mesajları gönderme <a href="https://github.com/aaif-goose/goose/pull/10933">#10933</a></li>
+<li>Tarif şablonu yollarını içerir <a href="https://github.com/aaif-goose/goose/pull/10930">#10930</a></li>
+<li>Kabuk onayı başlıklarını aslına uygun hale getirin <a href="https://github.com/aaif-goose/goose/pull/10986">#10986</a></li>
+<li>MCP uygulama formu gönderimlerini engelle <a href="https://github.com/aaif-goose/goose/pull/10985">#10985</a></li>
+<li>Bedrock aracı hatalarını temizleyin <a href="https://github.com/aaif-goose/goose/pull/10934">#10934</a></li>
+<li>Model keşfi sırasında örtülü OAuth <a href="https://github.com/aaif-goose/goose/pull/10929">#10929</a></li>
+<li>ACP oturumu adlandırmasını canlı konuşmaların dışında tutun <a href="https://github.com/aaif-goose/goose/pull/10963">#10963</a></li>
+<li>MCP kaynaklarındaki Unicode etiketlerini temizleyin <a href="https://github.com/aaif-goose/goose/pull/10746">#10746</a></li>
+<li>MCP OAuth geri aramasından RFC 9207 iss'yi koruyun <a href="https://github.com/aaif-goose/goose/pull/10678">#10678</a></li>
+<li>Masaüstündeki Shell ACP sağlayıcıları <a href="https://github.com/aaif-goose/goose/pull/10907">#10907</a></li>
+<li>Toplam istek zaman aşımı süresinde akış yanıtlarını öldürmeyi durdurun <a href="https://github.com/aaif-goose/goose/pull/10620">#10620</a></li>
+<li>LRU tahliyesinden sonra aracı yeniden oluşturulduğunda final_output_tool'u geri yükleyin <a href="https://github.com/aaif-goose/goose/pull/10793">#10793</a></li>
+<li>Oturum yükü sırasında O(n²) klonlamasından kaçının <a href="https://github.com/aaif-goose/goose/pull/10665">#10665</a></li>
+<li>Varsayılan goose=info filtresini geçecek şekilde alt stderr günlük hedefinin önüne ekleyin <a href="https://github.com/aaif-goose/goose/pull/10901">#10901</a></li>
+<li>Yalnızca model olmayan veriler için statik model listesine geri dönme <a href="https://github.com/aaif-goose/goose/pull/10189">#10189</a></li>
+<li>Ad eksik olduğunda veya yapılandırmada env: kullanıldığında Stdio uzantıları sessizce atlanır <a href="https://github.com/aaif-goose/goose/pull/10773">#10773</a></li>
+<li>İlk ACP bağlantısı yerine başlangıçta zamanlayıcıyı başlat <a href="https://github.com/aaif-goose/goose/pull/10766">#10766</a></li>
+<li>Oturum başlangıcında devre dışı bırakılan yerleşik uzantılara (geliştirici) saygı gösterin <a href="https://github.com/aaif-goose/goose/pull/10223">#10223</a></li>
+<li>OSV kontrolleri için PyPI gereksinimlerini ayrıştırma <a href="https://github.com/aaif-goose/goose/pull/10510">#10510</a></li>
+<li>Telgrafta ses dosyası uzantıları içerir <a href="https://github.com/aaif-goose/goose/pull/10456">#10456</a></li>
+<li>Reddedilen araç isteği önceliğini koru <a href="https://github.com/aaif-goose/goose/pull/10612">#10612</a></li>
+<li>Alt dizin ipucu keşfini içerir <a href="https://github.com/aaif-goose/goose/pull/10545">#10545</a></li>
+<li>Zamanlama modunu yeniden açarken eski doğrulama hatasını temizleyin <a href="https://github.com/aaif-goose/goose/pull/10627">#10627</a></li>
+<li>Linux.rs'de kabuk/alt işlem çağrısını sterilize edin <a href="https://github.com/aaif-goose/goose/pull/10748">#10748</a></li>
+<li>İkili dosyaları kopyalamadan önce hedefin bağlantısını kaldırın <a href="https://github.com/aaif-goose/goose/pull/10705">#10705</a></li>
+<li>Antropik bildirim sağlayıcısında <a href="https://github.com/aaif-goose/goose/pull/10440">#10440</a> timeout_seconds'ı onurlandırın</li>
+<li>Kullanıcı mesajlarını düzenlerken görüntülerin kaldırılmasına izin ver <a href="https://github.com/aaif-goose/goose/pull/9979">#9979</a></li>
+<li>Akıl yürütme_içeriğini reddeden Cerebras modelleri için satır içi düşünmeyi koruyun <a href="https://github.com/aaif-goose/goose/pull/10774">#10774</a></li>
+<li>CLI akışının O(n^2) <a href="https://github.com/aaif-goose/goose/pull/10487">#10487</a> yerine artımlı oluşturulmasını sağlayın</li>
+<li>Birlikte sağlayıcı: model listesi yanıtını ayrıştırma <a href="https://github.com/aaif-goose/goose/pull/10576">#10576</a></li>
+<li>v4 API <a href="https://github.com/aaif-goose/goose/pull/10729">#10729</a> için DeepSeek model adları</li>
+<li>Claude Kodu ve Pi model seçici seçimini adaptöre <a href="https://github.com/aaif-goose/goose/pull/10675">#10675</a>, <a href="https://github.com/aaif-goose/goose/pull/10707">#10707</a> iletin</li>
+<li>Platform uzantılarını taşırken etkin bayrağını koru <a href="https://github.com/aaif-goose/goose/pull/10690">#10690</a></li>
+<li>Oturum çalışma_dir'ini on_call_tool'a <a href="https://github.com/aaif-goose/goose/pull/10689">#10689</a> aktarın</li>
+<li>Rakip takım bağımsız değişkenlerini koruyun <a href="https://github.com/aaif-goose/goose/pull/10529">#10529</a></li>
+<li>Yerel çıkarım için veri olarak XML parçacıklarını JSON içinde tutun <a href="https://github.com/aaif-goose/goose/pull/10606">#10606</a></li>
+<li>Başlıkta oluşturulan sohbet başlığını senkronize edin <a href="https://github.com/aaif-goose/goose/pull/10578">#10578</a></li>
+<li>Telegram ağ geçidi oturumlarında araç onayı istemi <a href="https://github.com/aaif-goose/goose/pull/10613">#10613</a></li>
+<li>CLI sağlayıcı istemlerini süreç bağımsız değişkenlerinin dışında tutun <a href="https://github.com/aaif-goose/goose/pull/10547">#10547</a></li>
+<li>Statik model listeleri için eski envanteri göz ardı edin <a href="https://github.com/aaif-goose/goose/pull/10591">#10591</a></li>
+<li>Eksik boyutları silme ve doldurma sırasında öne çıkan model boyutunu koruyun <a href="https://github.com/aaif-goose/goose/pull/10422">#10422</a></li>
+<li>Şema sürümü <a href="https://github.com/aaif-goose/goose/pull/10586">#10586</a> ile atomik olarak envanter tabloları oluşturun</li>
+<li>OpenAI uyumlu arka uçlar için araç şemalarında oneOf'tan anyOf'a yeniden yazın <a href="https://github.com/aaif-goose/goose/pull/10571">#10571</a></li>
+<li>Yerel olmayan sağlayıcılar için özel modele varsayılan olarak izin ver <a href="https://github.com/aaif-goose/goose/pull/10438">#10438</a></li>
+<li>Mutlak kaz yolu kökleri gerektir <a href="https://github.com/aaif-goose/goose/pull/10454">#10454</a></li>
+<li>İsteğe göre akıllı kapsam onayı <a href="https://github.com/aaif-goose/goose/pull/10457">#10457</a></li>
+<li>Sabit alt tarif değerlerini koruyun <a href="https://github.com/aaif-goose/goose/pull/10452">#10452</a></li>
+<li>Git'i paketleyin, böylece keşiş Flatpak'teki paket kaydını kopyalayabilir <a href="https://github.com/aaif-goose/goose/pull/10511">#10511</a></li>
+<li>Canlı ACP oturumu sırasında görüntü içeriği parçalarını client'e ilet <a href="https://github.com/aaif-goose/goose/pull/10485">#10485</a></li>
+<li>Kilitlenmeleri önlemek için ana çalışma zamanında Gönderim Kodu Modu geri aramaları <a href="https://github.com/aaif-goose/goose/pull/10484">#10484</a></li>
+<li>OAuth belirteci önbelleklerini koruyun <a href="https://github.com/aaif-goose/goose/pull/10516">#10516</a></li>
+<li>İçerik kitle sınırlarını koruyun <a href="https://github.com/aaif-goose/goose/pull/10493">#10493</a></li>
+<li>Bağlı planlanmış tarif doğrulaması <a href="https://github.com/aaif-goose/goose/pull/10509">#10509</a></li>
+<li>Bağlantıyı kesmek yerine sevk işleyicilerinden JSON-RPC hatalarını döndürün <a href="https://github.com/aaif-goose/goose/pull/10499">#10499</a></li>
+<li>Yerel çıkarımlardan kaçının Metal sökme çökmesi <a href="https://github.com/aaif-goose/goose/pull/10508">#10508</a></li>
+<li>Musl yapıları için indeks haritası serde desteğini etkinleştirin <a href="https://github.com/aaif-goose/goose/pull/10507">#10507</a></li>
+<li>Oturum devam ettirildiğinde sohbeti en son cevaba kaydırın <a href="https://github.com/aaif-goose/goose/pull/10501">#10501</a></li>
+<li>Büyük müdahale sızıntısı dosyalarının güvenliğini sağlayın <a href="https://github.com/aaif-goose/goose/pull/10482">#10482</a></li>
+<li>Model seçicinin modelleri <a href="https://github.com/aaif-goose/goose/pull/10489">#10489</a> listelemesi için LiteLLM'yi yalnızca yenileme envanterine kaydedin</li>
+<li>CLI <a href="https://github.com/aaif-goose/goose/pull/10420">#10420</a>'de sağlayıcı seçici yüksekliğini sınırlayın</li>
+<li>Mevcut gizli diziler dosyası izinlerini sıkılaştırın <a href="https://github.com/aaif-goose/goose/pull/10453">#10453</a></li>
+<li>Geliştirici uzantısındaki <a href="https://github.com/aaif-goose/goose/pull/10451">#10451</a> görüntü erişim yeteneklerini sınıflandırın</li>
+<li>Tek seferlik izin kapsamını koruyun <a href="https://github.com/aaif-goose/goose/pull/10450">#10450</a></li>
+<li>Goose:// şema işleyicisini Flatpak masaüstü girişine kaydedin <a href="https://github.com/aaif-goose/goose/pull/10461">#10461</a></li>
+<li>Yinelenen tarif parametre anahtarlarını reddet <a href="https://github.com/aaif-goose/goose/pull/10448">#10448</a></li>
+<li>GUI kapanışında yetim kaz servis arka uçlarını eş zamanlı olarak öldür <a href="https://github.com/aaif-goose/goose/pull/10292">#10292</a></li>
+<li>Kod Modu şemasından önce kendine referanslı $ref döngülerini kırın <a href="https://github.com/aaif-goose/goose/pull/10469">#10469</a></li>
+<li>Windows'ta çok satırlı yapıştırmanın otomatik olarak satır satır gönderilmesini durdurun <a href="https://github.com/aaif-goose/goose/pull/10326">#10326</a></li>
+<li>Konfigürasyon Düzenleyicisi'nde <a href="https://github.com/aaif-goose/goose/pull/10390">#10390</a> iç içe konfigürasyon değerlerini gizle</li>
+<li>TUI komut dosyalarını cwd <a href="https://github.com/aaif-goose/goose/pull/10449">#10449</a>'den çözümlemeyi durdurun</li>
+<li>MCP Uygulama araçlarını Kod Modu geri aramalarından hariç tutun <a href="https://github.com/aaif-goose/goose/pull/10290">#10290</a></li>
+<li>Geliştirici kabuk aracı çağrılarına varsayılan uzantı zaman aşımını uygulayın <a href="https://github.com/aaif-goose/goose/pull/10348">#10348</a></li>
+<li>Çok turlu takım çağrılarında DeepSeek düşünme modu için Reasoning_content'i koruyun <a href="https://github.com/aaif-goose/goose/pull/10366">#10366</a></li>
+<li>Bilgi istemi zaman damgalarını saat dilimini açık hale getirin <a href="https://github.com/aaif-goose/goose/pull/10209">#10209</a></li>
+<li>Onay sırasında kompakt devre dışı bırakıldı <a href="https://github.com/aaif-goose/goose/pull/10089">#10089</a></li>
+<li>Boş dize bitiş_sebebini akışta terminal dışı olarak değerlendirin <a href="https://github.com/aaif-goose/goose/pull/10258">#10258</a></li>
+<li>Gemini OAuth'a katılım <a href="https://github.com/aaif-goose/goose/pull/10363">#10363</a>, <a href="https://github.com/aaif-goose/goose/pull/8905">#8905</a></li>
+<li>Sessizce durmak yerine boş sağlayıcı dönüşlerini yeniden deneyin <a href="https://github.com/aaif-goose/goose/pull/10360">#10360</a></li>
+<li>FMA/AVX2 olmayan x86_64 CPU'larda lama.cpp arka uç başlatma işlemini SIGILL'e karşı koruyun <a href="https://github.com/aaif-goose/goose/pull/10105">#10105</a></li>
+<li>Yanıtları işlev çağrısı adlarından arındırın <a href="https://github.com/aaif-goose/goose/pull/10344">#10344</a></li>
+<li>Temsilcinin gerçekte sunduğu kimliklerden oturum modunu seçin <a href="https://github.com/aaif-goose/goose/pull/10320">#10320</a></li>
+<li>Anthropic 400'ü düzeltmek için yinelenen imzalı düşünme bloklarını tekilleştirin <a href="https://github.com/aaif-goose/goose/pull/10083">#10083</a></li>
+<li>Nöbetçi &quot;geçerliliği&quot; <a href="https://github.com/aaif-goose/goose/pull/10305">#10305</a> sızdırmak yerine sağlayıcının varsayılan modelini çözümleyin</li>
+<li>/model-info <a href="https://github.com/aaif-goose/goose/pull/10165">#10165</a> adresinden etkin bağlam sınırını döndür</li>
+<li>rustls-tls <a href="https://github.com/aaif-goose/goose/pull/10116">#10116</a> arkasında bulunan Gate rcgen aws_lc_rs özelliği</li>
+<li>Kısmi Yanıt çıkış öğelerini tolere edin <a href="https://github.com/aaif-goose/goose/pull/10108">#10108</a></li>
+<li>Databricks'teki araçlar için her zaman OpenAI uyumlu &quot;parametreleri&quot; kullanın <a href="https://github.com/aaif-goose/goose/pull/10101">#10101</a></li>
+<li>Kabuktan kaçan görüntü yollarından çıkış yapın <a href="https://github.com/aaif-goose/goose/pull/10098">#10098</a></li>
+<li>Mac otomatik güncelleme yapılandırmasını tohumla <a href="https://github.com/aaif-goose/goose/pull/10132">#10132</a></li>
+<li>Bedrock Converse'te çıkarım yapılandırmasını (max_tokens, sıcaklık) gönder <a href="https://github.com/aaif-goose/goose/pull/9889">#9889</a></li>
+<li>Tekilleştirme Nostr oturumu derin bağlantı içe aktarmaları <a href="https://github.com/aaif-goose/goose/pull/9918">#9918</a></li>
+<li>Belirleyici olarak kalıcı 400'leri yeniden denemeyin (düşünme bloğu değişmezliği) <a href="https://github.com/aaif-goose/goose/pull/10005">#10005</a></li>
+<li>OTLP dışa aktarımının <code>goose serve</code> modunda çalışması için eşzamansız reqwest client kullanın <a href="https://github.com/aaif-goose/goose/pull/10100">#10100</a></li>
+<li>Paniğe kapılmak yerine nesne olmayan araç çağrısı argümanlarını reddedin <a href="https://github.com/aaif-goose/goose/pull/9832">#9832</a></li>
+<li>İstemleri geçmişe kaydet/düzenle <a href="https://github.com/aaif-goose/goose/pull/10011">#10011</a></li>
+<li>Planlanan oturumların listesi için session.message_count değerini kullanın <a href="https://github.com/aaif-goose/goose/pull/10026">#10026</a></li>
+<li>Dizinler olmadan akışlı araç çağrılarını destekleyin <a href="https://github.com/aaif-goose/goose/pull/10023">#10023</a></li>
+<li>Hızlı model işlemleri için genişletilmiş düşünmeyi devre dışı bırakın <a href="https://github.com/aaif-goose/goose/pull/9815">#9815</a></li>
+<li>DeepSeek/Kimi aracı çağrıları için akış parçaları arasında tampon düşünme <a href="https://github.com/aaif-goose/goose/pull/9704">#9704</a></li>
+<li>Kesilmiş araç çağrısı bağımsız değişkenleri için işlem yapılabilir hatalar ortaya çıkar <a href="https://github.com/aaif-goose/goose/pull/9946">#9946</a></li>
+<li>Bir uzantıyı devre dışı bırakırken iyimser geçiş durumunu göster <a href="https://github.com/aaif-goose/goose/pull/9882">#9882</a></li>
+<li>Standart kullanım güncellemesinde databricks_v2 fiyatlandırmasını ve yüzey maliyetini çözün <a href="https://github.com/aaif-goose/goose/pull/9925">#9925</a></li>
+<li>Mac güncelleyici meta verilerini yayınlayın <a href="https://github.com/aaif-goose/goose/pull/9945">#9945</a></li>
+<li>STDIO uzantılarının <a href="https://github.com/aaif-goose/goose/pull/9482">#9482</a> düğümünü çözümlemesi için hermit'i macOS'ta etkinleştirin</li>
+<li>Otomatik görselleştirici veri parametresi için JSON kodlu dizeyi kabul edin <a href="https://github.com/aaif-goose/goose/pull/9838">#9838</a></li>
+<li>Developer/read_image <a href="https://github.com/aaif-goose/goose/pull/9927">#9927</a> içindeki URL görüntüsü alınırken Kullanıcı Aracısı gönder</li>
+<li>Sıcaklığı ChatGPT Codex sağlayıcısına <a href="https://github.com/aaif-goose/goose/pull/9931">#9931</a> iletmeyin</li>
+<li>Uzantı ortamı haritalarını temizleyin <a href="https://github.com/aaif-goose/goose/pull/9884">#9884</a></li>
+<li>GCP: yeniden kimlik doğrulama sonrasında yenilenen gcloud jetonunu kullanın (401/403'te Vertex AI'yi yeniden deneyin) <a href="https://github.com/aaif-goose/goose/pull/9849">#9849</a></li>
+<li>/goal veya /grind ayarlandığında bir dönüş başlatın <a href="https://github.com/aaif-goose/goose/pull/9801">#9801</a></li>
+<li>Düşünce yapılandırmasını Bedrock Anthropic modellerine aktarın <a href="https://github.com/aaif-goose/goose/pull/9794">#9794</a></li>
+<li>Oturumlar arasında geçiş yaptıktan sonra uzantı simgesini görünür tutun <a href="https://github.com/aaif-goose/goose/pull/9787">#9787</a></li>
+<li>Çağrıda tarif dışı proje yapılandırma dosyalarını atla <a href="https://github.com/aaif-goose/goose/pull/9808">#9808</a></li>
+<li>Bir dönüş içinde yinelenen araç çağrısı kimliklerini tekilleştirin <a href="https://github.com/aaif-goose/goose/pull/9792">#9792</a></li>
+<li>Paketlenmiş uzantıları keşiften çözümleyin <a href="https://github.com/aaif-goose/goose/pull/9759">#9759</a></li>
+<li>URL şeması atlandığında özel OpenAI sağlayıcısı bağlantı noktasını bırakıyor <a href="https://github.com/aaif-goose/goose/pull/9730">#9730</a></li>
+<li>Özel uzantı komutunda Windows ters eğik çizgi yollarını koruyun <a href="https://github.com/aaif-goose/goose/pull/9741">#9741</a></li>
+<li>AgentInfo'yu ACP başlatma yanıtına dahil et <a href="https://github.com/aaif-goose/goose/pull/9765">#9765</a></li>
+<li>ACP yarış durumunu iptal eder <a href="https://github.com/aaif-goose/goose/pull/9804">#9804</a></li>
+<li>Oluşturulan alt aracılarda oturum açma kabuğu PATH'ini devralın <a href="https://github.com/aaif-goose/goose/pull/9737">#9737</a></li>
+<li>GOOSE_CONTEXT_LIMIT <a href="https://github.com/aaif-goose/goose/pull/9738">#9738</a> için dize değerlerini kabul edin</li>
+<li>Yenilemeden sonra reddedilen OAuth kimlik bilgilerini temizle <a href="https://github.com/aaif-goose/goose/pull/9694">#9694</a></li>
+<li>Antropik çıktı sınırı <a href="https://github.com/aaif-goose/goose/pull/9814">#9814</a> dahilinde geniş kapsamlı düşünmeyi sürdürün</li>
+<li>RPM yapı kimliği bağlantılarını devre dışı bırakın <a href="https://github.com/aaif-goose/goose/pull/9671">#9671</a></li>
+<li>OpenAI <a href="https://github.com/aaif-goose/goose/pull/9649">#9649</a> için base_url türetmedeki özel API yolunu koruyun</li>
+<li>Devam derin bağlantılarını işle <a href="https://github.com/aaif-goose/goose/pull/9298">#9298</a></li>
+<li>Eklenti kancası komutları için PATH'i onarın <a href="https://github.com/aaif-goose/goose/pull/9615">#9615</a></li>
+<li>Cmd/Ctrl+T yeni sohbet kısayolunu geri yükleyin <a href="https://github.com/aaif-goose/goose/pull/9614">#9614</a></li>
+<li>Uzantı açıklaması içeren kurşun, HTTP/SSE aktarım etiketini kısaltın <a href="https://github.com/aaif-goose/goose/pull/9653">#9653</a></li>
+<li>Kenar çubuğunu açmak için menü simgesinden bahsedin <a href="https://github.com/aaif-goose/goose/pull/9643">#9643</a></li>
+<li>Oluşturucuda birden fazla örneği önlemek için React'i Tekilleştirme <a href="https://github.com/aaif-goose/goose/pull/9631">#9631</a></li>
+<li>Uvx ve jbang komut dosyalarına keşiş temizliği ekleyin <a href="https://github.com/aaif-goose/goose/pull/9616">#9616</a></li>
+<li>Engelleyici OTLP HTTP dışa aktarıcısını kullanın <a href="https://github.com/aaif-goose/goose/pull/9599">#9599</a></li>
+<li>Kullanılamayan sağlayıcıyla oturuma devam ederken varsayılan sağlayıcıya geri dönün <a href="https://github.com/aaif-goose/goose/pull/9547">#9547</a></li>
+<li>OTLP HTTP dışa aktarıcı toplu iş parçacığı için Tokio çalışma zamanını sağlayın <a href="https://github.com/aaif-goose/goose/pull/9541">#9541</a></li>
+<li>Yerel sunucular için bağlam sınırını düzeltmek için /v1/models'den meta.n_ctx'i okuyun <a href="https://github.com/aaif-goose/goose/pull/9530">#9530</a></li>
+<li>Oturum geçmişi kaydırma çubuğunu pencere kenarıyla hizalayın <a href="https://github.com/aaif-goose/goose/pull/9601">#9601</a></li>
+<li><a href="https://github.com/aaif-goose/goose/pull/9543">#9543</a> adını değiştirdikten sonra kenar çubuğundaki oturum adını yenileyin</li>
+<li>Çözülmüş beceriyi destekleyen dosya yollarını göster <a href="https://github.com/aaif-goose/goose/pull/9584">#9584</a></li>
+<li>ConverseStream API <a href="https://github.com/aaif-goose/goose/pull/9579">#9579</a> aracılığıyla gerçek Bedrock akışını uygulayın</li>
+<li>Kullanım ölçümünde OpenAI-yerel önbelleğe alınmış_belirteçleri kaydedin <a href="https://github.com/aaif-goose/goose/pull/9829">#9829</a></li>
+<li>Moonshot sağlayıcısı için API URL'sini geçersiz kılma seçeneği eklendi <a href="https://github.com/aaif-goose/goose/pull/9819">#9819</a></li>
+<li>Boşluklu görüntü yollarını algıla <a href="https://github.com/aaif-goose/goose/pull/9387">#9387</a></li>
+<li>Yeni sohbet kısayolu navigasyonunu geri yükleyin <a href="https://github.com/aaif-goose/goose/pull/9528">#9528</a></li>
+<li>Çağrıda sınırsız bellek büyümesini önlemek için eski tamamlanmış görevleri çıkarın <a href="https://github.com/aaif-goose/goose/pull/9514">#9514</a></li>
+<li>OAuth: WSL'de takılmak yerine MCP geri arama bekleme süresi aşımı <a href="https://github.com/aaif-goose/goose/pull/9536">#9536</a></li>
+<li>Çağrı temsilcisindeki eşleşmeyen uzantı adları konusunda uyar <a href="https://github.com/aaif-goose/goose/pull/9513">#9513</a></li>
+<li>Yakın zamanda oluşturulan bir oturumun silinmesi ve ardından yeni bir oturumun oluşturulması, silinen oturumun içeriğini gösterir <a href="https://github.com/aaif-goose/goose/pull/9351">#9351</a></li>
+<li>decline'yi ortaya çıkarın ve eylemleri uçtan uca iptal edin <a href="https://github.com/aaif-goose/goose/pull/9437">#9437</a></li>
+<li>Tarif parametre formunu iptal ederken modu kapatın <a href="https://github.com/aaif-goose/goose/pull/9195">#9195</a></li>
+<li>Araç isteği zaman damgasının, araç yanıt zaman damgasından <a href="https://github.com/aaif-goose/goose/pull/9462">#9462</a> önce geldiğinden emin olun</li>
+<li>Ollama_cloud'u standart sağlayıcıyla <a href="https://github.com/aaif-goose/goose/pull/9639">#9639</a> doğru şekilde eşleyin</li>
+<li>Groq sağlayıcısı <a href="https://github.com/aaif-goose/goose/pull/9790">#9790</a> için hatalı maksimum belirteç değerleri</li>
+<li>Akış kod çözme hatalarını yeniden denenebilir olarak işaretleyin <a href="https://github.com/aaif-goose/goose/pull/9723">#9723</a></li>
+<li>Bedrock ValidationException'ı ExecutionError <a href="https://github.com/aaif-goose/goose/pull/9735">#9735</a> olarak sınıflandırın</li>
+<li>Modelleri listelerken tüm Databricks AI Gateway v2 uç noktalarına göz atın <a href="https://github.com/aaif-goose/goose/pull/9753">#9753</a></li>
+<li>Yapılandırma yenileme sırasında ayrıştırılamayan uzantı girişlerini koruyun <a href="https://github.com/aaif-goose/goose/pull/9439">#9439</a></li>
+<li>Eğik çizgi yardımını CLI <a href="https://github.com/aaif-goose/goose/pull/10173">#10173</a> içindeki yerleşiklerle senkronize edin</li>
+<li>Unicode noktalama işaretlerini görüntü yolu sonlandırıcıları olarak değerlendirin <a href="https://github.com/aaif-goose/goose/pull/10106">#10106</a></li>
+<li>Sağlayıcıya özel request_params'ı delege() oturumlarına aktarmayın <a href="https://github.com/aaif-goose/goose/pull/9906">#9906</a></li>
+<li>Başlangıçta boş hayalet oturumları temizle <a href="https://github.com/aaif-goose/goose/pull/9651">#9651</a></li>
+<li>MCP aracı yanıtından yapılandırılmış İçeriği dahil et <a href="https://github.com/aaif-goose/goose/pull/10128">#10128</a></li>
+<li>Oturum silindiğinde aracı temizleme hatalarını yayma <a href="https://github.com/aaif-goose/goose/pull/10112">#10112</a></li>
+<li>Oturum açma kabuğu PATH probunun başlangıçta kazı askıya almasını önleyin <a href="https://github.com/aaif-goose/goose/pull/8804">#8804</a></li>
+<li>Oturum başlığı oluşturma işleminden ön istemi hariç tut <a href="https://github.com/aaif-goose/goose/pull/8793">#8793</a></li>
+<li>Bir tarifin planını iptal etmek onları silmemelidir <a href="https://github.com/aaif-goose/goose/pull/8978">#8978</a></li>
+<li>ACP'de tohum sağlayıcı devir geçmişi <a href="https://github.com/aaif-goose/goose/pull/8941">#8941</a></li>
+<li>goose2 arayüzü yoğunluk ayarlarına uyun <a href="https://github.com/aaif-goose/goose/pull/8953">#8953</a></li>
+<li>Goose2'nin vurgu rengine uygun olmasını sağlayın <a href="https://github.com/aaif-goose/goose/pull/8952">#8952</a></li>
+<li>Tekrar mesaj zaman damgalarını koru <a href="https://github.com/aaif-goose/goose/pull/8942">#8942</a></li>
+<li>Goose2 penceresi minimum boyutu <a href="https://github.com/aaif-goose/goose/pull/8946">#8946</a></li>
+<li>goose2 <a href="https://github.com/aaif-goose/goose/pull/8937">#8937</a>'de dönüştürülerek rasterleştirilmiş iletişim metninden kaçının</li>
+<li>Yeniden adlandırılan becerileri ayrıntılı görünümde açık tutun <a href="https://github.com/aaif-goose/goose/pull/8935">#8935</a></li>
+<li>Model seçici, sağlayıcı yüklenirken kullanılabilir durumda kalır <a href="https://github.com/aaif-goose/goose/pull/8900">#8900</a></li>
+<li>ACP isteklerini eşzamanlı olarak yönetin <a href="https://github.com/aaif-goose/goose/pull/8781">#8781</a></li>
+<li>Balık oturum açma kabuğunun MCP başlangıcını bozmaması için hermit env'yi doğrudan düğüm dolgularına uygulayın <a href="https://github.com/aaif-goose/goose/pull/10028">#10028</a></li>
+<li>Uzantı formları aracılığıyla komut bağımsız değişkenlerini koruyun <a href="https://github.com/aaif-goose/goose/pull/10527">#10527</a></li>
+<li>Kod modu için manuel onayı zorunlu kılın <a href="https://github.com/aaif-goose/goose/pull/10528">#10528</a></li>
+<li>Uygulama dosyası işlemlerini sınırlandırın <a href="https://github.com/aaif-goose/goose/pull/10481">#10481</a></li>
+<li>Kod modunda <a href="https://github.com/aaif-goose/goose/pull/10572">#10572</a> pctx 0.4.1 ile özyinelemeli şema türlerini koruyun</li>
+<li>İlk başlatmada kabuk çalışma dizinini kullanın <a href="https://github.com/aaif-goose/goose/pull/10655">#10655</a></li>
+<li>OpenRouter model seçici için envanter yenilemeyi etkinleştirin <a href="https://github.com/aaif-goose/goose/pull/10641">#10641</a></li>
+<li>ACP'de okuma satırlarını koruyun ve araç çıktısını yeniden yükleyin <a href="https://github.com/aaif-goose/goose/pull/10662">#10662</a></li>
+<li>CLI ve Masaüstünde <a href="https://github.com/aaif-goose/goose/pull/10654">#10654</a> yüzey aracı çağrı çıkışı</li>
+<li>Sağlayıcı isteklerinde aşırı uzun işlev adları <a href="https://github.com/aaif-goose/goose/pull/10659">#10659</a></li>
+<li>ACP araç çağrısı güncelleme alanlarını koru <a href="https://github.com/aaif-goose/goose/pull/10653">#10653</a></li>
+<li>Devre dışı bırakılan OpenRouter gerekçesini atlayın <a href="https://github.com/aaif-goose/goose/pull/10517">#10517</a></li>
+<li>Terminal kurtarma hatasından sonra eski bekleyen ACP bağlantısını temizleyin <a href="https://github.com/aaif-goose/goose/pull/10552">#10552</a></li>
+<li>Sıraya alınmışSteer bildiriminde bekleyen yönlendirme mesajını onaylayın <a href="https://github.com/aaif-goose/goose/pull/10532">#10532</a></li>
+<li>Dinamik model keşfini ve mevcut Grok desteğini geri yükleyin <a href="https://github.com/aaif-goose/goose/pull/10756">#10756</a></li>
+<li>Temsilcileri çağırmak için ana sağlayıcıyı yeniden kullanın <a href="https://github.com/aaif-goose/goose/pull/10754">#10754</a></li>
+<li>Pi için izin modu anlaşmasını atla <a href="https://github.com/aaif-goose/goose/pull/10701">#10701</a></li>
+<li>Önek önbelleğini korumak için sıra başlangıcında sıra bağlamı zaman damgasını dondurun <a href="https://github.com/aaif-goose/goose/pull/10734">#10734</a></li>
+<li>Mevcut Kimi serisiyle Moonshot model listesini yenileyin <a href="https://github.com/aaif-goose/goose/pull/10696">#10696</a></li>
+<li>Kimi koduyla bilinen modellerin meta verilerini mevcut platform dizisiyle güncelleyin <a href="https://github.com/aaif-goose/goose/pull/10713">#10713</a></li>
+<li>Oturum açıldığında tüm görüşmenin iki kez yüklenmesini önleyin <a href="https://github.com/aaif-goose/goose/pull/10794">#10794</a></li>
+<li>GLM/Minimax modellerindeki hatalı biçimlendirilmiş takım çağrılarını reddetmek yerine kurtarın <a href="https://github.com/aaif-goose/goose/pull/10230">#10230</a></li>
+<li>Yapılandırmadan çıkıldığında imleci geri yükle <a href="https://github.com/aaif-goose/goose/pull/4889">#4889</a></li>
+</ul>
+<h2>🔧 İyileştirmeler</h2>
+<ul>
+<li>Sıra bağlamını OpenAI uyumlu önek önbelleğinin dışında tutun <a href="https://github.com/aaif-goose/goose/pull/10937">#10937</a></li>
+<li>Sıra bağlamını Antropik önek önbelleğinden uzak tutun <a href="https://github.com/aaif-goose/goose/pull/10030">#10030</a></li>
+<li>Sağlayıcı çözünürlüğünü paralelleştirin ve SQLite havuzunu hevesle başlatın <a href="https://github.com/aaif-goose/goose/pull/8899">#8899</a></li>
+<li>Başlangıçta _goose/providers/list RPC çağrısını tekilleştirin <a href="https://github.com/aaif-goose/goose/pull/8873">#8873</a></li>
+<li>Kompakt takım şeması JSON <a href="https://github.com/aaif-goose/goose/pull/10409">#10409</a></li>
+<li>Geliştirici profilindeki bağımlılıklar için hata ayıklama bilgilerini bırakın <a href="https://github.com/aaif-goose/goose/pull/9843">#9843</a></li>
+<li>Belirteç sayımı için LRU önbelleğini kullanın <a href="https://github.com/aaif-goose/goose/pull/9586">#9586</a></li>
+<li>Temizlemeyle birleştirilebilir yapılandırmalar <a href="https://github.com/aaif-goose/goose/pull/8378">#8378</a></li>
+<li>Tahribatsız sağlayıcı değiştirme ile sağlayıcı başına yapılandırılmış yapılandırma bloğu <a href="https://github.com/aaif-goose/goose/pull/8977">#8977</a></li>
+<li>Linux musl CLI derlemeleri <a href="https://github.com/aaif-goose/goose/pull/9240">#9240</a></li>
+<li>Windows CUDA sürüm yapıları <a href="https://github.com/aaif-goose/goose/pull/8750">#8750</a></li>
+<li>Linux masaüstü Vulkan paketleri <a href="https://github.com/aaif-goose/goose/pull/9323">#9323</a></li>
+<li>Masaüstü yönlendirmeyi React Router 8.3.0 <a href="https://github.com/aaif-goose/goose/pull/10971">#10971</a>'ye taşıyın</li>
+<li>3.0 <a href="https://github.com/aaif-goose/goose/pull/10789">#10789</a> rmcp'ye yükseltme</li>
+<li>MCP araç listesi değişiklik bildirimlerini yönetin <a href="https://github.com/aaif-goose/goose/commit/e7088ee">#e7088ee</a></li>
+<li>Uzantıları Yeniden Tasarlama sayfası <a href="https://github.com/aaif-goose/goose/pull/8940">#8940</a></li>
+<li>Beceri kütüphanesini yeniden tasarlayın <a href="https://github.com/aaif-goose/goose/pull/8868">#8868</a></li>
+<li>Mesaj baloncukları için karanlık mod satır içi kod stili <a href="https://github.com/aaif-goose/goose/pull/10861">#10861</a></li>
+<li>Koyu temalı mesaj yüzeylerini iyileştirin <a href="https://github.com/aaif-goose/goose/pull/10693">#10693</a></li>
+<li>Açık temada satır içi kod kontrastı iyileştirmesi <a href="https://github.com/aaif-goose/goose/pull/9058">#9058</a></li>
+<li>Lehçe kenar çubuğu navigasyonu ve proje simgeleri <a href="https://github.com/aaif-goose/goose/pull/8896">#8896</a></li>
+<li>Kullanıcı arayüzü özelleştirmesini basitleştirin <a href="https://github.com/aaif-goose/goose/pull/9353">#9353</a></li>
+<li>Temsilcilerin anlayabilmesi için yapıştırılan HTML'nin işaretleme olarak daha iyi ayrıştırılması <a href="https://github.com/aaif-goose/goose/pull/9190">#9190</a></li>
+<li>CLI proje desteğini kaldırın <a href="https://github.com/aaif-goose/goose/pull/10838">#10838</a></li>
+<li>Kullanıcı arayüzü/metin TUI'yi <a href="https://github.com/aaif-goose/goose/pull/10799">#10799</a> kullanımdan kaldırın ve kaldırın</li>
+<li>MCP örnekleme desteğini kaldırın <a href="https://github.com/aaif-goose/goose/pull/10087">#10087</a></li>
+<li>Bağlam aşıldı denetleyicisini daha hassas hale getirin <a href="https://github.com/aaif-goose/goose/pull/9831">#9831</a></li>
+<li>Kanonik model envanterini güncelleyin <a href="https://github.com/aaif-goose/goose/pull/10352">#10352</a>, <a href="https://github.com/aaif-goose/goose/pull/9709">#9709</a>, <a href="https://github.com/aaif-goose/goose/pull/9551">#9551</a>, <a href="https://github.com/aaif-goose/goose/pull/9331">#9331</a></li>
+<li>Kurallı düşünme modları ekleyin <a href="https://github.com/aaif-goose/goose/pull/9743">#9743</a></li>
+<li>Nushell terminali ve tamamlama desteği <a href="https://github.com/aaif-goose/goose/pull/8628">#8628</a></li>
+<li>Teşhisleri JSON raporuna taşıyın <a href="https://github.com/aaif-goose/goose/pull/9964">#9964</a></li>
+<li>MCP ortaya çıkarmalarını araç akışları aracılığıyla yönlendirin <a href="https://github.com/aaif-goose/goose/pull/9943">#9943</a></li>
+<li>Aramada listelenmemiş modellere izin ver <a href="https://github.com/aaif-goose/goose/pull/9933">#9933</a></li>
+<li>ACP oturum listesini sayfalandırma <a href="https://github.com/aaif-goose/goose/pull/9199">#9199</a></li>
+<li>Yapılandırılabilir zaman aşımı <a href="https://github.com/aaif-goose/goose/pull/9228">#9228</a> ile çıkışta OTLP izlerini güvenilir bir şekilde temizleyin</li>
+<li>Daha büyük tek dosyalı MCP uygulamaları için /mcp-app-guest gövde sınırını artırın <a href="https://github.com/aaif-goose/goose/pull/10324">#10324</a></li>
+<li>Kazı doğururken PATH araması yerine current_exe() işlevini kullanın <a href="https://github.com/aaif-goose/goose/pull/9236">#9236</a></li>
+<li>Extension_manager'da <a href="https://github.com/aaif-goose/goose/pull/9207">#9207</a> akış yapılabilir HTTP client'lerde TCP_USER_TIMEOUT'u ayarlayın</li>
+<li>Doğrulanamayan güncelleme kaynağı nedeniyle hata kapatıldı <a href="https://github.com/aaif-goose/goose/pull/10168">#10168</a></li>
+<li>macOS masaüstü yetkilerini kısaltın <a href="https://github.com/aaif-goose/goose/pull/10490">#10490</a></li>
+<li>Sürüm iş akışlarını birleştirin ve güçlendirin <a href="https://github.com/aaif-goose/goose/pull/10447">#10447</a></li>
+<li>Rust araç zincirini güncelleyin ve yineleme sınırını artırın <a href="https://github.com/aaif-goose/goose/pull/10303">#10303</a></li>
+<li>Uniffi API katmanını geliştirin <a href="https://github.com/aaif-goose/goose/pull/10427">#10427</a></li>
+<li>Zaman aşımı ve iptal ile bağlantılı kod modu yürütmesi <a href="https://github.com/aaif-goose/goose/pull/10214">#10214</a></li>
+<li>Safemlx sandığını kullanmak için yerel çıkarım MLX arka ucunu değiştirin <a href="https://github.com/aaif-goose/goose/pull/10304">#10304</a></li>
+<li>Düşünme içeriğini, buna ihtiyaç duyan sağlayıcılar için koruyun <a href="https://github.com/aaif-goose/goose/pull/8857">#8857</a>, <a href="https://github.com/aaif-goose/goose/pull/9314">#9314</a></li>
+<li>Tur başına çağırma talimatları oluşturun <a href="https://github.com/aaif-goose/goose/pull/9329">#9329</a></li>
+<li>Arka uçlar etrafındaki yerel çıkarımı yeniden düzenleyin <a href="https://github.com/aaif-goose/goose/pull/9137">#9137</a></li>
+<li>Araç çağırma desteğinin otomatik algılanması ve sabit düşünceli çıktı ayrıştırma ile daha katı GGUF gereksinimleri <a href="https://github.com/aaif-goose/goose/pull/9442">#9442</a></li>
+<li>Databricks v2 envanteri için kaz takma adlarını tercih edin <a href="https://github.com/aaif-goose/goose/pull/9430">#9430</a></li>
+<li>ACP geçişi: Kullanıcı arayüzü, kazılmış <a href="https://github.com/aaif-goose/goose/pull/10081">#10081</a> yerine doğrudan ACP'ye bağlanır</li>
+<li>Araçlar arası algılama için birleştirilmiş OTLP günlük kaydı şeması <a href="https://github.com/aaif-goose/goose/pull/9713">#9713</a></li>
+<li>Anında enjeksiyon için desen tabanlı algılama güncellemeleri <a href="https://github.com/aaif-goose/goose/pull/9350">#9350</a>, <a href="https://github.com/aaif-goose/goose/pull/9198">#9198</a>, <a href="https://github.com/aaif-goose/goose/pull/9690">#9690</a>, <a href="https://github.com/aaif-goose/goose/pull/8546">#8546</a></li>
+<li>Dahili kullanıcılar için varsayılan olarak istem ekleme azaltmayı etkinleştirin <a href="https://github.com/aaif-goose/goose/pull/9612">#9612</a></li>
+<li>OpenAI Yanıtları API depo parametresi yapılandırılabilir <a href="https://github.com/aaif-goose/goose/pull/10040">#10040</a></li>
+<li>GitHub Yardımcı Pilot /yanıtlar API <a href="https://github.com/aaif-goose/goose/pull/9043">#9043</a></li>
+<li>Databricks'teki yanıtları kontrol edin API desteği <a href="https://github.com/aaif-goose/goose/pull/9347">#9347</a></li>
+<li>429 yanıttan sonra Yeniden Denemeyi onurlandırın <a href="https://github.com/aaif-goose/goose/pull/9161">#9161</a></li>
+<li>Akış Düşünme deltalarını birleştirin ve bulunamayan <a href="https://github.com/aaif-goose/goose/pull/9162">#9162</a> üzerindeki mevcut araçları listeleyin</li>
+<li>Özel sağlayıcı çıktısından düşünce zinciri işaretleyicilerini kaldırın <a href="https://github.com/aaif-goose/goose/pull/8635">#8635</a></li>
+<li>ACP'de akış parçalarını tek bir mesaj kimliği altında birleştirin <a href="https://github.com/aaif-goose/goose/pull/8788">#8788</a></li>
+</ul>
+<h2>📚 Belgeler</h2>
+<ul>
+<li>Otomatik olarak eklenen GOOSE_SHELL işaretlerini belgeleyin <a href="https://github.com/aaif-goose/goose/pull/10759">#10759</a></li>
+<li>v1.25.0 sonrası temizlemede macOS sanal alanını netleştirme özelliği kaldırıldı <a href="https://github.com/aaif-goose/goose/pull/10900">#10900</a></li>
+<li>Discord davetini güncelleyin <a href="https://github.com/aaif-goose/goose/pull/10863">#10863</a></li>
+<li>Ortamı ve yapılandırma referanslarını güncelleyin <a href="https://github.com/aaif-goose/goose/pull/10203">#10203</a></li>
+<li>Belge kancası reddetme sözleşmesi, eşleştirici normal ifadesi, tool_input anahtarları ve sağlayıcı yapılandırması <a href="https://github.com/aaif-goose/goose/pull/10467">#10467</a></li>
+<li>Davranış Kurallarını ekleyin <a href="https://github.com/aaif-goose/goose/pull/10424">#10424</a></li>
+<li>İlk sayıya katkı iş akışını benimseyin <a href="https://github.com/aaif-goose/goose/pull/10819">#10819</a></li>
+<li>ACP client'ler <a href="https://github.com/aaif-goose/goose/pull/9772">#9772</a> için güncelleme belgeleri</li>
+<li>Kanca kılavuzu <a href="https://github.com/aaif-goose/goose/pull/9288">#9288</a></li>
+<li>Özel aracılar kılavuzu <a href="https://github.com/aaif-goose/goose/pull/9293">#9293</a></li>
+<li>Kaz Masaüstünü uzak bir kaz sunucusuna bağlama kılavuzu <a href="https://github.com/aaif-goose/goose/pull/9275">#9275</a></li>
+<li>Temsilci ve yükleme araçları için belge çağrısı uzatma gereksinimi <a href="https://github.com/aaif-goose/goose/pull/9231">#9231</a></li>
+<li>Ophis uzantı sayfasını yenileyin (araç listesi, zincirler, beceriler bağlantısı) <a href="https://github.com/aaif-goose/goose/pull/10681">#10681</a></li>
+<li>Eski dokümantasyon denetim bulgularını temizleyin <a href="https://github.com/aaif-goose/goose/pull/10114">#10114</a></li>
+<li>Dokümanları yeniden düzenleyin <a href="https://github.com/aaif-goose/goose/pull/9310">#9310</a></li>
+<li>Blog: Peekaboo'lu Kaz <a href="https://github.com/aaif-goose/goose/pull/8884">#8884</a></li>
+<li>Blog: Yerleşik Yerel Çıkarım <a href="https://github.com/aaif-goose/goose/pull/8808">#8808</a></li>
+<li>Blog: Kaz ile Düzenleme <a href="https://github.com/aaif-goose/goose/pull/9104">#9104</a></li>
+<li>Blog: Kendini geliştiren aracılar <a href="https://github.com/aaif-goose/goose/pull/9846">#9846</a></li>
+<li>Blog: AAIF geçişi <a href="https://github.com/aaif-goose/goose/pull/9866">#9866</a></li>
+<li>Blog: MiniMax ve Office QA kıyaslama bulguları <a href="https://github.com/aaif-goose/goose/pull/8984">#8984</a></li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Kaynak</strong> <a href="https://github.com/aaif-goose/goose">aaif-goose/goose</a> · <code>v1.46.0</code> · 2026-08-12 · <a href="https://github.com/aaif-goose/goose/releases/tag/v1.46.0">yukarı akış sürümü</a>
+<em>İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/goose/1.47.0"> <span class="k">← Sonraki</span> <span class="t">v1.47.0</span> </a> <a href="/releases/goose/1.45.0"> <span class="k">Öncesi →</span> <span class="t">v1.45.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/aaif-goose/goose/releases/tag/v1.46.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/aaif-goose/goose" target="_blank" rel="noopener"> <span>aaif-goose/goose</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Öne Çıkanlar</a><a href="#" class>✨ Özellikler</a><a href="#" class="lv3">Yeni Sağlayıcılar</a><a href="#" class="lv3">Yeni Modeller</a><a href="#" class="lv3">Uluslararasılaşma</a><a href="#" class>🐛 Hata Düzeltmeleri</a><a href="#" class>🔧 İyileştirmeler</a><a href="#" class>📚 Belgeler</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/goose/1.60.2"> <span class="v">v1.60.2</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/goose/1.60.1"> <span class="v">v1.60.1</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/goose/1.60.0"> <span class="v">v1.60.0</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/goose/1.59.2"> <span class="v">v1.59.2</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/goose/1.59.0"> <span class="v">v1.59.0</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/goose/1.58.1"> <span class="v">v1.58.1</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/goose/1.58.0"> <span class="v">v1.58.0</span> <span class="d">26-11-09</span> </a> </li><li> <a href="/releases/goose/1.57.0"> <span class="v">v1.57.0</span> <span class="d">26-10-28</span> </a> </li> </ul> <a href="/tr/releases/goose" class="mono rail-all"> View all 77 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

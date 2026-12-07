@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="pl" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v2.9.3 — STAGS NextStack</title><meta name="description" content="[PIP-146] ManagedCursorInfo compression #14542 · [PIP-153] Optimize metadataPositions in MLPendingAckStore #15137 · [PIP-163] Add lowWaterMark check before appending entry to TB #15424"><meta name="keywords" content="open source release note, śledzenie wydań, agregator changelog, najważniejsze zmiany, śledzenie wycofania, wydania Kafki, wydania Spring Boot, wydania Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/pl/releases/pulsar/2.9.3/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/pl/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v2.9.3 — STAGS NextStack"><meta property="og:description" content="[PIP-146] ManagedCursorInfo compression #14542 · [PIP-153] Optimize metadataPositions in MLPendingAckStore #15137 · [PIP-163] Add lowWaterMark check before appending entry to TB #15424"><meta property="og:url" content="https://www.stags.cn/pl/releases/pulsar/2.9.3/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="pl"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"pl","description":"STAGS indeksuje release note z projektów infrastrukturalnych i AI — istotne zmiany, wycofanie i migracje — w jednym, pierwszym w języku angielskim pliku danych.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/pl/releases/pulsar/2.9.3/#article","headline":"pulsar v2.9.3 release notes","datePublished":"2022-07-20","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Przejdź do treści</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/pl/" class="brand" aria-label="STAGS NextStack — Informacje o wydaniach typu open source"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/pl/releases">Wydania</a><a href="/pl/projects">Projektowanie</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/pl/releases" class="navmenu-item">Wydania</a><a href="/pl/projects" class="navmenu-item">Projektowanie</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Wyszukaj wydania"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Szukaj</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Język"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">PL</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Język"> <p class="langmenu-head">Język</p> <a class="langmenu-item" href="/releases/pulsar/2.9.3/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v2.9.3" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pulsar/2.9.3/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pulsar/2.9.3/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pulsar/2.9.3/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pulsar/2.9.3/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pulsar/2.9.3/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pulsar/2.9.3/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pulsar/2.9.3/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pulsar/2.9.3/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pulsar/2.9.3/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pulsar/2.9.3/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pulsar/2.9.3/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pulsar/2.9.3/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pulsar/2.9.3/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pulsar/2.9.3/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pulsar/2.9.3/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pulsar/2.9.3/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pulsar/2.9.3/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pulsar/2.9.3/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pulsar/2.9.3/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pulsar/2.9.3/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pulsar/2.9.3/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pulsar/2.9.3/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pulsar/2.9.3/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pulsar/2.9.3/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pulsar/2.9.3/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pulsar/2.9.3/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pulsar/2.9.3/" hreflang="pl" lang="pl" aria-current="true" data-on="true"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pulsar/2.9.3/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pulsar/2.9.3/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pulsar/2.9.3/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pulsar/2.9.3/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pulsar/2.9.3/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pulsar/2.9.3/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/pl/">De</a> <span class="sep">/</span> <a href="/pl/releases">Wydania</a> <span class="sep">/</span> <a href="/pl/releases/pulsar">pulsar</a> </nav> <h1 class="detail-title"> <span class="p">pulsar</span> v2.9.3 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Redakcyjny</span>  <span class="sep" aria-hidden="true"></span> <span>2143 słowa · 10 min. przeczytaj</span>  <span class="by-mode mode-mirror">Dosłowne lustro</span> </div> <div class="detail-meta"> <span class="chip chip--patch">skrawek</span> <span><span class="k">Opublikowany</span>Jul 20, 2022</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span class="k">Źródło</span>apache/pulsar </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pulsar/2.9.3/"> Oryginał angielski </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/pl/releases/pulsar/2.9.3/">Skopiuj link</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Ta strona została przetłumaczona maszynowo. Wiążący jest oryginalny angielski tekst.</p>      <section data-strength="weak" class="prose analysis-body"><p>#pulsar v2.9.3</p>
+<h3>Ważna uwaga</h3>
+<ul>
+<li>[PIP-146] Kompresja ManagedCursorInfo <a href="https://github.com/apache/pulsar/pull/14542">#14542</a></li>
+<li>[PIP-153] Optymalizuj pozycje metadanych w MLPendingAckStore <a href="https://github.com/apache/pulsar/pull/15137">#15137</a></li>
+<li>[PIP-163] Dodano kontrolę lowWaterMark przed dodaniem wpisu do TB <a href="https://github.com/apache/pulsar/pull/15424">#15424</a></li>
+</ul>
+<h4>Broker</h4>
+<ul>
+<li>[porządkowanie] [broker] Oczyszczanie już usuniętych tematów przestrzeni nazw <a href="https://github.com/apache/pulsar/pull/12597">#12597</a></li>
+<li>[oczyszczanie] [broker] Zastąp metodę zamknięcia, aby uniknąć wyjątku buforowania <a href="https://github.com/apache/pulsar/pull/15529">#15529</a></li>
+<li>[cleanup][broker] Usuń bezużyteczny kod, aby uniknąć zamieszania w OpReadEntry#checkReadCompletion <a href="https://github.com/apache/pulsar/pull/15104">#15104</a></li>
+<li>[fix] [broker] Unikaj tematu pulsu, aby go odciążyć <a href="https://github.com/apache/pulsar/pull/15008">#15008</a></li>
+<li>[fix][broker] Anuluj <code>fencedTopicMonitoringTask</code>, gdy temat zostanie normalnie zamknięty <a href="https://github.com/apache/pulsar/pull/15202">#15202</a></li>
+<li>[fix] [broker] Sprawdź, czy nazwa reklamowanego słuchacza jest pusta <a href="https://github.com/apache/pulsar/pull/14306">#14306</a></li>
+<li>[fix] [broker] Zamknij publikację Limitera, gdy go wyłączysz <a href="https://github.com/apache/pulsar/pull/15520">#15520</a></li>
+<li>[fix] [broker] Szybki zwrot, jeśli potwierdzenie jest nieprawidłowe <a href="https://github.com/apache/pulsar/pull/15695">#15695</a></li>
+<li>[fix][broker] Napraw MessageDeduplication#inactiveProducers może nie działać poprawnie <a href="https://github.com/apache/pulsar/pull/15206">#15206</a></li>
+<li>[fix] [broker] Napraw problem MultiRolesTokenAuthorizationProvider <code>authorize</code> <a href="https://github.com/apache/pulsar/pull/15454">#15454</a></li>
+<li>[fix] [broker] Napraw NPE w MessageDeduplication <a href="https://github.com/apache/pulsar/pull/15820">#15820</a></li>
+<li>[fix] [broker] Napraw NPE, gdy nie znaleziono identyfikatora księgi w <code>OpReadEntry</code> <a href="https://github.com/apache/pulsar/pull/15837">#15837</a></li>
+<li>[fix] [broker] Napraw NPE po umieszczeniu wartości na <code>RangeCache</code> <a href="https://github.com/apache/pulsar/pull/15707">#15707</a></li>
+<li>[fix] [broker] Napraw NPE przy ustawieniu <code>AutoTopicCreationOverride</code> <a href="https://github.com/apache/pulsar/pull/15653">#15653</a></li>
+<li>[fix] [broker] Napraw NPE, gdy subskrypcja jest już usunięta <a href="https://github.com/apache/pulsar/pull/14363">#14363</a></li>
+<li>[fix] [broker] Napraw problem z przekierowaniem wiadomości REST <a href="https://github.com/apache/pulsar/pull/15551">#15551</a></li>
+<li>[fix] [broker] Napraw metodę synchronizacji połączeń w metodzie onPoliciesUpdate <a href="https://github.com/apache/pulsar/pull/13885">#13885</a></li>
+<li>[fix] [broker] Napraw metodę synchronizacji połączeń w metodzie onPoliciesUpdate <a href="https://github.com/apache/pulsar/pull/15227">#15227</a></li>
+<li>[fix] [broker] Poprawka nie może usunąć przestrzeni nazw z tematem systemowym <a href="https://github.com/apache/pulsar/pull/14730">#14730</a></li>
+<li>[fix] [broker] Naprawiono błąd tworzenia producenta podczas ustawiania limitu zaległości <a href="https://github.com/apache/pulsar/pull/15663">#15663</a></li>
+<li>[fix] [broker] Napraw błąd tworzenia tematu systemowej przestrzeni nazw <a href="https://github.com/apache/pulsar/pull/14949">#14949</a></li>
+<li>[fix] [broker] Naprawiono zakleszczenie brokera po sytuacji wyścigu w niepowodzeniu tworzenia tematu <a href="https://github.com/apache/pulsar/pull/15570">#15570</a></li>
+<li>[fix] [broker] Napraw problem z przekierowaniem getPendingAckInternalStats <a href="https://github.com/apache/pulsar/pull/14876">#14876</a></li>
+<li>[fix] [broker] Napraw niespójny komunikat zachęty, gdy wersja schematu jest pusta, używając AVRO [#14626] (https://github.com/apache/pulsar/pull/14626)</li>
+<li>[fix] [broker] Napraw błędny identyfikator wpisu w dziennikach ostrzeżeń podczas odczytywania wpisu z pamięci warstwowej <a href="https://github.com/apache/pulsar/pull/14685">#14685</a></li>
+<li>[fix] [broker] Napraw zakleszczenie magazynu metadanych podczas sprawdzania BacklogQuota <a href="https://github.com/apache/pulsar/pull/14634">#14634</a></li>
+<li>[fix] [broker] Napraw brak wartości <a href="https://github.com/apache/pulsar/pull/14891">#14891</a></li>
+<li>[fix] [broker] Napraw normalny temat o nazwie kończący się na <code>healthcheck</code>, który stał się tematem systemowym <a href="https://github.com/apache/pulsar/pull/14671">#14671</a></li>
+<li>[fix][broker] Napraw parametr saslJaasBrokerSectionName w broker.conf <a href="https://github.com/apache/pulsar/pull/15110">#15110</a></li>
+<li>[fix] [broker] Napraw możliwość dodania zduplikowanego konsumenta <a href="https://github.com/apache/pulsar/pull/15051">#15051</a></li>
+<li>[fix] [broker] Napraw problem z precyzją i wartością początkową dla Consumer#avgMessagesPerEntry <a href="https://github.com/apache/pulsar/pull/14666">#14666</a></li>
+<li>[fix] [broker] Napraw problem w RateLimiter#tryAcquire <a href="https://github.com/apache/pulsar/pull/15306">#15306</a></li>
+<li>[fix] [broker] Naprawa producentaFuture nie została ukończona w ServerCnx#handleProducer <a href="https://github.com/apache/pulsar/pull/14467">#14467</a></li>
+<li>[fix] [broker] Naprawiono sytuację wyścigu pomiędzy przekroczeniem limitu czasu a zakończeniem w <code>OpAddEntry</code> <a href="https://github.com/apache/pulsar/pull/15233">#15233</a></li>
+<li>[fix] [broker] Naprawiono sytuację wyścigu podczas aktualizacji pola lastMarkDeleteEntry <a href="https://github.com/apache/pulsar/pull/15031">#15031</a></li>
+<li>[fix] [broker] Naprawa przewijania nie powiodła się, gdy <code>redeliverUnacknowledgedMessages</code> <a href="https://github.com/apache/pulsar/pull/15046">#15046</a></li>
+<li>[fix] [broker] Napraw błąd zamykania czytnika zasad tematu <a href="https://github.com/apache/pulsar/pull/14897">#14897</a></li>
+<li>[fix][broker] Popraw literówkę w nazwie wyliczenia i poprawnie obsługuj zamykanie kanału, ponieważ funkcja writeAndFlush jest asynchroniczna <a href="https://github.com/apache/pulsar/pull/15384">#15384</a></li>
+<li>[fix] [broker] Poprawka, gdy nextValidLedger ma wartość null, przyczyną jest NPE <a href="https://github.com/apache/pulsar/pull/13975">#13975</a></li>
+<li>[fix] [broker] Napraw błędny wyjątek monitu podczas pobierania nietrwałej listy tematów bez pozwolenia GET_BUDNLE <a href="https://github.com/apache/pulsar/pull/14638">#14638</a></li>
+<li>[fix] [broker] Napraw błędny stan nietrwałego kursora <a href="https://github.com/apache/pulsar/pull/14869">#14869</a></li>
+<li>[fix] [broker] Napraw błędną jednostkę szybkości karty sieciowej w systemie Linux <a href="https://github.com/apache/pulsar/pull/15770">#15770</a></li>
+<li>[fix] [broker] Napraw komunikat o błędzie 404, który nie jest poprawnie zwracany przy użyciu wyszukiwania http [#14677] (https://github.com/apache/pulsar/pull/14677)</li>
+<li>[fix] [broker] Kontynuuj poprawki warunków wyścigu w ManagedCursorImpl <a href="https://github.com/apache/pulsar/pull/15067">#15067</a></li>
+<li>[fix] [broker] Usuń węzeł równoważenia obciążenia/danych pakietu <a href="https://github.com/apache/pulsar/pull/13164">#13164</a></li>
+<li>[fix] [broker] Wróć, jeśli trwa resetowanie <a href="https://github.com/apache/pulsar/pull/14978">#14978</a></li>
+<li>[fix] [broker] Użyj ekspedycjiRateLimiterLock, aby zaktualizować ekspedycjęRateLimiter <a href="https://github.com/apache/pulsar/pull/15601">#15601</a></li>
+<li>[fix][broker] Kiedy pomijasz aktualizację zaznacz pozycję usuwania, wykonaj wywołanie zwrotne z executorem, aby zapobiec zakleszczeniu <a href="https://github.com/apache/pulsar/pull/15971">#15971</a></li>
+<li>[fix] [broker] Ujawnij konfiguracjęMetadataStore i localMetadataStore <a href="https://github.com/apache/pulsar/pull/15661">#15661</a></li>
+<li>[fix][broker] Filtruj wirtualną kartę sieciową według ścieżki względnej <a href="https://github.com/apache/pulsar/pull/14829">#14829</a></li>
+<li>[fix][broker] Napraw wyjątek MetadataStoreException$NotFoundException podczas wyszukiwania tematów <a href="https://github.com/apache/pulsar/pull/15633">#15633</a></li>
+<li>[fix] [broker] Napraw obliczenia w getNumberOfEntriesInStorage <a href="https://github.com/apache/pulsar/pull/15627">#15627</a></li>
+<li>[fix] [broker] Napraw brak śledzenia stosu dziennika błędów w przypadku niepowodzenia tworzenia dzierżawcy <a href="https://github.com/apache/pulsar/pull/14366">#14366</a></li>
+<li>[fix] [broker] Napraw grupę zasobów, która nie raportuje użycia <a href="https://github.com/apache/pulsar/pull/15292">#15292</a></li>
+<li>[napraw] [broker] Napraw zduplikowane opóźnione wiadomości, gdy wszyscy odbiorcy się rozłączą <a href="https://github.com/apache/pulsar/pull/14740">#14740</a></li>
+<li>[fix][broker] Napraw sprawdzanie zajętości pid podczas korzystania z procesu uruchamiania lub zatrzymywania demona pulsar <a href="https://github.com/apache/pulsar/pull/14701">#14701</a></li>
+<li>[fix] [broker] Napraw potencjalny NPE w Replikatorze <a href="https://github.com/apache/pulsar/pull/15003">#15003</a></li>
+<li>[popraw] [broker] Dodaj dziennik podczas aktualizacji zasad przestrzeni nazw z powodu błędu <a href="https://github.com/apache/pulsar/pull/14850">#14850</a></li>
+<li>[poprawić] [broker] Dodaj publikacjęRateLimitedTimes do wskaźników tematu <a href="https://github.com/apache/pulsar/pull/15739">#15739</a></li>
+<li>[popraw] [broker] Unikaj blokowania wywołań metody asynchronicznej <code>checkTopicOwnership</code> <a href="https://github.com/apache/pulsar/pull/15023">#15023</a></li>
+<li>[popraw] [broker] Anuluj zadania odciążania po zamknięciu księgi zarządzanej <a href="https://github.com/apache/pulsar/pull/14545">#14545</a></li>
+<li>[popraw] [broker] Zamknij połączenie, jeśli nie można wysłać wiadomości ping lub pong <a href="https://github.com/apache/pulsar/pull/15382">#15382</a></li>
+<li>[poprawić] [brokera] Skonfiguruj DLog Bookie, Pulsar i Admin clients poprzez konfigurację przekazującą <a href="https://github.com/apache/pulsar/pull/15818">#15818</a></li>
+<li>[ulepsz][brokera] Dostawca pełnej obsługi SSL, szyfrów i protokołów dla usług brokerskich i usług proxy <a href="https://github.com/apache/pulsar/pull/14569">#14569</a></li>
+<li>[popraw] [broker] Zignoruj ​​wydrukuj log, że temat nie istnieje <a href="https://github.com/apache/pulsar/pull/13535">#13535</a></li>
+<li>[popraw] [broker] Zoptymalizuj RawReader#create przy użyciu Compactora <a href="https://github.com/apache/pulsar/pull/14447">#14447</a></li>
+<li>[popraw] [broker] Zoptymalizuj proces wyszukiwania nicsów <a href="https://github.com/apache/pulsar/pull/14340">#14340</a></li>
+<li>[popraw] [broker] Zoptymalizuj użycie pamięci: obsługa zmniejszania dla oczekującej mapy Acks <a href="https://github.com/apache/pulsar/pull/14515">#14515</a></li>
+<li>[popraw] [broker] Podaj dokładny komunikat o błędzie przy ustawieniu <code>autoTopicCreation </code> <a href="https://github.com/apache/pulsar/pull/14684">#14684</a></li>
+<li>[popraw] [broker] Zmniejsz niepotrzebne rozszerzenia dla mapy ConcurrentLong i ustaw <a href="https://github.com/apache/pulsar/pull/14562">#14562</a></li>
+<li>[popraw] [broker] Ustaw pakiet splitNamespaceBundle za pomocą <code>readonly=false</code> <a href="https://github.com/apache/pulsar/pull/14680">#14680</a></li>
+<li>[popraw] [broker] Pomiń niepotrzebne rozpoznawanie DNS podczas tworzenia instancji AuthenticationDataHttp <a href="https://github.com/apache/pulsar/pull/15221">#15221</a></li>
+<li>[popraw] [broker] Obsługa reklamowanych odbiorników usług HTTP i HTTPS <a href="https://github.com/apache/pulsar/pull/14839">#14839</a></li>
+<li>[poprawić] [brokera] Zmniejszenie wsparcia dla ConcurrentSortedLongPairSet <a href="https://github.com/apache/pulsar/pull/15354">#15354</a></li>
+<li>[popraw] [broker] Zmniejsz wsparcie dla mapy lub zestawu <a href="https://github.com/apache/pulsar/pull/14663">#14663</a></li>
+<li>[poprawić] [brokera] Zmniejszenie wsparcia w ConcurrentLongHashMap <a href="https://github.com/apache/pulsar/pull/14497">#14497</a></li>
+<li>[poprawić] [brokera] Przełącz, aby polegać na Netty przy weryfikacji nazwy hosta <a href="https://github.com/apache/pulsar/pull/15824">#15824</a></li>
+<li>[popraw] [broker] Użyj mapy zmniejszania do ponownego dostarczenia wiadomości <a href="https://github.com/apache/pulsar/pull/15342">#15342</a></li>
+<li>[popraw] [broker] Użyj tlsCertRefreshCheckDurationSec zamiast 0 dla wartości odświeżania <a href="https://github.com/apache/pulsar/pull/15075">#15075</a></li>
+<li>[popraw] [broker] Dodaj metryki dla puli wątków usługi internetowej Pulsar <a href="https://github.com/apache/pulsar/pull/15741">#15741</a></li>
+<li>[popraw] [broker] Zezwól na zastąpienie pulsar_tool_env.sh PULSAR_MEM <a href="https://github.com/apache/pulsar/pull/15868">#15868</a></li>
+<li>[popraw] [broker] Ignoruj wielkość liter przy zaciemnianiu haseł w skryptach konfiguracyjnych <a href="https://github.com/apache/pulsar/pull/15077">#15077</a></li>
+</ul>
+<h4>Transakcja</h4>
+<ul>
+<li>[fix][txn] Zamknij bufor transakcji podczas usuwania tematów <a href="https://github.com/apache/pulsar/pull/14895">#14895</a></li>
+<li>[fix][txn] Napraw potencjalnie niekończącą się przyszłość. <a href="https://github.com/apache/pulsar/pull/15208">#15208</a></li>
+<li>[fix][txn] Napraw potencjalnie niedokończoną CompletableFuture <a href="https://github.com/apache/pulsar/pull/14973">#14973</a></li>
+<li>[fix][txn] Napraw transakcję PendingAck lowWaterMark <a href="https://github.com/apache/pulsar/pull/15530">#15530</a></li>
+<li>[fix][txn] Napraw problem z przekierowaniem transakcji REST API <a href="https://github.com/apache/pulsar/pull/15017">#15017</a></li>
+<li>[fix][txn] Naprawiono przekierowanie administratora transakcji, aby uzyskać 500 z powodu getCause <a href="https://github.com/apache/pulsar/pull/14965">#14965</a></li>
+<li>[fix][txn] Napraw oczekującą transakcjęAckStore asyncMarkDelete <a href="https://github.com/apache/pulsar/pull/14974">#14974</a></li>
+<li>[fix][txn] Ujednolicenie statystyk transakcji na koniec txn <a href="https://github.com/apache/pulsar/pull/15472">#15472</a></li>
+<li>[fix][txn] Prawidłowo zamknij nietrwały kursor transakcji-bufora-sub <a href="https://github.com/apache/pulsar/pull/14900">#14900</a></li>
+<li>[fix][txn] Odzyskiwanie bufora transakcji tematu nie zamykaj czytnika po zgłoszeniu wyjątku RuntimeException <a href="https://github.com/apache/pulsar/pull/15361">#15361</a></li>
+<li>[fix][txn] TransactionMetadataService nie łączy się ponownie, jeśli sklep istnieje <a href="https://github.com/apache/pulsar/pull/15114">#15114</a></li>
+<li>[fix][txn] Unikaj zbyt wielu wyjątków ServiceUnitNotReadyException dla procedury obsługi bufora transakcji <a href="https://github.com/apache/pulsar/pull/14894">#14894</a></li>
+<li>[fix][txn] Naprawiono NPE TransactionMetaStoreHandler <a href="https://github.com/apache/pulsar/pull/15840">#15840</a></li>
+<li>[fix] [txn] Poprawka nie może włączyć transakcji, gdy zezwolono na włączenie schematu automatycznej aktualizacji = fasle <a href="https://github.com/apache/pulsar/pull/14809">#14809</a></li>
+<li>[fix][txn] Poprawka oczekującego potwierdzenia odzyskuje rzut CursorAlreadyClosedxception <a href="https://github.com/apache/pulsar/pull/14781">#14781</a></li>
+<li>[fix][txn] Naprawiono obsługę wyjątków w buforze transakcji <a href="https://github.com/apache/pulsar/pull/14808">#14808</a></li>
+<li>[fix][txn] Napraw bufor transakcji bez migawki zamknij przywróć czytnik <a href="https://github.com/apache/pulsar/pull/14830">#14830</a></li>
+<li>[fix][txn] Napraw bufor transakcji, odzyskaj wyjątek BrokerMetadataException zamknij temat <a href="https://github.com/apache/pulsar/pull/14709">#14709</a></li>
+<li>[fix][txn] Napraw błąd odzyskiwania bufora transakcji czytnika i zapisującego <a href="https://github.com/apache/pulsar/pull/14801">#14801</a></li>
+<li>[fix][txn] Naprawiono odzyskiwanie bufora transakcji, wyrzuć kursor już zamknięty <a href="https://github.com/apache/pulsar/pull/14807">#14807</a></li>
+<li>[fix][txn] Napraw odzyskanie dziennika transakcji, wyrzuć kursor już zamknięty <a href="https://github.com/apache/pulsar/pull/14810">#14810</a></li>
+<li>[fix] [txn] Napraw transakcję oczekującą na potwierdzenie stanu księgi zarządzanej WriteFail <a href="https://github.com/apache/pulsar/pull/14738">#14738</a></li>
+<li>[fix][txn] Napraw problem z zablokowaniem producenta transakcji <a href="https://github.com/apache/pulsar/pull/15061">#15061</a></li>
+<li>[fix][txn] Napraw komponent transakcji odzyskaj fillQueue <a href="https://github.com/apache/pulsar/pull/15418">#15418</a></li>
+<li>[fix][txn] Naprawiono komunikat wsadowy potwierdzenia transakcji <a href="https://github.com/apache/pulsar/pull/15875">#15875</a></li>
+<li>[poprawić][txn] Unikaj tworzenia wielu procedur obsługi przyszłości i wyjątków <a href="https://github.com/apache/pulsar/pull/15089">#15089</a></li>
+<li>[popraw [txn] Popraw dzienniki wydajności transakcji <a href="https://github.com/apache/pulsar/pull/14816">#14816</a>
+– [poprawić][txn] Zoptymalizuj wyszukiwanie tematów po zakończeniu transmisji przez współtwórcę <a href="https://github.com/apache/pulsar/pull/14991">#14991</a></li>
+<li>[poprawić] [txn] Zoptymalizuj transakcję lowWaterMark, aby szybciej wyczyścić niepotrzebne dane <a href="https://github.com/apache/pulsar/pull/15592">#15592</a></li>
+<li>[poprawić] [txn] Możliwość konfiguracji obsługi <code>transactionBufferClientOperationTimeoutInMills</code> <a href="https://github.com/apache/pulsar/pull/15011">#15011</a></li>
+</ul>
+<h4>Bezpieczeństwo</h4>
+<ul>
+<li>[fix][auth] Dodaj limit czasu metod synchronizacji i unikaj metody synchronizacji wywołań dla AuthoriationService <a href="https://github.com/apache/pulsar/pull/15694">#15694</a></li>
+<li>[fix][auth] Napraw błąd roli uwierzytelniania dziennika debugowania <a href="https://github.com/apache/pulsar/pull/14784">#14784</a></li>
+<li>[fix][auth] Naprawiono przyznanie wszystkich uprawnień, ale nie można wyświetlić tematu <a href="https://github.com/apache/pulsar/pull/15501">#15501</a></li>
+<li>[fix][auth] Naprawiono obsługę pojedynczej roli i tokena innego niż jwt w MultiRolesTokenAuthorizationProvider <a href="https://github.com/apache/pulsar/pull/14857">#14857</a></li>
+<li>[fix][auth] Wygeneruj poprawny, dobrze znany adres URL konfiguracji OpenID <a href="https://github.com/apache/pulsar/pull/15928">#15928</a></li>
+<li>[fix][auth] Rola z przestrzenią nazw produkująca authz może również pobierać tematy <a href="https://github.com/apache/pulsar/pull/15740">#15740</a></li>
+<li>[poprawić] [auth] Dodano obsługę magazynu kluczy w gnieździe WebSocket, serwerach HTTPS modułu roboczego funkcji <a href="https://github.com/apache/pulsar/pull/15084">#15084</a></li>
+<li>[popraw [auth] Zezwalaj na konfigurację szyfru i protokołów serwera WWW <a href="https://github.com/apache/pulsar/pull/13354">#13354</a></li>
+<li>[poprawić][auth] Zestaw pełnego wsparcia dostawcy SSL, szyfrów i protokołów <a href="https://github.com/apache/pulsar/pull/13740">#13740</a></li>
+<li>[popraw [auth] Poprawiono pomijanie rozpoznawania DNS podczas tworzenia instancji AuthenticationDataHttp <a href="https://github.com/apache/pulsar/pull/15228">#15228</a></li>
+<li>[poprawić][auth] Zoptymalizuj logikę zezwalania na działanie w przestrzeni nazw <a href="https://github.com/apache/pulsar/pull/15731">#15731</a></li>
+<li>[popraw] [auth] Usuń poufną wiadomość z dziennika statystyk konsumentów/producentów <a href="https://github.com/apache/pulsar/pull/15483">#15483</a></li>
+</ul>
+<h4>Administrator</h4>
+<ul>
+<li>[fix][admin] Napraw NPE w PulsarAdminBuilder, gdy usługa nie jest ustawiona <a href="https://github.com/apache/pulsar/pull/14769">#14769</a></li>
+<li>[fix][admin] Naprawiono komunikat pulsar-admin, który nie wyświetla monitu, gdy występuje błąd 500 <a href="https://github.com/apache/pulsar/pull/14856">#14856</a></li>
+<li>[fix][admin] Napraw błąd maksymalnego zasięgu najemców, jeśli najemca już istnieje <a href="https://github.com/apache/pulsar/pull/15932">#15932</a></li>
+<li>[fix] [admin] Popraw literówkę w wiadomości sprawdzającej <a href="https://github.com/apache/pulsar/pull/16021">#16021</a></li>
+<li>[fix] [admin] Usuń kontrolę certyfikatów trust <a href="https://github.com/apache/pulsar/pull/14764">#14764</a></li>
+</ul>
+<h4>Java Client</h4>
+<ul>
+<li>[fix] [Java] Naprawa ConsumerBuilderImpl nie może ustawić wartości null na deadLetterPolicy <a href="https://github.com/apache/pulsar/pull/14980">#14980</a></li>
+<li>[fix] [java] Naprawiona konwersja <code>TimestampMillisConversion</code> nie ma wpływu, gdy włączona jest Jsr310Conversion <a href="https://github.com/apache/pulsar/pull/15863">#15863</a></li>
+<li>[fix][java] Wiadomości naprawcze wysłane przez producentów bez schematu nie mogą zostać zdekodowane <a href="https://github.com/apache/pulsar/pull/15622">#15622</a></li>
+<li>[fix] [java] Naprawiono regresję wydajności w odbiorniku wiadomości <a href="https://github.com/apache/pulsar/pull/15162">#15162</a></li>
+<li>[fix] [java] Napraw potencjalnie niedokończoną CompletableFuture w doReconsumeLater <a href="https://github.com/apache/pulsar/pull/14947">#14947</a></li>
+<li>[fix] [java] Napraw wyścig w ponownej dostawie konsumenckiej <a href="https://github.com/apache/pulsar/pull/14687">#14687</a></li>
+<li>[fix] [Java] Napraw OOM producenta, jeśli wystąpił wyjątek podczas dodawania wiadomości do kontenera wsadowego <a href="https://github.com/apache/pulsar/pull/12170">#12170</a></li>
+<li>[fix] [Java] PartitionsAutoUpdateFuture nigdy nie zostaje ukończone <a href="https://github.com/apache/pulsar/pull/14625">#14625</a></li>
+<li>[fix] [java] Usuń konsumenta po otrzymaniu polecenia zamknięcia konsumenta <a href="https://github.com/apache/pulsar/pull/15761">#15761</a></li>
+<li>[fix] [java] Napraw PartitionedProducerImpl FlushAsync zawsze kończy się niepowodzeniem, gdy jedna partycja wysyła wyjątek TimeOutException <a href="https://github.com/apache/pulsar/pull/14602">#14602</a></li>
+<li>[popraw [java] Dodaj informacje o oczekujących wiadomościach podczas drukowania statystyk producenta <a href="https://github.com/apache/pulsar/pull/15440">#15440</a></li>
+<li>[popraw [java] AsyncHttpConnector nie używa właściwości systemu skonfigurowanych <a href="https://github.com/apache/pulsar/pull/15307">#15307</a></li>
+<li>[poprawić] [java] Unikaj uruchamiania zadania licznika czasu przed zakończeniem poprzedniej subskrypcji <a href="https://github.com/apache/pulsar/pull/14818">#14818</a></li>
+<li>[poprawić] [java] Proces maxRedeliverCount wynosi 0 z DeadLeddterPolicy <a href="https://github.com/apache/pulsar/pull/14706">#14706</a></li>
+<li>[poprawić] [java] Popraw logikę, gdy moduł śledzenia grupowania ACK sprawdza zduplikowany identyfikator wiadomości [#15465] (https://github.com/apache/pulsar/pull/15465)</li>
+</ul>
+<h4>C++ Client</h4>
+<ul>
+<li>[fix][c++] Naprawa UnknownError może zostać zwrócona dla producenta podzielonego na partycje <a href="https://github.com/apache/pulsar/pull/15161">#15161</a></li>
+<li>[fix][c++] Naprawiono połączenie nie jest zamykane, gdy broker zamyka połączenie z serwerem proxy <a href="https://github.com/apache/pulsar/pull/15009">#15009</a></li>
+<li>[fix][c++] Producent poprawki nigdy nie jest niszczony, dopóki client nie zostanie zamknięty <a href="https://github.com/apache/pulsar/pull/14797">#14797</a></li>
+<li>[fix][c++] Napraw błąd segmentacji podczas tworzenia gniazda nie powiodło się <a href="https://github.com/apache/pulsar/pull/14834">#14834</a></li>
+<li>[fix] [c++] Naprawiono wywołanie zwrotne wysyłania, które mogło nie zostać wywołane w przypadku przetwarzania wsadowego opartego na kluczach <a href="https://github.com/apache/pulsar/pull/14898">#14898</a></li>
+<li>[fix] [c++] Naprawiono nieprawidłowe ustawienie metadanych pojedynczej wiadomości <a href="https://github.com/apache/pulsar/pull/15072">#15072</a></li>
+<li>[fix][c++] Napraw warunek wyścigu zadania przekroczenia limitu czasu połączenia <a href="https://github.com/apache/pulsar/pull/14823">#14823</a></li>
+<li>[fix][c++] Obsługa wyjątku podczas tworzenia gniazda po osiągnięciu limitu fd <a href="https://github.com/apache/pulsar/pull/14587">#14587</a></li>
+<li>[fix][c++] Poczekaj, aż pętla zdarzeń zakończy się podczas zamykania Client <a href="https://github.com/apache/pulsar/pull/15316">#15316</a></li>
+<li>[fix][c++] Unikaj sytuacji wyścigu powodującej podwójne wywołanie zwrotne przy zamykaniu <a href="https://github.com/apache/pulsar/pull/15508">#15508</a></li>
+<li>[popraw] [c++] Dodaj nawiasy klamrowe wokół inicjalizacji podobiektu <a href="https://github.com/apache/pulsar/pull/14735">#14735</a></li>
+</ul>
+<h4>Python Client</h4>
+<ul>
+<li>[fix] [python] Naprawiono wygenerowany kod protobuf Python, który nie jest kompatybilny z najnowszym pakietem protobuf <a href="https://github.com/apache/pulsar/pull/15846">#15846</a></li>
+<li>[popraw] [python] Dodaj kompilację dla Arm64 na Linuksie i Python 3.10 <a href="https://github.com/apache/pulsar/pull/15004">#15004</a></li>
+<li>[popraw] [python] Dodaj kompilację dla kół w Alpine Linux <a href="https://github.com/apache/pulsar/pull/15016">#15016</a></li>
+<li>[popraw] [python] Wygeneruj pliki uniwersalnych kół dla MacOS <a href="https://github.com/apache/pulsar/pull/15054">#15054</a></li>
+</ul>
+<h4>Gniazdo internetowe Client</h4>
+<ul>
+<li>[fix] [websocket] Napraw MultiTopicReader#getConsumer ClassCastException <a href="https://github.com/apache/pulsar/pull/15534">#15534</a></li>
+</ul>
+<h4>Serwer proxy</h4>
+<ul>
+<li>[fix][proxy] Napraw wyciek połączenia proxy, gdy połączenie przychodzące zostanie zamknięte w trakcie łączenia <a href="https://github.com/apache/pulsar/pull/15366">#15366</a></li>
+<li>[fix][proxy] Ostrzeżenie o logowaniu w przypadku niepowodzenia otwierania połączenia z brokerem <a href="https://github.com/apache/pulsar/pull/14710">#14710</a></li>
+<li>[fix][proxy] Usuń niepotrzebne blokowanie wyszukiwania DNS w LookupProxyHandler <a href="https://github.com/apache/pulsar/pull/15415">#15415</a></li>
+<li>[fix][proxy] Napraw problem odmowy usługi serwera DNS po wygaśnięciu wpisu DNS <a href="https://github.com/apache/pulsar/pull/15403">#15403</a></li>
+<li>[poprawić][proxy] Skonfiguruj moduł rozpoznawania nazw DNS Netty, aby pasował do ustawień buforowania DNS JDK, udostępnij instancję narzędzia rozpoznawania nazw DNS w serwerze proxy <a href="https://github.com/apache/pulsar/pull/15219">#15219</a></li>
+<li>[poprawić][proxy] Zrefaktoryzuj kod proxy i napraw blokowanie połączenia, przełączając na tryb automatycznego odczytu <a href="https://github.com/apache/pulsar/pull/14713">#14713</a></li>
+</ul>
+<h4>Pulsar SQL</h4>
+<ul>
+<li>[fix][sql] Naprawiono błąd konwersji typu dziesiętnego w schemacie json <a href="https://github.com/apache/pulsar/pull/15687">#15687</a></li>
+<li>[popraw] [sql] Dodaj agenta przycinania wersji Java dla presto 332 <a href="https://github.com/apache/pulsar/pull/15236">#15236</a></li>
+<li>[poprawić] [sql] Obsługa Pulsara SQL dla typu danych Decimal <a href="https://github.com/apache/pulsar/pull/15153">#15153</a></li>
+</ul>
+<h4>Funkcja</h4>
+<ul>
+<li>[naprawa] [funkcja] Przekaż skonfigurowany port metryki do środowiska wykonawczego k8s <a href="https://github.com/apache/pulsar/pull/14502">#14502</a></li>
+<li>[fix] [funkcja] Sprawdź null executora po zamknięciu FileSource <a href="https://github.com/apache/pulsar/pull/15247">#15247</a></li>
+<li>[poprawka] [funkcja] Naprawa funkcji uruchamiania zarządzanych przez Pulsara nieudanych uruchomień z adresem URL pakietu z usługi zarządzania pakietami <a href="https://github.com/apache/pulsar/pull/14814">#14814</a></li>
+<li>[fix] [funkcja] Napraw niektóre wyjątki IOException podczas tworzenia funkcji z adresu URL pakietu <a href="https://github.com/apache/pulsar/pull/14553">#14553</a></li>
+<li>[fix][funkcja] Obsłuż NPE, gdy <code>getLeader</code> zwróci null <a href="https://github.com/apache/pulsar/pull/15058">#15058</a></li>
+<li>[fix] [funkcja] Zapewnij domyślną procedurę obsługi błędów dla modułu dołączającego dziennik funkcji <a href="https://github.com/apache/pulsar/pull/15728">#15728</a></li>
+<li>[poprawka] [funkcja] Popraw plik złącze io <a href="https://github.com/apache/pulsar/pull/15250">#15250</a></li>
+</ul>
+<h4>Złącze</h4>
+<ul>
+<li>[fix][connector] Przekaż konstruktor client, jeśli do złącza Debezium nie podano adresu URL usługi <a href="https://github.com/apache/pulsar/pull/12145">#12145</a></li>
+<li>[fix][connector] Zgłaszaj wyjątki, gdy nie udało się uruchomić magazynu kopii zapasowych offsetu Kafki <a href="https://github.com/apache/pulsar/pull/14491">#14491</a></li>
+</ul>
+<h4>Pamięć warstwowa</h4>
+<ul>
+<li>[fix] [tiered-storage] Napraw błąd NoClassDefFoundError: com/google/inject/AbstractModule w pulsar-io/batch-data-generator i programie odciążającym Jcloud <a href="https://github.com/apache/pulsar/pull/14150">#14150</a></li>
+<li>[popraw [tiered-storage] Dodaj informacje debugowania <a href="https://github.com/apache/pulsar/pull/14907">#14907</a></li>
+<li>[popraw [tiered-storage] Dodaj dostawcę czystego S3 dla modułu rozładowującego <a href="https://github.com/apache/pulsar/pull/15710">#15710</a></li>
+<li>[popraw [tiered-storage] Zmniejsz zużycie procesora podczas odciążania księgi <a href="https://github.com/apache/pulsar/pull/15063">#15063</a></li>
+<li>[poprawić] [tiered-storage] Zaktualizuj JClouds do 2.5.0 <a href="https://github.com/apache/pulsar/pull/15649">#15649</a></li>
+</ul>
+<h4>Zależności</h4>
+<ul>
+<li>Dodano tłumienie dla Kotlin stdlib CVE-2022-24329 - część 2 <a href="https://github.com/apache/pulsar/pull/14715">#14715</a></li>
+<li>Dodano tłumienie dla Kotlin stdlib CVE-2022-24329 <a href="https://github.com/apache/pulsar/pull/14629">#14629</a></li>
+<li>Podbij pyyaml z 5.3.1 do 5.4.1, aby rozwiązać CVE-2020-14343 <a href="https://github.com/apache/pulsar/pull/15989">#15989</a></li>
+<li>Napraw fałszywe pozytywne google-http-client-gson-1.41.0.jar <a href="https://github.com/apache/pulsar/pull/15651">#15651</a></li>
+<li>Agent przycinania wersji Java presto332 oddział 2.9 <a href="https://github.com/apache/pulsar/pull/15326">#15326</a></li>
+<li>Usuń błędy --illegal-access wynikające z Google Guice (aktualizacja do 5.0.1 i JClouds do 2.4.0) <a href="https://github.com/apache/pulsar/pull/13810">#13810</a></li>
+<li>Usuń błędy --illegal-access wynikające z Google Guice - Pulsar IO, Offloaders i Pulsar SQL - Podbij Guice do 5.1.0 <a href="https://github.com/apache/pulsar/pull/14300">#14300</a></li>
+<li>Aktualizacja BookKeeper do wersji 4.14.5 (oddziały 2.8, 2.9, 2.10) <a href="https://github.com/apache/pulsar/pull/15581">#15581</a></li>
+<li>Zaktualizuj Hadoop do 3.3.3, aby pozbyć się CVE-2022-26612 <a href="https://github.com/apache/pulsar/pull/15660">#15660</a></li>
+<li>Zaktualizuj strumienie reaktywne Netty do 2.0.6 <a href="https://github.com/apache/pulsar/pull/15990">#15990</a></li>
+<li>Aktualizacja Netty do 4.1.76.Final, Netty Tcnative, grpc i protobuf <a href="https://github.com/apache/pulsar/pull/15212">#15212</a></li>
+<li>Aktualizacja Netty do 4.1.77.Final i netty-tcnative do 2.0.52.Final <a href="https://github.com/apache/pulsar/pull/15646">#15646</a></li>
+<li>Zaktualizuj jackson i jackson-databind (2.13.2.1), aby pozbyć się CVE-2020-36518 <a href="https://github.com/apache/pulsar/pull/14871">#14871</a></li>
+<li>Użyj grpc-bom, aby wyrównać wersje biblioteki grpc <a href="https://github.com/apache/pulsar/pull/15234">#15234</a>
+— Usuń log4j dla CVE-2022-23307 <a href="https://github.com/apache/pulsar/pull/15109">#15109</a></li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Źródło</strong> <a href="https://github.com/apache/pulsar">apache/pulsar</a> · <code>v2.9.3</code> · 2022-07-20 · <a href="https://github.com/apache/pulsar/releases/tag/v2.9.3">wersja wcześniejsza</a></p>
+</blockquote>
+<ul>
+<li>Dosłowne lustrzane odbicie na potrzeby indeksowania. Wszelkie prawa należą do projektu wyższego szczebla.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes come from the upstream project and are kept in full below. The upgrade verdict, diagram and analysis on this page are written by STAGS. Copyright remains with the upstream authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pulsar/2.7.5"> <span class="k">← Następny</span> <span class="t">v2.7.5</span> </a> <a href="/releases/pulsar/2.10.1"> <span class="k">Poprzedni →</span> <span class="t">v2.10.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/pulsar/releases/tag/v2.9.3" target="_blank" rel="noopener"> <span>Oryginał na GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span>apache/pulsar</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Historia wersji</summary> <ul class="rail-list"> <li> <a href="/releases/pulsar/5.0.1"> <span class="v">v5.0.1</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/pulsar/5.0.0"> <span class="v">v5.0.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.2.5"> <span class="v">v4.2.5</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.0.14"> <span class="v">v4.0.14</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/5.0.0-m2"> <span class="v">v5.0.0-M2</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/pulsar/4.2.4"> <span class="v">v4.2.4</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.0.13"> <span class="v">v4.0.13</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.2.3"> <span class="v">v4.2.3</span> <span class="d">26-07-06</span> </a> </li> </ul> <a href="/pl/releases/pulsar" class="mono rail-all"> Zobacz wszystkie 100 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/pl/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Informacje o wersjach oprogramowania open source publikowane codziennie.</p> </div> <div class="footer-col"> <h3>Ścieżka</h3> <ul> <li><a href="/pl/releases">Wydania</a></li> <li><a href="/pl/projects">Projektowanie</a></li> <li><a href="/pl/releases.xml">Kanał RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Archiwum</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Archiwum chińskie</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Uwagi techniczne</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Polityka prywatności</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note należą do ich projektów upstream.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Wyszukaj wydania"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Wyszukaj wydania, projekty, wersje…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

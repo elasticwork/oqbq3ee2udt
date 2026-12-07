@@ -1,0 +1,670 @@
+<!DOCTYPE html><html lang="tr" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>litellm v1.109.0 — STAGS NextStack</title><meta name="description" content="Same command for litellm-database, litellm-non_root and the docker.io/litellm/ images"><meta name="keywords" content="açık kaynak release note'ler, sürüm izleyici, changelog toplayıcı, son değişiklikler, kullanımdan kaldırma izleyici, Kafka sürümleri, Spring Boot sürümleri, Kubernetes sürümleri"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/tr/releases/litellm/1.109.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/tr/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="litellm v1.109.0 — STAGS NextStack"><meta property="og:description" content="Same command for litellm-database, litellm-non_root and the docker.io/litellm/ images"><meta property="og:url" content="https://www.stags.cn/tr/releases/litellm/1.109.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"tr","description":"STAGES, altyapı ve yapay zeka projelerindeki release note'leri (değişiklikleri, kullanımdan kaldırmaları ve geçişleri ortadan kaldırarak) İngilizce öncelikli tek bir beslemede indeksler.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/tr/releases/litellm/1.109.0/#article","headline":"litellm v1.109.0 release notes","datePublished":"2026-11-11","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/BerriAI/litellm"},"opinion":"升级前得处理 5 项行动变更；要工具调用修复的可升，其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">İçeriğe atla</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/tr/" class="brand" aria-label="STAGS NextStack — Açık kaynak sürüm zekası"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/tr/releases">Bültenler</a><a href="/tr/projects">Projeler</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/tr/releases" class="navmenu-item">Bültenler</a><a href="/tr/projects" class="navmenu-item">Projeler</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Sürümleri ara"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Aramak</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">TR</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/litellm/1.109.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/litellm/litellm_v1.109.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/litellm/1.109.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/litellm/1.109.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/litellm/1.109.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/litellm/1.109.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/litellm/1.109.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/litellm/1.109.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/litellm/1.109.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/litellm/1.109.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/litellm/1.109.0/" hreflang="tr" lang="tr" aria-current="true" data-on="true"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/litellm/1.109.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/litellm/1.109.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/litellm/1.109.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/litellm/1.109.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/litellm/1.109.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/litellm/1.109.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/litellm/1.109.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/litellm/1.109.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/litellm/1.109.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/litellm/1.109.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/litellm/1.109.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/litellm/1.109.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/litellm/1.109.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/litellm/1.109.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/litellm/1.109.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/litellm/1.109.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/litellm/1.109.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/litellm/1.109.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/litellm/1.109.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/litellm/1.109.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/litellm/1.109.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/litellm/1.109.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/litellm/1.109.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/litellm/1.109.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/tr/">Ee</a> <span class="sep">/</span> <a href="/tr/releases">Bültenler</a> <span class="sep">/</span> <a href="/tr/releases/litellm">litellm</a> </nav> <h1 class="detail-title"> <span class="p">litellm</span> v1.109.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editoryal</span>  <span class="sep" aria-hidden="true"></span> <span>8604 kelimeler · 40 dk okuma</span>  <span class="by-mode mode-analysis">STAG analizi</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Yayınlandı</span>11 Kas 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener"> <span class="k">Kaynak</span>BerriAI/litellm </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/litellm/1.109.0/"> İngilizce orijinal </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/tr/releases/litellm/1.109.0/">Bağlantıyı kopyala</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Bu sayfa makine çevirisidir. İngilizce orijinal metin esas alınmalıdır.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAG ANALİZİ</p> <div class="verdict-hd"> <h2 id="verdict-h">Upgrade verdict</h2> <span class="verdict-level level-upgrade">Önerilen yükseltme</span> </div> <p class="verdict-text">升级前得处理 5 项行动变更；要工具调用修复的可升，其余可等</p> <div class="verdict-row"> <span class="verdict-k">Kim umursamalı</span> <span class="verdict-tags"> <span class="tag">SDK工具调用</span><span class="tag">聊天UI</span><span class="tag">TTS</span><span class="tag">定价</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Risk notu</span> <span>磁盘缓存移除、后备目标格式、限流预检、Gemini参数与Lens部署要处理</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>litellm v1.109.0</h1>
+<h2>Bu sürümü doğrulayın</h2>
+<pre><code class="language-bash">cosign verify \
+  --key https://raw.githubusercontent.com/BerriAI/litellm/e82a3c646908ba0a6ee0beddc4310d7a6cac4065/cosign.pub \
+  ghcr.io/berriai/litellm:v1.109.0
+</code></pre>
+<p><code>litellm-database</code>, <code>litellm-non_root</code> ve <code>docker.io/litellm/*</code> görüntüleri için aynı komut</p>
+<h2>1.109.0'deki yenilikler</h2>
+<p>982 PR. 144 eklendi, 424 düzeltildi, 60 değiştirildi, 17 iyileştirildi, 9 kaldırıldı. 5 eyleme ihtiyaç var</p>
+<h3>İşlem gerekli</h3>
+<ul>
+<li><strong>Yönlendirme ve geri dönüşler:</strong> Geri dönüş dizesi hedeflerini model adlarının listesiyle değiştirin (#48943)</li>
+<li><strong>Önbelleğe alma:</strong> <code>disk</code> önbellek arka ucu (diskcache) kaldırıldığı için <code>cache_params.type</code>'yi <code>disk</code>'den <code>local</code> veya <code>redis</code>'ye geçirin (#48114)</li>
+<li><strong>Yönlendirme ve yedekler:</strong> Dağıtımlarda <code>rpm</code> üst sınırını sıkı tutmak için <code>optional_pre_call_checks: [&quot;enforce_model_rate_limits&quot;]</code> ekleyin (#48873)</li>
+<li><strong>Vertex AI ve Gemini:</strong> <code>drop_params: true</code>'yi ayarlayın veya <code>temperature</code>, <code>top_p</code> ve <code>top_k</code>'yi Gemini 3.6 Flash, 3.5 Flash-Lite ve daha yenisine (#47645) göndermeyi bırakın</li>
+<li><strong>Dağıtım:</strong> Lens'i kendi grafiğinden dağıtın ve değerlerinizde <code>lens.*</code>'yi ayarlayın (#49169)</li>
+</ul>
+<h3>Öne Çıkanlar</h3>
+<ul>
+<li><strong>Yönetici arayüzü:</strong> Model merkezi, resim oluşturma ve kullanım ölçümlerini içeren bir Sohbet arayüzü eklendi (#48108)</li>
+<li><strong>Yönlendirme ve geri dönüşler:</strong> Yayın ortası geri dönüş devamı eklendi, böylece yanıt ortasında kesilen akışlı sohbet, yapılandırılmış geri dönüşte devam ediyor (#41127)</li>
+<li><strong>Dağıtım:</strong> LiteLLM'nin kendi başına yaptığı her getirme işlemini tek bir anahtarla kapatmak için <code>LITELLM_OFFLINE_MODE</code> eklendi (#48096)</li>
+<li><strong>Maliyet takibi ve fiyatlandırma:</strong> Dağıtımı 0 ABD doları yerine başka bir sağlayıcının katalog fiyatlarından fiyatlandırmak için <code>model_info.pricing_provider</code> eklendi (#47620)</li>
+<li><strong>Vertex AI ve Gemini:</strong> Çoklu hoparlör sesleri ve <code>mp3</code>, <code>opus</code>, <code>alaw</code> ve <code>mulaw</code> çıkışı dahil olmak üzere Gemini 3.1 Flash TTS desteği eklendi (#31915)</li>
+<li><strong>SDK:</strong> <code>completion()</code> ve <code>responses()</code>'deki araç çağrılarının, temel SDK kurulumlarında <code>No module named 'mcp'</code> ile başarısız olması düzeltildi (#45961) &lt;sup&gt;Ayrıca <a href="https://github.com/BerriAI/litellm/releases/tag/v1.108.4">1.108.4</a>&lt;/sup&gt;'de</li>
+</ul>
+<h3>Tüm değişiklikler</h3>
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;OpenAI&lt;/b&gt; (19)&lt;/summary&gt;
+- Sohbet dışı rotalara, gerçek zamanlı ve denetleme korkuluğuna dağıtım başına iş yükü kimliği eklendi (#39966)
+- `gpt-5.6-cyber` (#48246) için 12 saatlik önbellek yazma hızı eklendi
+- Fiyatlandırmayla birlikte OpenAI `gpt-6.1-terra` eklendi (#48429)
+- OpenAI modelleri için Toplu ve Ultra hızlı 12 saatlik önbellek yazma hızları eklendi (#48433)
+- Yayınlanan fiyatlarıyla birlikte model maliyet haritasına `gpt-6-rosalind` eklendi (#49268)
+- OpenAI fiyatlandırma sayfasındaki fiyatlandırmayla birlikte `gpt-6-astra-law` eklendi (#49444)
+- `response_format` (#44021) olmadan `gpt-transcribe` aramalarında 400 hata ve 0 ABD doları harcama günlüğü düzeltildi
+- Akış dışı `aiohttp_openai` yanıtlarının `service_tier`'yi düşürmesi düzeltildi (#47263)
+- `24h` gibi `prompt_cache_retention`'nin yukarı akışa gönderilmek yerine sessizce bırakılması düzeltildi (#47480)
+- `/health`'nin OpenAI ve Azure sesli sohbet modellerini sağlıksız olarak işaretlemesi düzeltildi (#47730)
+- `ContextWindowExceededError` (#47954) yerine `BadRequestError`'yi yükselten OpenAI `context_length_exceeded` hataları düzeltildi
+- `openai/gpt-5.6`'de 12 saatlik bilgi istemi önbellek yazma işlemleri ve 30 dakikalık hızda daha yeni faturalandırma düzeltildi (#48088)
+- Kataloglanmamış ChatGPT modellerinin desteklenmeyen bir Sohbet Tamamlama uç noktasına ulaşması düzeltildi (#48244)
+- Sohbet Yanıtlara köprülendiğinde tüm `reasoning_effort` deyiminin gönderilmemesi düzeltildi (#48807)
+- OpenAI geçişi üzerinden API Aracı çağrılarındaki 400 `invalid_beta` düzeltildi (#49009)
+- Yukarı akış hata gövdesinin okunabilmesi için OpenAI ve Azure hatalarındaki boş `e.response.text` düzeltildi (#49079)
+- OpenAI 401 ve 404 `invalid_request_error`, `BadRequestError` (#32537) yerine eşleşen istisnaları artıracak şekilde değiştirildi
+- Kararlı önbellek benzeşimi için ChatGPT oturum kimliği `prompt_cache_key`'den türetilecek şekilde değiştirildi (#42014)
+- `gpt-6-luna` Kararları önbellek hızları standart önbelleğe alınmış ve yazma hızları olarak değiştirildi (#48066)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Azure&lt;/b&gt; (18)&lt;/summary&gt;
+- `/v1/decisions` ve `/v1/systemone` (#46539, #48529) üzerindeki Azure Kararları için anahtarsız kimlik doğrulama dahil Entra ID kimlik doğrulaması eklendi
+- `azure_ai/agents/&lt;name&gt;` (#47717) için Responses API projesi aracılığıyla Foundry temsilcilerine erişim eklendi
+- `azure_ai/MAI-Code-1.1-Flash` eklendi (#47779)
+- `azure_ai/Microsoft-Decision-1` (#48434) için 32768 adet `max_input_tokens` eklendi
+- Azure Document Intelligence için `/ocr`'ye `outputContentFormat=markdown` desteği eklendi (#48926)
+- Foundry sohbet isteklerinin OpenAI istemi önbellek kesme noktalarını kaybetmesi düzeltildi (#45299)
+- Tarihli `api_version` dağıtımlarındaki `/v1/responses` 404 ve `azure_ai` Grok akıl yürütme belirteci faturalandırması düzeltildi (#46377)
+- Dağıtım adında &quot;grok&quot; (#46969) olmadığında `azure_ai`'de gereğinden az faturalandırılan Grok akıl yürütme belirteçleri düzeltildi
+- WebRTC üzerinden Azure gerçek zamanlı `client_secrets`'de 404 hatası ve SDP değişiminde geçersiz bir belirteçle başarısız olması düzeltildi (#47316)
+- Araç sonuçları sohbette `tool_reference` parçaları içerdiğinde Foundry'den gelen 400 sorun düzeltildi (#48032)
+- `thinking.block_binding` (#48033) kullanılırken `azure_ai/claude-*`'de 400 düzeltildi
+- Açık bir v1 Azure temel URL'si (#48118) kullanan Sabit Yanıtlar API çağrıları
+- Azure vektör deposunun alınması, güncellenmesi ve silinmesiyle ilgili 404 düzeltildi (#48224)
+- İki Azure ses anlık görüntüsü modelinde boş ses özelliği meta verileri düzeltildi (#48475)
+- Azure `context_length_exceeded`'nin `BadRequestError`'yi yükselterek `context_window_fallbacks`'nin hiç çalışmaması düzeltildi (#48616)
+- Sürümlenmemiş `azure/` o3, o4-mini, o3-mini, gpt-4o ve gpt-4o-mini faturalandırmasında standart ücretle (#49182) toplu çağrılar düzeltildi
+- Azure'da `max_input_tokens`, `gpt-chat-latest` için 128000 olarak değiştirildi (#48252)
+- Kimlik bilgilerinin ve belirteçlerin istekler arasında yeniden kullanılması ve etkinlik döngüsü dışında yenilenmesiyle Entra kimlik doğrulaması iyileştirildi (#46421, #47348, #48769)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Antropik&lt;/b&gt; (16)&lt;/summary&gt;
+- Anthropic'e gönderilen yalnızca araç çağrısı asistan dönüşlerine sahte bir `[System: ...]` mesajının eklenmesi düzeltildi (#34822)
+- `image_url` sohbet olarak gönderilen PDF'lerin belge blokları olarak gönderilerek 400 ile reddedilmesi düzeltildi (#46984)
+- Claude `json_schema` yanıtlarının yalnızca `required` ve escaping ASCII olmayan karakterlerde (#47478) listelenen anahtarları kaybetmesi düzeltildi
+- Tekrar oynatılan `redacted_thinking` bloklarının düşürülmesi ve Bedrock Converse 400'lerin iki kez gönderilmesi düzeltildi (#47489)
+- `clear_tool_uses` `input_tokens` tetikleyicisinin sistem istemini yok sayması ve temizlemeyi geciktirmesi düzeltildi (#47857)
+- Boş bir `stop_sequence` (#47987) atlayan yerel Antropik yanıtlar düzeltildi
+- Yerel web arama ücretlerini yeniden oluşturulan kullanım maliyetinin dışında bırakan sabit akışlı yanıtlar (#48528)
+- `drop_params`'nin, Anthropic'in 400 (#48764) ile reddettiği `claude-opus-4-7`'de `speed`'yi düşürmemesi düzeltildi.
+- `drop_params: true` olduğunda beta kapılı vücut alanlarından 400 tanesi düzeltildi, Claude Code ve Codex trafiği dahil (#48793)
+- `model_context_window_exceeded`'nin `length` (#48874) yerine `stop` olarak bildirilmesi düzeltildi
+- `strict` olmadan yeniden deneyerek `drop_params` altında birçok katı araçla `/v1/messages`'de 400 düzeltildi (#49102)
+- Claude `pause_turn`'nin bitmiş olarak bildirilmesi ve sohbete ve Yanıtlara ret açıklamalarının düşmesi düzeltildi (#49192)
+- Dize dışı bir rol veya araç çağrısı kimliğindeki 500 düzeltildi, artık alanı adlandıran 400 (#49237)
+- `metadata.user_id`'nin Antropik `/v1/messages` geçiş rotalarına düşürülmesi düzeltildi (#49333)
+- Eşlenmemiş Antropik modeller için varsayılan `max_tokens` 4096'dan 128000'e (#48502) değiştirildi
+- Sohbet Tamamlamaları bağdaştırıcısındaki açılış istemi kullanım tahmini varsayılan olarak kapalı olacak şekilde değiştirildi (#48633)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;AWS Bedrock&lt;/b&gt; (28)&lt;/summary&gt;
+- Nova Sonic modelleri için bağlam ve çıktı belirteci sınırları eklendi (#48247)
+- Harcama için yerel `guardrailConfig` izleme kullanımı ve `x-litellm-response-cost` (#48278) için fiyatlandırma eklendi
+- `global.openai.gpt-6.1-terra` ve `us.openai.gpt-6.1-terra` Bedrock modelleri fiyatlandırmayla birlikte eklendi (#48441)
+- Üç Mantle yerlisi Bedrock Claude modeli için jeton sayımı eklendi (#48682)
+- 46 Bedrock bölgesel satırına yayınlanan Öncelik, Toplu ve Esnek fiyatlar eklendi (#49113)
+- Bedrock Voxtral transkripsiyonunun 400 döndürmesi, 0$ harcama kaydetmesi ve `language` (#41565)'i yok sayması düzeltildi
+- Bedrock modelleri için `Unknown provider=None` 404'ün maliyet haritasında eksik olması düzeltildi (#43290)
+- Bedrock Kimi K3 Converse çağrılarında `max_tokens` 16'nın altında (#43875) 400 hata düzeltildi
+- `safeguards` (#44471) taşımayan Claude Kodu otomatik mod isteklerinde 400 `invalid beta flag` düzeltildi
+- Hatalı biçimlendirilmiş bir Bedrock toplu JSONL hattının yüklemede 400 yerine 500 ile başarısız olması düzeltildi (#45992)
+- `post_call` korkuluklarının `invoke-with-response-stream` geçişindeki Claude çıktısını taramaması düzeltildi (#46524)
+- Claude `json_schema` akışlarının akıl yürütme ve düşünme bloklarını bırakıp hiçbir araç çağrısı olmadan `tool_calls`'de bitmesi düzeltildi (#46863)
+- JSON şema isteklerinin Fable 5 ve Sonnet 4.6'de başarısız olması ve Haiku 5.5'de (#46870) uyarlanabilir düşünmeyi kaybetmesi düzeltildi
+- `/bedrock` geçiş rotalarında `bedrock_request_metadata_fields`'nin göz ardı edilmesi düzeltildi (#47040)
+- Bedrock Opus 4.8 ve Sonnet 5'in önce yerel çıktıyı deneyerek `json_schema` isteklerinde mantık yürütmeyi bırakması düzeltildi (#47100)
+- Bedrock toplu işlerinin yapılandırılmış bir kontrol düzlemi uç noktasını yok sayması düzeltildi (#47260)
+- Vault aracılığıyla yapılan AWS bölge aramalarının olay döngüsünü engellemesi ve çalışanın diğer isteklerini durdurması düzeltildi (#47331)
+- `bedrock/claude_platform/&lt;id&gt;` aramaları için 0 ABD doları harcama ve `ModelNotMappedError` düzeltildi (#48150)
+- Bedrock GPT modellerinde `max_input_tokens`, 922000 olarak düzeltildi ve `claude-opus-5-5` (#48479) için Mantle token sayımı eklendi
+- Bedrock'un `drop_params` (#48733) altında `strict` olmadan yeniden deneyerek `strict` araç şemalarını reddetmesi düzeltildi.
+- Codex'in dönüşler boyunca takım listesini tekrarlaması durumunda Bedrock'taki 400 düzeltildi (#49006)
+- Bölge ön ekli Bedrock yerleştirme modellerinin kendi bölgelerine yönlendirme yapmaması veya fiyatını faturalandırmaması düzeltildi (#49072)
+- `bedrock_mantle/openai.gpt-5.6-cyber` token limitleri ve uç noktaları model kartıyla eşleşecek şekilde düzeltildi (#49350)
+- Bedrock GovCloud West Llama 3 modelleri için `max_output_tokens` düzeltildi, şimdi 8192 (#49543)
+- Yanıtı ara belleğe almak yerine kareleri post_call korkulukları üzerinden yayınlamak için `converse-stream` geçişi değiştirildi (#46307)
+- Bir modelin `guardrailConfig`'sini uygulamak için `/bedrock` geçiş rotaları değiştirildi; Bedrock kullanamıyorsa 400 döndürülüyor (#47429)
+- Bedrock geçişi, istek meta verilerini oturum kimliği olarak kullanacak şekilde değiştirildi ve 400'ler `missing_session_id: reject` (#49193) ile düzeltildi
+- Bedrock Invoke ve Mantle Claude, modelin kendi varsayılan `max_tokens` (#49724) kullanacak şekilde değiştirildi
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Vertex AI ve Gemini&lt;/b&gt; (34)&lt;/summary&gt;
+- Çoklu hoparlör sesleri ve `mp3`, `opus`, `alaw` ve `mulaw` çıkışı dahil Gemini 3.1 Flash TTS desteği eklendi (#31915)
+- Vertex AI geçiş rotalarında seçilen `anthropic-beta` değerlerini bırakacak bir ayar eklendi (#47185)
+- Hiçbirini ayarlamayan istekler için çıkış sınırını ayarlamak üzere `LITELLM_GEMINI_DEFAULT_MAX_OUTPUT_TOKENS` eklendi (#47542)
+- Gemini aracı çağrı kimliklerini, onları sınırlayan client'ler için kısa tutmak amacıyla `thought_signature_in_tool_call_id` eklendi (#47692)
+- `vertex_ai/veo-2.0-generate-001`'ye (#47847) 2026-06-30 kullanımdan kaldırılma tarihi eklendi
+- İki Llama 4 MaaS modeli için Toplu iş oranları eklendi, böylece Vertex toplu işleri artık isteğe bağlı ücretlerle faturalandırılmıyor (#48085)
+- Gemini modelleri için 200 bin jetonun üzerinde Vertex toplu fiyatları ve görüntü çıktı fiyatları eklendi (#48945)
+- Gemini 3 örnekleme kullanımdan kaldırma uyarısının her istekte günlüğe kaydedilmesi düzeltildi; artık her model ve çalışan için bir kez (#40868)
+- `vertex_ai/*` anahtarlarının iş ortağını, Veo'yu listelememesi ve modelleri yerleştirmemesi ve yayıncı öneklerini bırakması düzeltildi (#41959)
+- Gemini TTS `/v1/audio/speech`'nin Google'ı iki kez araması ve harcamada 0 jeton kaydetmesi düzeltildi (#44551)
+- Vertex AI ve Azure AI aracılığıyla Claude'da sıkıştırma, düşünme ekranı ve araç değişikliği betalarından 400 tanesi düzeltildi (#44747)
+- Özel bir `api_base` ayarlandığında Vertex AI'de bağlam önbelleğe alma işleminin başarısız olması düzeltildi (#44783)
+- Yayınlanan Vertex AI doğrudan geçiş çağrılarının bölgesel %10 artış ve özel dağıtım fiyatlarını kaçırması düzeltildi (#44795)
+- Gemini'nin araç parametrelerinde tamsayı numaralandırma değerlerini almaması düzeltildi (#44908)
+- Vertex Claude gruplarının oluşturma sırasında 404 döndürmesi düzeltildi (#45715)
+- Her çağrıda tüm `cachedContents`'leri listeleyen ve yinelenen önbellekler oluşturan önbellek işaretli istekler düzeltildi (#46857)
+- Hata metni 403 (#47134) içerdiğinde Vertex AI hız sınırı hatalarının 403 olarak döndürülmesi düzeltildi
+- Sabit Gemini ses girişi ve önbelleğe alınmış sesin esnek, öncelik ve toplu katmanlarda Standart ücret üzerinden faturalandırılması (#48086)
+- `gemini-2.5-flash-native-audio` video girişinin ses/video hızı yerine metin hızında faturalandırılması düzeltildi (#48248)
+- Gemini 2.5'nin resimlerle birlikte araç sonuçlarını ve takip eden geçmiş tekrarını reddetmesi düzeltildi (#48428)
+- Vertex AI paylaşımlı kimlik bilgisi önbelleğinin kimlik bilgileri ve proje çiftleri arasında sınır olmaksızın büyümesi düzeltildi (#48442)
+- Eski arama tablosunun dışındaki Vertex AI görüntü boyutlarının sessizce kare çıktı üretmesi düzeltildi (#48463)
+- Claude `/v1/messages` (#48523) üzerinde proxy çalışanını engelleyen yavaş Google kimlik bilgisi istekleri düzeltildi
+- Açık Gemini ve Vertex yerleştirme zaman aşımlarının sessizce 300 saniyeye ulaşması düzeltildi (#48690)
+- Bir geçiş için yalnızca ilk web kaynağını tutan Gemini topraklaması düzeltildi (#48745)
+- `vertex_ai/claude-*`'deki `labels`'nin `X-Vertex-AI-Labels` (#48753) olarak gönderilerek 400 döndürmesi düzeltildi
+- Tekrarlanan alanlar tek bir nesne olduğunda veya boş olduğunda `countTokens` ve `generateContent`'de 400 düzeltildi (#48771)
+- SDK, `anthropic-version`'yi başlık olarak gönderdiğinde Vertex Claude `/v1/messages`'nin 400 döndürmesi düzeltildi (#48814)
+- `model_info` (#49160) olarak fiyatlandırılan Vertex AI dağıtımlarında istek başına Claude web araması faturalandırması düzeltildi
+- `gemini-nano-banana-2.1` ve `gemini-3.1-flash-lite-image` (#49317, #49358) üzerinde Standart ücret üzerinden faturalandırılan toplu görüntü çıktısı düzeltildi
+- Gemini 3.6 Flash, 3.5 Flash-Lite ve daha yenisi, `drop_params` olmadan `temperature`, `top_p` ve `top_k`'yi reddedecek şekilde değiştirildi (#47645)
+- Her istekte önbelleğe alınmış Google kimlik bilgilerinin yeniden kullanılmasıyla yeniden sıralama gecikmesi iyileştirildi (#48430)
+- URL modeli ve belirtilen sağlayıcının eklenmesiyle Gemini ve Vertex doğrudan geçiş çağrıları için iyileştirilmiş hata günlükleri (#49075)
+- `deprecation_date` zemini `gemini-3.1-flash-lite-image`'den (#48587) kaldırıldı
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Diğer sağlayıcılar&lt;/b&gt; (3)&lt;/summary&gt;
+- 11 yeni sağlayıcı eklendi: ai&amp;, BigModel, CLF AI Gateway, Hostinger Router, Kyma API, Nace, OpenCode Go, OpenInfer, Refuseless, StreamLake ve ZeroGPU (#38958, #39324, #41006, #41034, #43874, #44863, #46523, #48140, #48497, #48563, #48756)
+- Daha küçük sağlayıcılar için modeller, uç noktalar ve seçenekler eklendi (31 PR) (#41021, #41522, #46156, #46875, #47401, #47473, #47610, #47690, #47785, #47812, #48158, #48251, #48335, #48448, #48450, #48453, #48498, #48621, #48651, #48676, #48677, #48735, #48871, #48998, #49252, #49280, #49281, #49282, #49287, #49297, #49542)
+- Daha küçük sağlayıcılarda düzeltilen sorunlar ve güncellenmiş davranışlar (41 PR) (#38736, #40152, #43390, #44723, #45092, #45567, #46091, #46861, #46945, #46959, #47091, #47423, #47424, #47432, #47495, #47784, #47794, #48121, #48254, #48265, #48268, #48270, #48455, #48522, #48527, #48668, #48684, #48706, #48707, #48778, #48820, #48837, #49068, #49158, #49278, #49344, #49458, #49462, #49498, #49502, #49616)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Sohbet tamamlamaları&lt;/b&gt; (17)&lt;/summary&gt;
+- `logprobs`'nin bitiş parçasından önce 500 hata çerçevesiyle biten yayınlar düzeltildi (#33549)
+- Bir bilgi istemi şablonunda `initial_prompt_value` veya `final_prompt_value` (#39762) atlandığında ortaya çıkan 500 hata düzeltildi
+- Boş `finish_reason` ve sıfır `prompt_tokens` (#44349) döndüren yeniden oluşturulmuş akışlı metin tamamlamaları düzeltildi
+- Foundry konuşlandırmalarının ve Claude geri dönüşlerinin yanlış önbellek seçeneklerini alması düzeltildi, bu da 400'lere neden oldu (#45295)
+- `bedrock_mantle/` ve diğer OpenAI benzeri sağlayıcılarda yayın dışı sohbetin yukarı akış yanıt başlıklarını bırakması düzeltildi (#46928)
+- İlerleme parçalarının seçenek dizini olmadığında sohbet akışlarının proxy hatasıyla başarısız olması düzeltildi (#46947)
+- Korkuluklar `litellm_metadata` (#47790) eklediğinde baş üstü başlığının sohbet isteklerini eksik raporlaması düzeltildi
+- `[DONE]` içeren akışlı parçaların akışın sonu olarak okunması ve bırakılması düzeltildi (#47832)
+- İstenmediğinde `usage` dahil tamamlama akışları düzeltildi (#48052)
+- Akışlı sohbet tamamlamalarında sunucu hatası yerine temiz bir HTTP 200 döndüren yukarı akışlı `abort` düzeltildi (#48328)
+- Birleştirilmiş akışlardaki ve SSE satırlarındaki dengesiz düşünce etiketlerinin CR/LF dışındaki karakterlere bölünmesi düzeltildi (#48755)
+- Daha sonraki bir `developer` mesajı göründüğünde Qwen3.5 gibi sistem öncelikli modellerde 400 düzeltildi (#48897)
+- `n&gt;1`'nin her seçeneği yeniden oluşturmasıyla akışlı sohbet tamamlamaları düzeltildi (#49002)
+- OpenAI uyumlu sağlayıcılar araç çağrılarını `stop` (#49388) ile sonlandırdığında client akışının eksik araç yürütmesi düzeltildi
+- `include_usage` akış öbeği, OpenAI (#47109) gibi boş bir `choices` dizisi gönderecek şekilde değiştirildi
+- Sohbet, mesajlar ve yanıtlarda 408 `litellm.Timeout`'yi yükseltmek için durdurulan akış okumaları değiştirildi (#47198)
+- Normal tamamlanmayı bildirmek yerine hata olarak başarısız olacak şekilde bitiş nedeni olmadan biten akışlar değiştirildi (#47665)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Yanıtlar API&lt;/b&gt; (34)&lt;/summary&gt;
+- Akışlı MCP otomatik yürütme yuvarlak sınırını 5'in üzerine çıkarmak için `max_agentic_loops` desteği eklendi (#47688)
+- Geri alma sırasında `stream` ve `starting_after` ile arka plan yanıt akışlarının sürdürülmesi eklendi (#48819)
+- Anthropic ve diğer köprülü sağlayıcılara Codex client `tool_search` desteği eklendi ve giriş jetonları kesildi (#48972)
+- API günlük görevlerinin çöp toplama tarafından bırakılması ve kapatma sırasında kesilmesi düzeltildi (#31074)
+- `/v1/responses`'nin iki model çağrısından yalnızca birinin günlüğe kaydedilmesi ve faturalandırılmasında akış dışı MCP'nin otomatik olarak çalıştırılması düzeltildi (#43667)
+- `drop_params: true` (#45330) ile `/v1/responses`'de hatalı biçimlendirilmiş `prompt_cache_breakpoint`'den 400 düzeltildi
+- Açık Responses WebSocket'in daha sonra açılmasının dağıtım kontrollerini atlaması ve bütçelere dahil edilmemesi düzeltildi (#45727)
+- İç içe `response.model`'de (#46662) arka uç dağıtım adını gösteren akışlı `/v1/responses` olayları düzeltildi
+- `/v1/responses`'nin Claude'un geri dönen ve tekrar oynatılan `compaction` öğelerini bırakması düzeltildi (#46754)
+- Yalnızca birinci virajda `pre_call` korkuluklarını çalıştıran ve her turun maliyetinin yeniden faturalandırılmasını sağlayan Sabit Yanıtlar WebSocket (#47013)
+- OpenAI geçiş `GET /responses/{id}`'nin her çağrıda yeniden faturalandırılması düzeltildi (#47171)
+- Arka plan harcamasının anahtarın projesine veya model başına bütçelerine dahil edilmemesi düzeltildi (#47504)
+- Arka plan yanıtlarının faturalandırılan maliyetinin anahtar ve ekip kaydedicilere ulaşmaması düzeltildi (#47506)
+- Başarısız Yanıt akışlarının 0 jeton faturalandırması ve köprülü `/v1/messages` akış hatalarının bildirilmemesi düzeltildi (#47537)
+- `clear_tool_uses_20250919`'nin, API Yanıtlarında (#47861) `openai/` modelleri için sessizce bırakılması düzeltildi.
+- Çağrı başına `input_cost_per_token` ve `output_cost_per_token`'nin `responses()` (#48119) tarafından göz ardı edilmesi düzeltildi
+- `action` (#48417) içermeyen `web_search_call` giriş öğelerini yeniden oynatırken 500 düzeltildi
+- Yanıtlar ve Gemini dönüşümlerinde ses, PDF ve resim aracı sonuçlarının ve geçmiş medyanın bırakılması düzeltildi (#48484)
+- `previous_response_id`'nin başarısız bir dönüşten sonra Bedrock'ta 400 döndürmesi düzeltildi (#48647)
+- Bedrock Claude'da (#48655) `max_tool_calls` gibi 400'lere neden olan sohbet köprüsünün tercüme edemediği Yanıt paragrafları düzeltildi
+- `logprobs` atlandığında `/v1/responses`'de yazılan akışlı metin erişiminin kesilmesi düzeltildi (#48686)
+- `/v1/responses` üzerindeki `moderation`'nin OpenAI çağrısından önce bırakılması düzeltildi (#48708)
+- Yanıtlar yayınlanırken daha sonraki alıntı toplularının ve beklemedeki alıntıların düşürülmesi düzeltildi (#48747)
+- Tekrar oynatılan Yanıt çıktı öğelerinin boş bir `created_by` (#48783) nedeniyle OpenAI tarafından reddedilmesi düzeltildi
+- Boş bir araç sonucu yerine serileştirilmiş JSON olarak modellere ulaşan boş bir `function_call_output` düzeltildi (#48845)
+- Reddettiği parametreleri bırakarak ve Azure sıkıştırmasını v1 yoluna göndererek Sabit Yanıt sıkıştırması (#48876)
+- Yanıtlar öğe sırası, aşaması ve sınırlarının bir sonraki sohbet turunda tekrar oynatılmaması düzeltildi (#48912)
+- Köprülü Yanıt isteklerinin, sohbet tamamlamalarına gönderildiğinde istenen metin ayrıntılarını kaybetmesi düzeltildi (#49049)
+- `itpm` ve `otpm` dağıtım sınırlarının kontrol edilmemesi veya daha sonraki Responses WebSocket dönüşlerinde sayılmaması düzeltildi (#49069)
+- `litellm.responses()`'den `litellm_proxy/`'ye kadar olan hatalarda `e.body`, `e.code` ve `e.type`'nin boş bırakılması düzeltildi (#49073)
+- `reasoning_effort`'nin Azure, ChatGPT, Perplexity, xAI, Fireworks ve Copilot'ta (#49082) `mode` ve `context`'yi kaybetmesi düzeltildi
+- Tekrarlanan Codex araçlarının tüm arayanlar için birleştirilmesi düzeltildi, artık yalnızca `drop_params` açıkken (#49112) birleştirildi
+- Yerel `/v1/responses` WebSocket dönüşlerinin `tpm_limit` (#49257) anahtar ve etiketine doğru sayılmaması düzeltildi
+- Claude'daki yerleşik tek Yanıtlar aracı, jeton sayımından önce 400 değerini döndürecek şekilde değiştirildi (#48798)
+&lt;/detaylar&gt;
+&lt;detaylar&gt;&lt;özet&gt;&lt;b&gt;Mesajlar API&lt;/b&gt; (14)&lt;/summary&gt;
+- Akışlı yanıtlarda yerel arama blokları olmadan yalnızca web araması isteklerinin geri gelmesi düzeltildi (#40967)
+- Kullanım ve harcama günlüklerini karıştıran yeniden denenen `/v1/messages` girişimleri ve tükenen yeniden denemelerin yalnızca sonuncuyu faturalandırması düzeltildi (#45194)
+- Yayınlanan `/v1/messages` `message_delta` etkinliklerinde `safeguard_results` ve `stop_details`'nin eksik olması düzeltildi (#46096)
+- `clear_tool_uses` çoklu dolgusunun `clear_at_least`, `exclude_tools` ve `clear_tool_inputs` (#47123) göz ardı edilmesi düzeltildi
+- `/v1/messages` PDF belgelerinin Azure OpenAI modellerine dosya parçaları yerine görüntü olarak gönderilmesi düzeltildi (#47166)
+- Boş veya sayısal `tool_result` metni için `/v1/messages` ve count_tokens'ta 500 düzeltildi, artık 400 (#47347)
+- Bir korkuluk `/v1/messages`'yi yeniden yazdığında 64 karakterin üzerindeki takım adları için 400 `Tool reference not found` düzeltildi (#47434)
+- İptal edilen `/v1/messages` akışlarının yukarı akış isteğini kapatmaması düzeltildi (#48220)
+- `/v1/messages` (#48534) üzerindeki OpenAI modelleri için `stop_sequences`'nin göz ardı edilmesi düzeltildi
+- client'in `anthropic-beta`'sinin `/v1/messages` (#48594) üzerindeki dağıtımın yerini alması düzeltildi
+- `/v1/messages` akışlarının, Sohbet Tamamlamaları'na köprülendiğinde `message_start`'de sıfır `input_tokens` raporlaması düzeltildi (#48618)
+- Antropik formatlı `tool_choice`'nin giriş jetonu sayımının çökmesi ve hatalı bütçe retlerine neden olması düzeltildi (#48624)
+- Araç tanımlarında spesifik olmayan bir `custom` nesnesinin neden olduğu `/v1/messages`'deki 400 düzeltildi (#48893)
+- `/v1/messages` (#49059) akışında Mistral düşünme metninin kaybolması düzeltildi
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Gerçek Zamanlı&lt;/b&gt; (4)&lt;/summary&gt;
+- `stt-rt-v5` (#44822) ile `/v1/realtime`'ye Soniox gerçek zamanlı konuşmayı metne dönüştürme eklendi
+- Gemini Live'ın `session.update` talimatlarını ve araçlarını göz ardı etmesi ve client metinlerini sesli (#39864) yanıtlaması düzeltildi
+- `/health`'nin eksik veya geçersiz anahtarla OpenAI gerçek zamanlı dağıtımlarını sağlıklı olarak raporlaması düzeltildi (#41233)
+- Bir transkript korkuluğu `type` olmadan `turn_detection`'yi OpenAI'ye (#44939) gönderdiğinde oturumların sessizleşmesi düzeltildi
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Yerleştirmeler, resimler ve ses&lt;/b&gt; (8)&lt;/summary&gt;
+- Bir çağrının gönderebileceği giriş sayısını sınırlamak için `/v1/embeddings`'ye istek başına giriş toplu sınırı eklendi (#44574)
+- `model_id`'nin video kimliklerinde (#44614) tutulmasıyla model başına anahtarlarla video durumu ve içerik yoklamanın başarısız olması düzeltildi
+- `aws_polly/standard`, `long-form` ve `generative`'nin `neural` motoruyla gönderilmesi düzeltildi (#47963)
+- Görüntü oluşturmanın `max_retries`'yi ve Yönlendiricinin yukarı akış girişimlerini çoğaltarak yeniden denemesini göz ardı etmesi düzeltildi (#48705)
+- Hiçbir görüntünün 400 yerine HTTP 500 döndürmediği eşzamansız görüntü düzenlemeleri düzeltildi (#48872)
+- `/v1/images/generations` (#49286) üzerinde anahtar ve `router_settings` takımının göz ardı edilmesi düzeltildi
+- Desteklenmeyen transkripsiyon sağlayıcıları, sağlayıcı ve model adı olarak 500 yerine 400 değerini döndürecek şekilde değiştirildi (#47971)
+- `dall-e-2` ve `dall-e-3` desteği kaldırıldı ve model olmadan görüntü oluşturma artık 400 değerini döndürüyor (#48703)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Toplu parçalar ve dosyalar&lt;/b&gt; (8)&lt;/summary&gt;
+- Toplu dağıtımlara `POST /v1/batches` ve `/model_group/info` (#47376) üzerindeki `supported_endpoints` yönlendirmesi eklendi
+- Yönetilmeyen Vertex toplu akışındaki ham `gs://` dosya kimlikleriyle `GET /files/{id}/content`'de 400 düzeltildi (#40621)
+- `target_model_names` (#46552) ile yüklenen dosyalar için ince ayar işlerinin 400 ile başarısız olması düzeltildi
+- Tamamlanan grupların başarılı geri aramaları atlaması ve redaksiyon sırasında kullanımı kaybetmesi düzeltildi (#47192)
+- Paylaşılan anahtardaki her dosyayı gösteren ve `require_managed_files` (#47682) ile `limit` ve `after`'yi göz ardı eden sabit dosya listeleri
+- Sıfır bilgi istemi ve tamamlama jetonlarını gösteren toplu alım düzeltildi (#47740)
+- Faturalandırılamayan toplu işlerin dosya silme işlemlerini ve yeni toplu yoklamayı engellemesi düzeltildi (#48752)
+- Yönetilmeyen `gs://` Vertex toplu işlemlerinin yanlış dağıtım ve sıfır harcama okunması nedeniyle maliyetlendirilmesi düzeltildi (#49301)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Vektör mağazaları&lt;/b&gt; (5)&lt;/summary&gt;
+- Bir vektör mağazası sağlayıcısı olarak OpenSearch k-NN araması eklendi (#47759)
+- `/rag/ingest` ve `/rag/query`'nin ekip sağlayıcı kimlik bilgilerini göz ardı etmesi ve izleyicileri ve ekip JWT'lerini reddetmesi düzeltildi (#45497)
+- Takımın ilk modeli farklı bir sağlayıcıdan olduğunda takım anahtar vektör deposu aramasının başarısız olması düzeltildi (#46894)
+- `/v1/responses` `file_search`'de kayıt olmadan ekip ve anahtar İzin Verilen Vektör Mağazalarının göz ardı edilmesi düzeltildi (#48915)
+- HTTP/2 bağlantılarını ve OAuth belirteçlerini yeniden kullanarak geliştirilmiş Vertex AI Arama vektör deposu aramaları (#40631)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Jeton sayımı&lt;/b&gt; (10)&lt;/summary&gt;
+- Kimliği, modeli ve sayısını içeren jeton sayımı çağrısı başına bir günlük satırı eklendi (#47657)
+- `/v1/messages/count_tokens` ve `/utils/token_counter`'nin sıkıştırma bloğuyla geçmişlerde başarısız olması düzeltildi (#44784)
+- DeepSeek'in kendi belirteci kullanılarak Azure'un faturalandırılmış belirteçlerinin eksik olduğu DeepSeek V4 belirteç sayımları düzeltildi (#47173, #47353)
+- `count_tokens`'nin OpenAI ve Azure modelleri için PDF'leri yaklaşık 12 kat fazla sayması düzeltildi (#47554)
+- Başarısız bir HuggingFace tokenizer indirmeyi yeniden deneyen ve istek başına yaklaşık 23 saniye ekleyen jeton sayımları düzeltildi (#47586)
+- Antropik arama sonuçları ve desteklenmeyen bloklar için belirteçleri sayarken HTTP 500 düzeltildi (#48699)
+- `o200k_base` (#48728) kullanılarak tiktoken tablosundan daha yeni olan OpenAI modelleri için jeton sayıları düzeltildi
+- Daha sonraki bir indirme başarısız olduğunda yüklü bir Hugging Face tokenizer'ın gizlenmesi düzeltildi (#48916)
+- Yanıt giriş belirteci sayımları çıkarımla eşleşecek şekilde değiştirildi, Claude sayıları araçlarla ve `text.format` (#47363) ile düzeltildi
+- 768 pikselin altındaki görüntüler de dahil olmak üzere, HTTP isteği olmayan satır içi `auto` görüntüleri için iyileştirilmiş `token_counter` (#48526)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;MCP&lt;/b&gt; (27)&lt;/summary&gt;
+- MCP durum denetimi başarısız olduğunda günlüğe yukarı akış durumu ve yanıt gövdesi eklendi (#44125)
+- Ağ geçidi belirteci uç noktasında (#46748) bir ID-JAG'ın RFC 7523 `jwt-bearer` izni olarak kullanılmasına yönelik destek eklendi
+- OAuth Temsilcisi ve Gerçek Geçiş sunucu formlarına Yetkilendirme URL'si, Belirteç URL'si ve Kapsamlar alanları eklendi (#46941)
+- Yönetici arayüzündeki MCP araç seti düzenleyicisine araç arama ve çoklu seçim eklendi (#48601)
+- MCP SDK istek redleri için `MCP: request_rejected` (#49184) olarak gösterilen hata günlüğü eklendi
+- `LITELLM_MCP_TOOL_LISTING_TIMEOUT`'nin `/mcp` (#46513) üzerindeki sayfalandırılmış `tools/list`'ye uygulanmaması düzeltildi
+- Sunucular 429'a yanıt verdiğinde `tools/list`'nin boş bir liste döndürmesi düzeltildi; artık tümü başarısız olursa bir hatayla yeniden deneniyor (#46649)
+- Okta OIDC girişinden sonra `id_jag_subject_source: refresh_token` ile MCP çağrılarında 412 düzeltildi (#46745, #46747, #47004)
+- `Authorization` `extra_headers` (#46932) konumundayken arayanın LiteLLM anahtarının yukarı akış MCP sunucularına iletilmesi düzeltildi
+- Yukarı akış geridöngü yönlendirme URI'lerini (#46940) reddettiğinde DCR köprüsü MCP sunucularında VS Code oturum açma sorunu düzeltildi
+- `proxy_admin_viewer` kendi MCP kimlik bilgilerini sakladığında oluşan 403 sorunu düzeltildi (#46994)
+- Büyük MCP SSE aracı sonuçlarının başarısız olması ve MCP keşfini ve araç çağrılarını bozan geçersiz boyut sınırları düzeltildi (#47034)
+- Akışlı MCP'nin otomatik olarak çalıştırılan faturalandırmasının yalnızca iki model çağrısından ilki düzeltildi (#47422, #47445, #48899)
+- Oturum anlaşması sırasında yukarı akış MCP 429'un dahili bir hata olarak bildirilmesi düzeltildi (#47569)
+- `litellm_cp_return_to` çerezini (#47595) mühürleyerek MCP OAuth oturum açma geri aramasının AWS WAF'ın arkasında 403 döndürmesi düzeltildi
+- `/mcp-rest/tools/list` ve `/mcp` `tools/list`'de (#47677) eksik olan kullanıcı başına kimlik doğrulama MCP sunucuları düzeltildi
+- `/v1/responses`'deki akışlı MCP takiplerinin en son araç turu hariç tümünü bırakması düzeltildi (#47698)
+- Yavaş MCP aracı çağrılarının yanıt başlıklarını SSE ping'ine kadar geciktirmesi düzeltildi (#47897)
+- Ağ geçidinin mevcut erişim kurallarını takip edecek şekilde MCP yönetim yolları düzeltildi (#48080)
+- Yalnızca araç setinin araçları yerine her aracı döndüren salt okunur bir MCP araç seti URL'si düzeltildi (#48095)
+- Büyük boyutlu SSE araç kataloglarının genel bir 500, şimdi boyut sınırı ve sayfalandırma önerisiyle birlikte 502 döndürmesi düzeltildi (#48424)
+- client'lerin reddettiği bir kaynak URL'sinin reklamını yapan MCP araç seti OAuth girişi düzeltildi (#48474)
+- İptal edilen veya süresi dolan tarayıcı oturumlarının ağ geçidi yetkilendirmesi sırasında hala kabul edilmesi düzeltildi (#48494)
+- MCP OpenAPI yüklemesinin geçerli YAML özelliklerini kabul etmesi düzeltildi (#48622)
+- Hem `allowed_tools` hem de `disallowed_tools`'deki MCP araçlarının hâlâ çağrılabilir olması düzeltildi (#48625)
+- Keşif korkulukları tarafından gizlenen MCP araçlarının hâlâ isimle çağrılabilmesi düzeltildi (#48669)
+- Yöneticinin sahip olduğu ekip anahtarları yalnızca ekibinin MCP sunucularına ve araç setlerine erişecek şekilde değiştirildi (#49161)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Acenteler&lt;/b&gt; (10)&lt;/summary&gt;
+- `litellm.agent()`'ye pi kablo demeti eklendi ve anlık önbellek fiyatlarını göz ardı ederek `cost` kablo demeti dönüşü düzeltildi (#45467)
+- Yasaklanmış veya bilinmeyen temsilcilere yapılan reddedilen A2A çağrıları için istek günlüğü girişleri eklendi (#49492)
+- `litellm.agent()` aracılığıyla OpenCode'un korumalı alan yerine betiğin klasörünü kullanması ve özgeçmişte asılı kalması düzeltildi (#47530)
+- Gemini Managed Agent'ların `name` için dönen 400 oluşturması ve etkileşimlerin satır içi `agent_config` (#48750) düşmesi düzeltildi
+- Tamamlama köprüsü aracılarına yapılan `/a2a` çağrılarının gönderim sırasında 0 ABD doları kaydetmesi ve akışta harcama satırı olmaması düzeltildi (#49150)
+- `/a2a/{agent_id}/message/stream` ve `/v1/a2a/{agent_id}/message/stream`'de (#49471) 404 düzeltildi
+- `litellm_params.api_key` aracısının A2A aramalarında taşıyıcı kimlik doğrulaması olarak gönderilmemesi düzeltildi (#49474)
+- Yönetici olmayanlara proxy URL'si yerine arka uç URL'sini gösteren sabit aracı listesi ve ayrıntılı yanıtlar (#49483)
+- Temsilci ve beceri aramasında `*_not_configured` 400 yerine 503 döndüren boş arama yerleştirme modeli düzeltildi (#49485)
+- JSON-RPC hatalarını döndürmek için `/a2a` POST rotalarındaki proxy reddetmeleri değiştirildi (#49476)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Korkuluklar&lt;/b&gt; (21)&lt;/summary&gt;
+- PANW Prisma AIRS `post_call` bloklarına `response_masked_data` seçeneği eklendi (#46219)
+- Bağlandıktan sonra kaybolan çekler için `generic_guardrail_api`'ye `num_retries` eklendi (#46965)
+- `fail_on_error: false` (#48243) olmadığı sürece Reco hatalarındaki istekleri engelleyen yerel bir Reco korkuluğu eklendi
+- Dosyaların, araç çağrılarının ve araç sonuçlarının Ovalix korkuluk taraması eklendi (#49309)
+- Yapılandırılmış korkulukları çağırmak ve yerel bulgular almak için `litellm.guardrails.apply` SDK yardımcısı eklendi (#49460, #49469, #49470)
+- Bedrock Converse isteklerine ulaşmayan mesaj ve araçlardaki korkuluk maskeleri düzeltildi (#45874)
+- `generic_guardrail_api`'nin, `type` anahtarı (#46338) olmayan Gemini yerel araçlarını reddetmesi düzeltildi
+- Bir değer `output_parse_pii` (#47024) ile birden fazla varlıkla eşleştiğinde Presidio'daki bozuk numaralı PII belirteçleri düzeltildi
+- `hide-secrets`'nin araç sonuçlarında, araç girişlerinde, `tool_calls` bağımsız değişkenlerinde ve sistem istemlerinde eksik sırları düzeltildi (#47122)
+- `mode: pre_mcp_call`'nin başlangıçta reddedildiği ve böylece MCP çağrılarının kontrol edilmediği genel korkuluklar düzeltildi (#48060)
+- Yanlış eşleşmelere neden olan, LiteLLM tarafından eklenen `litellm_metadata` alanlarını tarayan geçiş korkulukları düzeltildi (#48276)
+- `hide-secrets`'nin `skip_tool_message_in_guardrail`'yi yok sayması düzeltildi (#48689)
+- Responses WebSocket çerçevesinde seçilen korkulukların çalışmaması ve diğer korkuluk ayarlarına sahip 500'ün sabitlenmesi (#48725)
+- Yanıt aracı sonuçlarının `texts` korkuluklarına (#48827) ulaşmaması düzeltildi
+- `google_text_moderation` tarama yerleştirme girişi düzeltildi (#48934)
+- Yayınlanan `/v1/messages`'deki korkuluk bloklarının Antropik olayları döndürmemesi düzeltildi (#49010)
+- Akışlı `/v1/completions`'nin maskeleme ve engelleme için `post_call` korkuluklarını atlaması düzeltildi (#49035)
+- `/v1/messages`'nin korkuluk 400'e dönüştürülmesindeki orta akış yukarı akış hataları düzeltildi (#49088)
+- Değiştirilen korkuluk, bağlantının kesilmesiyle değil, bir hata olayıyla sohbet tamamlama akışlarının ortasından sonuna kadar engelleniyor (#46953)
+- `lakera_v2` `on_flagged: block`, yalnızca PII algılamalarını reddedecek şekilde değiştirildi ve `on_flagged: mask` (#48944) eklendi
+- Arka planda örneklenmiş korkuluk taramaları çalıştırılarak akış iyileştirildi, böylece parçalar artık duraklamıyor (#48952)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Önbelleğe alma&lt;/b&gt; (4)&lt;/summary&gt;
+- Akışlı önbellek isabetlerinin akıl yürütmeyi, alıntıları ve sesi bırakması ve araç çağrılarını yeniden sıralaması düzeltildi (#32096)
+- `cache_control`'nin arayan mesajlarından ve araçlarından çıkarılması düzeltildi, bu da Claude geri dönüşlerinde önbelleğe almayı bozdu (#35602)
+- Önbellek anahtarının model grubunun, yönlendiricinin meta verileri yerine arayanın meta verilerinden okunması düzeltildi (#48917)
+- Disk önbelleği arka ucu kaldırıldı, böylece `cache_params.type: disk` artık proxy başlatmayı durduruyor (#48114)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Yönlendirme ve geri dönüşler&lt;/b&gt; (44)&lt;/summary&gt;
+- Yayın ortasında geri dönüş devamı eklendi, böylece yanıtın ortasında kesilen akışlı sohbet, yapılandırılmış geri dönüşte devam ediyor (#41127)
+- Başsız bir hizmet `api_base`'nin arkasındaki bölmeler arasında yükü dağıtmak için Kubernetes bölme keşfi eklendi (#44342, #44393, #44666)
+- Sohbet isteklerini sohbet dışı olarak işaretlenen dağıtımlardan uzak tutan isteğe bağlı filtreleme eklendi (#46257)
+- İstek önceliğini ayarlamak için `x-litellm-priority` başlığı eklendi (#47618)
+- Başarılı bir yük devretme sonrasında yedek dağıtıma katılım oturumunun yeniden tanımlanması eklendi (#48206)
+- Arayanın daha küçük çıkış jetonu limitini koruyan karmaşık yönlendirme için bir `clamp` modu eklendi (#48632)
+- `enforce_model_rate_limits`'ye (#48875, #48957) `rpd` ve `tpd` dağıtım günlük sınırları eklendi
+- Model eşlemelerinden özel sınıflandırıcı katmanlarının çıkarımı eklendi ve plan modu isteklerindeki kilitlenme düzeltildi (#48987)
+- Benzerlik kapsamında sağlıklı aynı grup dağıtımlarının atlanmasıyla ilgili ağırlıklı yük devretme sorunu düzeltildi (#32309)
+- `POST /fallback` veya `/config/update` değişikliklerinden sonra `content_policy_fallbacks`'nin uygulanmaması düzeltildi (#45428)
+- Açık bir `allowed_fails: 3`'nin, sağlıklı dağıtımları soğutan arızaları ve geri dönüşleri hesaba katmaması düzeltildi (#46183)
+- `bedrock_mantle` dağıtımının `mode`'sinin kardeş dağıtımlarını Sohbet Tamamlamaları ve Yanıtlar arasında değiştirmesi düzeltildi (#46263)
+- Bir dağıtım seçerken istemi önbelleğe alma benzeşimini yok sayan araçlar ve `/v1/messages` sistemi istemi düzeltildi (#46411)
+- HarcamaLogs'taki tamamen soğutmalı yönlendirici 429 satırının hangi dağıtımların soğuduğunu kaydetmemesi düzeltildi (#47120)
+- Bedrock akış olmadan bir `stream=True` çağrısı sunduğunda `stream_timeout`'nin yavaş yanıtları kesmesi düzeltildi (#47162)
+- Anahtar ve `router_settings` ekibinin sağlayıcıya ulaşması ve yeniden denemeleri, geri dönüşleri ve zaman aşımını bırakması düzeltildi (#47257)
+- `router_settings.default_priority`'den veya `priority` tam sayısından 500'ler düzeltildi ve şimdi hatalı biçimlendirilmiş bir `priority` (#47498) reddedildi
+- Geri dönüş denemelerinin olumsuz tamamlanma süresini günlüğe kaydetmesi ve gecikmeye göre yönlendirilen grupları bırakması düzeltildi (#47541)
+- Sağlayıcının 400'ünü döndürmek yerine dikte olmayan `tools` girişlerinde istemi önbelleğe alma benzeşiminin artırılması düzeltildi (#47565)
+- Önceden doldurma olmadan geri dönüşe devam etmek yerine `server_error` döndüren kesme Yanıtları akışları düzeltildi (#47672)
+- Dağıtımlar aynı anda silindiğinde veya eklendiğinde `IndexError` ve yanlış dağıtım aramaları düzeltildi (#47680)
+- Gecikmeye dayalı yönlendirmede köprülü yanıtlardan farklı birimler kullanan yerel Yanıt gecikmesi düzeltildi (#47727)
+- Yönlendiricinin, karma model gruplarındaki `supports_vision: false` dağıtımlarına görüntü istekleri göndermesi düzeltildi (#48149, #48152, #48241)
+- Sabit Kararlar, sağlayıcının desteklemediği dağıtımlara yönlendirme çağrısı (#48175)
+- Gecikme yönlendirmesi altında bir negatif veya NaN gecikme örneğinden sonra model grubuna yapılan her istekte 500 saniye düzeltildi (#48216)
+- Yakın ilgi veya bekleme süresi filtrelemesinden sonra eşleşmeyen etiketleri reddeden etiket arızalı açma grupları düzeltildi (#48470)
+- Bir arayanın tükenmiş iletilen Claude aboneliğinin, paylaşılan modeli diğerleri için bekleme süresine sokması düzeltildi (#48485)
+- Proxy genelinde joker karakter dağıtımlarının, bir takımın anahtarları için kendi joker karakter dağıtımını gölgelemesi düzeltildi (#48490)
+- Codex sıkıştırma isteklerinde tutulan `user_turn` yolunun değiştirilmesiyle ilgili karmaşıklık yönlendiricisi düzeltildi (#48627)
+- Redis (#48645) kullanılırken proxy çalışanları arasında farklılık gösteren oturum katmanı pinleri düzeltildi
+- Yönlendirici sınıflandırıcı bağlantılarındaki iç içe ortam referanslarının kelimenin tam anlamıyla gönderilmesi düzeltildi (#48717)
+- Yaşam döngüsü olaylarının, geri alınamayan arka plan OpenAI Yanıt akışlarında geçmemesi düzeltildi (#48817)
+- Redis, `DEL`'yi (#48999) reddettiğinde eski geri dönüş kurallarının silinmesi düzeltildi
+- Bir dağıtımın kendi `model_id`'sinin istek gövdesi tarafından geçersiz kılınması düzeltildi (#49045)
+- `max_tokens` içermeyen isteklerdeki 429'ların ve jeton sayaçlarının aramalardan sonra gerçek kullanıma düşmemesi düzeltildi (#49054)
+- Akış içerik penceresi hatalarının, herhangi bir çıktıdan önce meydana geldiğinde geri dönüşleri atlaması düzeltildi (#49293)
+- Sınıflandırıcının giriş sınırını (#49306) aştığında büyük isteklerin sessizce buluşsal yönlendirmeye geri dönmesi düzeltildi
+- Ölü bir kopyanın süresi dolmuş zamanlayıcı kuyruk girişlerini bıraktığında 408'e kadar bekleyen sıraya alınmış istekler düzeltildi (#49387)
+- `azure_ai` (#46601) dahil olmak üzere her sağlayıcı ve rotaya uygulanacak `reasoning_effort_levels`, dağıtım başına değiştirildi
+- `tag_routing_prefix` ayarlandıktan sonra etiket yönlendirmesi yalnızca ön ekli arayan etiketlerini kullanacak şekilde değiştirildi (#47428)
+- `allowed_fails` yönlendiricisi, 429 (#48644) döndürmek yerine dönüşte geri dönüş olmadan yalnız bir dağıtımı koruyacak şekilde değiştirildi
+- `user_turn` yönlendirmesi değiştirildi, böylece alt temsilci istekleri kendi katman pinlerini (#48701) koruyacak
+- Hiçbir zaman yönlendirilmeyen dize geri dönüş hedeflerini reddedecek şekilde Yönlendirici başlangıcı değiştirildi (#48943)
+- `enable_pre_call_checks`'den (#48873) dağıtım `rpm` filtresi kaldırıldı
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Maliyet takibi ve fiyatlandırma&lt;/b&gt; (36)&lt;/summary&gt;
+- `LITELLM_MODEL_COST_MAP_URL` (#46972) için `s3://` URI desteği eklendi
+- Dağıtımı 0 ABD Doları yerine başka bir sağlayıcının katalog ücretlerinden fiyatlandırmak için `model_info.pricing_provider` eklendi (#47620)
+- Geçişli yukarı akışların harcama için model adını bildirebilmesi için `x-litellm-upstream-model` başlığı eklendi (#48275)
+- Kullanıcı, ekip ve kuruluşun günlük etkinliğine korkuluk başına harcama dökümü eklendi (#48702)
+- `/cursor/chat/completions`'ye gönderilen Yanıt tarzı gövdelerin günlüğe kaydedilmemesi veya faturalandırılmaması düzeltildi (#30277)
+- Akış kullanımından önbelleğe alınmış ve akıl yürütme belirteci sayımlarının düşmesi düzeltildi, akışları tam giriş hızında fiyatlandırma (#36678)
+- Yerel `/v1/messages`'de (#42417) jeton başına sabit saniye başına dağıtım oranları faturalandırması
+- Arka uç kullanımı olmayan akışların, jeton tahmini yerine 0 jeton ve 0 ABD doları olarak kaydedilmesi düzeltildi (#44230)
+- Bir kilitlenme, geç yeniden başlatma veya kendi `api_key`'ye (#45743) sahip modellerde arka plan etkileşimlerinin faturalandırılmaması düzeltildi
+- Redis etiket arabelleği yazma işlemi başarısız olduğunda günlük etiket harcamasının kaybolması düzeltildi (#47307)
+- `azure/eu/o3` gibi `model_info.base_model` ile yapılan dağıtımların her istekte 0 ABD doları faturalandırması düzeltildi (#47497)
+- Fiyatlandırılmamış Kararlar modeli sürümlerinin 0 ABD doları faturalandırması ve hatalı biçimlendirilmiş yanıtların belirsiz bir hatayla başarısız olması düzeltildi (#47508)
+- Yayınlanmayan isteklerin kayıtlı maliyetlerini anahtar harcamaya iki kat eklemesi düzeltildi (#47510)
+- Tarihsiz `azure/eu/*` ve `azure/us/*` modelleri için 0 ABD doları tutarındaki faturalandırma düzeltildi ve Volcengine `doubao-seed-2-1` satırları eklendi (#47561)
+- Canlı bütçe sayaçlarının, yayının ortasında başarısız olan yayınların kısmi maliyetini kaçırması düzeltildi (#47741)
+- Proxy bir isteğin hemen ardından durduğunda anahtar, ekip, kullanıcı ve günlük harcama satırlarının düşürülmesi düzeltildi (#48131)
+- Azure AI Sonnet 5.5 önbellek okuma fiyatlandırması, Azure web arama maliyeti ve maliyet haritasındaki kullanımdan kaldırılan model tarihleri düzeltildi (#48188)
+- Düz toplu yazma hızında 12 saatlik önbellek yazma işlemlerini faturalandıran sabit toplu iş maliyetleri (#48259)
+- `/v1/messages` (#48486) için 0 ABD doları harcama kaydeden DB modellerinin özel fiyatlandırmasını silen Sabit Fiyat Veri Yeniden Yüklemesi
+- `extra_spend_tag_headers`'nin karışık harfli başlık adlarıyla eşleşmemesi düzeltildi (#48620)
+- OpenAI'nin satmadığı bir girdi fiyatı kullanan `gpt-5-nano` öncelikli fiyatlandırması düzeltildi (#48763)
+- Günlük harcama yazma işlemlerini engelleyen ve akış dışı aramalarda 500 değerini döndüren bir NaN veya sonsuz maliyet düzeltildi (#48829)
+- Bir `metadata` dictini paylaşan SDK çağrılarının önceki çağrıların Bedrock korkuluk izleri için faturalandırılması düzeltildi (#48923)
+- Bir ağ geçidinin `usage.cost`'sinin sohbette, Yanıtlarda ve gerçek zamanlı aramalarda 0 olarak faturalandırılması düzeltildi (#48953)
+- Akışlı `usage.cost`'nin proxy'nin yazdığı harcama satırıyla aynı fikirde olmaması düzeltildi (#48955)
+- Başlık, harcama günlüğü ve bütçe sayaçları arasında değişen yanıt maliyeti düzeltildi (#48993)
+- Uzun istemli Gemini Pro toplu işlemi ve uzun bağlamlı Azure GPT-6 Astra Flex istekleri için yanlış oranlar düzeltildi (#49114)
+- Toplu önbellek, konuşma ve Şaşkınlık arama maliyetlerinde açık sıfır fiyatların atılması düzeltildi (#49294)
+- Harcama günlüklerinde eksik olan yeniden sıralama jetonu kullanımı düzeltildi (#49308)
+- Çıktıya yapılan tüm harcamaları ayıran sağlayıcı tarafından bildirilen sabit toplamlar, artık maliyet haritası oranı oranına bölünüyor (#49357)
+- Akış köprülü `/v1/messages` harcamasının giriş 0 olarak rezerve edilmesi ve indirimlerin iki kez uygulanması düzeltildi (#49365)
+- `/openai` doğrudan geçişli `/v1/decisions` çağrılarının jeton olmadan 0 ABD Doları olarak kaydedilmesi düzeltildi (#49392)
+- `stream_options` olmadan akışlı `/v1/completions`, sohbet gibi sağlayıcı kullanımından faturalandırılacak şekilde değiştirildi (#45366)
+- Günlük etkinlik raporları ve dışa aktarmalar, yedek paketler altında eksik modeli ve anahtar değerleri gösterecek şekilde değiştirildi (#48925)
+- Eski `max_tokens` maliyet haritası alanı `max_input_tokens` ve `max_output_tokens` (#48471) lehine kaldırıldı
+- Daha küçük sağlayıcılardaki modeller için güncellenmiş maliyet haritası fiyatları (17 PR) (#47411, #47623, #48694, #48825, #48844, #48849, #48858, #48879, #48884, #48891, #48900, #48978, #49123, #49124, #49125, #49146, #49148)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Günlüğe kaydetme ve gözlemlenebilirlik&lt;/b&gt; (39)&lt;/summary&gt;
+- OTEL v2'deki Langfuse oluşturma meta verilerine anahtar takma ad, kullanıcı ve son kullanıcı eklendi (#42697)
+- En eski harcama günlüklerinin boyut sınırını aştığında ilk önce silinmesi için `maximum_spend_logs_size` eklendi (#47450, #47451, #47500)
+- `drop_params` istenen mantık düzeyini düşürdüğünde bir uyarı günlüğü eklendi (#47761, #48933)
+- Yönlendirme öncesi retlerde harcama satırlarını atlamak için `disable_pre_routing_error_logs` eklendi (#48239)
+- Harcama günlüklerinde ve geri aramalarda yansıtılmış `silent_model` çağrılarına `is_silent_experiment` işaretçisi eklendi (#48888)
+- İstek zaman aşımlarının ardındaki aiohttp bağlantı havuzu doygunluğunu tanımlayan tanılama eklendi (#49499)
+- `callbacks` veya `failure_callback` (#42740) altında yapılandırılan geri aramaları silerken oluşan 404 sorunu düzeltildi
+- Sabit Yanıtlar `instructions`, mesaj günlüğü kapatıldığında hala istek ve yanıt günlüklerine ulaşıyor (#43315)
+- Önbellek isabetlerinin tam maliyetini bildiren OTel aralıkları düzeltildi ve bir önbellek isabet işareti eklendi (#43604)
+- Hata mesajı (#44185) yerine boş durum mesajı gösteren başarısız OTel aralıkları düzeltildi
+- `request_correlation_in_logs: true` (#44199) olduğunda arayanın `litellm_session_id`'sini yok sayan harcama günlükleri düzeltildi
+- Langfuse'un `langfuse_otel` çağrıları için ilk jetona kadar zaman göstermemesi düzeltildi (#45597)
+- `litellm_deployment_failure_responses` ve `litellm_deployment_state`'de (#46668) sağlayıcı tarafındaki 401'lerin eksik olması düzeltildi
+- Prometheus `/metrics`'nin bellek içi harcama sırası boyutu için bir değer raporlamaması düzeltildi (#46956)
+- Başlangıçta `json_logs` açıkken proxy yazdırma düz metni düzeltildi, böylece banner ve model listesi artık JSON (#47035) oldu
+- `https://api.openai.com` bildiren ve dağıtımı, anahtarı ve ekibi bırakan orta akış hatası uyarıları düzeltildi (#47045)
+- `CustomLogger`'nin eşzamansız çağrı hatalarında hem senkronizasyon hem de eşzamansız hata kancalarını alması düzeltildi (#47124)
+- Başlangıç sırasında `/metrics`'de 404 döndüren Prometheus özellikli bir arka uç düzeltildi (#47129)
+- Eski `s3` başarılı geri aramasının, akışlı `/v1/messages` çağrıları için nesne yazmaması düzeltildi (#47156)
+- `json_logs` açıkken ve `LITELLM_LOG` ayarlandığında kök günlükçü BİLGİ satırlarının bırakılması düzeltildi (#47175)
+- Birçok hata yolunda `api_provider=&quot;None&quot;`'yi dışa aktaran Prometheus dağıtım hatası ölçümleri düzeltildi (#47384)
+- Harcama günlüğü boyutuna dayalı temizleme işleminin, Postgres istatistikleri sıfırlandıktan sonra satırların aşırı silinmesi düzeltildi (#47449, #47501)
+- Her kapsülün aynı izleri tutması veya bırakması için takım başına Arize örneklemesinin izleme kimliğine göre karar vermesi düzeltildi (#47468)
+- Bırakılan akışların halihazırda gönderilen kullanım yerine 0 istem ve tamamlama belirteci ile günlüğe kaydedilmesi düzeltildi (#47838)
+- `/v1beta/interactions` harcama günlüğü satırlarında `spend_logs_metadata`'nin `null` olması düzeltildi (#47848)
+- Global Langfuse anahtarları olmadan OTel v2'de anahtar ve takım Langfuse hedeflerinin kullanıcıyı, etiketleri ve oturumu kaybetmesi düzeltildi (#48718)
+- `/model/info` gibi hariç tutulan isteklerin hala OTEL v2'de (#48720) kimlik doğrulama ve veritabanı kapsamlarını dışa aktarması düzeltildi
+- `--detailed_debug` (#48966) altında başarısız bir istekten sonra proxy günlüklerinin kırmızı kalması düzeltildi
+- Arayanın OTEL izinde eksik olan `/v1/models` istekleri düzeltildi (#49141)
+- Her `BudgetExceededError` reddi durumunda `llm_exceptions` uyarılarının tetiklenmesi düzeltildi (#49290)
+- Yönlendirici tarafından reddedilen görüntü oluşturma isteklerinin hata günlüğünde eksik olması düzeltildi (#49349)
+- Engellenen istekler için dağıtım kimliklerini kaybeden hata ölçümleri ve yanlış sunucuyu çağıran Ollama meta veri aramaları düzeltildi (#49727)
+- LiteLLM'nin başladığı izlerdeki izleme düzeyi adını, girişini, çıkışını ve etiketlerini ayarlamak için `langfuse_otel` değiştirildi (#42705)
+- Fiyat araması başarısız olduğunda 0 (#44187) raporlamak yerine maliyeti çıkaracak şekilde OTel aralıkları değiştirildi
+- Prometheus, başlangıçta istenen model (#45555) kapsamındaki başarılı geri dönüşleri sayacak şekilde değiştirildi
+- Proxy 401 kimlik doğrulama reddi, geri izleme olmadan bir UYARI satırını günlüğe kaydedecek şekilde değiştirildi (#48613)
+- OTel v2 veya GenAI semconv (#48675) ile geçiş rotaları `chat` yerine `litellm.passthrough` olarak izlenecek şekilde değiştirildi
+- OTel v2, operatör sormadığı sürece JSON yazdırma aralığını stdout'a durduracak şekilde değiştirildi (#48723)
+- İstek gövdesini yalnızca proxy'ye girip çıktığı yerde yazdırarak `--detailed_debug` günlükleri iyileştirildi (#48973)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Anahtarlar, ekipler ve kimlik doğrulama&lt;/b&gt; (33)&lt;/summary&gt;
+- Anahtarı yeniden oluşturmadan `/key/update` aracılığıyla hiçbiri olmayan bir anahtara proje atama eklendi (#41700)
+- Anahtar sahiplerinin `/key/update` (#44763) üzerinde `max_budget` ve `budget_limits`'yi düzenlemesi için bir katılım ayarı eklendi
+- Yayılan `baggage` değerlerinin bütçe etiketlerine eşlenmesi eklendi (#47358)
+- `enforce_project_model_quota` (#47693) için sağlayıcı başına ve model başına rpm/tpm gereksinimleri eklendi
+- `oidc/google/&lt;audience&gt;` `api_key` referanslarının istek başına çözünürlüğü eklendi (#47703)
+- Claude Code pazarını bir anahtarın arkasına koymak için `general_settings.claude_code_marketplace_auth_required` eklendi (#48980)
+- Claude Code ağ geçidi kullanıcıları için oturum ekibinin seçilmesi eklendi (#49001)
+- `/team/block` ve `/team/unblock`'nin önbellek süresi dolana kadar önbelleğe alınmış ekiplere uygulanmaması düzeltildi (#35643)
+- Anahtar oluşturmada `default_key_generate_params.allowed_routes`'nin göz ardı edilmesi düzeltildi (#41236)
+- SCIM PATCH'in artık `metadata.scim_enterprise`'de (#46738) depolanan kurumsal uzantı niteliklerini bırakması düzeltildi
+- Yönetici tarafından yapılandırılmış bir `api_key`, bir `oidc/file/` veya `oidc/env/` referansı olduğunda (#47341) 401 düzeltildi
+- SCIM grubunun silinmesinin üyelikleri ve üyelerin ekip anahtarlarını etkin bırakması ve üyelerin teker teker kaldırılması düzeltildi (#47544)
+- Kimlik doğrulama önbelleği TTL'nin süresi dolana kadar silinen anahtarların diğer çalışanlar üzerinde kullanılabilir kalması düzeltildi (#47609)
+- `typesafe/*` izin verilenler listeleriyle `/typesafe` Jev çağrılarındaki 403 düzeltildi ve Jev, Yönetici kullanıcı arayüzü model seçicilerine eklendi (#47697)
+- `model_max_budget`'deki model ailesi ve erişim grubu girişlerinin hiçbir zaman uygulanmaması düzeltildi (#47722)
+- Ekip üyesi `total_spend`'nin mevcut döngü harcamasından daha düşük göstermesi düzeltildi (#48260)
+- Negatif RPM ve TPM limitlerinin saklanması düzeltildi, artık 422 (#48444) döndürüyorlar
+- Yayınlar bittikten sonra eşzamanlılık yuvalarının dolu kalması düzeltildi, bu nedenle SSE canlı tutma açıkken anahtarlar reddedildi (#48452)
+- Ekip varsayılanını kullanan bir üyenin geçici bütçe artışından sonra ekip üyelerinin harcamalarının hiçbir zaman sıfırlanmaması düzeltildi (#48495)
+- `get_spend_routes` ile `/key/generate` ve `/user/new`'de 500 düzeltildi ve lisans yok, şimdi 403 (#48623)
+- Son kullanma alanı boş olduğunda anahtar düzenleme ve `duration: &quot;&quot;` gönderme işlemi düzeltildi (#48634)
+- `max_end_user_budget_id`'nin önbelleğe alınmış anahtarlardaki yeni son kullanıcılara uygulanmaması düzeltildi (#48704)
+- `user` (#48815) gönderen ana anahtar çağrıları için model başına son kullanıcı bütçelerinin uygulanmaması düzeltildi
+- TPM rezervasyonlarının sohbet ortamını göz ardı etmesi ve Yanıt aracı resimlerini base64 metni olarak fazla sayması düzeltildi (#48865)
+- `PATCH` kimlik bilgisinin, maskelenmiş geri okuma değeriyle (#48950) saklanan sırrın üzerine yazılması düzeltildi
+- CLI SSO ve Claude Code ağ geçidi ekip listelerinin ekip yazdıktan sonra sıranın değişmesi düzeltildi (#49033)
+- Joker karakterli anahtar modelleri de dahil olmak üzere, bir anahtarın veya ekibin kullanmasına izin verilmeyen `/health` araştırma modelleri düzeltildi (#49155)
+- `team_id_upsert`'nin UI SSO girişinde `team_id_jwt_field` ekibini oluşturmaması düzeltildi (#49256)
+- Model keşfini ve anahtar ve kullanıcı bilgisi çağrılarını engelleyen tükenmiş anahtar veya üye bütçeleri düzeltildi (#49463)
+- Beklenmeyen veritabanı hataları için genel bir 500 döndürecek şekilde `/key/info` değiştirildi (#46190)
+- `personal_key_model_access_from_teams` (#46293) altındaki sahip ekiplerden MCP ve temsilci erişimini devralacak şekilde kişisel anahtarlar değiştirildi
+- `max_budget` (#47681) gibi önemli `budget_duration` ve `budget_id` güncellemeleri yönetici haklarına ihtiyaç duyacak şekilde değiştirildi
+- Ücretsiz yüklemeler, mevcut SSO kullanıcılarını kilitlemeden beş kullanıcıyı geçen yeni SSO hesaplarını reddedecek şekilde değiştirildi (#48097)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Yönetici Arayüzü&lt;/b&gt; (57)&lt;/summary&gt;
+- Kullanım görünümleri ve Dahili Kullanıcılardan Kullanıma olan bağlantılar için paylaşılabilir URL durumu eklendi (#43425)
+- Kontrol panelinden joker karakter model listelerini etkinleştirmek için genel ayarlar seçeneği eklendi (#43624, #47979)
+- Kullanım sayfasına abonelik kapsamındaki sağlayıcıların ve hesap ücretlerinin ayrı gösterimi eklendi (#44772)
+- Ekipleriniz sayfasına kendi üye harcamanız ve ekip başına bütçeniz eklendi (#45674)
+- Tablo satırıyla (#45893) paylaşılan, yazılan ad onayıyla korkuluk ayrıntı sayfasına Silme eklendi
+- Model Merkezine (#46064) `model_info`'den yönetici tanımlı özel etiketler ve meta veriler eklendi
+- Model ekleme ve model düzenleme formlarına 1 saatlik önbellek yazma maliyeti alanı eklendi (#46830)
+- Yönetici arayüzünde AI yerine SI'yı göstermek için `LITELLM_UI_USE_SI_TERMINOLOGY` eklendi (#47440)
+- Getirme başarısız olduğunda Günlükler tablosuna, Kullanım toplamlarına ve Önbelleğe Alma grafiğine Yeniden Dene ile başarısız olma durumu eklendi (#47671)
+- Kullanıcılar ve ekip üyeleri için client kullanım denetimi eklendi (#47974)
+- Sanal anahtarların son kullanma tarihi, etkinlik, harcama ve limitlere göre sıralanması eklendi (#48074, #48105, #48106, #48107, #48109)
+- Aria yanıtlarına kullanım grafikleri ve PDF dışa aktarımı eklendi (#48094)
+- Model merkezi, görüntü oluşturma ve kullanım ölçümlerini içeren bir Sohbet kullanıcı arayüzü eklendi (#48108)
+- Sohbet'e PDF, metin, `.docx` ve `.xlsx` belge yüklemeleri eklendi (#48137)
+- Varsayılan Kullanım süresi aralığı (#48207) için bir yönetici ayarı eklendi
+- Anahtar, ekip, kullanıcı ve kuruluş harcama kutucuklarına bütçe dönemi araç ipuçları eklendi (#48487, #48488)
+- Model Grubu Takma Ad tablosuna sıralama ve kalıcı görüntü sıralaması eklendi (#48500)
+- Sunucu formları oluşturma ve düzenlemeye `authorization` MCP kimlik doğrulama türü eklendi (#48629)
+- Tarayıcı kapatıldıktan sonra Durdurma özelliğiyle birlikte çalışmaya devam eden Sohbet yanıtları eklendi (#49461)
+- Sohbete kalıcı kaynak alıntılarıyla isteğe bağlı derin araştırma modu eklendi (#49508, #49531)
+- Anahtar düzenleme formunun, anahtarın `org_id`'sinden (#39535) Organizasyonu önceden doldurmaması düzeltildi
+- Dahili kullanıcının e-postasını göstermeyen kullanıcı arayüzü istek günlükleri düzeltildi (#41150)
+- Yükseltme bildiriminde yama sürümlerine ilişkin yeni özelliklerin ve düzeltmelerin eksik sayılması düzeltildi (#46942)
+- Model düzenleme formuna kaydedilen negatif fiyatlar düzeltildi (#46978)
+- Model Hub'ın en yeni sağlık kontrolü yerine eski Sağlıksız durumu göstermesi düzeltildi (#47552)
+- Yönetici kullanıcı arayüzü parçacıklarının hâlâ kullanımdan kaldırılan örnek ana anahtarı (#47612) göstermesi düzeltildi
+- Takım başına model başına ücret sınırı ve bütçe seçicilerin erişim grubu modellerini kaçırması düzeltildi (#47630)
+- Araç Politikaları sayfasının ve `use_redis_transaction_buffer` etkinken `/v1/tool/list`'nin boş kalması düzeltildi (#47653)
+- Geçiş uç noktası oluşturmayı ve kimlik doğrulamanın ücretsiz kullanıcılar için gösterilmesini engelleyen boş başlıklar düzeltildi (#48081)
+- MCP sonuçlarının Sohbet takip mesajlarına bırakılması düzeltildi (#48124)
+- Toplu davetteki CSV Şablonunu İndir düğmesinin hiçbir şey yapmaması düzeltildi (#48199)
+- Anahtar ve günlük ayrıntılarındaki kopyalama simgelerinin HTTP üzerinden sessizce devre dışı kalması düzeltildi (#48425)
+- Genel ayarlardaki Dize ayarları için boş değer hücreleri düzeltildi (#48431)
+- Aria düğmesinin, gösterge tablosu başlığına taşınarak Günlüklerin sayfalandırılmasını engellemesi düzeltildi (#48454)
+- Kaydedilip yenilendikten sonra silinen model parametrelerinin geri dönmesi düzeltildi (#48456)
+- Reddedilen veya başarısız olan arama aracı çağrılarının hata yerine `No results found` göstermesi düzeltildi (#48464, #48478)
+- Karar uç noktalarını da bildiren sohbet modellerini gizleyen Kararlar Oyun Alanı düzeltildi (#48504, #48505)
+- Connect'in karanlık modda açık logoyu göstermesi ve Chat'in yapılandırılmış markalamayı atlaması düzeltildi (#48532)
+- `#`, `?` veya `%` (#48630) içeren istek kimlikleri için harcama günlüğü ayrıntı çekmecesinin bozulması düzeltildi
+- Konular seçildiğinde korkuluk sihirbazı gezinme düğmelerinin gizlenmesi düzeltildi (#48688)
+- Oyun Alanının `/v1/responses` (#48850) için gerekçe göstermemesi düzeltildi
+- Gelişmiş kurulumun sunduğu Yanıt modellerini gizleyen Basit otomatik yönlendirici kurulumu düzeltildi (#48851)
+- Aria Agent avatarının kırık bir resim olarak görünmesi düzeltildi (#48890)
+- Yalnızca bütçeyle çalışan ekibin, kısıtlamasız bir ekibin doğrudan model erişimini sessizce iptal etmesi düzeltildi (#49258)
+- Model sağlayıcı Ekle formunda eksik olan Z.AI kimlik bilgisi alanları düzeltildi (#49314, #49325)
+- `*`'nin tümünü yakalama modelleri kısmi bir joker karakter (#49331) üzerinden listelediğinde otomatik yönlendirici şablonlarının çözümlenmemesi düzeltildi
+- Sohbet sayfası varsayılan olarak açık olacak şekilde değiştirildi ve `enable_chat_ui: false` onu hâlâ gizliyor (#46918)
+- Oyun Alanı sohbeti, Ayarlar açılır menüsü ve yanıt denetleme paneliyle tek bir oluşturucuyla değiştirildi (#46934)
+- Ayarlanmayan Bütçe Sıfırlama Dönemi etiketi `n/a`'den `Never resets` (#47065) olarak değiştirildi
+- Bütçe iletişim kutuları, daraltılmış İsteğe Bağlı Ayarlar bölümü olmadan harcama sınırını ve oran sınırlarını gösterecek şekilde değiştirildi (#47662)
+- Yükseltme bildirimi, en son GitHub sürümü (#47998) yerine changelog'yi takip edecek şekilde değiştirildi
+- Ağ geçidi ve kullanım yardımı tek bir Aria Agent olarak değiştirildi (#48082)
+- Aria boş model durumu, model seçicide banner yerine gösterilecek şekilde değiştirildi (#48223)
+- Otomatik yönlendirici kurulumu iki modelle başlayacak ve sınıflandırıcı seçeneklerini Gelişmiş (#48451) altına taşıyacak şekilde değiştirildi
+- Yönetici arayüzündeki klavye ipucu yongaları tek bir paylaşılan stile dönüştürüldü (#48885)
+- Sohbet gönderimlerinde gönderilen ayrı olarak barındırılan telemetri isteği kaldırıldı (#48225)
+- `/ui/usage` yaptığı her şeyi gösterdiğinden, `/ui/old-usage`'de kullanımdan kaldırılan Eski Kullanım sayfası kaldırıldı (#49284)
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Dağıtım&lt;/b&gt; (18)&lt;/summary&gt;
+- Config `environment_variables`, işlem ortamında önceden ayarlanmış bir anahtarın yerini aldığında bir önyükleme uyarısı eklendi (#47165)
+- Başlangıçtaki yazdırmaları kapatmak ve yeniden yükleme sırasında tekrarlanan Arama Araçları listelerini durdurmak için `suppress_startup_output` eklendi (#47708)
+- Kendi kendine barındırma kurulumu için `litellm-setup` aracı becerisi eklendi (#47731)
+- Giden son sürüm kontrolünü kapatmak için `LITELLM_DISABLE_LATEST_RELEASE_CHECK` eklendi (#48065)
+- LiteLLM'nin kendi başına yaptığı her getirme işlemini tek bir anahtarla kapatmak için `LITELLM_OFFLINE_MODE` eklendi (#48096)
+- `(api_key, startTime)` dizin yapısında başarısız olabilecek eski harcama günlüğü satırları için yükseltme öncesi kontrol eklendi (#48493)
+- Özel Hizmetlere giden yolları yönlendirmek için Helm `ingress.extraPaths`'ye `serviceName` ve `servicePort` eklendi (#48674)
+- Redis yeniden bağlandıktan sonra çalışanların konfigürasyon değişikliklerinde eski kalması düzeltildi (#43313)
+- Yavaş ana bilgisayarlarda `litellm --num_workers 2`'nin kilitlenme döngüsü düzeltildi (#45039)
+- `--reload`'nin `--num_workers`'yi yok sayması düzeltildi, artık uvicorn 0.50.0 veya daha yenisinde (#45909) kabul ediliyor
+- Veritabanından kaldırılan ortam değişkenlerinin, yeniden başlatılıncaya kadar çalışan çalışanlarda aktif kalması düzeltildi (#46709)
+- `anyio&gt;=4.14.0` (#47378) gerektirerek nadir kilit takılmaları düzeltildi
+- Proxy başlatmanın Postgres dizinine (#48911) uyan sıkıştırılabilir `api_key` değerleri tarafından engellenmesi düzeltildi
+- Proxy kapatıldığında etiket harcamasının ve sıraya alınmış başarılı geri aramaların kaybolması düzeltildi (#48988)
+- Terraform modülü, bileşen resimlerini varsayılan olarak modül sürüm etiketine (#46960) ayarlayacak şekilde değiştirildi
+- Her kurulumda yer tutucu modellerin kurulmasını durdurmak için `litellm-helm` değiştirildi (#47056)
+- Geçiş öncesi kontrolü, bekleyen geçişlerin geri alınan bir deneme çalıştırması olarak değiştirildi (#48961)
+- Artık ayrı olarak konuşlandırılmış bir Lense (#49169) bağlanan, her iki Helm grafiğinden birlikte verilen Lens alt şeması kaldırıldı.
+&lt;/detaylar&gt;
+&lt;detaylar&gt;&lt;özet&gt;&lt;b&gt;SDK&lt;/b&gt; (8)&lt;/summary&gt;
+- Python 3.15 (#48359) için destek eklendi
+- `completion()` ve `responses()`'deki araç çağrılarının `No module named 'mcp'` ile temel SDK kurulumlarında başarısız olması düzeltildi (#45961) &lt;sup&gt;Ayrıca [1.108.4](https://github.com/BerriAI/litellm/releases/tag/v1.108.4)&lt;/sup&gt;'de
+- `mock_response=&quot;&quot;`'nin boş bir örnek döndürmek yerine gerçek bir sağlayıcı isteği göndermesi düzeltildi (#48266)
+- İsteğe bağlı MCP bağımlılıkları gerektiren, kullanımdan kaldırılan MCP yardımcı içe aktarma işlemleri düzeltildi (#48615)
+- Tahliye edilen aiohttp SDK clients (#48650) kaynaklı `Unclosed client session` uyarıları düzeltildi
+- Aiohttp aktarımının kendi oturumunu kullanan akışlardaki `httpx.ReadError: Connection closed` düzeltildi (#48920)
+- `_native` uzantısı eksik olduğunda `import litellm`, `ImportError`'yi yükseltecek şekilde değiştirildi (#48852)
+- `after None seconds` (#48250) yerine süresi dolan aşamayı ve sınırı adlandırmak için sağlayıcı zaman aşımı hataları iyileştirildi
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Performans&lt;/b&gt; (12)&lt;/summary&gt;
+- İstek başına bütçe harcaması artışını sıraya koyan Redis olmayan proxy'lerdeki bellek büyümesi düzeltildi (#46831)
+- İlk `/openapi.json` isteğinin bir çalışanı yaklaşık 6 saniye boyunca engellemesi düzeltildi (#47352)
+- `LiteLLM_ToolTable`'nin çalışanlarla ölçeklendirme yazma sorunu düzeltildi ve `call_count` artık gerçek araç çağrılarını sayıyor (#48089)
+- SDK'nin tamamının artık içe aktarılmaması sayesinde `lite` komutu başlatma süresi iyileştirildi (#46803)
+- Uzun süre ara belleğe alınan akışların artık aynı çalışandaki diğer istekleri durdurmaması için geliştirilmiş akış (#46925)
+- Çok büyük OpenAI sohbet tamamlama isteklerinde geliştirilmiş proxy yanıt verme yeteneği (#46967)
+- Parça başına ek yük azaltılarak OpenAI uyumlu sağlayıcılarda iyileştirilmiş akış hızı (#47030)
+- Gen-2 GC geçişlerinin artık 0.6'den 0.8'ye (#47137) olan istekleri duraklatmaması için başlangıç yığınını dondurarak iyileştirilmiş proxy gecikmesi
+- Dağıtım kullanım sınırlarını her istek yerine bir kez çözerek yönlendirme iyileştirildi (#47393)
+- Yönlendiricinin önbelleğe alınmış model bilgisinden (#47400) dağıtım fiyatlandırmasını okuyarak tasarruf toplama hızını geliştirdi
+- Her parçada yakalanan istisnaları kaldırarak akışlı OpenAI ve Azure yanıtlarında iyileştirilmiş proxy CPU kullanımı (#49166)
+- Düz metinde (#49228) base64 görüntü taramasının atlanmasıyla istek günlüğe kaydetme hızı iyileştirildi
+&lt;/detaylar&gt;
+&lt;details&gt;&lt;summary&gt;&lt;b&gt;Diğer&lt;/b&gt; (33)&lt;/summary&gt;
+- Proxy üzerinden yönlendirme yaparken claude.ai oturum açma bilgilerini korumak için `lite claude --subscription` eklendi (#47385)
+- ChatGPT girişini korumak için `lite codex --subscription` eklendi (#48741)
+- `lite` (#48949) aracılığıyla başlatıldığında her model grubunun pi, OpenCode ve Codex'e akıl yürütme çabaları eklendi
+- Bedrock Mantle, OpenRouter ve Bedrock modelleri (#38885) için sağlayıcı önekini kaybeden ajansal web arama takipleri düzeltildi
+- `type` ve `param` için `null` (#39540) yerine `&quot;None&quot;` dizesini döndüren proxy hataları düzeltildi
+- Claude Kodu web aramalarının arama sağlayıcısına talimat önekini göndermesi düzeltildi (#43458)
+- `cloudflare/@cf/*` gibi `/v1/models` ve `/model/info` (#46390) üzerinde hiçbir modeli listelemeyen kısmi joker karakterler düzeltildi
+- `POST /model/update`'nin istekte gönderilen `model_info` alanlarını bırakması düzeltildi (#46902)
+- `Content-Encoding: zstd` veya `gzip` (#47418) ile gönderilen istek üzerine 400 `Invalid JSON` gövdesi düzeltildi
+- `/` ile biten bir `api_base`'nin sağlayıcı yoluna `//` eklemesi ve 404 hataya neden olması düzeltildi (#47535)
+- `lite pi`'nin oturum kimliği göndermemesi düzeltildi, böylece oturumlar artık gruplandırılabilir ve `session_affinity` bunları sabitleyebilir (#47700)
+- `lite login` belirteçlerinin, proxy'nin onları hala kabul ettiği bir gün sonrasında süresi dolmuş olarak değerlendirilmesi düzeltildi (#47712)
+- WebSocket bağlantılarının SSL doğrulamasını, özel CA paketlerini, client sertifikalarını ve proxy'leri yok sayması düzeltildi (#47968)
+- `/claude_code_gateway`, client temel URL'si (#48221) olduğunda model keşfindeki 404 sorunu düzeltildi
+- Yerel kararlar çağrılarındaki eksik kullanımın sıfır jeton ve 0 ABD doları maliyet olarak raporlanması düzeltildi (#48261)
+- Nesne olmayan JSON istek gövdelerinin ayrıştırma ve kimlik doğrulama hatalarını çökertmesi düzeltildi, artık 400 (#48438) döndürüyorlar
+- Açık `0.0`'yi (#48524) korurken eksik olasılıkları ortadan kaldırmak için Karar yanıtları düzeltildi
+- `/config/field/update`'nin, JSON boolean'ları yerine boolean ayarlarını metin olarak saklaması düzeltildi (#48595)
+- Sentetik akışlar tamamlandığında eşzamanlılık yuvalarının serbest bırakılmaması düzeltildi (#48628)
+- client'in gövde yüklemesi sırasındaki bağlantı kesintilerinin yanıltıcı hatalar vermesi düzeltildi, artık 499 (#48640) ile iptal ediliyorlar
+- Karar sağlayıcılarının boş veya JSON 200 olmayan gövdeleri döndürmesi ve işlenmeyen doğrulama hatası vermesi düzeltildi (#48662)
+- Codex tarafından bilinen modellerin `lite codex` takma adlarının bu modelin katalog girişinin eksik olması düzeltildi (#48894)
+- Yeni model satırlarının yazıldığı anda her çalışana uygulanmaması düzeltildi (#49034)
+- Joker karakterin dışındaki modelleri araştıran kısmi joker karakter sağlık kontrolleri düzeltildi (#49060)
+- Yönlendirilemeyen modelleri gösteren bir sağlayıcı kuruluşu üzerindeki joker karakter takma adları için sabit model listesi (#49152)
+- Kiracı kapsamlı oturum benzeşimini ileterek farklı bölmelere ulaşan Boşluk payı sıkıştırması ve alımı düzeltildi (#49255)
+- Bir model erişim pencerelerini kaydettiğinde ilgisiz model düzenlemelerinde HTTP 500 düzeltildi (#49316)
+- Paylaşılan işleyici hataları, her zaman `internal_server_error` (#39555) yerine doğru `type`'yi bildirecek şekilde değiştirildi
+- Müşteri listesi rotaları, varsayılan olarak 1'den 100'e kadar (#48700) sayfa boyutlarına sahip 50 müşteri olarak sayfalandırılacak şekilde değiştirildi
+- `type: auth_error` raporlamayı durdurmak ve uygun durum kodlarını kullanmak için yönetim ve sistem durumu rota hataları değiştirildi (#48739)
+- `litellm_settings.drop_params`, Claude Kodu ve Kodeks isteklerine uygulanacak şekilde değiştirildi (#49058)
+- `/v1/decisions`, dağıtımın kendi `supports_audio_input` ve `supports_video_input` bayraklarını onurlandıracak şekilde değiştirildi (#49207)
+- Kararlarda System One soru sayısı sınırı kaldırıldı (#47985)
+&lt;/detaylar&gt;
+---
+[Tam changelog](https://github.com/BerriAI/litellm/compare/v1.108.0...v1.109.0)
+---
+&gt; **Kaynak** [BerriAI/litellm](https://github.com/BerriAI/litellm) · `v1.109.0` · 2026-11-11 · [yukarı akış sürümü](https://github.com/BerriAI/litellm/releases/tag/v1.109.0)
+*İndeksleme için aynen yansıtılmıştır. Tüm hakları upstream projeye aittir.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note&#39;ler üst projeden gelir ve tamamen aşağıda tutulur. Bu sayfadaki yükseltme kararı, diyagramı ve analizi STAG&#39;lar tarafından yazılmıştır. Telif hakkı yukarı akış yazarlarına aittir. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/litellm/1.106.9"> <span class="k">← Sonraki</span> <span class="t">v1.106.9</span> </a> <a href="/releases/litellm/1.106.8"> <span class="k">Öncesi →</span> <span class="t">v1.106.8</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/BerriAI/litellm/releases/tag/v1.109.0" target="_blank" rel="noopener"> <span>GitHub&#39;de orijinal</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener"> <span>BerriAI/litellm</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Bu sayfada</summary> <nav> <a href="#" class>Bu sürümü doğrulayın</a><a href="#" class>1.109.0&#39;deki yenilikler</a><a href="#" class="lv3">İşlem gerekli</a><a href="#" class="lv3">Öne Çıkanlar</a><a href="#" class="lv3">Tüm değişiklikler</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sürüm geçmişi</summary> <ul class="rail-list"> <li> <a href="/releases/litellm/1.110.4"> <span class="v">v1.110.4</span> <span class="d">26-11-25</span> </a> </li><li> <a href="/releases/litellm/1.109.5"> <span class="v">v1.109.5</span> <span class="d">26-11-25</span> </a> </li><li> <a href="/releases/litellm/1.110.3"> <span class="v">v1.110.3</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.109.4"> <span class="v">v1.109.4</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.108.17"> <span class="v">v1.108.17</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.108.16"> <span class="v">v1.108.16</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/litellm/1.108.15"> <span class="v">v1.108.15</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/litellm/1.110.2"> <span class="v">v1.110.2</span> <span class="d">26-11-20</span> </a> </li> </ul> <a href="/tr/releases/litellm" class="mono rail-all"> View all 74 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/tr/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Günlük olarak yayınlanan açık kaynak sürüm istihbaratı.</p> </div> <div class="footer-col"> <h3>İzlemek</h3> <ul> <li><a href="/tr/releases">Bültenler</a></li> <li><a href="/tr/projects">Projeler</a></li> <li><a href="/tr/releases.xml">RSS beslemesi</a></li> </ul> </div> <div class="footer-col"> <h3>Arşiv</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Çin arşivi</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Teknik notlar</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Gizlilik politikası</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note&#39;ler yukarı akış projelerine aittir.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Sürümleri ara"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Sürümleri, projeleri, sürümleri arayın…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>
